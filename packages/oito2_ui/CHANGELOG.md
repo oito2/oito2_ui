@@ -8,6 +8,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `Oito2WindowMenuAnchor`, an optional interface of a window controller that opens the native window menu at a given point (`showMenuAt`, in logical pixels of the window content). `Oito2TitleBarGestureDetector`, and with it the title bars, calls it with the pressed point when the controller implements it, and `showMenu` otherwise.
 - `Oito2WindowEdge` (the four sides and four corners of a window, by their physical side) and `Oito2WindowResizer`, an optional interface of a window controller whose window the app resizes from its edges (`needsResizeEdges`, `startResize`). `Oito2WindowScope.resizeEdges` (true by default): when the controller is an `Oito2WindowResizer` that needs them, the scope places invisible resize edges along the borders of the app, 6-pixel sides and 16-pixel corners with resize cursors, left out of the semantics tree and hidden while the window is maximized or in full screen; dragging one resizes the window. Place the scope at the root of the app; `resizeEdges: false` turns the edges off.
 - `Oito2Localizations.applyingSyntaxHighlighting` ("Applying syntax highlighting…" / "Aplicando o destaque de sintaxe…"): the notice `Oito2CodeBlock` of `oito2_ui_syntax` shows while it highlights long code in the background.
 - `Oito2Localizations.activateItem` ("Open" / "Abrir"): the accessibility action that opens an item of a list or tree.
@@ -286,6 +287,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The title bars open the window menu at the pointer on GNOME on Wayland, instead of in the middle of the window, when the controller is an `Oito2WindowMenuAnchor`: `Oito2TitleBarGestureDetector` hands it the pressed point.
 - `Oito2TitleBarGestureDetector` (and with it the title bars) opens the window menu when the secondary button is pressed, not when it is released, as native title bars do, so the menu now shows on GNOME on Wayland, which needs the button still held.
 - The primary modifier with Shift and `/` (Ctrl+Shift+/, the alternate shortcut of `Oito2Command.shortcutsHelp`) matches on Linux, which reports the key as `?`: with Shift held, `Oito2KeyChord.fromEvent` reads a symbol that Shift types on a punctuation key as that key, where the symbol sits on its US English key (`?` on `/`, `<` on `,`, `>` on `.`, `:` on `;`, `_` on `-`, `+` on `=`, `{` on `[`, `}` on `]`) or on the Brazilian ABNT2 `/?` key. Layouts with `?` elsewhere, such as German, still open the help with F1 only.
 - `Oito2PasswordField`, `Oito2PinEntry` and `Oito2SearchField`: when a new `controller` replaces the previous one, its text becomes the clean value, so the field no longer reports unsaved changes to its `Oito2Form`, and `reset` no longer puts the previous controller's text in the new one. With `required`, a search text of only spaces counts as empty, while a password of only spaces doesn't, as before.

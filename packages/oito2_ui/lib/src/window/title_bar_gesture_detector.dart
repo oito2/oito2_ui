@@ -24,7 +24,8 @@ import 'window_controller.dart';
 ///
 /// The menu opens on the press, not on the release, as in native title
 /// bars: some window managers, such as GNOME on Wayland, only show it while
-/// the button is still held.
+/// the button is still held. When [controller] is an
+/// [Oito2WindowMenuAnchor], the menu opens at the pressed point.
 ///
 /// Does nothing when [controller] is null.
 class Oito2TitleBarGestureDetector extends StatelessWidget {
@@ -52,7 +53,11 @@ class Oito2TitleBarGestureDetector extends StatelessWidget {
       onPointerDown: (event) {
         if (event.buttons == kSecondaryButton &&
             controller.state.value.canShowMenu) {
-          controller.showMenu();
+          if (controller case final Oito2WindowMenuAnchor anchor) {
+            anchor.showMenuAt(event.position);
+          } else {
+            controller.showMenu();
+          }
         }
       },
       child: GestureDetector(

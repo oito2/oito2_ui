@@ -123,6 +123,25 @@ abstract interface class Oito2WindowCloseGuard {
   void removeCloseHandler(Oito2WindowCloseHandler handler);
 }
 
+/// A window controller that opens the native window menu at a given point,
+/// such as the point where the user pressed the title bar.
+///
+/// An [Oito2WindowController] may also implement this interface; an
+/// `Oito2TitleBarGestureDetector` checks for it with `is` and calls
+/// [showMenuAt] with the pointer position instead of
+/// [Oito2WindowController.showMenu]. Without it the platform places the
+/// menu itself, which on some window managers, such as GNOME on Wayland,
+/// is not at the pointer.
+abstract interface class Oito2WindowMenuAnchor {
+  /// Shows the native window menu at [position], when
+  /// [Oito2WindowState.canShowMenu] is true.
+  ///
+  /// [position] is in logical pixels from the top-left corner of the
+  /// Flutter view, which is the window content: the `position` of a
+  /// pointer event.
+  Future<void> showMenuAt(Offset position);
+}
+
 /// An edge or corner of the window, by its physical side: [left] is the
 /// left side on screen in right-to-left layouts too.
 enum Oito2WindowEdge {

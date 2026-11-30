@@ -204,6 +204,33 @@ void main() {
       expect(controller.calls, ['showMenu']);
     });
 
+    testWidgets('the secondary press opens the menu at the pointer', (
+      tester,
+    ) async {
+      final controller = FakeMenuAnchorWindowController(
+        const Oito2WindowState(canShowMenu: true),
+      );
+      await _pump(
+        tester,
+        settings: Oito2SystemSettings.fallback(_linux),
+        appBar: Oito2TitleBar(
+          title: const Text('Files'),
+          controller: controller,
+        ),
+      );
+      final point = tester.getCenter(find.text('Files')) + const Offset(3, 1);
+      final gesture = await tester.startGesture(
+        point,
+        kind: PointerDeviceKind.mouse,
+        buttons: kSecondaryMouseButton,
+      );
+      expect(controller.calls, ['showMenuAt']);
+      expect(controller.menuPositions, [point]);
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(controller.calls, ['showMenuAt']);
+    });
+
     testWidgets('a primary press does not open the menu', (tester) async {
       final controller = FakeWindowController(
         const Oito2WindowState(canShowMenu: true),

@@ -14,6 +14,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 import 'dart:async';
+import 'dart:ui' show Offset;
 
 import 'package:flutter/foundation.dart';
 import 'package:oito2_ui/oito2_ui.dart';
@@ -50,6 +51,9 @@ Future<Oito2NativeWindowController> attachNativeWindowController(
 /// close handlers are added: the request asks the handlers and goes through
 /// once every one of them allows it, or keeps the window open otherwise.
 ///
+/// As an [Oito2WindowMenuAnchor], it opens the window menu at the point a
+/// title bar was pressed.
+///
 /// As an [Oito2WindowResizer], it asks for app-drawn resize edges on Linux,
 /// where the hidden title bar leaves the window without resize borders,
 /// and starts the native resize from them.
@@ -57,6 +61,7 @@ final class Oito2NativeWindowController
     implements
         Oito2WindowController,
         Oito2WindowCloseGuard,
+        Oito2WindowMenuAnchor,
         Oito2WindowResizer {
   Oito2NativeWindowController._(this._port, {required bool canShowMenu})
     : _state = ValueNotifier(Oito2WindowState(canShowMenu: canShowMenu));
@@ -187,6 +192,14 @@ final class Oito2NativeWindowController
   @override
   Future<void> showMenu() async {
     if (_state.value.canShowMenu) await _port.showSystemMenu();
+  }
+
+  /// Opens the native window menu at [position], the point of the window
+  /// content in logical pixels, which places it at the pointer on Wayland
+  /// too, where the global cursor position is unknown.
+  @override
+  Future<void> showMenuAt(Offset position) async {
+    if (_state.value.canShowMenu) await _port.showSystemMenu(position);
   }
 
   /// True on Linux, where the window has no native resize borders: an

@@ -14,6 +14,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 import 'dart:io' show Platform;
+import 'dart:ui' show Offset;
 
 import 'package:nativeapi/nativeapi.dart' show DisplayManager;
 import 'package:oito2_ui/oito2_ui.dart' show Oito2WindowEdge;
@@ -83,15 +84,19 @@ final class WindowManagerPort implements NativeWindowPort {
   @override
   Future<void> startDragging() async => _window.startDragging();
 
-  /// Opens the system menu at the cursor position, given relative to the
-  /// window content; does nothing where the platform has no system menu.
+  /// Opens the system menu at [position], relative to the window content,
+  /// or at the global cursor position mapped into the window content when
+  /// [position] is null; does nothing where the platform has no system
+  /// menu.
   @override
-  Future<void> showSystemMenu() async {
+  Future<void> showSystemMenu([Offset? position]) async {
     tryNative(() {
       if (!Window.isSystemMenuSupported()) return;
-      final cursor = DisplayManager.instance.getCursorPosition().toOffset();
-      final content = _window.contentBounds.toRect();
-      _window.showSystemMenu((cursor - content.topLeft).toNative());
+      final origin = systemMenuPositionOf(position, () {
+        final cursor = DisplayManager.instance.getCursorPosition().toOffset();
+        return cursor - _window.contentBounds.toRect().topLeft;
+      });
+      _window.showSystemMenu(origin.toNative());
     });
   }
 
@@ -128,6 +133,17 @@ final class WindowManagerPort implements NativeWindowPort {
     return () => _window.removeListener(id);
   }
 }
+
+/// Returns where the system menu opens, relative to the window content:
+/// [position] when given, otherwise the result of [cursorInContent], which
+/// is only called then.
+///
+/// Global cursor and window positions are unknown on Wayland, so only a
+/// given [position] places the menu at the pointer there.
+Offset systemMenuPositionOf(
+  Offset? position,
+  Offset Function() cursorInContent,
+) => position ?? cursorInContent();
 
 /// Returns the native resize edge of [edge].
 ResizeEdge resizeEdgeOf(Oito2WindowEdge edge) => switch (edge) {

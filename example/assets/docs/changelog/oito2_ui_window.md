@@ -10,6 +10,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Initial package skeleton.
 - `Oito2Window.ensureInitialized`: hides the native title bar for client-side decorations on Linux, Windows and macOS (keeping the macOS traffic lights) and returns an `Oito2WindowController` backed by `window_manager`; returns null on the web, Android and iOS.
+- `Oito2NativeWindowController` implements `Oito2WindowMenuAnchor`: the title bars open the window menu at the point they were pressed.
 - `Oito2NativeWindowController` implements `Oito2WindowResizer`: on Linux, where the hidden title bar leaves the window without resize borders, it asks for app-drawn resize edges, which an `Oito2WindowScope` places along the borders of the app, and starts the native resize from them. Windows and macOS keep their native borders.
 - `Oito2NativeWindowController` implements `Oito2WindowCloseGuard`: while close handlers are added, such as an `Oito2UnsavedChangesGuard` with unsaved changes, it holds every native close request pending, asks the handlers and lets the request through once they all allow it, or cancels it and keeps the window open.
 
@@ -28,6 +29,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - The window can be resized from its borders on Linux (GNOME on Wayland and on Xorg, Xfce), through the resize edges of `Oito2WindowScope`.
+- The window menu opens at the pointer on GNOME on Wayland, instead of in the middle of the window: it opens at the point the title bar was pressed, in window content coordinates, since Wayland doesn't tell the global cursor and window positions. Without a point, as from `showMenu`, it still opens at the cursor position the platform reports.
 - The window menu opens on GNOME on Wayland: the title bars ask for it when the secondary button is pressed, while the native menu still accepts it.
 - `Oito2NativeWindowController`: a close handler that throws keeps the window open and reports its error through `FlutterError.reportError`, instead of leaving an uncaught error; the next close request asks the handlers again.
 - `Oito2NativeWindowController.dispose` lets the native close through again when close handlers held it back, so the window can still be closed, and forgets the handlers; calling it again does nothing.

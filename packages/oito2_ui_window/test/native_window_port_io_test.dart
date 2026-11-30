@@ -34,4 +34,21 @@ void main() {
       },
     );
   });
+
+  test('the system menu opens at the given content position', () {
+    var cursorRead = false;
+    final position = systemMenuPositionOf(const Offset(40, 12), () {
+      cursorRead = true;
+      return const Offset(500, 300);
+    });
+    expect(position, const Offset(40, 12));
+    expect(cursorRead, isFalse);
+  });
+
+  test('without a position the system menu opens at the cursor', () {
+    expect(
+      systemMenuPositionOf(null, () => const Offset(500, 300)),
+      const Offset(500, 300),
+    );
+  });
 }

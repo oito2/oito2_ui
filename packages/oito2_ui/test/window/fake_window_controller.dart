@@ -14,6 +14,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart' show Offset;
 import 'package:oito2_ui/oito2_ui.dart';
 
 /// A window controller that records every call and lets tests drive its
@@ -74,4 +75,21 @@ class FakeResizableWindowController extends FakeWindowController
 
   @override
   Future<void> startResize(Oito2WindowEdge edge) async => resizes.add(edge);
+}
+
+/// A [FakeWindowController] that also opens its window menu at a given
+/// point and records that point.
+class FakeMenuAnchorWindowController extends FakeWindowController
+    implements Oito2WindowMenuAnchor {
+  /// Creates a fake menu-anchoring controller starting in [initial].
+  FakeMenuAnchorWindowController([super.initial]);
+
+  /// The positions the menu was shown at, in order.
+  final List<Offset> menuPositions = [];
+
+  @override
+  Future<void> showMenuAt(Offset position) async {
+    calls.add('showMenuAt');
+    menuPositions.add(position);
+  }
 }

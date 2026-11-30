@@ -14,6 +14,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 import 'dart:async';
+import 'dart:ui' show Offset;
 
 import 'package:oito2_ui/oito2_ui.dart' show Oito2WindowEdge;
 
@@ -131,9 +132,12 @@ abstract interface class NativeWindowPort {
   /// Starts moving the window with the pointer that is currently pressed.
   Future<void> startDragging();
 
-  /// Shows the native window menu at the pointer, where the platform has
-  /// one.
-  Future<void> showSystemMenu();
+  /// Shows the native window menu, where the platform has one.
+  ///
+  /// [position] is where the menu opens, in logical pixels from the
+  /// top-left corner of the window content; when null, the menu opens at
+  /// the cursor position the platform reports.
+  Future<void> showSystemMenu([Offset? position]);
 
   /// Whether the window has no native resize borders, so the app draws its
   /// own resize edges.

@@ -83,7 +83,9 @@ class _FakeWindowPort implements NativeWindowPort {
   Future<void> startDragging() => _call('startDragging');
 
   @override
-  Future<void> showSystemMenu() => _call('showSystemMenu');
+  Future<void> showSystemMenu([Offset? position]) => _call(
+    position == null ? 'showSystemMenu' : 'showSystemMenu at $position',
+  );
 
   @override
   bool needsResizeEdges = true;
@@ -168,10 +170,19 @@ void main() {
     expect(calls, ['isMaximized', 'unmaximize']);
   });
 
+  test('showMenuAt opens the menu at the given content position', () async {
+    final controller = await attach();
+    expect(controller, isA<Oito2WindowMenuAnchor>());
+    calls.clear();
+    await controller.showMenuAt(const Offset(12, 34));
+    expect(calls, ['showSystemMenu at ${const Offset(12, 34)}']);
+  });
+
   test('showMenu does nothing when the platform has no window menu', () async {
     final controller = await attach(canShowMenu: false);
     calls.clear();
     await controller.showMenu();
+    await controller.showMenuAt(const Offset(12, 34));
     expect(calls, isEmpty);
   });
 
