@@ -179,6 +179,52 @@ void main() {
       expect(controller.calls, isEmpty);
     });
 
+    testWidgets('the secondary press opens the menu before the release', (
+      tester,
+    ) async {
+      final controller = FakeWindowController(
+        const Oito2WindowState(canShowMenu: true),
+      );
+      await _pump(
+        tester,
+        settings: Oito2SystemSettings.fallback(_linux),
+        appBar: Oito2TitleBar(
+          title: const Text('Files'),
+          controller: controller,
+        ),
+      );
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.text('Files')),
+        kind: PointerDeviceKind.mouse,
+        buttons: kSecondaryMouseButton,
+      );
+      expect(controller.calls, ['showMenu']);
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(controller.calls, ['showMenu']);
+    });
+
+    testWidgets('a primary press does not open the menu', (tester) async {
+      final controller = FakeWindowController(
+        const Oito2WindowState(canShowMenu: true),
+      );
+      await _pump(
+        tester,
+        settings: Oito2SystemSettings.fallback(_linux),
+        appBar: Oito2TitleBar(
+          title: const Text('Files'),
+          controller: controller,
+        ),
+      );
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.text('Files')),
+        kind: PointerDeviceKind.mouse,
+      );
+      await gesture.up();
+      await tester.pumpAndSettle(const Duration(milliseconds: 400));
+      expect(controller.calls, isEmpty);
+    });
+
     testWidgets('undecorated hides the buttons and hidden hides the bar', (
       tester,
     ) async {

@@ -54,3 +54,24 @@ class FakeWindowController implements Oito2WindowController {
   @override
   Future<void> showMenu() async => calls.add('showMenu');
 }
+
+/// A [FakeWindowController] that also resizes its window from app-drawn
+/// edges and records each edge a resize starts from.
+class FakeResizableWindowController extends FakeWindowController
+    implements Oito2WindowResizer {
+  /// Creates a fake resizable controller starting in [initial]; it asks
+  /// for resize edges when [needsResizeEdges] is true.
+  FakeResizableWindowController({
+    Oito2WindowState initial = const Oito2WindowState(),
+    this.needsResizeEdges = true,
+  }) : super(initial);
+
+  @override
+  final bool needsResizeEdges;
+
+  /// The edges of the resizes started, in order.
+  final List<Oito2WindowEdge> resizes = [];
+
+  @override
+  Future<void> startResize(Oito2WindowEdge edge) async => resizes.add(edge);
+}

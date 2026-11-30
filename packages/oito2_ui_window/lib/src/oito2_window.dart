@@ -36,7 +36,10 @@ abstract final class Oito2Window {
   /// app can dispose when it no longer needs it; it is only created here.
   ///
   /// On macOS the native traffic lights stay visible over the hidden
-  /// title bar.
+  /// title bar. On Linux the hidden title bar leaves the window without
+  /// resize borders: the [Oito2WindowScope] that holds the controller
+  /// places resize edges along the borders of the app instead, unless its
+  /// `resizeEdges` is false.
   static Future<Oito2WindowController?> ensureInitialized({
     String? title,
     Size? size,

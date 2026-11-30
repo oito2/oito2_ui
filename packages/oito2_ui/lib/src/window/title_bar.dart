@@ -36,8 +36,8 @@ const double _macosTrafficLightsInset = 72;
 /// window control buttons in the order of [buttonLayout].
 ///
 /// The empty area of the bar moves the window when dragged, maximizes or
-/// restores it on double click and opens the window menu on secondary
-/// click, through [controller]. Without a controller the buttons render
+/// restores it on double click and opens the window menu when the
+/// secondary button is pressed, through [controller]. Without a controller the buttons render
 /// disabled, unless [onClose] handles the close button.
 ///
 /// Most apps use [Oito2WindowTitleBar], which picks the control style,

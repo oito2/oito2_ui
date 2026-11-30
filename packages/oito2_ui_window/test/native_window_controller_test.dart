@@ -86,6 +86,13 @@ class _FakeWindowPort implements NativeWindowPort {
   Future<void> showSystemMenu() => _call('showSystemMenu');
 
   @override
+  bool needsResizeEdges = true;
+
+  @override
+  Future<void> startResizing(Oito2WindowEdge edge) =>
+      _call('startResizing ${edge.name}');
+
+  @override
   void Function() addListener(NativeWindowListener listener) {
     listeners.add(listener);
     return () => listeners.remove(listener);
@@ -132,6 +139,21 @@ void main() {
     await controller.startDrag();
     await controller.showMenu();
     expect(calls, ['minimize', 'close', 'startDragging', 'showSystemMenu']);
+  });
+
+  test('resizing goes to the native window', () async {
+    final controller = await attach();
+    expect(controller, isA<Oito2WindowResizer>());
+    expect(controller.needsResizeEdges, isTrue);
+    port.needsResizeEdges = false;
+    expect(controller.needsResizeEdges, isFalse);
+    calls.clear();
+    for (final edge in Oito2WindowEdge.values) {
+      await controller.startResize(edge);
+    }
+    expect(calls, [
+      for (final edge in Oito2WindowEdge.values) 'startResizing ${edge.name}',
+    ]);
   });
 
   test('toggleMaximize maximizes or restores', () async {

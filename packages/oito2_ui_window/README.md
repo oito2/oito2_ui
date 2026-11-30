@@ -20,6 +20,7 @@ oito2_ui_window is part of the [oito2_ui](https://github.com/oito2/oito2_ui) des
 
 - `Oito2Window.ensureInitialized` hides the native title bar (keeping the macOS traffic lights) and returns an `Oito2WindowController` backed by `window_manager`.
 - The controller drives the `oito2_ui` title bars: minimize, maximize, close, drag and the window menu, and follows the window state.
+- On Linux, where the hidden title bar leaves the window without resize borders, the `Oito2WindowScope` places invisible resize edges, with resize cursors, along the borders of the app; `Oito2WindowScope(resizeEdges: false)` turns them off. Windows and macOS keep their native borders.
 - `Oito2NativeWindowController` asks the close handlers, such as an `Oito2UnsavedChangesGuard` with unsaved changes, before the window closes.
 - Built on the native `Window` API of `window_manager` 0.7; the controller is created only by `Oito2Window.ensureInitialized`.
 
@@ -69,7 +70,7 @@ Then run `flutter pub get`.
 
 ## Usage
 
-Initialize the window before `runApp` and hand its controller to the `oito2_ui` widgets through `Oito2WindowScope`:
+Initialize the window before `runApp` and hand its controller to the `oito2_ui` widgets through an `Oito2WindowScope` at the root of the app, which also places the resize edges on Linux:
 
 ```dart
 import 'package:material_ui/material_ui.dart';

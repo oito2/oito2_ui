@@ -118,6 +118,60 @@ void main() {
       expect(runs, ['palette']);
     });
 
+    testWidgets('Shift with punctuation matches the symbol Linux reports', (
+      tester,
+    ) async {
+      final runs = <String>[];
+      await pumpOito2(
+        tester,
+        Oito2Commands(
+          commands: [
+            for (final (id, text) in [
+              ('comma', 'Mod+Shift+,'),
+              ('bracket', 'Mod+Shift+]'),
+              ('minus', 'Mod+Shift+-'),
+            ])
+              Oito2Command(
+                id: id,
+                label: id,
+                shortcut: Oito2Shortcut.parse(text),
+                onInvoke: () => runs.add(id),
+              ),
+          ],
+          child: const Focus(autofocus: true, child: SizedBox()),
+        ),
+      );
+      await tester.pump();
+      // The macOS raw key format carries the symbols as given; the key
+      // code tables of the other formats refuse them.
+      const platform = 'macos';
+      await tester.sendKeyDownEvent(
+        LogicalKeyboardKey.controlLeft,
+        platform: platform,
+      );
+      await tester.sendKeyDownEvent(
+        LogicalKeyboardKey.shiftLeft,
+        platform: platform,
+      );
+      for (final (symbol, key) in [
+        (LogicalKeyboardKey.less, PhysicalKeyboardKey.comma),
+        (LogicalKeyboardKey.braceRight, PhysicalKeyboardKey.bracketRight),
+        // The same symbol typed on another key keeps its own key.
+        (LogicalKeyboardKey.underscore, PhysicalKeyboardKey.slash),
+      ]) {
+        await tester.sendKeyEvent(symbol, physicalKey: key, platform: platform);
+      }
+      await tester.sendKeyUpEvent(
+        LogicalKeyboardKey.shiftLeft,
+        platform: platform,
+      );
+      await tester.sendKeyUpEvent(
+        LogicalKeyboardKey.controlLeft,
+        platform: platform,
+      );
+      expect(runs, ['comma', 'bracket']);
+    });
+
     testWidgets('the primary modifier follows the theme platform', (
       tester,
     ) async {

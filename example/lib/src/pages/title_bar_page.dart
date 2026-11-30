@@ -113,6 +113,15 @@ class _TitleBarPageState extends State<TitleBarPage> {
           'a desktop window, which an `Oito2WindowScope` provides to the '
           'app.',
         ),
+        const DocText(
+          'On Linux the hidden title bar leaves the window without resize '
+          'borders, so the `Oito2WindowScope` places invisible resize edges, '
+          'with resize cursors, along the borders of the app while the '
+          'window is neither maximized nor in full screen. Place the scope '
+          'at the root of the app, above `MaterialApp`; '
+          '`resizeEdges: false` turns the edges off. Windows and macOS keep '
+          'their native borders.',
+        ),
         const DocCode(
           "import 'package:oito2_ui/oito2_ui.dart';\n"
           "import 'package:oito2_ui_window/oito2_ui_window.dart';",
@@ -137,7 +146,7 @@ class _TitleBarPageState extends State<TitleBarPage> {
           '`Oito2TitleBar` is the bar itself, with the `controlStyle`, '
           '`buttonLayout` and `controller` given explicitly. Its empty area '
           'moves the window when dragged, maximizes or restores it on a '
-          'double click and opens the window menu on a secondary click. '
+          'double click and opens the window menu on a secondary press. '
           'Without a controller, the buttons render disabled unless '
           '`onClose` handles the close button.',
         ),

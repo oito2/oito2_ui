@@ -457,6 +457,77 @@ void main() {
       expect(runs.single, 2);
     });
 
+    /// Presses Ctrl+Shift with [key] reported as [logicalKey], as Linux
+    /// reports the symbol that Shift types.
+    ///
+    /// The key events carry [logicalKey] and [key] as given; they are
+    /// simulated with the macOS raw key format, which has no key code
+    /// table that would refuse a symbol such as `?`.
+    Future<void> pressCtrlShiftLinux(
+      WidgetTester tester,
+      LogicalKeyboardKey logicalKey,
+      PhysicalKeyboardKey key,
+    ) async {
+      const platform = 'macos';
+      await tester.sendKeyDownEvent(
+        LogicalKeyboardKey.controlLeft,
+        platform: platform,
+      );
+      await tester.sendKeyDownEvent(
+        LogicalKeyboardKey.shiftLeft,
+        platform: platform,
+      );
+      await tester.sendKeyEvent(
+        logicalKey,
+        physicalKey: key,
+        platform: platform,
+      );
+      await tester.sendKeyUpEvent(
+        LogicalKeyboardKey.shiftLeft,
+        platform: platform,
+      );
+      await tester.sendKeyUpEvent(
+        LogicalKeyboardKey.controlLeft,
+        platform: platform,
+      );
+    }
+
+    testWidgets('runs on Ctrl+Shift with the US English / key on Linux', (
+      tester,
+    ) async {
+      final runs = await pumpBound(tester);
+      await pressCtrlShiftLinux(
+        tester,
+        LogicalKeyboardKey.question,
+        PhysicalKeyboardKey.slash,
+      );
+      expect(runs.single, 1);
+    });
+
+    testWidgets('runs on Ctrl+Shift with the ABNT2 /? key on Linux', (
+      tester,
+    ) async {
+      final runs = await pumpBound(tester);
+      await pressCtrlShiftLinux(
+        tester,
+        LogicalKeyboardKey.question,
+        PhysicalKeyboardKey.intlRo,
+      );
+      expect(runs.single, 1);
+    });
+
+    testWidgets('does not run on Ctrl+? typed with the German ß key', (
+      tester,
+    ) async {
+      final runs = await pumpBound(tester);
+      await pressCtrlShiftLinux(
+        tester,
+        LogicalKeyboardKey.question,
+        PhysicalKeyboardKey.minus,
+      );
+      expect(runs.single, 0);
+    });
+
     testWidgets('F1 runs while a text field has focus', (tester) async {
       final runs = await pumpBound(tester);
       await tester.showKeyboard(find.byType(TextField));

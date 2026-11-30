@@ -41,14 +41,22 @@ class Oito2KeyChord {
   /// Creates the chord of [event]'s key with the modifiers that
   /// [HardwareKeyboard] reports as held, with numpad Enter read as Enter.
   ///
+  /// With Shift held, a symbol that Shift types on a punctuation key, such
+  /// as `?` on the `/` key, is read as that key, as Windows and macOS
+  /// report it; Linux reports the typed symbol. This applies only where the
+  /// symbol sits on its US English key, or on the Brazilian ABNT2 `/?`
+  /// key, so `Shift+/` matches on those layouts but not where `?` sits on
+  /// another key, such as German.
+  ///
   /// The chord sets [control] and [meta] as pressed, never [primary];
   /// [matches] resolves [primary] when comparing.
   factory Oito2KeyChord.fromEvent(KeyEvent event) {
     final keyboard = HardwareKeyboard.instance;
+    final shift = keyboard.isShiftPressed;
     return Oito2KeyChord(
-      _normalized(event.logicalKey),
+      _normalized(event.logicalKey, shift ? event.physicalKey : null),
       control: keyboard.isControlPressed,
-      shift: keyboard.isShiftPressed,
+      shift: shift,
       alt: keyboard.isAltPressed,
       meta: keyboard.isMetaPressed,
     );
@@ -149,9 +157,61 @@ class Oito2KeyChord {
     LogicalKeyboardKey.numpadEnter: LogicalKeyboardKey.enter,
   };
 
-  /// Returns the key that [key] is read as in a chord.
-  static LogicalKeyboardKey _normalized(LogicalKeyboardKey key) =>
-      _sided[key] ?? key;
+  /// The punctuation keys read in place of the symbol that Shift types on
+  /// them, by symbol, with the physical keys where that applies.
+  static final Map<
+    LogicalKeyboardKey,
+    (LogicalKeyboardKey, Set<PhysicalKeyboardKey>)
+  >
+  _shiftedSymbols = {
+    LogicalKeyboardKey.question: (
+      LogicalKeyboardKey.slash,
+      {PhysicalKeyboardKey.slash, PhysicalKeyboardKey.intlRo},
+    ),
+    LogicalKeyboardKey.less: (
+      LogicalKeyboardKey.comma,
+      {PhysicalKeyboardKey.comma},
+    ),
+    LogicalKeyboardKey.greater: (
+      LogicalKeyboardKey.period,
+      {PhysicalKeyboardKey.period},
+    ),
+    LogicalKeyboardKey.colon: (
+      LogicalKeyboardKey.semicolon,
+      {PhysicalKeyboardKey.semicolon},
+    ),
+    LogicalKeyboardKey.underscore: (
+      LogicalKeyboardKey.minus,
+      {PhysicalKeyboardKey.minus},
+    ),
+    LogicalKeyboardKey.add: (
+      LogicalKeyboardKey.equal,
+      {PhysicalKeyboardKey.equal},
+    ),
+    LogicalKeyboardKey.braceLeft: (
+      LogicalKeyboardKey.bracketLeft,
+      {PhysicalKeyboardKey.bracketLeft},
+    ),
+    LogicalKeyboardKey.braceRight: (
+      LogicalKeyboardKey.bracketRight,
+      {PhysicalKeyboardKey.bracketRight},
+    ),
+  };
+
+  /// Returns the key that [key] is read as in a chord; [shiftedPhysical]
+  /// is the physical key pressed with Shift held, or null without Shift.
+  static LogicalKeyboardKey _normalized(
+    LogicalKeyboardKey key,
+    PhysicalKeyboardKey? shiftedPhysical,
+  ) {
+    final shifted = _shiftedSymbols[key];
+    if (shifted != null &&
+        shiftedPhysical != null &&
+        shifted.$2.contains(shiftedPhysical)) {
+      return shifted.$1;
+    }
+    return _sided[key] ?? key;
+  }
 
   /// Whether [key] is a modifier key on its own: Control, Shift, Alt or
   /// Meta on either side, Caps Lock or Fn.

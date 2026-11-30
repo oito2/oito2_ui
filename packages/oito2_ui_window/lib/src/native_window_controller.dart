@@ -49,8 +49,15 @@ Future<Oito2NativeWindowController> attachNativeWindowController(
 /// As an [Oito2WindowCloseGuard], it holds every native close request while
 /// close handlers are added: the request asks the handlers and goes through
 /// once every one of them allows it, or keeps the window open otherwise.
+///
+/// As an [Oito2WindowResizer], it asks for app-drawn resize edges on Linux,
+/// where the hidden title bar leaves the window without resize borders,
+/// and starts the native resize from them.
 final class Oito2NativeWindowController
-    implements Oito2WindowController, Oito2WindowCloseGuard {
+    implements
+        Oito2WindowController,
+        Oito2WindowCloseGuard,
+        Oito2WindowResizer {
   Oito2NativeWindowController._(this._port, {required bool canShowMenu})
     : _state = ValueNotifier(Oito2WindowState(canShowMenu: canShowMenu));
 
@@ -181,6 +188,14 @@ final class Oito2NativeWindowController
   Future<void> showMenu() async {
     if (_state.value.canShowMenu) await _port.showSystemMenu();
   }
+
+  /// True on Linux, where the window has no native resize borders: an
+  /// `Oito2WindowScope` then places resize edges around the app.
+  @override
+  bool get needsResizeEdges => _port.needsResizeEdges;
+
+  @override
+  Future<void> startResize(Oito2WindowEdge edge) => _port.startResizing(edge);
 
   /// Stops listening to window events, which lets the native close through
   /// again when close handlers held it back, forgets the close handlers

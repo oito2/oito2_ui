@@ -8,6 +8,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `Oito2WindowEdge` (the four sides and four corners of a window, by their physical side) and `Oito2WindowResizer`, an optional interface of a window controller whose window the app resizes from its edges (`needsResizeEdges`, `startResize`). `Oito2WindowScope.resizeEdges` (true by default): when the controller is an `Oito2WindowResizer` that needs them, the scope places invisible resize edges along the borders of the app, 6-pixel sides and 16-pixel corners with resize cursors, left out of the semantics tree and hidden while the window is maximized or in full screen; dragging one resizes the window. Place the scope at the root of the app; `resizeEdges: false` turns the edges off.
 - `Oito2Localizations.applyingSyntaxHighlighting` ("Applying syntax highlighting…" / "Aplicando o destaque de sintaxe…"): the notice `Oito2CodeBlock` of `oito2_ui_syntax` shows while it highlights long code in the background.
 - `Oito2Localizations.activateItem` ("Open" / "Abrir"): the accessibility action that opens an item of a list or tree.
 - `Oito2VirtualList` and `Oito2TreeView` rows offer an "Open" accessibility action that calls `onActivate`, so a screen reader on a touch device can open an item without a keyboard or a double tap.
@@ -215,6 +216,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- `Oito2WindowScope` is a `StatelessWidget` that provides its controller through an inherited widget of its own, instead of an `InheritedWidget`; `Oito2WindowScope.maybeOf` works as before.
 - Touch targets reach 48 pixels on touch platforms, with the pointer look unchanged: the dismiss button of `Oito2Alert`, the close button of toasts, the copy button of `Oito2PropertyList`, the toggle of `Oito2SearchTitleField`, the `Oito2AccountSwitcher` button, `Oito2CopyField` and its button (the field keeps the height of the other fields), the compact and extended `Oito2NavigationRail` items, the `Oito2Expandable` and `Oito2ExpansionPanel` headers, the autocomplete suggestions, the `Oito2VerticalTabBar` tabs, the snap handle of bottom sheets, the vertical `Oito2Steps` headers, the row drag handles, the `Oito2TreeView` branch chevron and `Oito2ShortcutRecorder`.
 - The resize handles of `Oito2PanedView` and `Oito2Splitter` and the resize grips of `Oito2FloatingPanel` take drags across 48 pixels on touch platforms, centered on the divider or the panel edge, while the line stays thin; taps there still reach the widgets beneath, and a double tap toggles only on the central band.
 - `Oito2Marquee` pauses and resumes on a tap or a click, and takes the keyboard focus while it scrolls, where Enter or Space pause and resume it; with `pauseOnHover` the focus alone stops it.
@@ -284,6 +286,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `Oito2TitleBarGestureDetector` (and with it the title bars) opens the window menu when the secondary button is pressed, not when it is released, as native title bars do, so the menu now shows on GNOME on Wayland, which needs the button still held.
+- The primary modifier with Shift and `/` (Ctrl+Shift+/, the alternate shortcut of `Oito2Command.shortcutsHelp`) matches on Linux, which reports the key as `?`: with Shift held, `Oito2KeyChord.fromEvent` reads a symbol that Shift types on a punctuation key as that key, where the symbol sits on its US English key (`?` on `/`, `<` on `,`, `>` on `.`, `:` on `;`, `_` on `-`, `+` on `=`, `{` on `[`, `}` on `]`) or on the Brazilian ABNT2 `/?` key. Layouts with `?` elsewhere, such as German, still open the help with F1 only.
 - `Oito2PasswordField`, `Oito2PinEntry` and `Oito2SearchField`: when a new `controller` replaces the previous one, its text becomes the clean value, so the field no longer reports unsaved changes to its `Oito2Form`, and `reset` no longer puts the previous controller's text in the new one. With `required`, a search text of only spaces counts as empty, while a password of only spaces doesn't, as before.
 - `Oito2Autocomplete`: moving the highlight with the arrow keys scrolls the highlighted suggestion into view, instead of scrolling the suggestion list to its middle.
 - `Oito2Tour`: a `waitForTap` step shows its next button while an assistive technology asks for accessible navigation, because the tour hides the target from it.

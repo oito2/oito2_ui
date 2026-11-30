@@ -13,13 +13,18 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'window_controller.dart';
 
 /// Turns pointer gestures on a title bar into window actions: dragging
-/// moves the window, a double click maximizes or restores it, and a
-/// secondary click opens the native window menu when available.
+/// moves the window, a double click maximizes or restores it, and pressing
+/// the secondary mouse button opens the native window menu when available.
+///
+/// The menu opens on the press, not on the release, as in native title
+/// bars: some window managers, such as GNOME on Wayland, only show it while
+/// the button is still held.
 ///
 /// Does nothing when [controller] is null.
 class Oito2TitleBarGestureDetector extends StatelessWidget {
@@ -42,15 +47,21 @@ class Oito2TitleBarGestureDetector extends StatelessWidget {
     if (controller == null) return child;
     // The window actions are pointer conveniences: the title bar buttons
     // and the window manager offer them to assistive technologies.
-    return GestureDetector(
+    return Listener(
       behavior: HitTestBehavior.translucent,
-      excludeFromSemantics: true,
-      onPanStart: (_) => controller.startDrag(),
-      onDoubleTap: controller.toggleMaximize,
-      onSecondaryTap: () {
-        if (controller.state.value.canShowMenu) controller.showMenu();
+      onPointerDown: (event) {
+        if (event.buttons == kSecondaryButton &&
+            controller.state.value.canShowMenu) {
+          controller.showMenu();
+        }
       },
-      child: child,
+      child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        excludeFromSemantics: true,
+        onPanStart: (_) => controller.startDrag(),
+        onDoubleTap: controller.toggleMaximize,
+        child: child,
+      ),
     );
   }
 }

@@ -16,6 +16,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'window_resize_edges.dart';
+
 /// The state of the native window, as shown by the title bar.
 @immutable
 class Oito2WindowState {
@@ -121,28 +123,113 @@ abstract interface class Oito2WindowCloseGuard {
   void removeCloseHandler(Oito2WindowCloseHandler handler);
 }
 
+/// An edge or corner of the window, by its physical side: [left] is the
+/// left side on screen in right-to-left layouts too.
+enum Oito2WindowEdge {
+  /// The top edge.
+  top,
+
+  /// The bottom edge.
+  bottom,
+
+  /// The left edge.
+  left,
+
+  /// The right edge.
+  right,
+
+  /// The top-left corner.
+  topLeft,
+
+  /// The top-right corner.
+  topRight,
+
+  /// The bottom-left corner.
+  bottomLeft,
+
+  /// The bottom-right corner.
+  bottomRight,
+}
+
+/// A window controller whose window the app resizes from its edges, for
+/// windows without native resize borders, such as a Linux window with a
+/// hidden title bar.
+///
+/// An [Oito2WindowController] may also implement this interface; an
+/// [Oito2WindowScope] checks for it with `is` and, when [needsResizeEdges]
+/// is true, places resize edges around the app.
+abstract interface class Oito2WindowResizer {
+  /// Whether the app has to draw its own resize edges, because the window
+  /// has no native ones.
+  bool get needsResizeEdges;
+
+  /// Starts resizing the window from [edge] with the pointer that is
+  /// currently pressed.
+  Future<void> startResize(Oito2WindowEdge edge);
+}
+
 /// Exposes an [Oito2WindowController] to the widgets below it.
-class Oito2WindowScope extends InheritedWidget {
+///
+/// Place it at the root of the app, above `MaterialApp`. When [controller]
+/// is an [Oito2WindowResizer] whose [Oito2WindowResizer.needsResizeEdges]
+/// is true and [resizeEdges] is true, the scope also places invisible
+/// resize edges, with resize cursors, along the borders of [child]: a
+/// 6-pixel band on each side and 16-pixel corners. Pressing one and
+/// dragging resizes the window. The edges cover the outermost pixels of
+/// the app, title bar included, and leave while the window is maximized
+/// or in full-screen mode.
+class Oito2WindowScope extends StatelessWidget {
   /// Creates a scope that provides [controller] to [child].
   const Oito2WindowScope({
     super.key,
     required this.controller,
-    required super.child,
+    this.resizeEdges = true,
+    required this.child,
   });
 
   /// The controller provided to descendant widgets, or null when the app
   /// doesn't control its window (for example on the web).
   final Oito2WindowController? controller;
 
+  /// Whether to place resize edges around [child] when [controller] needs
+  /// them; false leaves resizing to the app.
+  final bool resizeEdges;
+
+  /// The app.
+  final Widget child;
+
   /// Returns the controller of the closest enclosing [Oito2WindowScope], or
   /// null when there is none.
   static Oito2WindowController? maybeOf(BuildContext context) {
     return context
-        .dependOnInheritedWidgetOfExactType<Oito2WindowScope>()
+        .dependOnInheritedWidgetOfExactType<_Oito2WindowScopeData>()
         ?.controller;
   }
 
   @override
-  bool updateShouldNotify(Oito2WindowScope oldWidget) =>
+  Widget build(BuildContext context) {
+    var content = child;
+    if (controller
+        case final Oito2WindowController window &&
+            final Oito2WindowResizer resizer
+        when resizeEdges && resizer.needsResizeEdges) {
+      content = Oito2WindowResizeEdges(
+        state: window.state,
+        resizer: resizer,
+        child: child,
+      );
+    }
+    return _Oito2WindowScopeData(controller: controller, child: content);
+  }
+}
+
+/// Provides the controller of an [Oito2WindowScope].
+class _Oito2WindowScopeData extends InheritedWidget {
+  const _Oito2WindowScopeData({required this.controller, required super.child});
+
+  final Oito2WindowController? controller;
+
+  @override
+  bool updateShouldNotify(_Oito2WindowScopeData oldWidget) =>
       controller != oldWidget.controller;
 }

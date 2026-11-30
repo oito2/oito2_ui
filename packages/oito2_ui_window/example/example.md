@@ -1,6 +1,6 @@
 # oito2_ui_window example
 
-Initialize the window before `runApp` and hand its controller to the `oito2_ui` widgets through `Oito2WindowScope`:
+Initialize the window before `runApp` and hand its controller to the `oito2_ui` widgets through an `Oito2WindowScope` at the root of the app, which also places the resize edges on Linux:
 
 ```dart
 import 'package:material_ui/material_ui.dart';

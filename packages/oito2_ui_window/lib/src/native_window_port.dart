@@ -15,6 +15,8 @@
 
 import 'dart:async';
 
+import 'package:oito2_ui/oito2_ui.dart' show Oito2WindowEdge;
+
 /// A native window event that the window controller follows.
 sealed class NativeWindowEvent {
   /// Creates a window event.
@@ -132,6 +134,14 @@ abstract interface class NativeWindowPort {
   /// Shows the native window menu at the pointer, where the platform has
   /// one.
   Future<void> showSystemMenu();
+
+  /// Whether the window has no native resize borders, so the app draws its
+  /// own resize edges.
+  bool get needsResizeEdges;
+
+  /// Starts resizing the window from [edge] with the pointer that is
+  /// currently pressed.
+  Future<void> startResizing(Oito2WindowEdge edge);
 
   /// Sends the window events to [listener] until the returned function is
   /// called.
