@@ -94,6 +94,19 @@ void main() {
         expect(syntax.keyword, isNot(syntax.string));
       });
 
+      test('syntax roles reach 4.5:1 on a highlighted code line', () {
+        final line = Oito2SyntaxPalette.highlightedLineOf(
+          s.primary,
+          s.surfaceContainer,
+        );
+        for (final role in colors.syntax.colors) {
+          expect(
+            Oito2Contrast.ratio(role, line),
+            _atLeast(Oito2Contrast.textAA),
+          );
+        }
+      });
+
       test('outline reaches 3:1 on every surface', () {
         expect(
           Oito2Contrast.minRatio(s.outline, surfaces),

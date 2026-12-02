@@ -70,6 +70,20 @@ class Oito2SyntaxPalette {
   /// Invalid or erroneous code.
   final Color invalid;
 
+  /// The opacity of the primary-color tint across a highlighted code line.
+  ///
+  /// Themes keep every role readable on a code background with this tint
+  /// over it, as well as on the plain background.
+  static const double highlightedLineOpacity = 0.14;
+
+  /// Returns the color of a highlighted code line: [primary] at
+  /// [highlightedLineOpacity] over [background].
+  static Color highlightedLineOf(Color primary, Color background) =>
+      Color.alphaBlend(
+        primary.withValues(alpha: highlightedLineOpacity),
+        background,
+      );
+
   /// All roles, in declaration order.
   List<Color> get colors => [
     foreground,

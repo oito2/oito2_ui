@@ -89,6 +89,20 @@ void main() {
         }
       });
 
+      test('syntax roles reach the text target on a highlighted line', () {
+        final line = Oito2SyntaxPalette.highlightedLineOf(
+          s.primary,
+          s.surfaceContainer,
+        );
+        for (final color in theme.syntax.colors) {
+          expect(
+            Oito2Contrast.ratio(color, line),
+            _atLeast(_textTarget(theme)),
+            reason: '$color',
+          );
+        }
+      });
+
       test('outline reaches the non-text target on every surface', () {
         expect(
           Oito2Contrast.minRatio(s.outline, surfaces),

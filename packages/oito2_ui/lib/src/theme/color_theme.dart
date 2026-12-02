@@ -341,7 +341,10 @@ class Oito2ColorTheme {
         link: primaryText,
       ),
       chrome: chrome,
-      syntax: syntax.ensureContrast(surfaces, target: textTarget),
+      syntax: syntax.ensureContrast([
+        ...surfaces,
+        Oito2SyntaxPalette.highlightedLineOf(primary, surfaceContainer),
+      ], target: textTarget),
     );
   }
 

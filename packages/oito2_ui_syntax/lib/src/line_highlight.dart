@@ -30,12 +30,14 @@ class Oito2LineHighlight {
   const Oito2LineHighlight({required this.tint, required this.bar});
 
   /// Returns the line highlight for the closest theme: the primary color
-  /// at 14% opacity for [tint], and [Oito2SemanticColors.primaryText] (or
+  /// at [Oito2SyntaxPalette.highlightedLineOpacity] for [tint], and [Oito2SemanticColors.primaryText] (or
   /// the primary color when the theme has no semantic colors) for [bar].
   factory Oito2LineHighlight.of(BuildContext context) {
     final theme = Theme.of(context);
     return Oito2LineHighlight(
-      tint: theme.colorScheme.primary.withValues(alpha: 0.14),
+      tint: theme.colorScheme.primary.withValues(
+        alpha: Oito2SyntaxPalette.highlightedLineOpacity,
+      ),
       bar:
           Oito2SemanticColors.maybeOf(context)?.primaryText ??
           theme.colorScheme.primary,

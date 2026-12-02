@@ -27,6 +27,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The text of `Oito2CodeBlock.highlightedLines` keeps the text contrast target over the line tint: the themes now check the syntax colors against the tinted line. `Oito2LineHighlight.of` takes its opacity from `Oito2SyntaxPalette.highlightedLineOpacity`.
 - `Oito2GitignoreMatcher` matches patterns with a token matcher whose time grows with the pattern length times the path length, instead of a backtracking regular expression: an untrusted gitignore with patterns such as `*a*a*a*a*a*b` or `**/a/**/a/**/b` no longer blocks the app for seconds on long paths. A line break in a path is now an ordinary character, as in git.
 - `Oito2Highlighter` and `Oito2CodeBlock` accept language aliases and any letter case (`js`, `ts`, `sh`, `yml`, `py`, `Dart`); `Oito2Highlighter.supports` tells whether a name or alias is registered.
 - `Oito2CodeBlock` highlights again only when its code, language, palette, style or highlighter change, and `Oito2Highlighter` reuses the token styles of recent palettes.
