@@ -50,19 +50,21 @@ class Oito2ColorTheme {
     this.highContrast = false,
   });
 
-  /// The light oito2 base scheme: GTK-style neutrals with [accent] as the
-  /// primary hue.
+  /// The light oito2 base scheme: the brand neutrals of
+  /// [Oito2NeutralPalette] with [accent] as the primary hue.
   ///
   /// [accent] defaults to [Oito2AccentColor.fallback]. The primary fill
   /// keeps white text: its lightness is lowered only as far as needed for
-  /// white to reach 4.5:1 (7:1 with [highContrast]).
+  /// white to reach 4.5:1 (7:1 with [highContrast]). Text in the accent
+  /// color, such as links, starts from [accent] itself and moves its
+  /// lightness until it reaches the text target on every surface.
   factory Oito2ColorTheme.light({Color? accent, bool highContrast = false}) =>
       _cached((Brightness.light, accent, highContrast), () {
         return _base(Brightness.light, accent, highContrast);
       });
 
-  /// The dark oito2 base scheme: GTK-style neutrals with [accent] as the
-  /// primary hue.
+  /// The dark oito2 base scheme: the brand neutrals of
+  /// [Oito2NeutralPalette] with [accent] as the primary hue.
   ///
   /// See [Oito2ColorTheme.light] for how [accent] and [highContrast] apply.
   factory Oito2ColorTheme.dark({Color? accent, bool highContrast = false}) =>
@@ -204,14 +206,12 @@ class Oito2ColorTheme {
         ? Oito2Contrast.textAAA
         : Oito2Contrast.textAA;
     final isDark = brightness == Brightness.dark;
+    final hue = accent ?? Oito2AccentColor.fallback.color;
     return _assemble(
       brightness: brightness,
       highContrast: highContrast,
-      primary: Oito2Contrast.ensure(
-        accent ?? Oito2AccentColor.fallback.color,
-        const [_white],
-        textTarget,
-      ),
+      primary: Oito2Contrast.ensure(hue, const [_white], textTarget),
+      primaryTextSource: hue,
       onPrimary: _white,
       error: status.error,
       background: neutrals.surfaceContainerLow,
@@ -222,9 +222,7 @@ class Oito2ColorTheme {
       surfaceContainerHigh: neutrals.surfaceContainerHigh,
       surfaceContainerHighest: neutrals.surfaceContainerHighest,
       titleBar: neutrals.titleBar,
-      onSurface: highContrast
-          ? (isDark ? _white : const Color(0xFF000000))
-          : neutrals.onSurface,
+      onSurface: neutrals.onSurface,
       onSurfaceVariant: neutrals.onSurfaceVariant,
       outline: neutrals.outline,
       outlineVariant: neutrals.outlineVariant,
@@ -239,10 +237,14 @@ class Oito2ColorTheme {
   /// raises text, outline, semantic and syntax colors to the contrast
   /// targets against every surface, and fills the rest of the Material
   /// scheme from a seed of [primary].
+  ///
+  /// The primary text color starts from [primaryTextSource], or from
+  /// [primary] when it is null.
   static Oito2ColorTheme _assemble({
     required Brightness brightness,
     required bool highContrast,
     required Color primary,
+    Color? primaryTextSource,
     required Color onPrimary,
     required Color error,
     required Color background,
@@ -327,7 +329,7 @@ class Oito2ColorTheme {
       shadow: const Color(0xFF000000),
       scrim: const Color(0xFF000000),
     );
-    final primaryText = text(primary);
+    final primaryText = text(primaryTextSource ?? primary);
     return Oito2ColorTheme(
       colorScheme: colorScheme,
       background: background,

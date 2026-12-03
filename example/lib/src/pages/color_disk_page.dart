@@ -112,8 +112,8 @@ class _ColorDiskPageState extends State<ColorDiskPage> {
           region: 'disabled',
           // #region disabled
           child: Oito2ColorDisk(
-            color: Oito2AccentColor.slate.color,
-            label: 'slate',
+            color: Oito2AccentColor.cyan.color,
+            label: 'cyan',
             selected: true,
             onPressed: null,
           ),

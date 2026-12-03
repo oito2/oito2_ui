@@ -1,6 +1,6 @@
 # Getting Started
 
-oito2_ui is a Material 3 design system for Flutter apps on Linux, Windows, macOS, iOS, Android and the web, with desktop-grade density and GTK-style surfaces. This page sets up an app with the theme, the localizations and a first component.
+oito2_ui is a Material 3 design system for Flutter apps on Linux, Windows, macOS, iOS, Android and the web, with desktop-grade density and the oito2 brand colors. This page sets up an app with the theme, the localizations and a first component.
 
 ## Requirements
 

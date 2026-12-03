@@ -15,8 +15,9 @@
 
 import 'package:material_ui/material_ui.dart';
 
-/// The neutral GTK-style surface, text and border colors of the oito2 base
-/// scheme, for one brightness.
+/// The neutral surface, text and border colors of the oito2 base scheme,
+/// for one brightness: slate-tinted grays on white in light mode and on
+/// graphite in dark mode.
 ///
 /// Surfaces go from [surfaceContainerLowest] to [surfaceContainerHighest];
 /// [onSurface] and [onSurfaceVariant] reach a 4.5:1 contrast ratio on all
@@ -44,31 +45,31 @@ class Oito2NeutralPalette {
     brightness: Brightness.light,
     surface: Color(0xFFFFFFFF),
     surfaceContainerLowest: Color(0xFFFFFFFF),
-    surfaceContainerLow: Color(0xFFFAFAFA),
-    surfaceContainer: Color(0xFFF5F5F5),
-    surfaceContainerHigh: Color(0xFFEFEFEF),
-    surfaceContainerHighest: Color(0xFFE8E8E8),
-    titleBar: Color(0xFFEBEBEB),
-    onSurface: Color(0xFF202020),
-    onSurfaceVariant: Color(0xFF5E5E5E),
-    outline: Color(0xFF7E7E7E),
-    outlineVariant: Color(0xFFD9D9D9),
+    surfaceContainerLow: Color(0xFFFAFBFB),
+    surfaceContainer: Color(0xFFF5F7F8),
+    surfaceContainerHigh: Color(0xFFF1F3F4),
+    surfaceContainerHighest: Color(0xFFEBEEF0),
+    titleBar: Color(0xFFF5F7F8),
+    onSurface: Color(0xFF0B1520),
+    onSurfaceVariant: Color(0xFF3B5466),
+    outline: Color(0xFF7A8B9A),
+    outlineVariant: Color(0xFFE4E7EA),
   );
 
   /// The dark neutral palette.
   static const dark = Oito2NeutralPalette(
     brightness: Brightness.dark,
-    surface: Color(0xFF202020),
-    surfaceContainerLowest: Color(0xFF1A1A1A),
-    surfaceContainerLow: Color(0xFF242424),
-    surfaceContainer: Color(0xFF2A2A2A),
-    surfaceContainerHigh: Color(0xFF303030),
-    surfaceContainerHighest: Color(0xFF383838),
-    titleBar: Color(0xFF303030),
-    onSurface: Color(0xFFF7F7F7),
-    onSurfaceVariant: Color(0xFFBDBDBD),
-    outline: Color(0xFF8A8A8A),
-    outlineVariant: Color(0xFF3D3D3D),
+    surface: Color(0xFF202428),
+    surfaceContainerLowest: Color(0xFF171D24),
+    surfaceContainerLow: Color(0xFF22282D),
+    surfaceContainer: Color(0xFF242C32),
+    surfaceContainerHigh: Color(0xFF263037),
+    surfaceContainerHighest: Color(0xFF29343D),
+    titleBar: Color(0xFF22282D),
+    onSurface: Color(0xFFF5F7F8),
+    onSurfaceVariant: Color(0xFFB9C4CE),
+    outline: Color(0xFF8796A4),
+    outlineVariant: Color(0xFF2B3842),
   );
 
   /// Returns [light] or [dark] for [brightness].
@@ -125,34 +126,28 @@ class Oito2NeutralPalette {
 }
 
 /// The named accent colors available to the oito2 base scheme, taken from
-/// the GNOME accent color palette.
+/// the oito2 brand colors.
+///
+/// [blue] is the brand action color, [cyan] the brand's secondary blue, and
+/// [green], [orange], [purple] and [pink] the colors of the brand areas.
 enum Oito2AccentColor {
-  /// Blue, the default accent: #3584E4.
-  blue(Color(0xFF3584E4)),
+  /// Blue, the brand action color and the default accent: #008CFF.
+  blue(Color(0xFF008CFF)),
 
-  /// Teal: #2190A4.
-  teal(Color(0xFF2190A4)),
+  /// Cyan: #12C6EE.
+  cyan(Color(0xFF12C6EE)),
 
-  /// Green: #3A944A.
-  green(Color(0xFF3A944A)),
+  /// Green: #0FA358.
+  green(Color(0xFF0FA358)),
 
-  /// Yellow: #C88800.
-  yellow(Color(0xFFC88800)),
+  /// Orange: #F2780F.
+  orange(Color(0xFFF2780F)),
 
-  /// Orange: #ED5B00.
-  orange(Color(0xFFED5B00)),
+  /// Purple: #6A3DF0.
+  purple(Color(0xFF6A3DF0)),
 
-  /// Red: #E62D42.
-  red(Color(0xFFE62D42)),
-
-  /// Pink: #D56199.
-  pink(Color(0xFFD56199)),
-
-  /// Purple: #9141AC.
-  purple(Color(0xFF9141AC)),
-
-  /// Slate: #6F8396.
-  slate(Color(0xFF6F8396));
+  /// Pink: #EC2777.
+  pink(Color(0xFFEC2777));
 
   const Oito2AccentColor(this.color);
 
@@ -165,8 +160,11 @@ enum Oito2AccentColor {
 
 /// Status colors for messages, badges and links, for one brightness.
 ///
-/// Every color reaches a 4.5:1 contrast ratio, readable as text, on all
-/// surfaces of the [Oito2NeutralPalette] with the same brightness.
+/// The colors come from the oito2 status hues (success #18A267, warning
+/// #E09A12, error #E5484D, info the brand action color #008CFF), with their
+/// lightness adjusted so every color reaches a 4.5:1 contrast ratio,
+/// readable as text, on all surfaces of the [Oito2NeutralPalette] with the
+/// same brightness. [link] is the same color as [info].
 @immutable
 class Oito2StatusPalette {
   /// Creates a status palette from explicit colors.
@@ -182,21 +180,21 @@ class Oito2StatusPalette {
   /// Status colors for light surfaces.
   static const light = Oito2StatusPalette(
     brightness: Brightness.light,
-    success: Color(0xFF187549),
-    warning: Color(0xFF886003),
-    error: Color(0xFFC01C28),
-    info: Color(0xFF1966C2),
-    link: Color(0xFF1966C2),
+    success: Color(0xFF127A4E),
+    warning: Color(0xFF90630C),
+    error: Color(0xFFD21E24),
+    info: Color(0xFF006CC4),
+    link: Color(0xFF006CC4),
   );
 
   /// Status colors for dark surfaces.
   static const dark = Oito2StatusPalette(
     brightness: Brightness.dark,
-    success: Color(0xFF8FF0A4),
-    warning: Color(0xFFF8E45C),
-    error: Color(0xFFFF7B63),
-    info: Color(0xFF78AEED),
-    link: Color(0xFF78AEED),
+    success: Color(0xFF1AB271),
+    warning: Color(0xFFE09A12),
+    error: Color(0xFFEC777B),
+    info: Color(0xFF2BA0FF),
+    link: Color(0xFF2BA0FF),
   );
 
   /// Returns [light] or [dark] for [brightness].

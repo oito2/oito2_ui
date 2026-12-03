@@ -339,9 +339,9 @@ void main() {
         Oito2Theme.fromSystem(
           settings,
           brightness: Brightness.light,
-          accent: Oito2AccentColor.teal.color,
+          accent: Oito2AccentColor.cyan.color,
         ).colorScheme,
-        Oito2ColorScheme.light(accent: Oito2AccentColor.teal.color),
+        Oito2ColorScheme.light(accent: Oito2AccentColor.cyan.color),
       );
     });
   });

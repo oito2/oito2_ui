@@ -149,6 +149,42 @@ void main() {
     });
   }
 
+  testWidgets('info colors reach 4.5:1 on the painted 8-bit background', (
+    tester,
+  ) async {
+    for (final theme in [
+      Oito2Theme.light(),
+      Oito2Theme.dark(),
+      Oito2Theme.light(highContrast: true),
+      Oito2Theme.dark(highContrast: true),
+    ]) {
+      late BuildContext context;
+      await tester.pumpWidget(
+        Theme(
+          data: theme,
+          child: Builder(
+            builder: (c) {
+              context = c;
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+      for (final type in Oito2InfoType.values) {
+        for (final tint in [0.0, 0.08, 0.14]) {
+          final (background, foreground) = infoColorsOf(context, type, tint);
+          // The background as painted: each channel rounded to 8 bits.
+          final painted = Color(background.toARGB32());
+          expect(
+            Oito2Contrast.ratio(foreground, painted),
+            greaterThanOrEqualTo(Oito2Contrast.textAA),
+            reason: '${theme.brightness} $type at $tint',
+          );
+        }
+      }
+    }
+  });
+
   group('DoubleClickDetector', () {
     testWidgets('pairs two clicks on one target within the timeout', (
       tester,

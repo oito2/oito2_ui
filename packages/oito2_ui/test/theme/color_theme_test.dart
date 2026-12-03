@@ -289,11 +289,11 @@ void main() {
         ),
         _atLeast(Oito2Contrast.textAAA),
       );
-      expect(theme.colorScheme.onSurface, const Color(0xFF000000));
+      expect(theme.colorScheme.onSurface, Oito2NeutralPalette.light.onSurface);
       expect(theme.colorScheme.outlineVariant, theme.colorScheme.outline);
     });
 
-    test('uses the GTK neutrals', () {
+    test('uses the brand neutrals', () {
       final light = Oito2ColorTheme.light();
       expect(light.colorScheme.surface, Oito2NeutralPalette.light.surface);
       expect(light.background, Oito2NeutralPalette.light.surfaceContainerLow);
@@ -301,6 +301,129 @@ void main() {
       final dark = Oito2ColorTheme.dark();
       expect(dark.colorScheme.surface, Oito2NeutralPalette.dark.surface);
       expect(dark.chrome.titleBar, Oito2NeutralPalette.dark.titleBar);
+    });
+  });
+
+  group('brand tokens', () {
+    // The values of the oito2 visual identity tokens for the default
+    // accent, per scheme.
+    const tokens = {
+      'light': (
+        primary: Color(0xFF0077D9),
+        primaryText: Color(0xFF006CC4),
+        onSurface: Color(0xFF0B1520),
+        onSurfaceVariant: Color(0xFF3B5466),
+        outline: Color(0xFF7A8B9A),
+        outlineVariant: Color(0xFFE4E7EA),
+        success: Color(0xFF127A4E),
+        warning: Color(0xFF90630C),
+        error: Color(0xFFD21E24),
+      ),
+      'light high contrast': (
+        primary: Color(0xFF005AA3),
+        primaryText: Color(0xFF005091),
+        onSurface: Color(0xFF0B1520),
+        onSurfaceVariant: Color(0xFF395163),
+        outline: Color(0xFF5E6D7C),
+        outlineVariant: Color(0xFF5E6D7C),
+        success: Color(0xFF0D5938),
+        warning: Color(0xFF6A4909),
+        error: Color(0xFF9C161A),
+      ),
+      'dark': (
+        primary: Color(0xFF0077D9),
+        primaryText: Color(0xFF2BA0FF),
+        onSurface: Color(0xFFF5F7F8),
+        onSurfaceVariant: Color(0xFFB9C4CE),
+        outline: Color(0xFF8796A4),
+        outlineVariant: Color(0xFF2B3842),
+        success: Color(0xFF1AB271),
+        warning: Color(0xFFE09A12),
+        error: Color(0xFFEC777B),
+      ),
+      'dark high contrast': (
+        primary: Color(0xFF005AA3),
+        primaryText: Color(0xFF85C8FF),
+        onSurface: Color(0xFFF5F7F8),
+        onSurfaceVariant: Color(0xFFB9C4CE),
+        outline: Color(0xFF8E9CA9),
+        outlineVariant: Color(0xFF8E9CA9),
+        success: Color(0xFF21DC8C),
+        warning: Color(0xFFF0B849),
+        error: Color(0xFFF4AFB1),
+      ),
+    };
+    final themes = {
+      'light': Oito2ColorTheme.light(),
+      'light high contrast': Oito2ColorTheme.light(highContrast: true),
+      'dark': Oito2ColorTheme.dark(),
+      'dark high contrast': Oito2ColorTheme.dark(highContrast: true),
+    };
+
+    for (final MapEntry(key: name, value: expected) in tokens.entries) {
+      test('$name matches the tokens within one step per channel', () {
+        final theme = themes[name]!;
+        final scheme = theme.colorScheme;
+        final actual = {
+          'primary': scheme.primary,
+          'primaryText': theme.semantic.primaryText,
+          'onSurface': scheme.onSurface,
+          'onSurfaceVariant': scheme.onSurfaceVariant,
+          'outline': scheme.outline,
+          'outlineVariant': scheme.outlineVariant,
+          'success': theme.semantic.success,
+          'warning': theme.semantic.warning,
+          'error': theme.semantic.errorText,
+        };
+        final wanted = {
+          'primary': expected.primary,
+          'primaryText': expected.primaryText,
+          'onSurface': expected.onSurface,
+          'onSurfaceVariant': expected.onSurfaceVariant,
+          'outline': expected.outline,
+          'outlineVariant': expected.outlineVariant,
+          'success': expected.success,
+          'warning': expected.warning,
+          'error': expected.error,
+        };
+        for (final role in wanted.keys) {
+          final a = actual[role]!;
+          final b = wanted[role]!;
+          for (final (x, y) in [(a.r, b.r), (a.g, b.g), (a.b, b.b)]) {
+            expect(
+              (x - y).abs() * 255,
+              lessThanOrEqualTo(1.01),
+              reason: '$role: $a, expected $b',
+            );
+          }
+        }
+      });
+    }
+
+    test('the default scheme matches the tokens exactly', () {
+      final light = Oito2ColorTheme.light();
+      expect(light.colorScheme.primary, const Color(0xFF0077D9));
+      expect(light.colorScheme.onPrimary, const Color(0xFFFFFFFF));
+      expect(light.semantic.primaryText, const Color(0xFF006CC4));
+      expect(light.semantic.link, const Color(0xFF006CC4));
+      final dark = Oito2ColorTheme.dark();
+      expect(dark.colorScheme.primary, const Color(0xFF0077D9));
+      expect(dark.semantic.primaryText, const Color(0xFF2BA0FF));
+    });
+
+    test('accent text starts from the accent, not from its fill', () {
+      // The fill of the default accent is darkened for white text; on dark
+      // surfaces the text color must be lightened from the brand blue
+      // itself, as in the tokens.
+      final dark = Oito2ColorTheme.dark();
+      expect(
+        dark.semantic.primaryText,
+        Oito2Contrast.ensure(
+          Oito2AccentColor.blue.color,
+          dark.surfaces,
+          Oito2Contrast.textAA,
+        ),
+      );
     });
   });
 

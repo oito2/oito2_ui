@@ -218,6 +218,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Breaking:** the base scheme uses the oito2 brand colors. `Oito2NeutralPalette` has slate-tinted grays on white (light) and on graphite (dark); `Oito2StatusPalette` comes from the brand status hues (success #18A267, warning #E09A12, error #E5484D, info the brand blue #008CFF); `Oito2AccentColor` has six brand accents, `blue` (#008CFF, the default), `cyan`, `green`, `orange`, `purple` and `pink`, in place of the nine GNOME accents (`teal`, `yellow`, `red` and `slate` are gone, and the other values have new colors). `Oito2Avatar` picks its color among the new accents.
+- In the base scheme, text in the accent color (`Oito2SemanticColors.primaryText` and `link`) starts from the accent itself instead of from the darkened primary fill, and high contrast keeps the palette's `onSurface` (raised to 7:1) instead of pure black or white.
 - `Oito2WindowScope` is a `StatelessWidget` that provides its controller through an inherited widget of its own, instead of an `InheritedWidget`; `Oito2WindowScope.maybeOf` works as before.
 - Touch targets reach 48 pixels on touch platforms, with the pointer look unchanged: the dismiss button of `Oito2Alert`, the close button of toasts, the copy button of `Oito2PropertyList`, the toggle of `Oito2SearchTitleField`, the `Oito2AccountSwitcher` button, `Oito2CopyField` and its button (the field keeps the height of the other fields), the compact and extended `Oito2NavigationRail` items, the `Oito2Expandable` and `Oito2ExpansionPanel` headers, the autocomplete suggestions, the `Oito2VerticalTabBar` tabs, the snap handle of bottom sheets, the vertical `Oito2Steps` headers, the row drag handles, the `Oito2TreeView` branch chevron and `Oito2ShortcutRecorder`.
 - The resize handles of `Oito2PanedView` and `Oito2Splitter` and the resize grips of `Oito2FloatingPanel` take drags across 48 pixels on touch platforms, centered on the divider or the panel edge, while the line stays thin; taps there still reach the widgets beneath, and a double tap toggles only on the central band.
@@ -288,6 +290,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `Oito2StatusPill`, `Oito2Alert`, `Oito2InfoBox` and `Oito2InfoBadge` check their text contrast against the background as painted, with each channel rounded to 8 bits, so the text keeps 4.5:1 on screen.
 - Syntax colors keep the text contrast target (4.5:1, 7:1 in high contrast) on highlighted code lines too: themes adjust each syntax role against the code background with the highlighted-line tint over it, as well as against every surface. Some syntax colors of the built-in themes and presets change slightly.
 - The title bars open the window menu at the pointer on GNOME on Wayland, instead of in the middle of the window, when the controller is an `Oito2WindowMenuAnchor`: `Oito2TitleBarGestureDetector` hands it the pressed point.
 - `Oito2TitleBarGestureDetector` (and with it the title bars) opens the window menu when the secondary button is pressed, not when it is released, as native title bars do, so the menu now shows on GNOME on Wayland, which needs the button still held.

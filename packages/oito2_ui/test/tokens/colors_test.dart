@@ -87,4 +87,31 @@ void main() {
     expect(colors.toSet(), hasLength(colors.length));
     expect(Oito2AccentColor.fallback, Oito2AccentColor.blue);
   });
+
+  test('accent colors are the oito2 brand colors', () {
+    expect(
+      {for (final a in Oito2AccentColor.values) a.name: a.color},
+      {
+        'blue': const Color(0xFF008CFF),
+        'cyan': const Color(0xFF12C6EE),
+        'green': const Color(0xFF0FA358),
+        'orange': const Color(0xFFF2780F),
+        'purple': const Color(0xFF6A3DF0),
+        'pink': const Color(0xFFEC2777),
+      },
+    );
+  });
+
+  test('the neutrals are the slate-tinted brand grays', () {
+    expect(Oito2NeutralPalette.light.surfaceContainer, const Color(0xFFF5F7F8));
+    expect(Oito2NeutralPalette.light.onSurface, const Color(0xFF0B1520));
+    expect(Oito2NeutralPalette.light.onSurfaceVariant, const Color(0xFF3B5466));
+    expect(Oito2NeutralPalette.dark.surface, const Color(0xFF202428));
+    expect(Oito2NeutralPalette.dark.onSurface, const Color(0xFFF5F7F8));
+    expect(Oito2NeutralPalette.light.titleBar, const Color(0xFFF5F7F8));
+    expect(
+      Oito2NeutralPalette.dark.titleBar,
+      Oito2NeutralPalette.dark.surfaceContainerLow,
+    );
+  });
 }

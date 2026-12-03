@@ -40,7 +40,8 @@ import 'sources.dart';
 /// The accent comes from [portalAccent], the desktop portal's
 /// `org.freedesktop.appearance accent-color`. Without a portal accent, KDE
 /// Plasma reads `AccentColor` in the `[General]` group of `kdeglobals` and
-/// GNOME reads `org.gnome.desktop.interface accent-color`; other desktops,
+/// GNOME reads `org.gnome.desktop.interface accent-color` and returns the
+/// color GNOME draws for that name; other desktops,
 /// and these two when their key is missing, use the toolkit theme through
 /// [accent]. Cinnamon and MATE read again when their own interface schema
 /// changes, such as when the GTK theme changes.
@@ -185,6 +186,19 @@ class Oito2SystemSettingsReader {
   static const _cinnamonWm = 'org.cinnamon.desktop.wm.preferences';
   static const _mateWm = 'org.mate.Marco.general';
   static const _gnomeInterface = 'org.gnome.desktop.interface';
+
+  /// The colors GNOME 47 and later draw for each `accent-color` name.
+  static const _gnomeAccents = {
+    'blue': Color(0xFF3584E4),
+    'teal': Color(0xFF2190A4),
+    'green': Color(0xFF3A944A),
+    'yellow': Color(0xFFC88800),
+    'orange': Color(0xFFED5B00),
+    'red': Color(0xFFE62D42),
+    'pink': Color(0xFFD56199),
+    'purple': Color(0xFF9141AC),
+    'slate': Color(0xFF6F8396),
+  };
   static const _cinnamonInterface = 'org.cinnamon.desktop.interface';
   static const _mateInterface = 'org.mate.interface';
   static const _gnomeA11y = 'org.gnome.desktop.a11y.interface';
@@ -471,9 +485,8 @@ class Oito2SystemSettingsReader {
       final name = await _safe(
         () => gsettings.read(_gnomeInterface, 'accent-color'),
       );
-      for (final accent in Oito2AccentColor.values) {
-        if (accent.name == name) return accent.color;
-      }
+      final color = _gnomeAccents[name];
+      if (color != null) return color;
     }
     return _safe(accent.read);
   }

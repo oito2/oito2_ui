@@ -130,8 +130,40 @@ void main() {
         gsettings: FakeGSettings({'$_interface/accent-color': 'purple'}),
         accent: FakeAccent(const Color(0xFF123456)),
       ).read();
-      expect(settings.accentColor, Oito2AccentColor.purple.color);
+      expect(settings.accentColor, const Color(0xFF9141AC));
     });
+
+    test('maps every GNOME accent-color name to its GNOME color', () async {
+      const gnome = {
+        'blue': Color(0xFF3584E4),
+        'teal': Color(0xFF2190A4),
+        'green': Color(0xFF3A944A),
+        'yellow': Color(0xFFC88800),
+        'orange': Color(0xFFED5B00),
+        'red': Color(0xFFE62D42),
+        'pink': Color(0xFFD56199),
+        'purple': Color(0xFF9141AC),
+        'slate': Color(0xFF6F8396),
+      };
+      for (final MapEntry(key: name, value: color) in gnome.entries) {
+        final settings = await _reader(
+          gsettings: FakeGSettings({'$_interface/accent-color': name}),
+          accent: FakeAccent(const Color(0xFF123456)),
+        ).read();
+        expect(settings.accentColor, color, reason: name);
+      }
+    });
+
+    test(
+      'an unknown GNOME accent-color name uses the toolkit accent',
+      () async {
+        final settings = await _reader(
+          gsettings: FakeGSettings({'$_interface/accent-color': 'violet'}),
+          accent: FakeAccent(const Color(0xFF123456)),
+        ).read();
+        expect(settings.accentColor, const Color(0xFF123456));
+      },
+    );
 
     test('other desktops ignore the GNOME accent-color key', () async {
       // Their systems may install the GNOME schema, whose default accent
@@ -910,7 +942,7 @@ void main() {
       final watch = Stopwatch()..start();
       final settings = await reader.read().timeout(const Duration(seconds: 5));
       watch.stop();
-      expect(settings.accentColor, Oito2AccentColor.teal.color);
+      expect(settings.accentColor, const Color(0xFF2190A4));
       expect(settings.colorScheme, Brightness.dark);
       expect(settings.reduceMotion, isNull);
       // The three portal reads wait at the same time, not one after the

@@ -466,7 +466,11 @@ double densityOffsetHeight(BuildContext context, double height) =>
 ) {
   final surface = Theme.of(context).colorScheme.surface;
   final color = type.colorIn(semanticColorsOf(context));
-  final background = Color.alphaBlend(color.withValues(alpha: tint), surface);
+  // Rounds each channel to 8 bits, as the background is painted, so the
+  // contrast is checked against the color that reaches the screen.
+  final background = Color(
+    Color.alphaBlend(color.withValues(alpha: tint), surface).toARGB32(),
+  );
   return (
     background,
     Oito2Contrast.ensure(color, [background], Oito2Contrast.textAA),

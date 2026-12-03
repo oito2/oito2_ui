@@ -23,6 +23,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The GNOME `accent-color` key maps to the colors GNOME draws for each name (blue #3584E4, teal, green, yellow, orange, red, pink, purple, slate), no longer through `Oito2AccentColor`, whose values are now the oito2 brand accents.
 - Accepts `dbus` 0.7 and 0.8 and `gsettings` 0.2.8 and 0.2.9, so apps can also depend on plugins that still require `dbus` 0.7.
 - `Oito2SystemSettingsReader` takes a `colorScheme` source and a `platformBrightness` callback; `Oito2EmptySource` also implements the new `Oito2ColorSchemeSource`.
 - `Oito2SystemSettingsReader` takes a `reducedMotion` source and `platformReduceMotion` and `platformTextScaleFactor` callbacks; `Oito2EmptySource` also implements the new `Oito2ReducedMotionSource`.
