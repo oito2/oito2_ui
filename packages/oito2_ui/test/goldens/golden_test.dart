@@ -1843,7 +1843,7 @@ void main() {
       await expectGoldenScene(
         tester,
         const _EntriesScene(),
-        name: 'entries_wave9_$name',
+        name: 'entries_$name',
         colors: colors,
         size: const Size(520, 340),
       );

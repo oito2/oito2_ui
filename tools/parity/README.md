@@ -23,7 +23,7 @@ fails when they are stale.
 | `password_strength.json` | The level and hint names `Oito2PasswordStrength.estimate` gives a sample of passwords, with and without user inputs |
 | `gitignore.json` | How `Oito2GitignoreMatcher` of `oito2_ui_syntax` parses rule sets (git's documentation examples, negation, anchoring, directory-only rules, `**`, classes, escapes, trailing spaces, invalid rules, case folding) and the rule, ignored path and result it gives each sample path; trailing space trimming |
 | `mime_icons.json` | The freedesktop icon name `Oito2FreedesktopIcons.forMimeType` picks for a table of MIME types |
-| `widgets.json` | The pure rules behind widgets: `Oito2InfoType.severity`, the `Oito2AlertStack` order (`arrange`), the `Oito2DataTable.nextSort` cycle, the `Oito2UsageBar` fraction and tone, `Oito2TableColumn.resolveWidths`, the `Oito2Breadcrumb.collapse` results with the bar's measures, and `Oito2WeekScheduleGrid.indexOf` and day order for `en`, `en-GB` and `pt-BR` |
+| `widgets.json` | The pure rules behind widgets: `Oito2InfoType.severity`, the `Oito2AlertStack` order (`arrange`), the `Oito2DataTable.nextSort` cycle, the `Oito2UsageBar` fraction and tone, `Oito2TableColumn.resolveWidths`, the `Oito2Breadcrumb.collapse` results with the bar's measures, `Oito2WeekScheduleGrid.indexOf` and day order for `en`, `en-GB` and `pt-BR`, and the `Oito2SparklineStats` results (count, extremes, first and last values, trend) with their `en` and `pt-BR` summaries |
 | `manifest.json` | The Flutter version, the `oito2_ui` package versions and the third-party versions the other files were generated with |
 
 The files are tab-indented JSON with a final newline. Widths and fractions
