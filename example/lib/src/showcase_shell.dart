@@ -612,19 +612,6 @@ class _SchemeMenu extends StatelessWidget {
             color: options.accentFor(Oito2SystemScope.of(context)),
           ),
           menuChildren: [
-            MenuItemButton(
-              leadingIcon: check(
-                options.preset == null && options.accent == null,
-              ),
-              trailingIcon: Icon(
-                LucideIcons.circle,
-                color: system ?? Oito2AccentColor.fallback.color,
-              ),
-              onPressed: () => controller.update(
-                (o) => o.copyWith(clearPreset: true, clearAccent: true),
-              ),
-              child: Text(system == null ? 'System (unavailable)' : 'System'),
-            ),
             for (final accent in Oito2AccentColor.values)
               MenuItemButton(
                 leadingIcon: check(
@@ -636,6 +623,26 @@ class _SchemeMenu extends StatelessWidget {
                 ),
                 child: Text(accent.name),
               ),
+            const Divider(height: 1),
+            MenuItemButton(
+              closeOnActivate: false,
+              leadingIcon: check(options.followSystemAccent),
+              trailingIcon: Icon(
+                LucideIcons.circle,
+                color: system ?? options.accent.color,
+              ),
+              onPressed: () => controller.update(
+                (o) => o.copyWith(
+                  clearPreset: true,
+                  followSystemAccent: !o.followSystemAccent,
+                ),
+              ),
+              child: Text(
+                system == null
+                    ? 'Follow the system accent (unavailable)'
+                    : 'Follow the system accent',
+              ),
+            ),
           ],
           child: const Text('oito2'),
         ),

@@ -20,7 +20,8 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Rebuilds when the desktop settings change.
+    // Rebuilds when the desktop settings change. The themes keep the brand
+    // accent; pass `followSystemAccent: true` to use the desktop accent.
     final system = Oito2SystemScope.of(context);
     return MaterialApp(
       theme: Oito2Theme.fromSystem(system, brightness: Brightness.light),

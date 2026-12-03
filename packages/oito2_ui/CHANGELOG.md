@@ -218,6 +218,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Breaking:** `Oito2Theme.fromSystem` keeps the brand accent (or the given `accent`) by default; the new `followSystemAccent` option uses the system accent color first, falling back to `accent` or the brand accent when the system reports none.
 - **Breaking:** the base scheme uses the oito2 brand colors. `Oito2NeutralPalette` has slate-tinted grays on white (light) and on graphite (dark); `Oito2StatusPalette` comes from the brand status hues (success #18A267, warning #E09A12, error #E5484D, info the brand blue #008CFF); `Oito2AccentColor` has six brand accents, `blue` (#008CFF, the default), `cyan`, `green`, `orange`, `purple` and `pink`, in place of the nine GNOME accents (`teal`, `yellow`, `red` and `slate` are gone, and the other values have new colors). `Oito2Avatar` picks its color among the new accents.
 - In the base scheme, text in the accent color (`Oito2SemanticColors.primaryText` and `link`) starts from the accent itself instead of from the darkened primary fill, and high contrast keeps the palette's `onSurface` (raised to 7:1) instead of pure black or white.
 - `Oito2WindowScope` is a `StatelessWidget` that provides its controller through an inherited widget of its own, instead of an `InheritedWidget`; `Oito2WindowScope.maybeOf` works as before.

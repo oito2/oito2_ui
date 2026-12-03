@@ -313,7 +313,7 @@ void main() {
       );
     });
 
-    test('fromSystem follows the system accent and contrast', () {
+    test('fromSystem uses the brand accent and the system contrast', () {
       final settings = Oito2SystemSettings.fallback(_windows).copyWith(
         accentColor: Oito2AccentColor.orange.color,
         highContrast: true,
@@ -325,14 +325,14 @@ void main() {
       expect(
         theme.colorScheme,
         Oito2ColorScheme.dark(
-          accent: Oito2AccentColor.orange.color,
+          accent: Oito2AccentColor.fallback.color,
           highContrast: true,
         ),
       );
       expect(theme.platform, TargetPlatform.windows);
     });
 
-    test('fromSystem prefers an explicit accent', () {
+    test('fromSystem uses an explicit accent over the system one', () {
       final settings = Oito2SystemSettings.fallback(_linux)
           .copyWith(accentColor: Oito2AccentColor.orange.color);
       expect(
@@ -342,6 +342,42 @@ void main() {
           accent: Oito2AccentColor.cyan.color,
         ).colorScheme,
         Oito2ColorScheme.light(accent: Oito2AccentColor.cyan.color),
+      );
+    });
+
+    test('fromSystem with followSystemAccent uses the system accent', () {
+      final settings = Oito2SystemSettings.fallback(_linux)
+          .copyWith(accentColor: Oito2AccentColor.orange.color);
+      expect(
+        Oito2Theme.fromSystem(
+          settings,
+          brightness: Brightness.light,
+          accent: Oito2AccentColor.cyan.color,
+          followSystemAccent: true,
+        ).colorScheme,
+        Oito2ColorScheme.light(accent: Oito2AccentColor.orange.color),
+      );
+    });
+
+    test('fromSystem with followSystemAccent falls back without one', () {
+      final settings = Oito2SystemSettings.fallback(_linux);
+      expect(settings.accentColor, isNull);
+      expect(
+        Oito2Theme.fromSystem(
+          settings,
+          brightness: Brightness.dark,
+          accent: Oito2AccentColor.cyan.color,
+          followSystemAccent: true,
+        ).colorScheme,
+        Oito2ColorScheme.dark(accent: Oito2AccentColor.cyan.color),
+      );
+      expect(
+        Oito2Theme.fromSystem(
+          settings,
+          brightness: Brightness.dark,
+          followSystemAccent: true,
+        ).colorScheme,
+        Oito2ColorScheme.dark(),
       );
     });
   });

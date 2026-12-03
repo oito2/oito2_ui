@@ -224,6 +224,24 @@ void main() {
     );
   });
 
+  test('the accent follows the system only when asked', () {
+    const linux = Oito2Platform(
+      targetPlatform: TargetPlatform.linux,
+      isWeb: false,
+    );
+    final none = Oito2SystemSettings.fallback(linux);
+    final system = none.copyWith(accentColor: const Color(0xFF123456));
+    const options = ShowcaseOptions(accent: Oito2AccentColor.green);
+    expect(options.accentFor(system), Oito2AccentColor.green.color);
+    final following = options.copyWith(followSystemAccent: true);
+    expect(following.accentFor(system), const Color(0xFF123456));
+    expect(following.accentFor(none), Oito2AccentColor.green.color);
+    expect(
+      const ShowcaseOptions().accentFor(system),
+      Oito2AccentColor.fallback.color,
+    );
+  });
+
   testWidgets('the search field filters the page list', (tester) async {
     await pumpShowcase(tester);
     await tester.enterText(find.byType(TextField).first, 'button');

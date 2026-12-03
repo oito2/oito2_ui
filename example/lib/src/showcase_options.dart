@@ -36,7 +36,8 @@ class ShowcaseOptions {
   const ShowcaseOptions({
     this.themeMode = ThemeMode.system,
     this.preset,
-    this.accent,
+    this.accent = Oito2AccentColor.fallback,
+    this.followSystemAccent = false,
     this.highContrast = false,
     this.compactMode = false,
     this.rtl = false,
@@ -51,9 +52,12 @@ class ShowcaseOptions {
   /// The selected preset, or null for the oito2 base scheme.
   final Oito2ThemePreset? preset;
 
-  /// The accent color of the base scheme, or null to follow the system
-  /// accent.
-  final Oito2AccentColor? accent;
+  /// The accent color of the base scheme.
+  final Oito2AccentColor accent;
+
+  /// Whether the base scheme follows the system accent color, falling back
+  /// to [accent] when the system reports none.
+  final bool followSystemAccent;
 
   /// Whether the colors force high contrast, on top of the system
   /// preference.
@@ -87,10 +91,11 @@ class ShowcaseOptions {
     _ => system,
   };
 
-  /// The accent the base scheme uses with [system]: [accent], then the
-  /// system accent, then [Oito2AccentColor.fallback].
+  /// The accent the base scheme uses with [system]: the system accent
+  /// when [followSystemAccent] is on and the system reports one, otherwise
+  /// [accent].
   Color accentFor(Oito2SystemSettings system) =>
-      accent?.color ?? system.accentColor ?? Oito2AccentColor.fallback.color;
+      (followSystemAccent ? system.accentColor : null) ?? accent.color;
 
   /// The theme mode the app applies: the preset's brightness when a
   /// preset is selected, otherwise [themeMode].
@@ -113,14 +118,14 @@ class ShowcaseOptions {
   }
 
   /// Returns a copy with the given fields replaced. Pass [clearPreset] to
-  /// return to the base scheme, [clearAccent] to follow the system accent
-  /// and [clearLocale] to follow the system language.
+  /// return to the base scheme and [clearLocale] to follow the system
+  /// language.
   ShowcaseOptions copyWith({
     ThemeMode? themeMode,
     Oito2ThemePreset? preset,
     bool clearPreset = false,
     Oito2AccentColor? accent,
-    bool clearAccent = false,
+    bool? followSystemAccent,
     bool? highContrast,
     bool? compactMode,
     bool? rtl,
@@ -131,7 +136,8 @@ class ShowcaseOptions {
     return ShowcaseOptions(
       themeMode: themeMode ?? this.themeMode,
       preset: clearPreset ? null : preset ?? this.preset,
-      accent: clearAccent ? null : accent ?? this.accent,
+      accent: accent ?? this.accent,
+      followSystemAccent: followSystemAccent ?? this.followSystemAccent,
       highContrast: highContrast ?? this.highContrast,
       compactMode: compactMode ?? this.compactMode,
       rtl: rtl ?? this.rtl,
@@ -146,6 +152,7 @@ class ShowcaseOptions {
       other.themeMode == themeMode &&
       other.preset == preset &&
       other.accent == accent &&
+      other.followSystemAccent == followSystemAccent &&
       other.highContrast == highContrast &&
       other.compactMode == compactMode &&
       other.rtl == rtl &&
@@ -157,6 +164,7 @@ class ShowcaseOptions {
     themeMode,
     preset,
     accent,
+    followSystemAccent,
     highContrast,
     compactMode,
     rtl,
