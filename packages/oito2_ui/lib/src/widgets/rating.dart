@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 import 'package:material_ui/material_ui.dart';
@@ -207,7 +209,7 @@ class _Oito2RatingState extends State<Oito2Rating> {
                   _set(n.toDouble()),
           },
           child: Oito2FocusBorder(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: Oito2ShapeTheme.of(context).sAll,
             child: Focus(
               focusNode: _focusNode,
               child: MouseRegion(

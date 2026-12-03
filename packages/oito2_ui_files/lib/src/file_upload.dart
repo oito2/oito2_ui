@@ -260,7 +260,7 @@ class _FileRow extends StatelessWidget {
     final size = this.size;
     final preview = this.preview;
     final thumbnail = ClipRRect(
-      borderRadius: Oito2Radius.smallAll,
+      borderRadius: Oito2ShapeTheme.of(context).sAll,
       child: Container(
         width: _thumbnail,
         height: _thumbnail,
@@ -292,7 +292,7 @@ class _FileRow extends StatelessWidget {
       padding: const EdgeInsets.all(Oito2Spacing.sm),
       decoration: BoxDecoration(
         border: Border.all(color: scheme.outlineVariant),
-        borderRadius: Oito2Radius.mediumAll,
+        borderRadius: Oito2ShapeTheme.of(context).sAll,
       ),
       child: Row(
         spacing: Oito2Spacing.sm,

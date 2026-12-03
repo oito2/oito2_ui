@@ -86,11 +86,17 @@ void main() {
   test('exports the design tokens', () {
     final tokens = <String, Object>{
       'radius': {
-        'check': Oito2Radius.check,
-        'small': Oito2Radius.small,
-        'medium': Oito2Radius.medium,
-        'large': Oito2Radius.large,
-        'window': Oito2Radius.window,
+        for (final roundness in Oito2Roundness.values)
+          roundness.name: () {
+            final shape = Oito2ShapeTheme.forRoundness(roundness);
+            return {
+              'xs': shape.xs,
+              's': shape.s,
+              'm': shape.m,
+              'l': shape.l,
+              'full': shape.full,
+            };
+          }(),
       },
       'spacing': {
         'xxs': Oito2Spacing.xxs,

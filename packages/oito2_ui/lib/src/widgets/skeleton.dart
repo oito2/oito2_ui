@@ -13,10 +13,11 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
-import '../tokens/geometry.dart';
 import 'widget_helpers.dart';
 
 /// The shapes of an [Oito2Skeleton].
@@ -65,7 +66,7 @@ class Oito2Skeleton extends StatefulWidget {
     super.key,
     this.width,
     this.height = 48,
-    this.borderRadius = Oito2Radius.mediumAll,
+    this.borderRadius,
   }) : _shape = _SkeletonShape.rect,
        lines = 1,
        lineHeight = 0,
@@ -90,7 +91,8 @@ class Oito2Skeleton extends StatefulWidget {
   /// The height of a circle or a rectangle.
   final double? height;
 
-  /// The corners of a rectangle.
+  /// The corners of a rectangle; defaults to the `s` radius of
+  /// [Oito2ShapeTheme].
   final BorderRadiusGeometry? borderRadius;
 
   @override
@@ -140,8 +142,8 @@ class _Oito2SkeletonState extends State<Oito2Skeleton>
             color: color,
             shape:
                 shape ??
-                const RoundedRectangleBorder(
-                  borderRadius: Oito2Radius.smallAll,
+                RoundedRectangleBorder(
+                  borderRadius: Oito2ShapeTheme.of(context).sAll,
                 ),
           ),
         ),
@@ -160,7 +162,8 @@ class _Oito2SkeletonState extends State<Oito2Skeleton>
           width: widget.width ?? double.infinity,
           height: widget.height!,
           shape: RoundedRectangleBorder(
-            borderRadius: widget.borderRadius ?? BorderRadius.zero,
+            borderRadius:
+                widget.borderRadius ?? Oito2ShapeTheme.of(context).sAll,
           ),
         ),
       ),

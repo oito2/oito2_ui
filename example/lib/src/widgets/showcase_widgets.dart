@@ -87,7 +87,7 @@ class Swatch extends StatelessWidget {
       padding: const EdgeInsets.all(Oito2Spacing.sm),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: Oito2Radius.mediumAll,
+        borderRadius: Oito2ShapeTheme.of(context).mAll,
         border: Border.all(
           color: border ?? Theme.of(context).colorScheme.outlineVariant,
         ),

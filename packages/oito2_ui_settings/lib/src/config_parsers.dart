@@ -15,6 +15,8 @@
 
 import 'dart:ui' show Color;
 
+import 'package:oito2_ui/oito2_ui.dart' show Oito2Roundness;
+
 /// Parsers for the configuration file formats of Linux desktops.
 abstract final class Oito2ConfigParsers {
   /// Returns the value of [key] in [group] of the INI-style [content], such
@@ -73,6 +75,25 @@ abstract final class Oito2ConfigParsers {
     final value = content.trim();
     final match = RegExp(r'^Some\(\s*(-?\d+)\s*\)$').firstMatch(value);
     return int.tryParse(match?.group(1) ?? value);
+  }
+
+  /// Parses [content] as the COSMIC theme `corner_radii` setting, a RON
+  /// structure such as `(radius_0: (0.0, 0.0, 0.0, 0.0), radius_xs: ...,
+  /// radius_m: (16.0, 16.0, 16.0, 16.0), ...)`, and returns its roundness
+  /// level.
+  ///
+  /// As COSMIC does, the level comes from the first `radius_m` value: 16
+  /// is [Oito2Roundness.round], 8 is [Oito2Roundness.slightlyRound] and
+  /// any other value is [Oito2Roundness.square]. Returns null when
+  /// [content] has no `radius_m` number.
+  static Oito2Roundness? cosmicRoundness(String content) {
+    final match = RegExp(r'radius_m\s*:\s*[(\[]\s*(-?\d+(?:\.\d+)?)')
+        .firstMatch(content);
+    final value = double.tryParse(match?.group(1) ?? '');
+    if (value == null) return null;
+    if ((value - 16).abs() < 0.5) return Oito2Roundness.round;
+    if ((value - 8).abs() < 0.5) return Oito2Roundness.slightlyRound;
+    return Oito2Roundness.square;
   }
 
   /// Parses [value] as a KDE `r,g,b` color, such as the value of

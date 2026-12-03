@@ -33,7 +33,7 @@ MaterialTapTargetSize _tapTarget(ComponentThemeContext c) =>
 /// reaches 3:1 against every surface.
 CheckboxThemeData buildCheckboxTheme(ComponentThemeContext c) {
   return CheckboxThemeData(
-    shape: const RoundedRectangleBorder(borderRadius: Oito2Radius.checkAll),
+    shape: RoundedRectangleBorder(borderRadius: c.shape.xsAll),
     side: WidgetStateBorderSide.resolveWith((states) {
       if (states.contains(WidgetState.disabled)) {
         return BorderSide(
@@ -129,7 +129,7 @@ ProgressIndicatorThemeData buildProgressIndicatorTheme(
   );
 }
 
-/// Returns the theme of chips: the medium radius, an `outline` border and
+/// Returns the theme of chips: the `s` radius of the shape theme, an `outline` border and
 /// the secondary container when selected.
 ///
 /// A chip is 32 pixels tall plus its label's vertical padding, its
@@ -146,7 +146,7 @@ ChipThemeData buildChipTheme(ComponentThemeContext c) {
           c.platform.visualDensity.baseSizeAdjustment.dy / 2) /
       2;
   return ChipThemeData(
-    shape: const RoundedRectangleBorder(borderRadius: Oito2Radius.mediumAll),
+    shape: RoundedRectangleBorder(borderRadius: c.shape.sAll),
     side: WidgetStateBorderSide.resolveWith(
       (states) => states.contains(WidgetState.selected)
           ? const BorderSide(color: Color(0x00000000))

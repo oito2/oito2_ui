@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -166,7 +168,7 @@ class _Oito2EditableLabelState extends State<Oito2EditableLabel>
             const SingleActivator(LogicalKeyboardKey.f2): _start,
           },
           child: Oito2FocusBorder(
-            borderRadius: Oito2Radius.smallAll,
+            borderRadius: Oito2ShapeTheme.of(context).sAll,
             child: Focus(
               focusNode: _labelFocus,
               canRequestFocus: !readOnly,

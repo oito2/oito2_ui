@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -220,7 +222,7 @@ class _Oito2SegmentGroupState<T> extends State<Oito2SegmentGroup<T>> {
       mergeSemantics: true,
       child: MergeSemantics(
         child: Oito2FocusBorder(
-          borderRadius: Oito2Radius.smallAll,
+          borderRadius: Oito2ShapeTheme.of(context).fullAll,
           child: Focus(
             focusNode: _nodes[index],
             canRequestFocus: enabled,
@@ -258,7 +260,7 @@ class _Oito2SegmentGroupState<T> extends State<Oito2SegmentGroup<T>> {
     final scheme = Theme.of(context).colorScheme;
     return BoxDecoration(
       color: scheme.surface,
-      borderRadius: Oito2Radius.smallAll,
+      borderRadius: Oito2ShapeTheme.of(context).fullAll,
       boxShadow: [
         BoxShadow(
           color: scheme.shadow.withValues(alpha: 0.12),
@@ -288,7 +290,7 @@ class _Oito2SegmentGroupState<T> extends State<Oito2SegmentGroup<T>> {
       padding: const EdgeInsets.all(Oito2Spacing.xs),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerHigh,
-        borderRadius: Oito2Radius.mediumAll,
+        borderRadius: Oito2ShapeTheme.of(context).fullAll,
         border: Border.all(color: scheme.outlineVariant),
       ),
       child: Stack(

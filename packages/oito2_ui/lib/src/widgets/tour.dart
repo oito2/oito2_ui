@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
@@ -444,6 +446,7 @@ class _Oito2TourState extends State<Oito2Tour> with TickerProviderStateMixin {
                 child: CustomPaint(
                   painter: _SpotlightPainter(
                     hole: hole,
+                    radius: Oito2ShapeTheme.of(context).m,
                     color: scheme.scrim.withValues(alpha: 0.5),
                   ),
                 ),
@@ -457,7 +460,7 @@ class _Oito2TourState extends State<Oito2Tour> with TickerProviderStateMixin {
                       elevation: 4,
                       shadowColor: scheme.shadow,
                       shape: RoundedRectangleBorder(
-                        borderRadius: Oito2Radius.mediumAll,
+                        borderRadius: Oito2ShapeTheme.of(context).mAll,
                         side: BorderSide(color: scheme.outlineVariant),
                       ),
                       child: card,
@@ -476,7 +479,7 @@ class _Oito2TourState extends State<Oito2Tour> with TickerProviderStateMixin {
                   gap: 2,
                   arrowSize: const Size(14, 7),
                   maxWidth: 320,
-                  radius: Oito2Radius.medium,
+                  radius: Oito2ShapeTheme.of(context).m,
                   child: card,
                 ),
             ],
@@ -499,9 +502,16 @@ class _Oito2TourState extends State<Oito2Tour> with TickerProviderStateMixin {
 
 /// Dims everything but [hole], and takes the pointer events outside it.
 class _SpotlightPainter extends CustomPainter {
-  _SpotlightPainter({required this.hole, required this.color});
+  _SpotlightPainter({
+    required this.hole,
+    required this.radius,
+    required this.color,
+  });
 
   final Rect? hole;
+
+  /// The corner radius of the hole.
+  final double radius;
   final Color color;
 
   /// The rounded spotlight shape, or null when there is no hole.
@@ -509,10 +519,7 @@ class _SpotlightPainter extends CustomPainter {
     final hole = this.hole;
     return hole == null
         ? null
-        : RRect.fromRectAndRadius(
-            hole,
-            const Radius.circular(Oito2Radius.medium),
-          );
+        : RRect.fromRectAndRadius(hole, Radius.circular(radius));
   }
 
   @override
@@ -530,5 +537,5 @@ class _SpotlightPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SpotlightPainter old) =>
-      old.hole != hole || old.color != color;
+      old.hole != hole || old.radius != radius || old.color != color;
 }

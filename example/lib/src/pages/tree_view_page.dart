@@ -175,7 +175,7 @@ class _TreeViewPageState extends State<TreeViewPage> {
     height: 280,
     decoration: BoxDecoration(
       border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
-      borderRadius: Oito2Radius.mediumAll,
+      borderRadius: Oito2ShapeTheme.of(context).mAll,
     ),
     child: child,
   );

@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:async';
 
 import 'dart:math' as math;
@@ -1655,11 +1657,11 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
           padding: padding,
           decoration: BoxDecoration(
             color: selected ? scheme.secondaryContainer : null,
-            borderRadius: Oito2Radius.smallAll,
+            borderRadius: Oito2ShapeTheme.of(context).sAll,
           ),
           // Drawn over the row so that it takes no room from the cells.
           foregroundDecoration: BoxDecoration(
-            borderRadius: Oito2Radius.smallAll,
+            borderRadius: Oito2ShapeTheme.of(context).sAll,
             border: active && keyboard
                 ? Border.all(
                     color: semanticColorsOf(context).primaryText,

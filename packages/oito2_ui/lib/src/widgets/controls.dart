@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -267,7 +269,7 @@ class Oito2SplitButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const radius = Radius.circular(Oito2Radius.medium);
+    final radius = Radius.circular(Oito2ShapeTheme.of(context).full);
     final enabled = onPressed != null;
     final minimumHeight =
         Theme.of(context).filledButtonTheme.style?.minimumSize
@@ -276,11 +278,11 @@ class Oito2SplitButton extends StatelessWidget {
         0;
     final direction = Directionality.of(context);
     final startRadius = direction == TextDirection.ltr
-        ? const BorderRadius.horizontal(left: radius)
-        : const BorderRadius.horizontal(right: radius);
+        ? BorderRadius.horizontal(left: radius)
+        : BorderRadius.horizontal(right: radius);
     final endRadius = direction == TextDirection.ltr
-        ? const BorderRadius.horizontal(right: radius)
-        : const BorderRadius.horizontal(left: radius);
+        ? BorderRadius.horizontal(right: radius)
+        : BorderRadius.horizontal(left: radius);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -365,7 +367,7 @@ class Oito2OptionButton extends StatelessWidget {
             height: Oito2Sizes.iconSize,
             decoration: BoxDecoration(
               color: color,
-              borderRadius: Oito2Radius.checkAll,
+              borderRadius: Oito2ShapeTheme.of(context).xsAll,
               border: Border.all(color: Theme.of(context).colorScheme.outline),
             ),
           ),

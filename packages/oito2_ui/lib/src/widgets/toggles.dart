@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:ui' show PathMetric;
 
 import 'package:flutter/semantics.dart';
@@ -332,6 +334,7 @@ class Oito2Checkbox extends StatelessWidget {
     final touch = _isTouch(Theme.of(context));
     final colors = _ToggleColors.of(context);
     final box = touch ? 24.0 : 20.0;
+    final radius = Oito2ShapeTheme.of(context).xs;
     final target = touch ? Oito2Sizes.minTouchTarget : Oito2Sizes.buttonHeight;
     return _Toggle(
       selected: value != false,
@@ -350,6 +353,7 @@ class Oito2Checkbox extends StatelessWidget {
         state: state,
         colors: colors,
         box: box,
+        radius: radius,
         mixed: value == null,
       ),
     );
@@ -363,12 +367,16 @@ class _CheckboxPainter extends CustomPainter {
     required this.state,
     required this.colors,
     required this.box,
+    required this.radius,
     required this.mixed,
   });
 
   final _ToggleState state;
   final _ToggleColors colors;
   final double box;
+
+  /// The corner radius of the box.
+  final double radius;
   final bool mixed;
 
   @override
@@ -379,10 +387,7 @@ class _CheckboxPainter extends CustomPainter {
       width: box,
       height: box,
     );
-    final rrect = RRect.fromRectAndRadius(
-      rect,
-      const Radius.circular(Oito2Radius.check),
-    );
+    final rrect = RRect.fromRectAndRadius(rect, Radius.circular(radius));
     final overlay = colors.onSurface.withValues(alpha: state.overlay);
 
     // Unchecked: the surface fill inside the outline border.
@@ -444,6 +449,7 @@ class _CheckboxPainter extends CustomPainter {
       old.state != state ||
       old.mixed != mixed ||
       old.box != box ||
+      old.radius != radius ||
       old.colors != colors;
 }
 
@@ -820,7 +826,7 @@ class Oito2ToggleButton extends StatelessWidget {
     final control = ExcludeFocus(child: this.control);
     return MergeSemantics(
       child: Oito2FocusBorder(
-        borderRadius: Oito2Radius.smallAll,
+        borderRadius: Oito2ShapeTheme.of(context).sAll,
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(
@@ -829,7 +835,7 @@ class Oito2ToggleButton extends StatelessWidget {
             focusNode: focusNode,
             autofocus: autofocus,
             focusColor: const Color(0x00000000),
-            borderRadius: Oito2Radius.smallAll,
+            borderRadius: Oito2ShapeTheme.of(context).sAll,
             child: Padding(
               padding: padding,
               child: Row(

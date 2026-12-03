@@ -13,9 +13,9 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-import 'package:material_ui/material_ui.dart';
+import '../theme/extensions/shape_theme.dart';
 
-import '../tokens/geometry.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A decorative square that stands in for a missing picture, such as an
 /// album cover or an app icon that has not loaded.
@@ -25,17 +25,14 @@ import '../tokens/geometry.dart';
 /// technologies.
 class Oito2PlaceholderIcon extends StatelessWidget {
   /// Creates a placeholder icon.
-  const Oito2PlaceholderIcon({
-    super.key,
-    this.size = 48,
-    this.borderRadius = Oito2Radius.mediumAll,
-  });
+  const Oito2PlaceholderIcon({super.key, this.size = 48, this.borderRadius});
 
   /// The width and height.
   final double size;
 
-  /// The corner rounding.
-  final BorderRadius borderRadius;
+  /// The corner rounding; defaults to the `s` radius of
+  /// [Oito2ShapeTheme].
+  final BorderRadius? borderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +43,7 @@ class Oito2PlaceholderIcon extends StatelessWidget {
         painter: _PlaceholderPainter(
           fill: scheme.surfaceContainerHighest,
           ink: scheme.onSurfaceVariant.withValues(alpha: 0.55),
-          borderRadius: borderRadius,
+          borderRadius: borderRadius ?? Oito2ShapeTheme.of(context).sAll,
           textDirection: Directionality.maybeOf(context) ?? TextDirection.ltr,
         ),
       ),

@@ -16,6 +16,7 @@
 import 'dart:ui' show Color;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:oito2_ui/oito2_ui.dart' show Oito2Roundness;
 import 'package:oito2_ui_settings/oito2_ui_settings.dart';
 
 void main() {
@@ -112,6 +113,28 @@ ButtonsOnLeft=ignored
     expect(Oito2ConfigParsers.cosmicOptionalInt(' 24 '), 24);
     expect(Oito2ConfigParsers.cosmicOptionalInt('None'), isNull);
     expect(Oito2ConfigParsers.cosmicOptionalInt('Some(big)'), isNull);
+  });
+
+  test('cosmicRoundness reads the level from radius_m', () {
+    String radii(double m, {String open = '(', String close = ')'}) =>
+        '(\n    radius_0: ${open}0.0, 0.0, 0.0, 0.0$close,\n'
+        '    radius_xs: ${open}4.0, 4.0, 4.0, 4.0$close,\n'
+        '    radius_s: ${open}8.0, 8.0, 8.0, 8.0$close,\n'
+        '    radius_m: $open$m, $m, $m, $m$close,\n'
+        '    radius_l: ${open}32.0, 32.0, 32.0, 32.0$close,\n'
+        ')';
+    expect(Oito2ConfigParsers.cosmicRoundness(radii(16)), Oito2Roundness.round);
+    expect(
+      Oito2ConfigParsers.cosmicRoundness(radii(8)),
+      Oito2Roundness.slightlyRound,
+    );
+    expect(Oito2ConfigParsers.cosmicRoundness(radii(2)), Oito2Roundness.square);
+    expect(
+      Oito2ConfigParsers.cosmicRoundness(radii(16, open: '[', close: ']')),
+      Oito2Roundness.round,
+    );
+    expect(Oito2ConfigParsers.cosmicRoundness('(radius_s: (8.0))'), isNull);
+    expect(Oito2ConfigParsers.cosmicRoundness('garbage'), isNull);
   });
 
   test('kdeColor parses r,g,b triples', () {

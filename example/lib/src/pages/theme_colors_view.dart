@@ -165,9 +165,9 @@ class _ChromePreview extends StatelessWidget {
       width: 480,
       height: 220,
       clipBehavior: Clip.antiAlias,
-      decoration: const BoxDecoration(borderRadius: Oito2Radius.windowAll),
+      decoration: BoxDecoration(borderRadius: Oito2ShapeTheme.of(context).mAll),
       foregroundDecoration: BoxDecoration(
-        borderRadius: Oito2Radius.windowAll,
+        borderRadius: Oito2ShapeTheme.of(context).mAll,
         border: Border.all(color: border),
       ),
       child: Column(
@@ -202,7 +202,7 @@ class _ChromePreview extends StatelessWidget {
                           margin: const EdgeInsets.all(Oito2Spacing.md),
                           decoration: BoxDecoration(
                             color: chrome.dialog,
-                            borderRadius: Oito2Radius.windowAll,
+                            borderRadius: Oito2ShapeTheme.of(context).mAll,
                             border: Border.all(color: border),
                           ),
                           child: label('dialog'),

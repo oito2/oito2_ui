@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../tokens/geometry.dart';
@@ -133,7 +135,7 @@ class Oito2SelectableContainer extends StatelessWidget {
     required this.selected,
     this.onTap,
     this.padding = const EdgeInsets.all(Oito2Spacing.sm),
-    this.borderRadius = Oito2Radius.largeAll,
+    this.borderRadius,
     this.selectionColor,
   });
 
@@ -149,8 +151,8 @@ class Oito2SelectableContainer extends StatelessWidget {
   /// Space around the content.
   final EdgeInsetsGeometry padding;
 
-  /// The corner radius.
-  final BorderRadius borderRadius;
+  /// The corner radius; defaults to the `m` radius of [Oito2ShapeTheme].
+  final BorderRadius? borderRadius;
 
   /// The tint applied when selected; defaults to the primary color at 12%
   /// opacity.
@@ -165,7 +167,7 @@ class Oito2SelectableContainer extends StatelessWidget {
       color: null,
       borderColor: const Color(0x00000000),
       hoverBorderColor: scheme.outlineVariant,
-      borderRadius: borderRadius,
+      borderRadius: borderRadius ?? Oito2ShapeTheme.of(context).mAll,
       padding: padding,
       selectedColor: selectionColor,
       child: child,
@@ -252,7 +254,7 @@ class Oito2Banner extends StatelessWidget {
           : Color.alphaBlend(tint.withValues(alpha: 0.08), base),
       borderColor: scheme.outlineVariant,
       hoverBorderColor: scheme.outline,
-      borderRadius: Oito2Radius.largeAll,
+      borderRadius: Oito2ShapeTheme.of(context).mAll,
       padding: padding,
       child: child,
     );

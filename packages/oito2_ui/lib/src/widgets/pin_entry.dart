@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -220,7 +222,7 @@ class _Oito2PinEntryState extends State<Oito2PinEntry>
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: theme.inputDecorationTheme.fillColor,
-          borderRadius: Oito2Radius.mediumAll,
+          borderRadius: Oito2ShapeTheme.of(context).sAll,
           border: Border.all(
             color: widget.enabled ? color : color.withValues(alpha: 0.38),
             width: isActive || hasError ? Oito2Sizes.focusBorderWidth : 1,

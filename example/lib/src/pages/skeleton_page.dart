@@ -70,7 +70,7 @@ class _SkeletonPageState extends State<SkeletonPage> {
         const DocCode("import 'package:oito2_ui/oito2_ui.dart';"),
         const DocHeading('Examples'),
         const DocHeading('Shapes', level: 3),
-        const ExamplePanel(
+        ExamplePanel(
           region: 'shapes',
           child: SizedBox(
             width: 320,
@@ -85,7 +85,7 @@ class _SkeletonPageState extends State<SkeletonPage> {
                 Oito2Skeleton.rect(
                   width: 120,
                   height: 32,
-                  borderRadius: Oito2Radius.smallAll,
+                  borderRadius: Oito2ShapeTheme.of(context).sAll,
                 ),
                 // #endregion
               ],

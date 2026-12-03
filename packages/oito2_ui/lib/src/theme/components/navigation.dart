@@ -110,14 +110,12 @@ NavigationDrawerThemeData buildNavigationDrawerTheme(ComponentThemeContext c) {
     backgroundColor: c.chrome.dialog,
     surfaceTintColor: const Color(0x00000000),
     indicatorColor: c.scheme.secondaryContainer,
-    indicatorShape: const RoundedRectangleBorder(
-      borderRadius: Oito2Radius.mediumAll,
-    ),
+    indicatorShape: RoundedRectangleBorder(borderRadius: c.shape.sAll),
     tileHeight: c.isTouch ? null : 40,
   );
 }
 
-/// Returns the theme of list tiles: the medium radius, compact padding on
+/// Returns the theme of list tiles: the `s` radius of the shape theme, compact padding on
 /// pointer platforms and, when selected, a primary-tinted fill with the
 /// text-safe primary tone adjusted to reach the text contrast target
 /// against that fill over every surface of the theme.
@@ -128,7 +126,7 @@ ListTileThemeData buildListTileTheme(ComponentThemeContext c) {
       Color.alphaBlend(selectedTileColor, surface),
   ], c.colors.highContrast ? Oito2Contrast.textAAA : Oito2Contrast.textAA);
   return ListTileThemeData(
-    shape: const RoundedRectangleBorder(borderRadius: Oito2Radius.mediumAll),
+    shape: RoundedRectangleBorder(borderRadius: c.shape.sAll),
     contentPadding: EdgeInsets.symmetric(
       horizontal: c.isTouch ? Oito2Spacing.lg : Oito2Spacing.md,
     ),
@@ -166,7 +164,7 @@ ScrollbarThemeData buildScrollbarTheme(ComponentThemeContext c) {
     thickness: WidgetStateProperty.resolveWith(
       (states) => states.contains(WidgetState.hovered) ? 10 : 6,
     ),
-    radius: const Radius.circular(Oito2Radius.check),
+    radius: Radius.circular(c.shape.xs),
     thumbColor: WidgetStateProperty.resolveWith(
       (states) => ComponentThemeContext.fade(
         c.scheme.onSurface,

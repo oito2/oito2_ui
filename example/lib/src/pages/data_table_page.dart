@@ -136,7 +136,7 @@ class _DataTablePageState extends State<DataTablePage> {
             height: 400,
             decoration: BoxDecoration(
               border: Border.all(color: scheme.outlineVariant),
-              borderRadius: Oito2Radius.mediumAll,
+              borderRadius: Oito2ShapeTheme.of(context).mAll,
             ),
             // #region preview
             child: Oito2DataTable<_Transfer>(
@@ -251,7 +251,7 @@ class _DataTablePageState extends State<DataTablePage> {
                 constraints: const BoxConstraints(maxWidth: 440),
                 decoration: BoxDecoration(
                   border: Border.all(color: scheme.outlineVariant),
-                  borderRadius: Oito2Radius.mediumAll,
+                  borderRadius: Oito2ShapeTheme.of(context).mAll,
                 ),
                 // #region columns-preview
                 child: Oito2DataTable<_Transfer>(

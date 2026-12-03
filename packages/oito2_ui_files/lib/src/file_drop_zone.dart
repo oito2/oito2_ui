@@ -147,14 +147,14 @@ class _Oito2FileDropZoneState extends State<Oito2FileDropZone> {
     Widget zone = CustomPaint(
       foregroundPainter: _DashedBorderPainter(
         color: active ? accent : scheme.outline,
-        radius: Oito2Radius.large,
+        radius: Oito2ShapeTheme.of(context).m,
       ),
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
           mouseCursor: WidgetStateMouseCursor.clickable,
           onTap: enabled ? _choose : null,
-          borderRadius: Oito2Radius.largeAll,
+          borderRadius: Oito2ShapeTheme.of(context).mAll,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 120),
             constraints: BoxConstraints(minHeight: widget.minHeight),
@@ -163,7 +163,7 @@ class _Oito2FileDropZoneState extends State<Oito2FileDropZone> {
               color: active
                   ? accent.withValues(alpha: 0.08)
                   : scheme.surfaceContainerLow,
-              borderRadius: Oito2Radius.largeAll,
+              borderRadius: Oito2ShapeTheme.of(context).mAll,
             ),
             child: content,
           ),

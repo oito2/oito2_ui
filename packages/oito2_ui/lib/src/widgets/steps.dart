@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter_lucide/flutter_lucide.dart';
 
 import 'dart:math' as math;
@@ -368,11 +370,11 @@ class _StepHeader extends StatelessWidget {
       excludeSemantics: true,
       onTap: reachable ? () => steps.onStepTapped!(index) : null,
       child: Oito2FocusBorder(
-        borderRadius: Oito2Radius.smallAll,
+        borderRadius: Oito2ShapeTheme.of(context).sAll,
         child: InkWell(
           mouseCursor: WidgetStateMouseCursor.clickable,
           onTap: reachable ? () => steps.onStepTapped!(index) : null,
-          borderRadius: Oito2Radius.smallAll,
+          borderRadius: Oito2ShapeTheme.of(context).sAll,
           child: Padding(
             padding: const EdgeInsets.all(Oito2Spacing.xxs),
             child: header,

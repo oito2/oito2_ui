@@ -13,43 +13,17 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-import 'package:material_ui/material_ui.dart';
+/// How round the corners of components are, in the three levels of the
+/// COSMIC desktop.
+enum Oito2Roundness {
+  /// Round corners and pill-shaped buttons, the default.
+  round,
 
-/// Corner radius tokens.
-abstract final class Oito2Radius {
-  /// Radius for check boxes and other very small controls: 4.
-  static const double check = 4;
+  /// Slightly round corners: small elements keep 2, everything else 8.
+  slightlyRound,
 
-  /// Radius for small surfaces such as chips, tooltips and menu items: 6.
-  static const double small = 6;
-
-  /// Radius for buttons and input fields: 8.
-  static const double medium = 8;
-
-  /// Radius for cards and containers: 12.
-  static const double large = 12;
-
-  /// Radius for windows, dialogs and sheets: 14.
-  static const double window = 14;
-
-  /// [check] as a uniform [BorderRadius].
-  static const BorderRadius checkAll = BorderRadius.all(Radius.circular(check));
-
-  /// [small] as a uniform [BorderRadius].
-  static const BorderRadius smallAll = BorderRadius.all(Radius.circular(small));
-
-  /// [medium] as a uniform [BorderRadius].
-  static const BorderRadius mediumAll = BorderRadius.all(
-    Radius.circular(medium),
-  );
-
-  /// [large] as a uniform [BorderRadius].
-  static const BorderRadius largeAll = BorderRadius.all(Radius.circular(large));
-
-  /// [window] as a uniform [BorderRadius].
-  static const BorderRadius windowAll = BorderRadius.all(
-    Radius.circular(window),
-  );
+  /// Square corners, softened to 2.
+  square,
 }
 
 /// Spacing tokens on a 4-point scale, for padding, gaps and margins.

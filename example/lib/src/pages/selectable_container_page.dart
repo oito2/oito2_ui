@@ -114,7 +114,7 @@ class _SelectableContainerPageState extends State<SelectableContainerPage> {
                     horizontal: Oito2Spacing.lg,
                     vertical: Oito2Spacing.sm,
                   ),
-                  borderRadius: Oito2Radius.mediumAll,
+                  borderRadius: Oito2ShapeTheme.of(context).mAll,
                   onTap: () => setState(() => _size = index),
                   child: Text(name),
                 ),

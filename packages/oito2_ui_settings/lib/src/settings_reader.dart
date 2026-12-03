@@ -92,6 +92,12 @@ import 'sources.dart';
 /// the `[Mouse]` group of `lxqt/session.conf` on LXQt. Sizes of 0 or less
 /// mean the cursor theme's default and read as null.
 ///
+/// The corner roundness comes from COSMIC alone: the `corner_radii` key of
+/// the active theme, `com.system76.CosmicTheme.Dark/v2` or
+/// `com.system76.CosmicTheme.Light/v2` as `is_dark` selects, read as
+/// [Oito2ConfigParsers.cosmicRoundness] does. Other desktops have no such
+/// setting and report null.
+///
 /// Missing values fall back to each desktop's defaults. On other
 /// platforms the accent comes from [accent], the color scheme from
 /// [platformBrightness], reduced motion from [platformReduceMotion] and
@@ -222,6 +228,14 @@ class Oito2SystemSettingsReader {
   static const _cosmicMaximize =
       'cosmic/com.system76.CosmicTk/v1/show_maximize';
   static const _cosmicDark = 'cosmic/com.system76.CosmicTheme.Mode/v1/is_dark';
+  static const _cosmicDarkRadii =
+      'cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii';
+  static const _cosmicLightRadii =
+      'cosmic/com.system76.CosmicTheme.Light/v2/corner_radii';
+  static const _cosmicDarkRadiiV1 =
+      'cosmic/com.system76.CosmicTheme.Dark/v1/corner_radii';
+  static const _cosmicLightRadiiV1 =
+      'cosmic/com.system76.CosmicTheme.Light/v1/corner_radii';
 
   bool get _isLinuxDesktop => platform.isLinux && platform.isDesktopNative;
 
@@ -254,6 +268,7 @@ class Oito2SystemSettingsReader {
     final bool? reduceMotion;
     final double? textScaleFactor;
     final int? cursorSize;
+    final Oito2Roundness? roundness;
     if (environment == null) {
       layout = null;
       accentColor = await _safe(accent.read);
@@ -262,6 +277,7 @@ class Oito2SystemSettingsReader {
       reduceMotion = platformReduceMotion();
       textScaleFactor = platformTextScaleFactor();
       cursorSize = null;
+      roundness = null;
     } else {
       final files = _FileReads(configFiles);
       final bool linuxHighContrast;
@@ -273,6 +289,7 @@ class Oito2SystemSettingsReader {
         reduceMotion,
         textScaleFactor,
         cursorSize,
+        roundness,
       ) = await (
         _buttonLayout(environment, files),
         _linuxAccent(environment, files),
@@ -281,6 +298,7 @@ class Oito2SystemSettingsReader {
         _linuxReduceMotion(environment, files),
         _linuxTextScaleFactor(environment, files),
         _linuxCursorSize(environment, files),
+        _linuxRoundness(environment, files),
       ).wait;
       highContrast = platformHighContrast() || linuxHighContrast;
     }
@@ -295,6 +313,7 @@ class Oito2SystemSettingsReader {
       reduceMotion: reduceMotion,
       textScaleFactor: textScaleFactor,
       cursorSize: cursorSize,
+      roundness: roundness,
     );
   }
 
@@ -383,6 +402,8 @@ class Oito2SystemSettingsReader {
         yield configFiles.changes(_cosmicMaximize);
         yield configFiles.changes(_cosmicDark);
         yield configFiles.changes(_cosmicCursorSize);
+        yield configFiles.changes(_cosmicDarkRadii);
+        yield configFiles.changes(_cosmicLightRadii);
       case Oito2DesktopEnvironment.cinnamon:
         yield gsettings.changes(_cinnamonWm);
         yield gsettings.changes(_cinnamonInterface);
@@ -656,6 +677,24 @@ class Oito2SystemSettingsReader {
       default:
         return gnomeFactor(_gnomeInterface);
     }
+  }
+
+  /// Reads the corner roundness of the active COSMIC theme, the dark one
+  /// unless `is_dark` is false, from its `corner_radii` key, falling back
+  /// to the key of the previous config version. Returns null on other
+  /// desktops and when the key is missing or unreadable.
+  Future<Oito2Roundness?> _linuxRoundness(
+    Oito2DesktopEnvironment environment,
+    _FileReads files,
+  ) async {
+    if (environment != Oito2DesktopEnvironment.cosmic) return null;
+    final mode = await files.read(_cosmicDark);
+    final dark = (mode == null ? null : Oito2ConfigParsers.cosmicBool(mode));
+    final (current, previous) = dark ?? true
+        ? (_cosmicDarkRadii, _cosmicDarkRadiiV1)
+        : (_cosmicLightRadii, _cosmicLightRadiiV1);
+    final content = await files.read(current) ?? await files.read(previous);
+    return content == null ? null : Oito2ConfigParsers.cosmicRoundness(content);
   }
 
   /// Reads the cursor size of [environment], or null when it is unknown or

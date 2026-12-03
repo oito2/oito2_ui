@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart' show DragStartBehavior;
@@ -359,7 +361,7 @@ class TableHeader<R> extends StatelessWidget {
       if (cursor != null) label = MouseRegion(cursor: cursor, child: label);
       if (focusable) {
         label = Oito2FocusBorder(
-          borderRadius: Oito2Radius.smallAll,
+          borderRadius: Oito2ShapeTheme.of(context).sAll,
           child: Focus(child: label),
         );
       }
@@ -375,7 +377,7 @@ class TableHeader<R> extends StatelessWidget {
         child: InkWell(
           mouseCursor:
               labelCursorOf?.call(index) ?? WidgetStateMouseCursor.clickable,
-          borderRadius: Oito2Radius.smallAll,
+          borderRadius: Oito2ShapeTheme.of(context).sAll,
           onTap: () => onSort(index),
           child: Row(
             mainAxisSize: MainAxisSize.min,

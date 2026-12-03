@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
@@ -276,12 +278,12 @@ class _AccountButton extends StatelessWidget {
         ),
       );
     }
-    const radius = Oito2Radius.mediumAll;
+    final radius = Oito2ShapeTheme.of(context).sAll;
     Widget button = Oito2FocusBorder(
       borderRadius: radius,
       child: Material(
         type: MaterialType.transparency,
-        shape: const RoundedRectangleBorder(borderRadius: radius),
+        shape: RoundedRectangleBorder(borderRadius: radius),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           mouseCursor: WidgetStateMouseCursor.clickable,

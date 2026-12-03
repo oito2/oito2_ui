@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
@@ -637,7 +639,7 @@ class _Oito2WeekScheduleGridState<T> extends State<Oito2WeekScheduleGrid<T>> {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: _colorOf(shown?.$1, shown?.$2 ?? 0),
-                    borderRadius: BorderRadius.circular(3),
+                    borderRadius: Oito2ShapeTheme.of(context).xsAll,
                     border: active
                         ? Border.all(
                             color: ring,
@@ -826,7 +828,7 @@ class _LegendChip extends StatelessWidget {
             height: 14,
             decoration: BoxDecoration(
               color: color,
-              borderRadius: BorderRadius.circular(3),
+              borderRadius: Oito2ShapeTheme.of(context).xsAll,
             ),
           ),
           Text(label, style: theme.textTheme.labelMedium),

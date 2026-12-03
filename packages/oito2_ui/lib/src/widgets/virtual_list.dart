@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -631,7 +633,7 @@ class _Oito2VirtualListState<T> extends State<Oito2VirtualList<T>>
                   if (_clicks.click(value)) widget.onActivate?.call(item);
                 },
           canRequestFocus: false,
-          borderRadius: Oito2Radius.smallAll,
+          borderRadius: Oito2ShapeTheme.of(context).sAll,
           child: Container(
             constraints: BoxConstraints(
               minHeight: padsTapTargets(context)
@@ -644,10 +646,10 @@ class _Oito2VirtualListState<T> extends State<Oito2VirtualList<T>>
             ),
             decoration: BoxDecoration(
               color: selected ? scheme.secondaryContainer : null,
-              borderRadius: Oito2Radius.smallAll,
+              borderRadius: Oito2ShapeTheme.of(context).sAll,
             ),
             foregroundDecoration: BoxDecoration(
-              borderRadius: Oito2Radius.smallAll,
+              borderRadius: Oito2ShapeTheme.of(context).sAll,
               border: active && keyboard
                   ? Border.all(
                       color: semanticColorsOf(context).primaryText,

@@ -54,9 +54,9 @@ class _TitleBarPageState extends State<TitleBarPage> {
     return Container(
       width: 560,
       clipBehavior: Clip.antiAlias,
-      decoration: const BoxDecoration(borderRadius: Oito2Radius.windowAll),
+      decoration: BoxDecoration(borderRadius: Oito2ShapeTheme.of(context).mAll),
       foregroundDecoration: BoxDecoration(
-        borderRadius: Oito2Radius.windowAll,
+        borderRadius: Oito2ShapeTheme.of(context).mAll,
         border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Column(

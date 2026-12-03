@@ -53,7 +53,7 @@ class PlaceholderIconPage extends StatelessWidget {
           'The outline scales with the square. Match the radius to the '
           'size, smaller corners for smaller squares.',
         ),
-        const ExamplePanel(
+        ExamplePanel(
           region: 'sizes',
           child: Wrap(
             spacing: Oito2Spacing.lg,
@@ -63,16 +63,16 @@ class PlaceholderIconPage extends StatelessWidget {
               // #region sizes
               Oito2PlaceholderIcon(
                 size: 24,
-                borderRadius: Oito2Radius.checkAll,
+                borderRadius: Oito2ShapeTheme.of(context).xsAll,
               ),
               Oito2PlaceholderIcon(
                 size: 32,
-                borderRadius: Oito2Radius.smallAll,
+                borderRadius: Oito2ShapeTheme.of(context).sAll,
               ),
               Oito2PlaceholderIcon(),
               Oito2PlaceholderIcon(
                 size: 96,
-                borderRadius: Oito2Radius.largeAll,
+                borderRadius: Oito2ShapeTheme.of(context).mAll,
               ),
               // #endregion
             ],

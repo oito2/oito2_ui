@@ -636,6 +636,43 @@ void main() {
       expect(settings.cursorSize, isNull);
     });
 
+    test('COSMIC reports the roundness of its active theme', () async {
+      const dark = 'cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii';
+      const light = 'cosmic/com.system76.CosmicTheme.Light/v2/corner_radii';
+      const darkV1 = 'cosmic/com.system76.CosmicTheme.Dark/v1/corner_radii';
+      String radii(double m) => '(radius_m: ($m, $m, $m, $m))';
+      Future<Oito2Roundness?> read(
+        Map<String, String> files, {
+        String desktop = 'COSMIC',
+      }) async => (await _reader(
+        desktop: desktop,
+        files: FakeConfigFiles(files),
+      ).read()).roundness;
+
+      expect(
+        await read({dark: radii(8), light: radii(2)}),
+        Oito2Roundness.slightlyRound,
+      );
+      expect(
+        await read({_cosmicDark: 'false', dark: radii(8), light: radii(2)}),
+        Oito2Roundness.square,
+      );
+      expect(
+        await read({_cosmicDark: 'true', dark: radii(16)}),
+        Oito2Roundness.round,
+      );
+      expect(await read({darkV1: radii(8)}), Oito2Roundness.slightlyRound);
+      expect(await read({dark: 'not ron'}), isNull);
+      expect(await read({}), isNull);
+      for (final desktop in ['GNOME', 'KDE', 'XFCE']) {
+        expect(
+          await read({dark: radii(8)}, desktop: desktop),
+          isNull,
+          reason: desktop,
+        );
+      }
+    });
+
     test('the portal and the platform add reduced motion', () async {
       for (final desktop in ['XFCE', 'COSMIC', 'GNOME']) {
         final reducedMotion = FakeReducedMotion(false);

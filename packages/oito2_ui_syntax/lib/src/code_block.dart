@@ -335,7 +335,7 @@ class _Oito2CodeBlockState extends State<Oito2CodeBlock> {
 
     return Oito2BorderContainer(
       color: theme.colorScheme.surfaceContainer,
-      borderRadius: Oito2Radius.mediumAll,
+      borderRadius: Oito2ShapeTheme.of(context).mAll,
       child: Stack(
         children: [
           if (highlightedLines.isNotEmpty)

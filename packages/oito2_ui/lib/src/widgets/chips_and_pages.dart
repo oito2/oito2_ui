@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
@@ -392,7 +394,7 @@ class Oito2PageIndicator extends StatelessWidget {
           // The dots are one stop in keyboard navigation; the arrow keys,
           // Home and End change the page.
           dots = Oito2FocusBorder(
-            borderRadius: Oito2Radius.smallAll,
+            borderRadius: Oito2ShapeTheme.of(context).sAll,
             child: Focus(
               onKeyEvent: (_, event) => _onKey(context, event),
               child: dots,

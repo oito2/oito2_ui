@@ -21,6 +21,7 @@ import '../../tokens/geometry.dart';
 import '../color_theme.dart';
 import '../extensions/chrome_colors.dart';
 import '../extensions/semantic_colors.dart';
+import '../extensions/shape_theme.dart';
 
 /// The inputs shared by every component theme builder: the resolved
 /// colors, the platform and the text theme, plus the metrics derived from
@@ -32,6 +33,7 @@ class ComponentThemeContext {
     required this.colors,
     required this.platform,
     required this.textTheme,
+    this.shape = Oito2ShapeTheme.round,
   });
 
   /// The resolved colors.
@@ -42,6 +44,9 @@ class ComponentThemeContext {
 
   /// The text theme, already colored for the scheme.
   final TextTheme textTheme;
+
+  /// The corner radii of the components.
+  final Oito2ShapeTheme shape;
 
   /// The Material color scheme.
   ColorScheme get scheme => colors.colorScheme;

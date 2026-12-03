@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
@@ -35,15 +37,16 @@ class Oito2FocusBorder extends StatefulWidget {
   const Oito2FocusBorder({
     super.key,
     required this.child,
-    this.borderRadius = Oito2Radius.mediumAll,
+    this.borderRadius,
     this.focused,
   });
 
   /// The content the ring surrounds.
   final Widget child;
 
-  /// The ring corner radius.
-  final BorderRadius borderRadius;
+  /// The ring corner radius; defaults to the `s` radius of
+  /// [Oito2ShapeTheme].
+  final BorderRadius? borderRadius;
 
   /// Forces the ring on or off; null follows keyboard focus and the
   /// highlight mode.

@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -144,7 +146,7 @@ class _Oito2ExpandableState extends State<Oito2Expandable> {
             child: InkWell(
               mouseCursor: WidgetStateMouseCursor.clickable,
               onTap: _toggle,
-              borderRadius: Oito2Radius.mediumAll,
+              borderRadius: Oito2ShapeTheme.of(context).sAll,
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: Oito2Spacing.xs),
                 child: _HeaderHeight(

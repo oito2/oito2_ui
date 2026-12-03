@@ -552,7 +552,7 @@ class _IconsScene extends StatelessWidget {
                 Oito2PlaceholderIcon(),
                 Oito2PlaceholderIcon(
                   size: 72,
-                  borderRadius: Oito2Radius.largeAll,
+                  borderRadius: BorderRadius.all(Radius.circular(16)),
                 ),
               ],
             ),
@@ -1079,7 +1079,7 @@ class _CarouselScene extends StatelessWidget {
                     margin: const EdgeInsets.symmetric(horizontal: 4),
                     decoration: BoxDecoration(
                       color: color,
-                      borderRadius: Oito2Radius.largeAll,
+                      borderRadius: BorderRadius.all(Radius.circular(16)),
                     ),
                   ),
               ],
@@ -1728,6 +1728,33 @@ class _PropertyListScene extends StatelessWidget {
 }
 
 void main() {
+  for (final roundness in [
+    Oito2Roundness.slightlyRound,
+    Oito2Roundness.square,
+  ]) {
+    testWidgets('components ${roundness.name}', (tester) async {
+      await expectGoldenScene(
+        tester,
+        const _ComponentsScene(),
+        name: 'components_${roundness.name}',
+        colors: goldenSchemes['light']!,
+        roundness: roundness,
+      );
+    });
+
+    testWidgets('overlays ${roundness.name}', (tester) async {
+      await expectGoldenScene(
+        tester,
+        const _OverlaysScene(),
+        name: 'overlays_${roundness.name}',
+        colors: goldenSchemes['dark']!,
+        size: const Size(560, 360),
+        wholeApp: true,
+        roundness: roundness,
+      );
+    });
+  }
+
   for (final MapEntry(key: name, value: colors) in goldenSchemes.entries) {
     testWidgets('components in $name', (tester) async {
       await expectGoldenScene(

@@ -45,20 +45,39 @@ Text('Saved', style: TextStyle(color: colors.success));
 
 ## Design tokens
 
-Spacing, radii and sizes are constants, so custom widgets line up with the components.
+Spacing and sizes are constants, so custom widgets line up with the components. Corner radii come from the theme, because they follow the roundness the user or the system picks.
 
-| Token class | Examples |
+| Token | Examples |
 |---|---|
 | `Oito2Spacing` | `xxs` (2), `xs` (4), `sm` (8), `md` (12), `lg` (16), `xl` (24), `xxl` (32) |
-| `Oito2Radius` | `small` (6), `medium` (8), `large` (12), with `smallAll`, `mediumAll` and `largeAll` |
+| `Oito2ShapeTheme.of(context)` | `xs`, `s`, `m`, `l` and `full`, with `xsAll`, `sAll`, `mAll`, `lAll` and `fullAll` |
 | `Oito2Sizes` | `buttonHeight` (34), `touchButtonHeight` (40), `iconSize` (20) |
 
 ```dart
 Padding(
   padding: const EdgeInsets.all(Oito2Spacing.md),
   child: DecoratedBox(
-    decoration: BoxDecoration(borderRadius: Oito2Radius.mediumAll),
+    decoration: BoxDecoration(borderRadius: Oito2ShapeTheme.of(context).mAll),
   ),
+);
+```
+
+## Roundness
+
+`Oito2Theme.light`, `dark` and `fromColors` take a `roundness`, one of the three levels of the COSMIC desktop; `Oito2Theme.fromSystem` uses the roundness COSMIC reports when the app passes none.
+
+| Step | Used by | `round` (default) | `slightlyRound` | `square` |
+|---|---|---|---|---|
+| `xs` | Check boxes | 4 | 2 | 2 |
+| `s` | Text fields, menu and navigation items, chips, tooltips | 8 | 8 | 2 |
+| `m` | Cards, popovers, menus | 16 | 8 | 2 |
+| `l` | Dialogs and sheets | 32 | 8 | 2 |
+| `full` | Buttons, the search field, badges | pill | 8 | 2 |
+
+```dart
+MaterialApp(
+  theme: Oito2Theme.light(roundness: Oito2Roundness.slightlyRound),
+  darkTheme: Oito2Theme.dark(roundness: Oito2Roundness.slightlyRound),
 );
 ```
 

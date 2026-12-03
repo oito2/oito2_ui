@@ -94,11 +94,11 @@ class ThemeTokensView extends StatelessWidget {
           'Radii',
           children: [
             for (final (name, radius) in [
-              ('check', Oito2Radius.check),
-              ('small', Oito2Radius.small),
-              ('medium', Oito2Radius.medium),
-              ('large', Oito2Radius.large),
-              ('window', Oito2Radius.window),
+              ('xs', Oito2ShapeTheme.of(context).xs),
+              ('s', Oito2ShapeTheme.of(context).s),
+              ('m', Oito2ShapeTheme.of(context).m),
+              ('l', Oito2ShapeTheme.of(context).l),
+              ('full', Oito2ShapeTheme.of(context).full),
             ])
               Container(
                 width: 96,
@@ -110,7 +110,9 @@ class ThemeTokensView extends StatelessWidget {
                   borderRadius: BorderRadius.circular(radius),
                 ),
                 child: Text(
-                  '$name\n${radius.toStringAsFixed(0)}',
+                  radius >= Oito2ShapeTheme.pill
+                      ? '$name\npill'
+                      : '$name\n${radius.toStringAsFixed(0)}',
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -154,7 +156,7 @@ class ThemeTokensView extends StatelessWidget {
                 elevation: level,
                 color: Theme.of(context).colorScheme.surfaceContainerLow,
                 shadowColor: Theme.of(context).colorScheme.shadow,
-                borderRadius: Oito2Radius.mediumAll,
+                borderRadius: Oito2ShapeTheme.of(context).mAll,
                 child: SizedBox(
                   width: 88,
                   height: 64,

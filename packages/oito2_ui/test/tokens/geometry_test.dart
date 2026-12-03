@@ -18,25 +18,40 @@ import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui/oito2_ui.dart';
 
 void main() {
-  test('radii grow from check to window', () {
-    const radii = [
-      Oito2Radius.check,
-      Oito2Radius.small,
-      Oito2Radius.medium,
-      Oito2Radius.large,
-      Oito2Radius.window,
-    ];
-    for (var i = 1; i < radii.length; i++) {
-      expect(radii[i], greaterThan(radii[i - 1]));
+  test('each roundness level has the COSMIC radius scale', () {
+    List<double> scale(Oito2ShapeTheme t) => [t.xs, t.s, t.m, t.l, t.full];
+    expect(scale(Oito2ShapeTheme.round), [4, 8, 16, 32, 9999]);
+    expect(scale(Oito2ShapeTheme.slightlyRound), [2, 8, 8, 8, 8]);
+    expect(scale(Oito2ShapeTheme.square), [2, 2, 2, 2, 2]);
+    for (final roundness in Oito2Roundness.values) {
+      final shape = Oito2ShapeTheme.forRoundness(roundness);
+      expect(shape.roundness, roundness);
+      final steps = scale(shape);
+      for (var i = 1; i < steps.length; i++) {
+        expect(steps[i], greaterThanOrEqualTo(steps[i - 1]));
+      }
     }
   });
 
-  test('border radius constants match their radius values', () {
-    expect(Oito2Radius.checkAll, BorderRadius.circular(Oito2Radius.check));
-    expect(Oito2Radius.smallAll, BorderRadius.circular(Oito2Radius.small));
-    expect(Oito2Radius.mediumAll, BorderRadius.circular(Oito2Radius.medium));
-    expect(Oito2Radius.largeAll, BorderRadius.circular(Oito2Radius.large));
-    expect(Oito2Radius.windowAll, BorderRadius.circular(Oito2Radius.window));
+  test('border radius getters match their radius values', () {
+    const shape = Oito2ShapeTheme.round;
+    expect(shape.xsAll, BorderRadius.circular(shape.xs));
+    expect(shape.sAll, BorderRadius.circular(shape.s));
+    expect(shape.mAll, BorderRadius.circular(shape.m));
+    expect(shape.lAll, BorderRadius.circular(shape.l));
+    expect(shape.fullAll, BorderRadius.circular(shape.full));
+  });
+
+  test('the shape theme copies, compares and interpolates', () {
+    const round = Oito2ShapeTheme.round;
+    const square = Oito2ShapeTheme.square;
+    expect(round.copyWith(), round);
+    expect(round.copyWith(m: 2).m, 2);
+    expect(round.lerp(square, 0), round);
+    expect(round.lerp(square, 1), square);
+    expect(round.lerp(square, 0.5).s, 5);
+    expect(round.lerp(null, 0.5), round);
+    expect(round.hashCode, Oito2ShapeTheme.round.copyWith().hashCode);
   });
 
   test('spacing follows the 4-point scale above xxs', () {

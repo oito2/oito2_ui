@@ -34,7 +34,7 @@ class MarqueePage extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: Oito2Spacing.sm),
           decoration: BoxDecoration(
             color: scheme.surfaceContainer,
-            borderRadius: Oito2Radius.mediumAll,
+            borderRadius: Oito2ShapeTheme.of(context).mAll,
           ),
           child: child,
         );

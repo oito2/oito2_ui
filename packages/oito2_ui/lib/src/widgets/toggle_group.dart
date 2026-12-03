@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -217,7 +219,7 @@ class _Oito2ToggleGroupState<T> extends State<Oito2ToggleGroup<T>> {
     if (!item.enabled) content = Opacity(opacity: 0.5, child: content);
     Widget result = MergeSemantics(
       child: Oito2FocusBorder(
-        borderRadius: Oito2Radius.checkAll,
+        borderRadius: Oito2ShapeTheme.of(context).fullAll,
         child: Focus(
           focusNode: _nodes[index],
           canRequestFocus: enabled,
@@ -275,7 +277,7 @@ class _Oito2ToggleGroupState<T> extends State<Oito2ToggleGroup<T>> {
       padding: const EdgeInsets.all(Oito2Spacing.xxs),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerHigh,
-        borderRadius: Oito2Radius.smallAll,
+        borderRadius: Oito2ShapeTheme.of(context).fullAll,
         border: Border.all(color: scheme.outlineVariant),
       ),
       child: vertical ? IntrinsicWidth(child: flex) : flex,
@@ -324,7 +326,7 @@ class _ToggleItemSurfaceState extends State<_ToggleItemSurface> {
           duration: motionDuration(context, const Duration(milliseconds: 100)),
           decoration: BoxDecoration(
             color: color,
-            borderRadius: Oito2Radius.checkAll,
+            borderRadius: Oito2ShapeTheme.of(context).fullAll,
             boxShadow: widget.on
                 ? [
                     BoxShadow(

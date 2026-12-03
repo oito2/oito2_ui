@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -122,7 +124,7 @@ class Oito2InfoBox extends StatelessWidget {
         padding: const EdgeInsets.all(Oito2Spacing.md),
         decoration: BoxDecoration(
           color: background,
-          borderRadius: Oito2Radius.mediumAll,
+          borderRadius: Oito2ShapeTheme.of(context).mAll,
           border: Border.all(color: foreground.withValues(alpha: 0.5)),
         ),
         child: Row(

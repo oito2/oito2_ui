@@ -35,8 +35,8 @@ ButtonStyle _baseButtonStyle(ComponentThemeContext c, {BorderSide? side}) {
     ),
     iconSize: WidgetStatePropertyAll(c.iconSize),
     textStyle: WidgetStatePropertyAll(c.textTheme.labelLarge),
-    shape: const WidgetStatePropertyAll(
-      RoundedRectangleBorder(borderRadius: Oito2Radius.mediumAll),
+    shape: WidgetStatePropertyAll(
+      RoundedRectangleBorder(borderRadius: c.shape.fullAll),
     ),
     side: c.focusRing(otherwise: side),
     tapTargetSize: c.isTouch
@@ -138,8 +138,8 @@ IconButtonThemeData buildIconButtonTheme(ComponentThemeContext c) {
           ? null
           : WidgetStatePropertyAll(Size.square(c.controlHeight)),
       padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-      shape: const WidgetStatePropertyAll(
-        RoundedRectangleBorder(borderRadius: Oito2Radius.mediumAll),
+      shape: WidgetStatePropertyAll(
+        RoundedRectangleBorder(borderRadius: c.shape.fullAll),
       ),
       side: c.focusRing(),
       tapTargetSize: c.isTouch
@@ -150,7 +150,7 @@ IconButtonThemeData buildIconButtonTheme(ComponentThemeContext c) {
   );
 }
 
-/// Returns the theme of segmented buttons: control height, medium radius
+/// Returns the theme of segmented buttons: control height, the `full` radius of the shape theme
 /// and `outline` borders; the selected segment keeps the Material
 /// secondary container fill.
 ///
@@ -168,8 +168,8 @@ SegmentedButtonThemeData buildSegmentedButtonTheme(ComponentThemeContext c) {
     style: ButtonStyle(
       iconSize: WidgetStatePropertyAll(c.iconSize),
       textStyle: WidgetStatePropertyAll(c.textTheme.labelLarge),
-      shape: const WidgetStatePropertyAll(
-        RoundedRectangleBorder(borderRadius: Oito2Radius.mediumAll),
+      shape: WidgetStatePropertyAll(
+        RoundedRectangleBorder(borderRadius: c.shape.fullAll),
       ),
       side: c.focusRing(otherwise: BorderSide(color: c.scheme.outline)),
       tapTargetSize: c.isTouch
@@ -182,14 +182,14 @@ SegmentedButtonThemeData buildSegmentedButtonTheme(ComponentThemeContext c) {
 }
 
 /// Returns the theme of floating action buttons: the primary container
-/// with the large radius and low elevations.
+/// with the `m` radius of the shape theme and low elevations.
 FloatingActionButtonThemeData buildFloatingActionButtonTheme(
   ComponentThemeContext c,
 ) {
   return FloatingActionButtonThemeData(
     backgroundColor: c.scheme.primaryContainer,
     foregroundColor: c.scheme.onPrimaryContainer,
-    shape: const RoundedRectangleBorder(borderRadius: Oito2Radius.largeAll),
+    shape: RoundedRectangleBorder(borderRadius: c.shape.mAll),
     elevation: 2,
     hoverElevation: 3,
     focusElevation: 3,

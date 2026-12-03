@@ -32,7 +32,7 @@ import 'component_context.dart';
 InputDecorationThemeData buildInputDecorationTheme(ComponentThemeContext c) {
   OutlineInputBorder border(Color color, [double width = 1]) =>
       OutlineInputBorder(
-        borderRadius: Oito2Radius.mediumAll,
+        borderRadius: c.shape.sAll,
         borderSide: BorderSide(color: color, width: width),
       );
   final error = c.semantic.errorText;

@@ -88,7 +88,7 @@ class _BorderContainerPageState extends State<BorderContainerPage> {
             height: 120,
             padding: const EdgeInsets.all(Oito2Spacing.md),
             color: scheme.surfaceContainerHigh,
-            borderRadius: Oito2Radius.mediumAll,
+            borderRadius: Oito2ShapeTheme.of(context).mAll,
             child: const Text('surfaceContainerHigh'),
           ),
           // #endregion

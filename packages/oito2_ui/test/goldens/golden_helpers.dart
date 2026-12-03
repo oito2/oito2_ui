@@ -41,7 +41,7 @@ final Map<String, Oito2ColorTheme> goldenSchemes = {
 /// With [wholeApp], the capture includes the routes above [child], such
 /// as dialogs. [setup] runs once after the scene settles, for actions such
 /// as opening a menu or typing, and the scene settles again before the
-/// capture.
+/// capture. The theme uses the corner radii of [roundness].
 Future<void> expectGoldenScene(
   WidgetTester tester,
   Widget child, {
@@ -50,6 +50,7 @@ Future<void> expectGoldenScene(
   Size size = const Size(640, 480),
   bool wholeApp = false,
   Future<void> Function()? setup,
+  Oito2Roundness roundness = Oito2Roundness.round,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -59,7 +60,11 @@ Future<void> expectGoldenScene(
     const appKey = ValueKey('golden-app');
     final app = MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: Oito2Theme.fromColors(colors, platform: goldenPlatform),
+      theme: Oito2Theme.fromColors(
+        colors,
+        platform: goldenPlatform,
+        roundness: roundness,
+      ),
       localizationsDelegates: const [
         Oito2Localizations.delegate,
         ...GlobalMaterialLocalizations.delegates,

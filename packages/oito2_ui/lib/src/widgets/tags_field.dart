@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
@@ -390,7 +392,7 @@ class _Oito2TagsFieldState extends State<Oito2TagsField>
       ),
     };
     return Oito2FocusBorder(
-      borderRadius: Oito2Radius.smallAll,
+      borderRadius: Oito2ShapeTheme.of(context).sAll,
       child: Focus(
         focusNode: node,
         onFocusChange: (_) => setState(() {}),
@@ -405,7 +407,7 @@ class _Oito2TagsFieldState extends State<Oito2TagsField>
             ),
             decoration: BoxDecoration(
               color: fill,
-              borderRadius: Oito2Radius.smallAll,
+              borderRadius: Oito2ShapeTheme.of(context).sAll,
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

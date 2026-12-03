@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
@@ -638,12 +640,12 @@ class _SegmentButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const radius = Oito2Radius.smallAll;
+    final radius = Oito2ShapeTheme.of(context).sAll;
     Widget button = Oito2FocusBorder(
       borderRadius: radius,
       child: Material(
         type: MaterialType.transparency,
-        shape: const RoundedRectangleBorder(borderRadius: radius),
+        shape: RoundedRectangleBorder(borderRadius: radius),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           focusNode: focusNode,

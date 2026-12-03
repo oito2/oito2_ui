@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../tokens/geometry.dart';
@@ -47,7 +49,7 @@ class Oito2ListTile extends StatelessWidget {
     this.selected = false,
     this.enabled = true,
     this.centerTitle = false,
-    this.borderRadius = Oito2Radius.mediumAll,
+    this.borderRadius,
     this.contentPadding,
     this.horizontalGap = Oito2Spacing.md,
     this.focusNode,
@@ -109,8 +111,9 @@ class Oito2ListTile extends StatelessWidget {
   /// Whether the title and subtitle are centered.
   final bool centerTitle;
 
-  /// The corner radius of the hover, selection and focus shapes.
-  final BorderRadius borderRadius;
+  /// The corner radius of the hover, selection and focus shapes; defaults
+  /// to the `s` radius of [Oito2ShapeTheme].
+  final BorderRadius? borderRadius;
 
   /// Space around the row content; defaults to medium horizontal and
   /// extra-small vertical spacing.
@@ -130,6 +133,7 @@ class Oito2ListTile extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final touch = padsTapTargets(context);
+    final borderRadius = this.borderRadius ?? Oito2ShapeTheme.of(context).sAll;
     final title = this.title ?? (titleText == null ? null : Text(titleText!));
     final subtitle =
         this.subtitle ?? (subtitleText == null ? null : Text(subtitleText!));

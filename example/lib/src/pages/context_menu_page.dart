@@ -46,7 +46,7 @@ class _ContextMenuPageState extends State<ContextMenuPage> {
         padding: const EdgeInsets.all(Oito2Spacing.md),
         decoration: BoxDecoration(
           color: scheme.surfaceContainer,
-          borderRadius: Oito2Radius.largeAll,
+          borderRadius: Oito2ShapeTheme.of(context).mAll,
           border: Border.all(color: scheme.outlineVariant),
         ),
         child: Text(

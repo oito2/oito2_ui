@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -529,7 +531,9 @@ class _ToastViewState extends State<_ToastView>
       color: scheme.inverseSurface,
       elevation: 6,
       shadowColor: scheme.shadow,
-      shape: const RoundedRectangleBorder(borderRadius: Oito2Radius.largeAll),
+      shape: RoundedRectangleBorder(
+        borderRadius: Oito2ShapeTheme.of(context).mAll,
+      ),
       child: Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(
           Oito2Spacing.lg,

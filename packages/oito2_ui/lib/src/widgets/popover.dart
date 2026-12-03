@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -250,7 +252,7 @@ class _Oito2PopoverState extends State<Oito2Popover>
       explicitChildNodes: true,
       label: widget.semanticLabel,
       child: ClipRRect(
-        borderRadius: Oito2Radius.mediumAll,
+        borderRadius: Oito2ShapeTheme.of(context).mAll,
         child: Material(
           type: MaterialType.transparency,
           child: DefaultTextStyle.merge(
@@ -283,7 +285,7 @@ class _Oito2PopoverState extends State<Oito2Popover>
         maxWidth: widget.maxWidth,
         maxHeight: widget.maxHeight,
         matchAnchorWidth: widget.matchAnchorWidth,
-        radius: Oito2Radius.medium,
+        radius: Oito2ShapeTheme.of(context).m,
         child: content,
       ),
     );

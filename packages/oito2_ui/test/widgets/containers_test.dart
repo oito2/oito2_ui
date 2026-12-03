@@ -35,7 +35,7 @@ void main() {
     );
     final shape = material.shape! as RoundedRectangleBorder;
     expect(material.color, colors.colorScheme.surface);
-    expect(shape.borderRadius, Oito2Radius.largeAll);
+    expect(shape.borderRadius, Oito2ShapeTheme.round.mAll);
     expect(shape.side.color, colors.colorScheme.outlineVariant);
   });
 

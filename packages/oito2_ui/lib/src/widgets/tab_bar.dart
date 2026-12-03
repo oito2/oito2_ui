@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:ui' show SemanticsRole;
 
 import 'package:flutter/services.dart';
@@ -152,14 +154,14 @@ class Oito2TabBar extends StatelessWidget implements PreferredSizeWidget {
           color: subtle
               ? accent.withValues(alpha: 0.12)
               : scheme.secondaryContainer,
-          shape: const RoundedRectangleBorder(
-            borderRadius: Oito2Radius.mediumAll,
+          shape: RoundedRectangleBorder(
+            borderRadius: Oito2ShapeTheme.of(context).sAll,
           ),
         ),
         indicatorPadding: subtle
             ? const EdgeInsets.symmetric(horizontal: Oito2Spacing.xxs)
             : EdgeInsets.zero,
-        splashBorderRadius: Oito2Radius.mediumAll,
+        splashBorderRadius: Oito2ShapeTheme.of(context).sAll,
         labelColor: subtle ? accent : scheme.onSecondaryContainer,
         unselectedLabelColor: scheme.onSurfaceVariant,
         labelStyle: theme.textTheme.labelLarge,
@@ -349,7 +351,7 @@ class _Oito2VerticalTabBarState extends State<Oito2VerticalTabBar> {
                     color: subtle
                         ? accent.withValues(alpha: 0.12)
                         : scheme.secondaryContainer,
-                    borderRadius: Oito2Radius.mediumAll,
+                    borderRadius: Oito2ShapeTheme.of(context).sAll,
                   ),
                 ),
               ),
@@ -402,7 +404,7 @@ class _Oito2VerticalTabBarState extends State<Oito2VerticalTabBar> {
               mouseCursor: WidgetStateMouseCursor.clickable,
               focusNode: _nodes[index],
               onTap: () => _select(index),
-              borderRadius: Oito2Radius.mediumAll,
+              borderRadius: Oito2ShapeTheme.of(context).sAll,
               overlayColor: WidgetStateProperty.resolveWith(
                 (states) => states.contains(WidgetState.hovered)
                     ? scheme.onSurface.withValues(alpha: 0.06)

@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter_lucide/flutter_lucide.dart';
@@ -208,7 +210,7 @@ class Oito2Alert extends StatelessWidget {
         constraints: BoxConstraints(minHeight: compact ? 40 : 0),
         decoration: BoxDecoration(
           color: background,
-          borderRadius: Oito2Radius.mediumAll,
+          borderRadius: Oito2ShapeTheme.of(context).mAll,
           border: Border.all(color: foreground.withValues(alpha: 0.5)),
         ),
         child: body,

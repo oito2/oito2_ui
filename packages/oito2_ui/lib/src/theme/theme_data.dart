@@ -32,6 +32,7 @@ import 'components/selection.dart';
 import 'components/surfaces.dart';
 import 'extensions/navigation_themes.dart';
 import 'extensions/progress_theme.dart';
+import 'extensions/shape_theme.dart';
 import 'extensions/syntax_theme.dart';
 import 'page_transitions.dart';
 
@@ -42,24 +43,30 @@ import 'page_transitions.dart';
 /// optional [Oito2Platform] that defaults to [Oito2Platform.current];
 /// [fromSystem] takes it from the settings.
 abstract final class Oito2Theme {
-  /// The light oito2 base theme with [accent] as the primary hue.
+  /// The light oito2 base theme with [accent] as the primary hue and the
+  /// corner radii of [roundness].
   static ThemeData light({
     Color? accent,
     bool highContrast = false,
     Oito2Platform? platform,
+    Oito2Roundness roundness = Oito2Roundness.round,
   }) => fromColors(
     Oito2ColorTheme.light(accent: accent, highContrast: highContrast),
     platform: platform,
+    roundness: roundness,
   );
 
-  /// The dark oito2 base theme with [accent] as the primary hue.
+  /// The dark oito2 base theme with [accent] as the primary hue and the
+  /// corner radii of [roundness].
   static ThemeData dark({
     Color? accent,
     bool highContrast = false,
     Oito2Platform? platform,
+    Oito2Roundness roundness = Oito2Roundness.round,
   }) => fromColors(
     Oito2ColorTheme.dark(accent: accent, highContrast: highContrast),
     platform: platform,
+    roundness: roundness,
   );
 
   /// The theme that follows the system [settings] for [brightness].
@@ -70,23 +77,31 @@ abstract final class Oito2Theme {
   /// [followSystemAccent], the system accent color of [settings] comes
   /// first, and the theme falls back to [accent] or the brand accent when
   /// the system reports none.
+  ///
+  /// The corner radii follow [roundness], otherwise the roundness the
+  /// system reports, which only COSMIC does, otherwise
+  /// [Oito2Roundness.round].
   static ThemeData fromSystem(
     Oito2SystemSettings settings, {
     required Brightness brightness,
     Color? accent,
     bool followSystemAccent = false,
+    Oito2Roundness? roundness,
   }) {
     final color = followSystemAccent ? settings.accentColor ?? accent : accent;
+    final shape = roundness ?? settings.roundness ?? Oito2Roundness.round;
     return brightness == Brightness.dark
         ? dark(
             accent: color,
             highContrast: settings.highContrast,
             platform: settings.platform,
+            roundness: shape,
           )
         : light(
             accent: color,
             highContrast: settings.highContrast,
             platform: settings.platform,
+            roundness: shape,
           );
   }
 
@@ -96,31 +111,42 @@ abstract final class Oito2Theme {
   /// color [ThemeExtension]s ([Oito2ColorTheme.semantic],
   /// [Oito2ColorTheme.chrome] and [Oito2ColorTheme.syntax] wrapped in
   /// [Oito2SyntaxTheme]); the theme also carries the navigation, progress
-  /// and title bar extensions derived from them.
+  /// and title bar extensions derived from them, and the
+  /// [Oito2ShapeTheme] of [roundness], which also shapes the components.
   ///
-  /// Calls with an equal [colors] and platform return the same
+  /// Calls with an equal [colors], platform and [roundness] return the same
   /// [ThemeData] instance while it stays among the 16 most recently used.
   static ThemeData fromColors(
     Oito2ColorTheme colors, {
     Oito2Platform? platform,
+    Oito2Roundness roundness = Oito2Roundness.round,
   }) {
     _registerFontLicense();
     final target = platform ?? Oito2Platform.current();
-    final key = (colors, target);
+    final key = (colors, target, roundness);
     final cached = _cache.remove(key);
     if (cached != null) return _cache[key] = cached;
     if (_cache.length >= 16) _cache.remove(_cache.keys.first);
-    return _cache[key] = _build(colors, target);
+    return _cache[key] = _build(
+      colors,
+      target,
+      Oito2ShapeTheme.forRoundness(roundness),
+    );
   }
 
   /// The 16 most recently used themes, by scheme and platform, in least
   /// to most recently used order, so rebuilding an app with the same
   /// inputs returns the same theme.
-  static final Map<(Oito2ColorTheme, Oito2Platform), ThemeData> _cache = {};
+  static final Map<(Oito2ColorTheme, Oito2Platform, Oito2Roundness), ThemeData>
+  _cache = {};
 
   /// Builds the theme of [colors] for [target], with every component theme
   /// and extension.
-  static ThemeData _build(Oito2ColorTheme colors, Oito2Platform target) {
+  static ThemeData _build(
+    Oito2ColorTheme colors,
+    Oito2Platform target,
+    Oito2ShapeTheme shape,
+  ) {
     final scheme = colors.colorScheme;
     final textTheme = Oito2Typography.textTheme(colors.brightness)
         .apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
@@ -128,6 +154,7 @@ abstract final class Oito2Theme {
       colors: colors,
       platform: target,
       textTheme: textTheme,
+      shape: shape,
     );
     final inputDecorationTheme = buildInputDecorationTheme(c);
     final menuStyle = buildMenuStyle(c);
@@ -153,6 +180,7 @@ abstract final class Oito2Theme {
       iconTheme: IconThemeData(color: scheme.onSurface, size: c.iconSize),
       pageTransitionsTheme: oito2PageTransitionsTheme(),
       extensions: [
+        shape,
         colors.semantic,
         colors.chrome,
         Oito2SyntaxTheme(colors.syntax),

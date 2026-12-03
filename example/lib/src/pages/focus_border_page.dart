@@ -97,12 +97,12 @@ class FocusBorderPage extends StatelessWidget {
           '`false` never does, for example to mirror a selection kept '
           'elsewhere. Null, the default, follows the keyboard focus.',
         ),
-        const ExamplePanel(
+        ExamplePanel(
           region: 'forced',
           // #region forced
           child: Oito2FocusBorder(
             focused: true,
-            borderRadius: Oito2Radius.largeAll,
+            borderRadius: Oito2ShapeTheme.of(context).mAll,
             child: Oito2BorderContainer(
               width: 140,
               height: 72,

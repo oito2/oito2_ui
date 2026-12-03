@@ -105,7 +105,7 @@ class _ListBoxPageState extends State<ListBoxPage> {
       width: 240,
       decoration: BoxDecoration(
         border: Border.all(color: scheme.outlineVariant),
-        borderRadius: Oito2Radius.mediumAll,
+        borderRadius: Oito2ShapeTheme.of(context).mAll,
       ),
       child: child,
     );

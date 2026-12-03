@@ -237,6 +237,7 @@ List<Object> systemSettings() => [
               'reduceMotion': settings.reduceMotion,
               'textScaleFactor': settings.textScaleFactor,
               'cursorSize': settings.cursorSize,
+              'roundness': settings.roundness?.name,
             },
           };
         }(),

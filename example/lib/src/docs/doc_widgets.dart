@@ -438,7 +438,7 @@ class DocCode extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: Oito2Spacing.md),
       child: Oito2BorderContainer(
-        borderRadius: Oito2Radius.mediumAll,
+        borderRadius: Oito2ShapeTheme.of(context).mAll,
         child: Oito2CodeBlock(
           code: code,
           language: language,
@@ -486,7 +486,7 @@ class ExamplePanel extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: Oito2Spacing.lg),
       child: Oito2BorderContainer(
-        borderRadius: Oito2Radius.largeAll,
+        borderRadius: Oito2ShapeTheme.of(context).mAll,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -576,7 +576,7 @@ class DocTable extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: Oito2Spacing.md),
       child: Oito2BorderContainer(
-        borderRadius: Oito2Radius.mediumAll,
+        borderRadius: Oito2ShapeTheme.of(context).mAll,
         child: Table(
           defaultColumnWidth: const IntrinsicColumnWidth(flex: 1),
           border: TableBorder(
@@ -868,7 +868,7 @@ class _ApiList extends StatelessWidget {
             DocText(subtitle.replaceAll('\n', ' ')),
           const SizedBox(height: Oito2Spacing.xs),
           Oito2BorderContainer(
-            borderRadius: Oito2Radius.mediumAll,
+            borderRadius: Oito2ShapeTheme.of(context).mAll,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [

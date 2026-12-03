@@ -82,7 +82,7 @@ class _NavigationMenuPageState extends State<NavigationMenuPage> {
                   ),
                   decoration: BoxDecoration(
                     color: scheme.surfaceContainer,
-                    borderRadius: Oito2Radius.mediumAll,
+                    borderRadius: Oito2ShapeTheme.of(context).mAll,
                   ),
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,

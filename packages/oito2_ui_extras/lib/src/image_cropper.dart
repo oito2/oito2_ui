@@ -655,7 +655,10 @@ class Oito2CropPreview extends StatelessWidget {
         return ExcludeSemantics(
           child: circle
               ? ClipOval(child: preview)
-              : ClipRRect(borderRadius: Oito2Radius.mediumAll, child: preview),
+              : ClipRRect(
+                  borderRadius: Oito2ShapeTheme.of(context).sAll,
+                  child: preview,
+                ),
         );
       },
     );

@@ -29,7 +29,7 @@ class StatusPagePage extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final border = BoxDecoration(
       border: Border.all(color: scheme.outlineVariant),
-      borderRadius: Oito2Radius.mediumAll,
+      borderRadius: Oito2ShapeTheme.of(context).mAll,
     );
     return DocPage(
       title: 'Status Page',

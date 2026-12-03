@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -363,7 +365,7 @@ class _FeedbackChip extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: scheme.surfaceContainerHigh,
-          borderRadius: Oito2Radius.smallAll,
+          borderRadius: Oito2ShapeTheme.of(context).sAll,
           border: Border.all(color: scheme.outlineVariant),
           boxShadow: const [
             BoxShadow(
@@ -468,7 +470,7 @@ class DropInsideFrame extends StatelessWidget {
           margin: margin,
           decoration: BoxDecoration(
             color: color.withValues(alpha: 0.08),
-            borderRadius: Oito2Radius.smallAll,
+            borderRadius: Oito2ShapeTheme.of(context).sAll,
             border: Border.all(color: color, width: 2),
           ),
         ),

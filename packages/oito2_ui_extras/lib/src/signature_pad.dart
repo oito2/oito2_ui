@@ -378,11 +378,11 @@ class _Oito2SignaturePadState extends State<Oito2SignaturePad> {
           color:
               theme.inputDecorationTheme.fillColor ??
               scheme.surfaceContainerHigh,
-          borderRadius: Oito2Radius.mediumAll,
+          borderRadius: Oito2ShapeTheme.of(context).mAll,
           border: Border.all(color: scheme.outline),
         ),
         child: ClipRRect(
-          borderRadius: Oito2Radius.mediumAll,
+          borderRadius: Oito2ShapeTheme.of(context).mAll,
           child: Stack(
             children: [
               if (empty)

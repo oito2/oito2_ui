@@ -473,7 +473,7 @@ void main() {
           .shape;
       expect(
         (themed! as RoundedRectangleBorder).borderRadius,
-        Oito2Radius.mediumAll,
+        Oito2ShapeTheme.round.sAll,
       );
       expect(chip.showCheckmark, isTrue);
       await pumpOito2(tester, bar(check: true, shape: const StadiumBorder()));

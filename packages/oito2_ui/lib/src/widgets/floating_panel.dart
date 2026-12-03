@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
@@ -281,8 +283,8 @@ class _Oito2FloatingPanelState extends State<Oito2FloatingPanel> {
                 )
               : placed;
           final bar = Oito2FocusBorder(
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(Oito2Radius.window),
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(Oito2ShapeTheme.of(context).l),
             ),
             child: Focus(
               onKeyEvent: _onKey,
@@ -321,7 +323,7 @@ class _Oito2FloatingPanelState extends State<Oito2FloatingPanel> {
             shape: RoundedRectangleBorder(
               borderRadius: _maximized
                   ? BorderRadius.zero
-                  : Oito2Radius.windowAll,
+                  : Oito2ShapeTheme.of(context).lAll,
               side: BorderSide(color: scheme.outlineVariant),
             ),
             clipBehavior: Clip.antiAlias,

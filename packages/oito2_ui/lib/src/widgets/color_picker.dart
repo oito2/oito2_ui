@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -185,13 +187,13 @@ class _Oito2ColorPickerState extends State<Oito2ColorPicker> {
                 width: 32,
                 height: 32,
                 decoration: BoxDecoration(
-                  borderRadius: Oito2Radius.smallAll,
+                  borderRadius: Oito2ShapeTheme.of(context).sAll,
                   border: Border.all(
                     color: Theme.of(context).colorScheme.outline,
                   ),
                 ),
                 child: ClipRRect(
-                  borderRadius: Oito2Radius.smallAll,
+                  borderRadius: Oito2ShapeTheme.of(context).sAll,
                   child: CustomPaint(
                     painter: _CheckerPainter(),
                     child: ColoredBox(color: color),
@@ -315,7 +317,10 @@ class _SaturationArea extends StatelessWidget {
                   onPanStart: (d) => pick(d.localPosition),
                   onPanUpdate: (d) => pick(d.localPosition),
                   child: ExcludeSemantics(
-                    child: CustomPaint(size: size, painter: _AreaPainter(hsv)),
+                    child: CustomPaint(
+                      size: size,
+                      painter: _AreaPainter(hsv, Oito2ShapeTheme.of(context).s),
+                    ),
                   ),
                 ),
               );
@@ -356,17 +361,17 @@ class _SaturationArea extends StatelessWidget {
 /// Paints the saturation and brightness area for the hue of [hsv], with a
 /// thumb at its saturation and brightness.
 class _AreaPainter extends CustomPainter {
-  _AreaPainter(this.hsv);
+  _AreaPainter(this.hsv, this.radius);
 
   final HSVColor hsv;
+
+  /// The corner radius of the area.
+  final double radius;
 
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    final rrect = RRect.fromRectAndRadius(
-      rect,
-      const Radius.circular(Oito2Radius.medium),
-    );
+    final rrect = RRect.fromRectAndRadius(rect, Radius.circular(radius));
     canvas
       ..save()
       ..clipRRect(rrect)
@@ -399,7 +404,8 @@ class _AreaPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_AreaPainter old) => old.hsv != hsv;
+  bool shouldRepaint(_AreaPainter old) =>
+      old.hsv != hsv || old.radius != radius;
 }
 
 /// Draws a round thumb filled with [color], with a white ring and a dark
@@ -828,11 +834,11 @@ class Oito2ColorPickerButton extends StatelessWidget {
                 width: 18,
                 height: 18,
                 decoration: BoxDecoration(
-                  borderRadius: Oito2Radius.checkAll,
+                  borderRadius: Oito2ShapeTheme.of(context).xsAll,
                   border: Border.all(color: scheme.outline),
                 ),
                 child: ClipRRect(
-                  borderRadius: Oito2Radius.checkAll,
+                  borderRadius: Oito2ShapeTheme.of(context).xsAll,
                   child: CustomPaint(
                     painter: _CheckerPainter(),
                     child: ColoredBox(color: value),

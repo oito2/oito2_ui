@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -201,7 +203,9 @@ class _Oito2WindowControlState extends State<Oito2WindowControl> {
         return (
           tint(0, 0.10, 0.16),
           foreground,
-          const RoundedRectangleBorder(borderRadius: Oito2Radius.checkAll),
+          RoundedRectangleBorder(
+            borderRadius: Oito2ShapeTheme.of(context).xsAll,
+          ),
         );
       case Oito2WindowControlStyle.windows:
         if (_isClose && (hovered || pressed)) {

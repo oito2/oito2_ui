@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../tokens/geometry.dart';
@@ -33,7 +35,7 @@ class Oito2BorderContainer extends StatelessWidget {
     this.height,
     this.color,
     this.borderColor,
-    this.borderRadius = Oito2Radius.largeAll,
+    this.borderRadius,
     this.clipBehavior = Clip.antiAlias,
   });
 
@@ -52,7 +54,7 @@ class Oito2BorderContainer extends StatelessWidget {
     this.margin,
     this.width,
     this.height,
-    this.borderRadius = Oito2Radius.largeAll,
+    this.borderRadius,
     this.clipBehavior = Clip.antiAlias,
   }) : assert(opacity >= 0 && opacity <= 1),
        color = tint.withValues(alpha: tint.a * opacity),
@@ -79,8 +81,8 @@ class Oito2BorderContainer extends StatelessWidget {
   /// The border color; defaults to the scheme `outlineVariant`.
   final Color? borderColor;
 
-  /// The corner radius.
-  final BorderRadius borderRadius;
+  /// The corner radius; defaults to the `m` radius of [Oito2ShapeTheme].
+  final BorderRadius? borderRadius;
 
   /// How the content is clipped to the rounded border.
   final Clip clipBehavior;
@@ -94,7 +96,7 @@ class Oito2BorderContainer extends StatelessWidget {
       color: color ?? scheme.surface,
       clipBehavior: clipBehavior,
       shape: RoundedRectangleBorder(
-        borderRadius: borderRadius,
+        borderRadius: borderRadius ?? Oito2ShapeTheme.of(context).mAll,
         side: BorderSide(color: borderColor ?? scheme.outlineVariant),
       ),
       child: padding == null || child == null

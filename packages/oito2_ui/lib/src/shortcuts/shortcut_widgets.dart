@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
@@ -56,7 +58,7 @@ class Oito2ShortcutLabel extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerHigh,
-        borderRadius: Oito2Radius.smallAll,
+        borderRadius: Oito2ShapeTheme.of(context).sAll,
         border: Border.all(color: theme.colorScheme.outlineVariant),
       ),
       child: Text(text, style: style, textAlign: TextAlign.center),
@@ -238,7 +240,7 @@ class _Oito2ShortcutRecorderState extends State<Oito2ShortcutRecorder> {
                       alignment: AlignmentDirectional.centerStart,
                       decoration: BoxDecoration(
                         color: theme.colorScheme.surfaceContainerHigh,
-                        borderRadius: Oito2Radius.mediumAll,
+                        borderRadius: Oito2ShapeTheme.of(context).sAll,
                         border: Border.all(
                           color: _recording
                               ? theme.colorScheme.primary

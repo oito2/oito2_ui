@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'dart:async';
 import 'dart:ui' show PointerDeviceKind;
 
@@ -232,7 +234,7 @@ class _Oito2CarouselState extends State<Oito2Carousel>
         DecoratedBox(
           decoration: BoxDecoration(
             color: scheme.surfaceContainerHighest.withValues(alpha: 0.85),
-            borderRadius: Oito2Radius.mediumAll,
+            borderRadius: Oito2ShapeTheme.of(context).fullAll,
           ),
           child: Oito2IconButton(
             icon: Icon(icon),
@@ -262,7 +264,7 @@ class _Oito2CarouselState extends State<Oito2Carousel>
     );
 
     return Oito2FocusBorder(
-      borderRadius: Oito2Radius.largeAll,
+      borderRadius: Oito2ShapeTheme.of(context).mAll,
       child: Focus(
         onFocusChange: (value) {
           _focused = value;

@@ -89,6 +89,16 @@ void main() {
     expect(changed.copyWith().hashCode, changed.hashCode);
   });
 
+  test('the roundness defaults to null and takes part in equality', () {
+    final base = Oito2SystemSettings.fallback(_linux);
+    expect(base.roundness, isNull);
+    final square = base.copyWith(roundness: Oito2Roundness.square);
+    expect(square.roundness, Oito2Roundness.square);
+    expect(square, isNot(base));
+    expect(square.copyWith(), square);
+    expect(square.toString(), contains('roundness: square'));
+  });
+
   test('the color scheme takes part in equality', () {
     final base = Oito2SystemSettings.fallback(_linux);
     final dark = base.copyWith(colorScheme: Brightness.dark);

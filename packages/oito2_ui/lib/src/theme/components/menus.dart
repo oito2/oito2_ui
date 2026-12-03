@@ -19,7 +19,7 @@ import '../../tokens/geometry.dart';
 import 'component_context.dart';
 
 /// Returns the surface shared by menus and dropdown lists: the container
-/// surface with a thin `outlineVariant` border, the medium radius, a small
+/// surface with a thin `outlineVariant` border, the `m` radius of the shape theme, a small
 /// shadow and no surface tint.
 MenuStyle buildMenuStyle(ComponentThemeContext c) {
   return MenuStyle(
@@ -28,7 +28,7 @@ MenuStyle buildMenuStyle(ComponentThemeContext c) {
     elevation: const WidgetStatePropertyAll(4),
     shape: WidgetStatePropertyAll(
       RoundedRectangleBorder(
-        borderRadius: Oito2Radius.mediumAll,
+        borderRadius: c.shape.mAll,
         side: BorderSide(color: c.scheme.outlineVariant),
       ),
     ),
@@ -71,8 +71,8 @@ MenuButtonThemeData buildMenuButtonTheme(ComponentThemeContext c) {
       ),
       iconSize: WidgetStatePropertyAll(c.iconSize),
       textStyle: WidgetStatePropertyAll(c.textTheme.bodyMedium),
-      shape: const WidgetStatePropertyAll(
-        RoundedRectangleBorder(borderRadius: Oito2Radius.smallAll),
+      shape: WidgetStatePropertyAll(
+        RoundedRectangleBorder(borderRadius: c.shape.sAll),
       ),
       side: const WidgetStatePropertyAll(BorderSide.none),
       visualDensity: c.platform.visualDensity,
@@ -89,7 +89,7 @@ PopupMenuThemeData buildPopupMenuTheme(ComponentThemeContext c) {
     surfaceTintColor: const Color(0x00000000),
     elevation: 4,
     shape: RoundedRectangleBorder(
-      borderRadius: Oito2Radius.mediumAll,
+      borderRadius: c.shape.mAll,
       side: BorderSide(color: c.scheme.outlineVariant),
     ),
     textStyle: c.textTheme.bodyMedium,

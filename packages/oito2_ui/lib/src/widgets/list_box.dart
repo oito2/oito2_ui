@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
@@ -355,7 +357,7 @@ class _Oito2ListBoxState<T> extends State<Oito2ListBox<T>>
                 if (_clicks.click(value)) widget.onActivate?.call(item);
               },
         canRequestFocus: false,
-        borderRadius: Oito2Radius.smallAll,
+        borderRadius: Oito2ShapeTheme.of(context).sAll,
         child: Container(
           constraints: BoxConstraints(
             minHeight: padsTapTargets(context) ? Oito2Sizes.minTouchTarget : 32,
@@ -366,7 +368,7 @@ class _Oito2ListBoxState<T> extends State<Oito2ListBox<T>>
           ),
           decoration: BoxDecoration(
             color: selected ? scheme.secondaryContainer : null,
-            borderRadius: Oito2Radius.smallAll,
+            borderRadius: Oito2ShapeTheme.of(context).sAll,
             border: active && keyboard
                 ? Border.all(
                     color: semanticColorsOf(context).primaryText,

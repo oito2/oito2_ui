@@ -159,14 +159,14 @@ void main() {
         expect(card.elevation, 0);
         final shape = card.shape! as RoundedRectangleBorder;
         expect(shape.side.color, s.outlineVariant);
-        expect(shape.borderRadius, Oito2Radius.largeAll);
+        expect(shape.borderRadius, Oito2ShapeTheme.round.mAll);
       });
 
       test('modals use the chrome dialog tone with the window radius', () {
         expect(theme.dialogTheme.backgroundColor, colors.chrome.dialog);
         expect(
           (theme.dialogTheme.shape! as RoundedRectangleBorder).borderRadius,
-          Oito2Radius.windowAll,
+          Oito2ShapeTheme.round.lAll,
         );
         expect(theme.bottomSheetTheme.backgroundColor, colors.chrome.dialog);
         expect(
@@ -357,6 +357,76 @@ void main() {
         ).colorScheme,
         Oito2ColorScheme.light(accent: Oito2AccentColor.orange.color),
       );
+    });
+
+    test('roundness shapes the components by role', () {
+      for (final roundness in Oito2Roundness.values) {
+        final shape = Oito2ShapeTheme.forRoundness(roundness);
+        final theme = Oito2Theme.light(platform: _linux, roundness: roundness);
+        BorderRadiusGeometry? radiusOf(ShapeBorder? border) =>
+            (border! as RoundedRectangleBorder).borderRadius;
+        expect(theme.extension<Oito2ShapeTheme>(), shape);
+        expect(
+          radiusOf(theme.filledButtonTheme.style!.shape!.resolve({})),
+          shape.fullAll,
+          reason: '$roundness button',
+        );
+        expect(
+          radiusOf(theme.iconButtonTheme.style!.shape!.resolve({})),
+          shape.fullAll,
+        );
+        expect(
+          (theme.inputDecorationTheme.enabledBorder! as OutlineInputBorder)
+              .borderRadius,
+          shape.sAll,
+        );
+        expect(radiusOf(theme.chipTheme.shape), shape.sAll);
+        expect(
+          radiusOf(theme.listTileTheme.shape as OutlinedBorder?),
+          shape.sAll,
+        );
+        expect(radiusOf(theme.cardTheme.shape), shape.mAll);
+        expect(radiusOf(theme.menuTheme.style!.shape!.resolve({})), shape.mAll);
+        expect(radiusOf(theme.dialogTheme.shape), shape.lAll);
+        expect(radiusOf(theme.checkboxTheme.shape), shape.xsAll);
+      }
+    });
+
+    test('fromSystem takes the roundness the system reports', () {
+      final settings = Oito2SystemSettings.fallback(_linux)
+          .copyWith(roundness: Oito2Roundness.square);
+      expect(
+        Oito2Theme.fromSystem(
+          settings,
+          brightness: Brightness.light,
+        ).extension<Oito2ShapeTheme>(),
+        Oito2ShapeTheme.square,
+      );
+      expect(
+        Oito2Theme.fromSystem(
+          settings,
+          brightness: Brightness.light,
+          roundness: Oito2Roundness.slightlyRound,
+        ).extension<Oito2ShapeTheme>(),
+        Oito2ShapeTheme.slightlyRound,
+      );
+      expect(
+        Oito2Theme.fromSystem(
+          Oito2SystemSettings.fallback(_linux),
+          brightness: Brightness.dark,
+        ).extension<Oito2ShapeTheme>(),
+        Oito2ShapeTheme.round,
+      );
+    });
+
+    test('themes with another roundness are cached apart', () {
+      final round = Oito2Theme.light(platform: _linux);
+      final square = Oito2Theme.light(
+        platform: _linux,
+        roundness: Oito2Roundness.square,
+      );
+      expect(identical(round, square), isFalse);
+      expect(identical(round, Oito2Theme.light(platform: _linux)), isTrue);
     });
 
     test('fromSystem with followSystemAccent falls back without one', () {

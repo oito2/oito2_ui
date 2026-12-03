@@ -55,7 +55,7 @@ class _CarouselPageState extends State<CarouselPage> {
           margin: const EdgeInsets.symmetric(horizontal: Oito2Spacing.xs),
           decoration: BoxDecoration(
             color: color,
-            borderRadius: Oito2Radius.largeAll,
+            borderRadius: Oito2ShapeTheme.of(context).mAll,
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,

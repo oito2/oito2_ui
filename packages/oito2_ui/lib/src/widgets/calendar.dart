@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
@@ -342,7 +344,7 @@ class _Oito2CalendarState extends State<Oito2Calendar> {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: selected ? fill.fill : null,
-        borderRadius: Oito2Radius.mediumAll,
+        borderRadius: Oito2ShapeTheme.of(context).sAll,
         border: focused
             ? Border.all(color: ring, width: Oito2Sizes.focusBorderWidth)
             : today && !selected

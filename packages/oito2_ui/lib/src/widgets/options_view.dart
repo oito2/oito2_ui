@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../collections/list_collection.dart';
@@ -66,7 +68,7 @@ class AutocompleteOptionsView<T extends Object> extends StatelessWidget {
           color: scheme.surfaceContainer,
           elevation: 4,
           shape: RoundedRectangleBorder(
-            borderRadius: Oito2Radius.mediumAll,
+            borderRadius: Oito2ShapeTheme.of(context).mAll,
             side: BorderSide(color: scheme.outlineVariant),
           ),
           clipBehavior: Clip.antiAlias,

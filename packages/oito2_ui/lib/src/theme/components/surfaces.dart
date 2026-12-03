@@ -21,7 +21,7 @@ import 'component_context.dart';
 const _noTint = Color(0x00000000);
 
 /// Returns the theme of cards: no elevation, the scheme surface and a thin
-/// `outlineVariant` border with the large radius.
+/// `outlineVariant` border with the `m` radius of the shape theme.
 CardThemeData buildCardTheme(ComponentThemeContext c) {
   return CardThemeData(
     elevation: 0,
@@ -30,7 +30,7 @@ CardThemeData buildCardTheme(ComponentThemeContext c) {
     shadowColor: _noTint,
     clipBehavior: Clip.antiAlias,
     shape: RoundedRectangleBorder(
-      borderRadius: Oito2Radius.largeAll,
+      borderRadius: c.shape.mAll,
       side: BorderSide(color: c.scheme.outlineVariant),
     ),
   );
@@ -44,7 +44,7 @@ DialogThemeData buildDialogTheme(ComponentThemeContext c) {
     surfaceTintColor: _noTint,
     elevation: 6,
     shape: RoundedRectangleBorder(
-      borderRadius: Oito2Radius.windowAll,
+      borderRadius: c.shape.lAll,
       side: BorderSide(color: c.scheme.outlineVariant),
     ),
     titleTextStyle: c.textTheme.titleLarge,
@@ -67,10 +67,8 @@ BottomSheetThemeData buildBottomSheetTheme(ComponentThemeContext c) {
     surfaceTintColor: _noTint,
     showDragHandle: c.isTouch,
     dragHandleColor: c.scheme.onSurfaceVariant,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(Oito2Radius.window),
-      ),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(c.shape.l)),
     ),
   );
 }
@@ -97,7 +95,7 @@ DividerThemeData buildDividerTheme(ComponentThemeContext c) {
 }
 
 /// Returns the theme of snack bars: the inverse surface, floating with the
-/// medium radius on pointer platforms and fixed on touch platforms.
+/// `m` radius of the shape theme on pointer platforms and fixed on touch platforms.
 SnackBarThemeData buildSnackBarTheme(ComponentThemeContext c) {
   return SnackBarThemeData(
     behavior: c.isTouch ? SnackBarBehavior.fixed : SnackBarBehavior.floating,
@@ -108,7 +106,7 @@ SnackBarThemeData buildSnackBarTheme(ComponentThemeContext c) {
     ),
     shape: c.isTouch
         ? null
-        : const RoundedRectangleBorder(borderRadius: Oito2Radius.mediumAll),
+        : RoundedRectangleBorder(borderRadius: c.shape.mAll),
   );
 }
 
@@ -118,7 +116,7 @@ TooltipThemeData buildTooltipTheme(ComponentThemeContext c) {
   return TooltipThemeData(
     decoration: BoxDecoration(
       color: c.scheme.inverseSurface,
-      borderRadius: Oito2Radius.smallAll,
+      borderRadius: c.shape.sAll,
     ),
     textStyle: c.textTheme.bodySmall?.copyWith(
       color: c.scheme.onInverseSurface,
@@ -137,6 +135,6 @@ CarouselViewThemeData buildCarouselViewTheme(ComponentThemeContext c) {
   return CarouselViewThemeData(
     backgroundColor: c.scheme.surfaceContainer,
     elevation: 0,
-    shape: const RoundedRectangleBorder(borderRadius: Oito2Radius.largeAll),
+    shape: RoundedRectangleBorder(borderRadius: c.shape.mAll),
   );
 }

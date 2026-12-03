@@ -138,7 +138,7 @@ class UsageBarPage extends StatelessWidget {
             width: 200,
             height: 260,
             child: Oito2BorderContainer(
-              borderRadius: Oito2Radius.mediumAll,
+              borderRadius: Oito2ShapeTheme.of(context).mAll,
               child: Padding(
                 padding: const EdgeInsets.all(Oito2Spacing.md),
                 child: Column(

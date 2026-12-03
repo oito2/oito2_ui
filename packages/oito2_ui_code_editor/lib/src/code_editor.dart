@@ -420,11 +420,11 @@ class _Oito2CodeEditorState extends State<Oito2CodeEditor> {
           child: DecoratedBox(
             position: DecorationPosition.foreground,
             decoration: BoxDecoration(
-              borderRadius: Oito2Radius.mediumAll,
+              borderRadius: Oito2ShapeTheme.of(context).mAll,
               border: border,
             ),
             child: ClipRRect(
-              borderRadius: Oito2Radius.mediumAll,
+              borderRadius: Oito2ShapeTheme.of(context).mAll,
               child: ColoredBox(
                 color: scheme.surfaceContainer,
                 child: SizedBox(height: height, child: editor),

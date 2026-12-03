@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import '../theme/extensions/shape_theme.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../tokens/geometry.dart';
@@ -102,7 +104,7 @@ class Oito2NavigationRailItem extends StatelessWidget {
       child: selected ? item.selectedIcon ?? item.icon : item.icon,
     );
     final pillColor = selected ? scheme.secondaryContainer : null;
-    const pillRadius = Oito2Radius.largeAll;
+    final pillRadius = Oito2ShapeTheme.of(context).sAll;
     // The height of the compact and extended pills: the 48-pixel minimum
     // tap target on touch platforms, 40 pixels elsewhere.
     final rowHeight = padsTapTargets(context)
@@ -114,7 +116,7 @@ class Oito2NavigationRailItem extends StatelessWidget {
           borderRadius: pillRadius,
           child: Material(
             color: pillColor ?? Colors.transparent,
-            shape: const RoundedRectangleBorder(borderRadius: pillRadius),
+            shape: RoundedRectangleBorder(borderRadius: pillRadius),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               mouseCursor: WidgetStateMouseCursor.clickable,
