@@ -437,6 +437,13 @@ void main() {
       }
     });
 
+    test('badges show their count in the caption with tabular figures', () {
+      final theme = Oito2Theme.light();
+      final style = theme.badgeTheme.textStyle!;
+      expect(style.fontSize, Oito2Typography.captionSize);
+      expect(style.fontFeatures, Oito2Typography.tabularFigures);
+    });
+
     test('fromSystem takes the roundness the system reports', () {
       final settings = Oito2SystemSettings.fallback(_linux)
           .copyWith(roundness: Oito2Roundness.square);

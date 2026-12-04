@@ -33,24 +33,45 @@ abstract final class Oito2Typography {
     'Noto Sans',
   ];
 
+  /// Font size of [TextTheme.titleLarge], the page title: 22.
+  static const double pageTitleSize = 22;
+
+  /// Font size of [TextTheme.titleMedium], the section title: 15.
+  static const double sectionTitleSize = 15;
+
   /// Font size of [TextTheme.bodyLarge]: 16.
   static const double bodyLargeSize = 16;
 
-  /// Font size of [TextTheme.bodyMedium]: 14.
+  /// Font size of [TextTheme.bodyMedium], the body text: 14.
   static const double bodyMediumSize = 14;
 
-  /// Font size of [TextTheme.bodySmall]: 12.
-  static const double bodySmallSize = 12;
+  /// Font size of [TextTheme.bodySmall], the small body text: 13.
+  static const double bodySmallSize = 13;
+
+  /// Font size of [TextTheme.labelSmall], the caption: 12.
+  static const double captionSize = 12;
+
+  /// Font size of monospace text, such as code: 12.
+  static const double monoSize = 12;
 
   /// Weight applied to headlines, titles and [TextTheme.labelLarge].
   static const FontWeight emphasisWeight = FontWeight.w600;
+
+  /// Font features that give every digit the same width, so numbers in
+  /// columns and counters line up and don't shift as they change.
+  static const List<FontFeature> tabularFigures = [
+    FontFeature.tabularFigures(),
+  ];
 
   /// Returns the oito2 text theme for [brightness].
   ///
   /// Starts from the Material 2021 typography (white glyphs for dark,
   /// black glyphs for light), sets [fontFamily] and [fontFamilyFallback] on
-  /// every style, sets the body sizes to 16, 14 and 12, and applies
-  /// [emphasisWeight] to every headline and title style and to
+  /// every style, sets [TextTheme.titleLarge] to [pageTitleSize],
+  /// [TextTheme.titleMedium] to [sectionTitleSize] with a 22-pixel line,
+  /// the body sizes to 16, 14 and 13 (an 18-pixel line for the small one)
+  /// and [TextTheme.labelSmall] to [captionSize] with a 16-pixel line, and
+  /// applies [emphasisWeight] to every headline and title style and to
   /// [TextTheme.labelLarge].
   static TextTheme textTheme(Brightness brightness) {
     final typography = Typography.material2021();
@@ -66,12 +87,21 @@ abstract final class Oito2Typography {
     return themed.copyWith(
       bodyLarge: themed.bodyLarge?.copyWith(fontSize: bodyLargeSize),
       bodyMedium: themed.bodyMedium?.copyWith(fontSize: bodyMediumSize),
-      bodySmall: themed.bodySmall?.copyWith(fontSize: bodySmallSize),
+      bodySmall: themed.bodySmall?.copyWith(
+        fontSize: bodySmallSize,
+        height: 18 / bodySmallSize,
+      ),
+      labelSmall: themed.labelSmall?.copyWith(
+        fontSize: captionSize,
+        height: 16 / captionSize,
+      ),
       headlineLarge: emphasized(themed.headlineLarge),
       headlineMedium: emphasized(themed.headlineMedium),
       headlineSmall: emphasized(themed.headlineSmall),
-      titleLarge: emphasized(themed.titleLarge),
-      titleMedium: emphasized(themed.titleMedium),
+      titleLarge: emphasized(themed.titleLarge)
+          ?.copyWith(fontSize: pageTitleSize),
+      titleMedium: emphasized(themed.titleMedium)
+          ?.copyWith(fontSize: sectionTitleSize, height: 22 / sectionTitleSize),
       titleSmall: emphasized(themed.titleSmall),
       labelLarge: emphasized(themed.labelLarge),
     );

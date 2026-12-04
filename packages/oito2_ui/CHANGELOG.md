@@ -8,6 +8,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `Oito2Typography.pageTitleSize` (22), `sectionTitleSize` (15), `captionSize` (12) and `monoSize` (12), the sizes of the oito2 type scale, and `Oito2Typography.tabularFigures`, the font features that give every digit the same width.
+- `Oito2TableColumn.numeric`: the cells of the column align at the end, unless `alignment` is set, and their text uses tabular figures, in `Oito2DataTable` and in `Oito2TreeView` columns. `Oito2TableColumn.effectiveAlignment` gives the alignment in use.
+- `Oito2Theme` gives badges the caption style with tabular figures.
+
 - `Oito2Density` (`compact`, `standard`, the default, and `spacious`, the densities of the COSMIC desktop) and `Oito2SpacingTheme`, the inner spacing of the components for each density (`xs` to `xxxl`, with the names and standard values of `Oito2Spacing`), carried as a theme extension and read with `Oito2SpacingTheme.of(context)`. `Oito2Theme.light`, `dark` and `fromColors` take `density`; `fromSystem` takes `density` or the one the system reports. On touch platforms the spacing stays standard.
 - `Oito2SystemSettings.density`: the interface density the desktop asks for, null on every desktop but COSMIC.
 - `Oito2Sizes.iconSizeLarge` (20): icons inside controls on touch platforms and navigation icons on pointer platforms.
@@ -226,6 +230,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Breaking:** the text theme follows the oito2 type scale: `titleMedium`, the section title, is 15 pixels on a 22-pixel line instead of 16 on 24; `bodySmall`, the small body text, is 13 on 18 instead of 12 on 16 (`Oito2Typography.bodySmallSize` is 13); and `labelSmall`, the caption, is 12 on 16 instead of 11 on 16. Every component that uses these styles follows, such as the title bar title, badges and the helper and error text of fields.
+- **Breaking:** `Oito2TableColumn.alignment` is nullable; when null, the column aligns at the start, or at the end when `numeric`.
+- The page numbers of `Oito2Pagination` and the value of `Oito2NumberEntry` use tabular figures, so they keep their width as they change.
 - **Breaking:** controls and single-line fields are 32 pixels tall on pointer platforms instead of 34 (`Oito2Sizes.buttonHeight`), the title bar is 40 pixels tall instead of 46 and its items 32 instead of 34, and icons inside controls are 16 pixels on pointer platforms and 20 on touch platforms instead of 20 and 24; navigation icons keep 20 and 24. Rows that take the control height, such as those of `Oito2VirtualList`, `Oito2TreeView` and `Oito2DataTable`, follow.
 - The inner spacing of the components (padding, gaps between icons and labels, list, menu, navigation and table items, dialogs, sheets, popovers, alerts and the other containers) follows the density of the theme. These parameters are now nullable and follow the density when null, keeping their standard default: `Oito2Section.padding`, `Oito2Tile.padding`, `Oito2CheckButton.padding`, `Oito2RadioButton.padding`, `Oito2SwitchButton.padding`, `Oito2ToggleButton.padding`, `Oito2ExpansionPanel.padding`, `Oito2NavigationRail.padding`, `Oito2Popover.padding`, `Oito2SelectableContainer.padding`, `Oito2Banner.padding`, `Oito2Sheet.padding`, `Oito2AlertStack.spacing`, `Oito2ChoiceChipBar.spacing`, `Oito2Expandable.gap` and `Oito2ListTile.horizontalGap`. The constructors of `Oito2ChoiceChipBar`, `Oito2Expandable` and `Oito2ListTile` stay `const`.
 - **Breaking:** fields show their label above the field, outside the border, instead of a floating label on the border. `Oito2PasswordField`, `Oito2NumberEntry`, `Oito2DateEntry`, `Oito2TimeEntry`, `Oito2DateTimeEntry`, `Oito2DatePicker`, `Oito2Autocomplete`, `Oito2CopyField` and `Oito2TagsField` show their `labelText` with `Oito2FieldLabel`, and no longer set it on the `InputDecoration`; assistive technologies still read it as the name of the field.

@@ -17,6 +17,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../tokens/typography.dart';
+
 /// How wide an [Oito2TableColumn] is: a fixed width, or a share of the
 /// space the fixed columns leave.
 sealed class Oito2ColumnWidth {
@@ -84,14 +86,16 @@ final class Oito2FlexColumnWidth extends Oito2ColumnWidth {
 /// the tree's node type.
 ///
 /// The column has a header [label] and builds each row's cell with
-/// [cellBuilder].
+/// [cellBuilder]. A [numeric] column aligns its cells at the end and gives
+/// their text tabular figures, so the digits line up from row to row.
 class Oito2TableColumn<R> {
   /// Creates a column.
   const Oito2TableColumn({
     required this.id,
     required this.label,
     this.width = const Oito2ColumnWidth.flex(1),
-    this.alignment = AlignmentDirectional.centerStart,
+    this.alignment,
+    this.numeric = false,
     this.resizable = false,
     this.sortable = false,
     this.cellBuilder,
@@ -111,8 +115,31 @@ class Oito2TableColumn<R> {
   /// The width of the column.
   final Oito2ColumnWidth width;
 
-  /// How the header label and the cells are aligned in the column.
-  final AlignmentGeometry alignment;
+  /// How the header label and the cells are aligned in the column; at the
+  /// end when [numeric] and at the start otherwise, when null.
+  final AlignmentGeometry? alignment;
+
+  /// Whether the cells hold numbers: they align at the end unless
+  /// [alignment] is set, and their text uses tabular figures.
+  final bool numeric;
+
+  /// Returns how the header label and the cells are aligned: [alignment],
+  /// or the default of a [numeric] or a text column when it is null.
+  AlignmentGeometry get effectiveAlignment =>
+      alignment ??
+      (numeric
+          ? AlignmentDirectional.centerEnd
+          : AlignmentDirectional.centerStart);
+
+  /// Returns [cell] with tabular figures in its text when the column is
+  /// [numeric], and [cell] itself otherwise.
+  Widget? decorateCell(Widget? cell) {
+    if (!numeric || cell == null) return cell;
+    return DefaultTextStyle.merge(
+      style: const TextStyle(fontFeatures: Oito2Typography.tabularFigures),
+      child: cell,
+    );
+  }
 
   /// Whether the header has a handle that resizes the column.
   final bool resizable;

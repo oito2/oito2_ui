@@ -171,6 +171,23 @@ void main() {
       expect(find.text('Page 6 of 10'), findsOneWidget);
     });
 
+    testWidgets('page numbers use tabular figures', (tester) async {
+      await pumpOito2(
+        tester,
+        Oito2Pagination(page: 5, pageCount: 10, onChanged: (_) {}),
+      );
+      final style = tester
+          .widget<RichText>(
+            find.descendant(
+              of: find.text('10'),
+              matching: find.byType(RichText),
+            ),
+          )
+          .text
+          .style!;
+      expect(style.fontFeatures, Oito2Typography.tabularFigures);
+    });
+
     testWidgets('arrows point the reading direction in RTL', (tester) async {
       await pumpOito2(
         tester,

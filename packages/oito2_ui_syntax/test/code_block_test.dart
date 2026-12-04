@@ -145,6 +145,12 @@ void main() {
     );
   });
 
+  test('the default text style is 12 pixels on an 18-pixel line', () {
+    final style = Oito2CodeBlock.defaultTextStyle;
+    expect(style.fontSize, Oito2Typography.monoSize);
+    expect(style.fontSize! * style.height!, 18);
+  });
+
   test(
     'JetBrains Mono is bundled with a fixed advance for every weight',
     () async {

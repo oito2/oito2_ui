@@ -158,13 +158,13 @@ class Oito2CodeBlock extends StatefulWidget {
     'monospace',
   ];
 
-  /// The default code text style: 13-point bundled JetBrains Mono with
-  /// 1.45 line height.
+  /// The default code text style: [Oito2Typography.monoSize] (12) bundled JetBrains Mono with
+  /// 1.5 line height.
   static const TextStyle defaultTextStyle = TextStyle(
     fontFamily: fontFamily,
     fontFamilyFallback: monospaceFallback,
-    fontSize: 13,
-    height: 1.45,
+    fontSize: Oito2Typography.monoSize,
+    height: 1.5,
   );
 
   @override

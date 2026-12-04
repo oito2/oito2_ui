@@ -15,9 +15,20 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../tokens/typography.dart';
 import 'component_context.dart';
 
 const _noTint = Color(0x00000000);
+
+/// Returns the theme of badges: the caption style with tabular figures,
+/// so counts keep their width as they change.
+BadgeThemeData buildBadgeTheme(ComponentThemeContext c) {
+  return BadgeThemeData(
+    textStyle: c.textTheme.labelSmall?.copyWith(
+      fontFeatures: Oito2Typography.tabularFigures,
+    ),
+  );
+}
 
 /// Returns the theme of cards: no elevation, the scheme surface and a thin
 /// `outlineVariant` border with the `m` radius of the shape theme.

@@ -84,6 +84,12 @@ void main() {
           ),
         );
 
+    testWidgets('the value uses tabular figures', (tester) async {
+      await pumpEntry(tester);
+      final field = tester.widget<EditableText>(find.byType(EditableText));
+      expect(field.style.fontFeatures, Oito2Typography.tabularFigures);
+    });
+
     testWidgets('a sideways scroll leaves the value alone', (tester) async {
       await pumpEntry(tester);
       await tester.tap(find.byType(TextField));

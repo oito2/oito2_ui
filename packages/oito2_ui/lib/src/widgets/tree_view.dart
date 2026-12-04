@@ -1747,8 +1747,10 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
                     end: Oito2SpacingTheme.of(context).sm,
                   ),
                   child: Align(
-                    alignment: columns[i].alignment,
-                    child: columns[i].cellBuilder?.call(context, node),
+                    alignment: columns[i].effectiveAlignment,
+                    child: columns[i].decorateCell(
+                      columns[i].cellBuilder?.call(context, node),
+                    ),
                   ),
                 ),
               ),

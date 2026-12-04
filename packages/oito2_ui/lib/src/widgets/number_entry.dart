@@ -20,6 +20,7 @@ import 'package:intl/intl.dart' show NumberFormat;
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../tokens/typography.dart';
 import 'form.dart';
 import 'touch_target.dart';
 import 'widget_helpers.dart';
@@ -386,6 +387,9 @@ class _Oito2NumberEntryState extends State<Oito2NumberEntry>
               autofocus: widget.autofocus,
               readOnly: !_enabled,
               textAlign: TextAlign.end,
+              style: const TextStyle(
+                fontFeatures: Oito2Typography.tabularFigures,
+              ),
               keyboardType: TextInputType.numberWithOptions(
                 signed: widget.min < 0,
                 decimal: widget.decimals > 0,

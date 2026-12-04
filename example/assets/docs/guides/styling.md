@@ -52,6 +52,7 @@ Sizes are constants, so custom widgets line up with the components. Corner radii
 | `Oito2SpacingTheme.of(context)` | `xs`, `sm`, `md`, `lg`, `xl`, `xxl` and `xxxl`, by density |
 | `Oito2Spacing` | `xxs` (2), `xs` (4), `sm` (8), `md` (12), `lg` (16), `xl` (24), `xxl` (32): the standard density |
 | `Oito2ShapeTheme.of(context)` | `xs`, `s`, `m`, `l` and `full`, with `xsAll`, `sAll`, `mAll`, `lAll` and `fullAll` |
+| `Oito2Typography` | `pageTitleSize` (22), `sectionTitleSize` (15), `bodyMediumSize` (14), `bodySmallSize` (13), `captionSize` (12), `monoSize` (12), `tabularFigures` |
 | `Oito2Sizes` | `buttonHeight` (32), `touchButtonHeight` (40), `titleBarHeight` (40), `iconSize` (16), `iconSizeLarge` (20) |
 
 ```dart
@@ -104,6 +105,25 @@ MaterialApp(
 ```
 
 Padding parameters of the components, such as `Oito2Tile.padding` or `Oito2Popover.padding`, default to null and then follow the density; a value given to them stays fixed.
+
+## Typography
+
+The text theme uses the bundled Inter on this scale; `Oito2Typography` keeps the sizes as constants.
+
+| Role | Text style | Size / line | Constant |
+|---|---|---|---|
+| Page title | `titleLarge` | 22 / 28, weight 600 | `pageTitleSize` |
+| Section title | `titleMedium` | 15 / 22, weight 600 | `sectionTitleSize` |
+| Body | `bodyMedium` | 14 / 20 | `bodyMediumSize` |
+| Small body | `bodySmall` | 13 / 18 | `bodySmallSize` |
+| Caption | `labelSmall` | 12 / 16 | `captionSize` |
+| Code | `Oito2CodeBlock.defaultTextStyle` (oito2_ui_syntax) | 12 / 18, JetBrains Mono | `monoSize` |
+
+Numbers that sit in columns or change in place use tabular figures, so every digit has the same width: badges, page numbers, `Oito2NumberEntry` and the cells of an `Oito2TableColumn` with `numeric: true`, which also aligns them at the end. Give other text the same features with `Oito2Typography.tabularFigures`.
+
+```dart
+Text('1 024', style: const TextStyle(fontFeatures: Oito2Typography.tabularFigures));
+```
 
 ## Component variants
 

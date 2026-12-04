@@ -21,6 +21,7 @@ import '../collections/list_collection.dart';
 import '../l10n/oito2_localizations.dart';
 import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
+import '../tokens/typography.dart';
 import 'icon_buttons.dart';
 import 'menus.dart';
 import 'widget_helpers.dart';
@@ -184,7 +185,12 @@ class Oito2Pagination extends StatelessWidget {
                   padding: EdgeInsets.symmetric(
                     horizontal: Oito2SpacingTheme.of(context).sm,
                   ),
-                  child: Text(strings.pageOf(page, pageCount)),
+                  child: Text(
+                    strings.pageOf(page, pageCount),
+                    style: const TextStyle(
+                      fontFeatures: Oito2Typography.tabularFigures,
+                    ),
+                  ),
                 ),
               ]
             : [
@@ -260,7 +266,10 @@ class _PageButton extends StatelessWidget {
           backgroundColor: current ? fill.fill : null,
           foregroundColor: current ? fill.onFill : scheme.onSurface,
         ),
-        child: Text('$page'),
+        child: Text(
+          '$page',
+          style: const TextStyle(fontFeatures: Oito2Typography.tabularFigures),
+        ),
       ),
     );
   }

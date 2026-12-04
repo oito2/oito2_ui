@@ -345,7 +345,8 @@ class TableHeader<R> extends StatelessWidget {
     final onSort = this.onSort;
     final sortable = column.sortable && onSort != null;
     final sorted = sort?.column == column.id ? sort!.direction : null;
-    final end = column.alignment.resolve(Directionality.of(context)).x > 0;
+    final end =
+        column.effectiveAlignment.resolve(Directionality.of(context)).x > 0;
     final actions = actionsOf?.call(index);
     final text = Text(
       column.label,
@@ -407,7 +408,7 @@ class TableHeader<R> extends StatelessWidget {
     final cell = Padding(
       padding: tableCellPadding(context, index),
       child: Align(
-        alignment: columns[index].alignment,
+        alignment: columns[index].effectiveAlignment,
         child: _label(context, index),
       ),
     );

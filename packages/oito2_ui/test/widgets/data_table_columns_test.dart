@@ -432,6 +432,58 @@ void main() {
       );
     });
 
+    testWidgets('numeric columns align at the end with tabular figures', (
+      tester,
+    ) async {
+      final controller = Oito2SelectionController(collection: _files);
+      addTearDown(controller.dispose);
+      await pumpOito2(
+        tester,
+        SizedBox(
+          width: 300,
+          height: 300,
+          child: Oito2DataTable<_File>(
+            collection: _files,
+            controller: controller,
+            columns: [
+              const Oito2TableColumn(
+                id: 'name',
+                label: 'Name',
+                width: Oito2ColumnWidth.fixed(100),
+              ),
+              Oito2TableColumn(
+                id: 'size',
+                label: 'Size',
+                numeric: true,
+                width: const Oito2ColumnWidth.fixed(150),
+                cellBuilder: (context, f) => Text('${f.$2}'),
+              ),
+            ],
+          ),
+        ),
+      );
+      List<FontFeature>? featuresOf(String text) => tester
+          .widget<RichText>(
+            find.descendant(
+              of: find.text(text),
+              matching: find.byType(RichText),
+            ),
+          )
+          .text
+          .style
+          ?.fontFeatures;
+      expect(featuresOf('1048576'), Oito2Typography.tabularFigures);
+      expect(featuresOf('a.txt'), isNull);
+      // The number and the header label sit at the end of the column.
+      final end = tester.getTopLeft(find.text('Name')).dx + 100 + 150;
+      expect(tester.getTopRight(find.text('1048576')).dx, lessThan(end));
+      expect(
+        tester.getTopRight(find.text('1048576')).dx,
+        greaterThan(end - 24),
+      );
+      expect(tester.getTopRight(find.text('Size')).dx, greaterThan(end - 24));
+    });
+
     testWidgets('the header menu hides and shows columns', (tester) async {
       final (log, _) = await _pump(tester, reorder: false);
       await _openMenu(tester, 'Size');

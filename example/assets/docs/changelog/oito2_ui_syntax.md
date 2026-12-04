@@ -28,6 +28,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Breaking:** `Oito2CodeBlock.defaultTextStyle` is 12 pixels (`Oito2Typography.monoSize`) on an 18-pixel line instead of 13 on 1.45, the monospace size of the oito2 type scale.
 - `Oito2CodeBlock.padding` is nullable and follows the density of the theme when null (the `lg` step of `Oito2SpacingTheme`), as do the spacing of the copy button and the line numbers.
 
 ### Fixed

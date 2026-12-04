@@ -78,7 +78,7 @@ Oito2DataTable<FileEntry>(
       id: 'size',
       label: 'Size',
       width: const Oito2ColumnWidth.fixed(96),
-      alignment: AlignmentDirectional.centerEnd,
+      numeric: true,
       cellBuilder: (context, file) => Text(file.sizeLabel),
     ),
     Oito2TableColumn(

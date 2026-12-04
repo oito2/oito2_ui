@@ -519,7 +519,7 @@ class _TreeViewPageState extends State<TreeViewPage> {
                   id: 'size',
                   label: 'Size',
                   width: Oito2ColumnWidth.fixed(_sizeWidth),
-                  alignment: AlignmentDirectional.centerEnd,
+                  numeric: true,
                   resizable: true,
                   cellBuilder: (context, node) =>
                       Text(_sizes[node.value] ?? ''),

@@ -49,10 +49,24 @@ void main() {
         }
       });
 
-      test('sets body sizes to 16, 14 and 12', () {
+      test('follows the oito2 scale', () {
+        // Page title 22, section title 15, body 16, 14 and 13, caption 12.
+        expect(theme.titleLarge!.fontSize, 22);
+        expect(theme.titleMedium!.fontSize, 15);
         expect(theme.bodyLarge!.fontSize, 16);
         expect(theme.bodyMedium!.fontSize, 14);
-        expect(theme.bodySmall!.fontSize, 12);
+        expect(theme.bodySmall!.fontSize, 13);
+        expect(theme.labelSmall!.fontSize, 12);
+      });
+
+      test('gives the resized styles whole-pixel lines', () {
+        for (final (style, line) in [
+          (theme.titleMedium!, 22.0),
+          (theme.bodySmall!, 18.0),
+          (theme.labelSmall!, 16.0),
+        ]) {
+          expect(style.fontSize! * style.height!, moreOrLessEquals(line));
+        }
       });
 
       test('emphasizes headlines, titles and labelLarge', () {
@@ -78,4 +92,10 @@ void main() {
       });
     });
   }
+
+  test('tabular figures give digits the same width', () {
+    expect(Oito2Typography.tabularFigures, const [
+      FontFeature.tabularFigures(),
+    ]);
+  });
 }

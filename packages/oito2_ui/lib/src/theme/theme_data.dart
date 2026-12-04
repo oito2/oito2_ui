@@ -225,6 +225,7 @@ abstract final class Oito2Theme {
         ),
       ],
       appBarTheme: buildAppBarTheme(c),
+      badgeTheme: buildBadgeTheme(c),
       bottomSheetTheme: buildBottomSheetTheme(c),
       cardTheme: buildCardTheme(c),
       carouselViewTheme: buildCarouselViewTheme(c),

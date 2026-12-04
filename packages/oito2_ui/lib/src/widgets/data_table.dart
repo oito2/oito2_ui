@@ -324,16 +324,17 @@ class _Oito2DataTableState<T> extends State<Oito2DataTable<T>>
             child: Padding(
               padding: tableCellPadding(context, i),
               child: Align(
-                alignment: columns[i].alignment,
-                child:
-                    columns[i].cellBuilder?.call(context, item) ??
-                    (identical(columns[i], labelColumn)
-                        ? Text(
-                            widget.collection.labelOf(item),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          )
-                        : null),
+                alignment: columns[i].effectiveAlignment,
+                child: columns[i].decorateCell(
+                  columns[i].cellBuilder?.call(context, item) ??
+                      (identical(columns[i], labelColumn)
+                          ? Text(
+                              widget.collection.labelOf(item),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            )
+                          : null),
+                ),
               ),
             ),
           ),
