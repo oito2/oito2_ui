@@ -107,6 +107,21 @@ class Oito2ChromeColors extends ThemeExtension<Oito2ChromeColors> {
   /// Dialogs, bottom sheets and drawers.
   final Color dialog;
 
+  /// The frame of an oito2 layout, around its islands: the full-width
+  /// bar and the sidebar. It is the darker of [background] and [mainbar],
+  /// which keep the widest step of the chrome surfaces apart, so the frame
+  /// is gray around light islands in a light scheme and darker than the
+  /// islands in a dark one.
+  Color get frame => _isDarker(mainbar, background) ? mainbar : background;
+
+  /// The islands of an oito2 layout, the content cards over the [frame]:
+  /// the lighter of [background] and [mainbar].
+  Color get island => _isDarker(mainbar, background) ? background : mainbar;
+
+  /// Whether [a] is darker than [b].
+  static bool _isDarker(Color a, Color b) =>
+      a.computeLuminance() < b.computeLuminance();
+
   @override
   Oito2ChromeColors copyWith({
     Color? background,

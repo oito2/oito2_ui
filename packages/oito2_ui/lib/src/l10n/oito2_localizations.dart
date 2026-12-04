@@ -239,6 +239,18 @@ abstract class Oito2Localizations {
   /// The tooltip of the button that opens an app's main menu.
   String get mainMenu;
 
+  /// The hint of the field that opens the command palette.
+  String get searchOrRunCommand;
+
+  /// The tooltip of the button that shows a hidden or collapsed sidebar.
+  String get showSidebar;
+
+  /// The tooltip of the button that collapses or hides a sidebar.
+  String get hideSidebar;
+
+  /// The tooltip of the "+" button of a sidebar section titled [section].
+  String addTo(String section);
+
   /// The accessibility action that moves a widget up.
   String get moveUp;
 
@@ -834,6 +846,18 @@ class Oito2LocalizationsEn extends Oito2Localizations {
   String get mainMenu => 'Main menu';
 
   @override
+  String get searchOrRunCommand => 'Search or run a command';
+
+  @override
+  String get showSidebar => 'Show sidebar';
+
+  @override
+  String get hideSidebar => 'Hide sidebar';
+
+  @override
+  String addTo(String section) => 'Add to $section';
+
+  @override
   String get moveUp => 'Move up';
 
   @override
@@ -1406,6 +1430,18 @@ class Oito2LocalizationsPtBr extends Oito2Localizations {
 
   @override
   String get mainMenu => 'Menu principal';
+
+  @override
+  String get searchOrRunCommand => 'Buscar ou executar um comando';
+
+  @override
+  String get showSidebar => 'Mostrar barra lateral';
+
+  @override
+  String get hideSidebar => 'Ocultar barra lateral';
+
+  @override
+  String addTo(String section) => 'Adicionar em $section';
 
   @override
   String get moveUp => 'Mover para cima';

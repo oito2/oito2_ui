@@ -8,6 +8,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Pieces of the oito2 frame and islands layout: `Oito2Sidebar` with `Oito2SidebarSection` and `Oito2SidebarItem` (sections with small titles, collapsible and with a "+" button, or set apart by dividers; counts with tabular figures; the selected entry a pill in the accent color, its text kept readable; a fixed header and footer; a 56-pixel icon-only form with tooltips and count badges), `Oito2SidebarToggleButton`, `Oito2MenuBar` (the classic text menu on a Material `MenuBar`, flat on the frame, moved into one menu button below 600 pixels and on touch platforms), `Oito2CommandSearchButton` (a search field look-alike that opens the command palette and shows its Ctrl+K or ⌘K key caps; a search icon button on touch), `Oito2Island` (a content card with the `l` radius in the island color) and `Oito2PageHeader` (a page title, a subtitle, leading widgets and actions).
+- `Oito2ChromeColors.frame` and `island`: the darker and the lighter of the page background and the mainbar, the colors of the frame and of its islands.
+- `Oito2Localizations.searchOrRunCommand`, `showSidebar`, `hideSidebar` and `addTo`.
+
 - `Oito2Typography.pageTitleSize` (22), `sectionTitleSize` (15), `captionSize` (12) and `monoSize` (12), the sizes of the oito2 type scale, and `Oito2Typography.tabularFigures`, the font features that give every digit the same width.
 - `Oito2TableColumn.numeric`: the cells of the column align at the end, unless `alignment` is set, and their text uses tabular figures, in `Oito2DataTable` and in `Oito2TreeView` columns. `Oito2TableColumn.effectiveAlignment` gives the alignment in use.
 - `Oito2Theme` gives badges the caption style with tabular figures.

@@ -500,6 +500,9 @@
 			"copyFailed": "Couldn't copy",
 			"moveWithArrowKeys": "Use the arrow keys to move it",
 			"mainMenu": "Main menu",
+			"searchOrRunCommand": "Search or run a command",
+			"showSidebar": "Show sidebar",
+			"hideSidebar": "Hide sidebar",
 			"moveUp": "Move up",
 			"moveDown": "Move down",
 			"moveLeft": "Move left",
@@ -599,6 +602,13 @@
 					5
 				],
 				"result": "Page 2 of 5"
+			},
+			{
+				"name": "addTo",
+				"args": [
+					"Folders"
+				],
+				"result": "Add to Folders"
 			},
 			{
 				"name": "partOf",
@@ -1659,6 +1669,9 @@
 			"copyFailed": "Não foi possível copiar",
 			"moveWithArrowKeys": "Use as setas do teclado para mover",
 			"mainMenu": "Menu principal",
+			"searchOrRunCommand": "Buscar ou executar um comando",
+			"showSidebar": "Mostrar barra lateral",
+			"hideSidebar": "Ocultar barra lateral",
 			"moveUp": "Mover para cima",
 			"moveDown": "Mover para baixo",
 			"moveLeft": "Mover para a esquerda",
@@ -1758,6 +1771,13 @@
 					5
 				],
 				"result": "Página 2 de 5"
+			},
+			{
+				"name": "addTo",
+				"args": [
+					"Folders"
+				],
+				"result": "Adicionar em Folders"
 			},
 			{
 				"name": "partOf",

@@ -78,6 +78,9 @@ final Map<String, Getter> getters = {
   'copyFailed': (l) => l.copyFailed,
   'moveWithArrowKeys': (l) => l.moveWithArrowKeys,
   'mainMenu': (l) => l.mainMenu,
+  'searchOrRunCommand': (l) => l.searchOrRunCommand,
+  'showSidebar': (l) => l.showSidebar,
+  'hideSidebar': (l) => l.hideSidebar,
   'moveUp': (l) => l.moveUp,
   'moveDown': (l) => l.moveDown,
   'moveLeft': (l) => l.moveLeft,
@@ -204,6 +207,7 @@ typedef Call = (String, List<Object>, String Function(Oito2Localizations l));
 
 List<Call> calls() => [
   ('pageOf', [2, 5], (l) => l.pageOf(2, 5)),
+  ('addTo', ['Folders'], (l) => l.addTo('Folders')),
   ('partOf', [1, 3], (l) => l.partOf(1, 3)),
   for (final unit in Oito2TimeUnit.values)
     for (final count in [1, 3]) ...[

@@ -106,6 +106,8 @@ Map<String, Object> theme(Oito2ColorTheme t) => {
     'mainbar': hex(t.chrome.mainbar),
     'titleBar': hex(t.chrome.titleBar),
     'dialog': hex(t.chrome.dialog),
+    'frame': hex(t.chrome.frame),
+    'island': hex(t.chrome.island),
   },
   'syntax': syntax(t.syntax),
 };

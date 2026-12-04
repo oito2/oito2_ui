@@ -36,6 +36,7 @@ import 'pages/code_editor_page.dart';
 import 'pages/collections_page.dart';
 import 'pages/color_disk_page.dart';
 import 'pages/color_picker_page.dart';
+import 'pages/command_search_button_page.dart';
 import 'pages/commands_page.dart';
 import 'pages/context_menu_page.dart';
 import 'pages/copy_button_page.dart';
@@ -62,11 +63,13 @@ import 'pages/hover_card_page.dart';
 import 'pages/icon_button_page.dart';
 import 'pages/image_cropper_page.dart';
 import 'pages/info_page.dart';
+import 'pages/island_page.dart';
 import 'pages/json_tree_view_page.dart';
 import 'pages/list_box_page.dart';
 import 'pages/list_tile_page.dart';
 import 'pages/marquee_page.dart';
 import 'pages/master_detail_page.dart';
+import 'pages/menu_bar_page.dart';
 import 'pages/navigation_menu_page.dart';
 import 'pages/navigation_page.dart';
 import 'pages/navigation_rail_page.dart';
@@ -93,6 +96,7 @@ import 'pages/segment_group_page.dart';
 import 'pages/segmented_entry_page.dart';
 import 'pages/selectable_container_page.dart';
 import 'pages/sheet_page.dart';
+import 'pages/sidebar_page.dart';
 import 'pages/signature_pad_page.dart';
 import 'pages/skeleton_page.dart';
 import 'pages/slider_page.dart';
@@ -420,6 +424,12 @@ final List<ShowcasePage> showcasePages = [
     builder: _page(const ColorPickerPage()),
   ),
   ShowcasePage(
+    title: 'Oito2CommandSearchButton',
+    icon: LucideIcons.search,
+    source: 'command_search_button_page.dart',
+    builder: _page(const CommandSearchButtonPage()),
+  ),
+  ShowcasePage(
     title: 'Oito2ContextMenuRegion',
     icon: LucideIcons.mouse_pointer_click,
     source: 'context_menu_page.dart',
@@ -528,6 +538,12 @@ final List<ShowcasePage> showcasePages = [
     builder: _page(const InfoPage()),
   ),
   ShowcasePage(
+    title: 'Oito2Island',
+    icon: LucideIcons.layout_dashboard,
+    source: 'island_page.dart',
+    builder: _page(const IslandPage()),
+  ),
+  ShowcasePage(
     title: 'Oito2JsonTreeView',
     icon: LucideIcons.braces,
     source: 'json_tree_view_page.dart',
@@ -556,6 +572,12 @@ final List<ShowcasePage> showcasePages = [
     icon: LucideIcons.columns_2,
     source: 'master_detail_page.dart',
     builder: _page(const MasterDetailPage()),
+  ),
+  ShowcasePage(
+    title: 'Oito2MenuBar',
+    icon: LucideIcons.menu,
+    source: 'menu_bar_page.dart',
+    builder: _page(const MenuBarPage()),
   ),
   ShowcasePage(
     title: 'Oito2NavigationPage',
@@ -706,6 +728,12 @@ final List<ShowcasePage> showcasePages = [
     icon: LucideIcons.panel_right,
     source: 'sheet_page.dart',
     builder: _page(const SheetPage()),
+  ),
+  ShowcasePage(
+    title: 'Oito2Sidebar',
+    icon: LucideIcons.panel_left,
+    source: 'sidebar_page.dart',
+    builder: _page(const SidebarPage()),
   ),
   ShowcasePage(
     title: 'Oito2Skeleton',

@@ -40,6 +40,57 @@ Oito2NavigationPage(
 );
 ```
 
+## Frame and islands
+
+The oito2 layout puts the content on islands over a frame. The kit gives the pieces; the app arranges them:
+
+| Piece | Widget | On narrow windows and touch |
+|---|---|---|
+| Full-width bar on the frame color | `Oito2TitleBar` or `Oito2WindowTitleBar` with `backgroundColor: Oito2ChromeColors.frame` | The same bar |
+| Sidebar toggle | `Oito2SidebarToggleButton` | Opens the drawer |
+| Classic text menu | `Oito2MenuBar` | One menu button below 600 px and on touch |
+| Search that opens the command palette | `Oito2CommandSearchButton` (Ctrl+K hint) | A search icon button on touch |
+| Sidebar on the frame | `Oito2Sidebar`, 220 px, 56 px when `collapsed` | In a `Drawer` |
+| Content and context panel | `Oito2Island` (`l` radius), apart by the `sm` gap | The content island fills the width |
+| Page header inside an island | `Oito2PageHeader` | The same header |
+
+`Oito2ChromeColors.frame` and `island` give the two colors: a gray frame around light islands in a light scheme, and a frame darker than the islands in a dark one. With server-side decorations the bar stays, without the window buttons.
+
+```dart
+Scaffold(
+  backgroundColor: Oito2ChromeColors.maybeOf(context)!.frame,
+  appBar: Oito2WindowTitleBar(
+    backgroundColor: Oito2ChromeColors.maybeOf(context)!.frame,
+    interactiveTitle: true,
+    leading: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Oito2SidebarToggleButton(collapsed: collapsed, onPressed: toggle),
+        Oito2MenuBar(children: menus),
+      ],
+    ),
+    title: const Oito2CommandSearchButton(),
+  ),
+  body: Row(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Oito2Sidebar(
+        collapsed: collapsed,
+        sections: sections,
+        selected: selected,
+        onSelected: select,
+      ),
+      Expanded(
+        child: Padding(
+          padding: const EdgeInsetsDirectional.only(end: 8, bottom: 8),
+          child: Oito2Island(child: page),
+        ),
+      ),
+    ],
+  ),
+);
+```
+
 ## Master and detail
 
 `Oito2MasterDetailPage` shows a list and the page of the selected item. At or above `breakpoint` (620 px by default, from `Oito2MasterDetailThemeData`) the list is a resizable pane beside the page. Below it the list fills the area and selecting an item pushes its page on a nested navigator; going back, also with the system back button, clears the selection. The selection survives the switch between the two layouts.

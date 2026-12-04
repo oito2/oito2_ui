@@ -141,6 +141,177 @@ class _ComponentsScene extends StatelessWidget {
 }
 
 /// The page background, sidebar and mainbar chrome with an open dialog.
+/// The oito2 frame and islands: the full-width frame bar with the sidebar
+/// toggle, the text menu, the command search and the window buttons; the
+/// sidebar on the frame; the content and context islands.
+class _FrameScene extends StatelessWidget {
+  const _FrameScene();
+
+  @override
+  Widget build(BuildContext context) {
+    final chrome = Oito2ChromeColors.maybeOf(context)!;
+    final spacing = Oito2SpacingTheme.of(context);
+    Widget task(String label, String tag, Oito2InfoType type) => Padding(
+      padding: EdgeInsets.symmetric(vertical: spacing.xs),
+      child: Row(
+        spacing: spacing.sm,
+        children: [
+          Oito2Checkbox(value: false, onChanged: (_) {}),
+          Text(label),
+          Oito2StatusPill(label: tag, type: type),
+        ],
+      ),
+    );
+    return Scaffold(
+      backgroundColor: chrome.frame,
+      body: Column(
+        children: [
+          Oito2TitleBar(
+            backgroundColor: chrome.frame,
+            border: BorderSide.none,
+            interactiveTitle: true,
+            leading: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Oito2SidebarToggleButton(collapsed: false, onPressed: () {}),
+                Oito2MenuBar(
+                  collapsed: false,
+                  children: [
+                    for (final menu in ['File', 'Edit', 'View'])
+                      SubmenuButton(
+                        menuChildren: [
+                          MenuItemButton(
+                            onPressed: () {},
+                            child: const Text('Item'),
+                          ),
+                        ],
+                        child: Text(menu),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+            title: const Oito2CommandSearchButton(maxWidth: 320),
+          ),
+          Expanded(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Oito2Sidebar(
+                  width: 200,
+                  selected: 'today',
+                  onSelected: (_) {},
+                  sections: const [
+                    Oito2SidebarSection(
+                      items: [
+                        Oito2SidebarItem(
+                          id: 'today',
+                          icon: Icon(Icons.wb_sunny_outlined),
+                          label: 'Today',
+                          count: 4,
+                        ),
+                        Oito2SidebarItem(
+                          id: 'calendar',
+                          icon: Icon(Icons.calendar_today_outlined),
+                          label: 'Calendar',
+                        ),
+                      ],
+                    ),
+                    Oito2SidebarSection(
+                      title: 'Folders',
+                      collapsible: true,
+                      items: [
+                        Oito2SidebarItem(
+                          id: 'work',
+                          icon: Icon(Icons.folder_outlined),
+                          label: 'Work',
+                          count: 12,
+                        ),
+                      ],
+                    ),
+                  ],
+                  footer: const Oito2SidebarSection(
+                    items: [
+                      Oito2SidebarItem(
+                        id: 'settings',
+                        icon: Icon(Icons.settings_outlined),
+                        label: 'Settings',
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsetsDirectional.only(
+                      end: spacing.sm,
+                      bottom: spacing.sm,
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: spacing.sm,
+                      children: [
+                        Expanded(
+                          child: Oito2Island(
+                            padding: EdgeInsets.all(spacing.xl),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Oito2PageHeader(
+                                  title: const Text('Today'),
+                                  subtitle: const Text('October 29, 2026'),
+                                  actions: [
+                                    OutlinedButton(
+                                      onPressed: () {},
+                                      child: const Text('Today'),
+                                    ),
+                                    IconButton(
+                                      onPressed: () {},
+                                      icon: const Icon(Icons.chevron_left),
+                                    ),
+                                    IconButton(
+                                      onPressed: () {},
+                                      icon: const Icon(Icons.chevron_right),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: spacing.lg),
+                                task(
+                                  'Reply to Anna',
+                                  'Work',
+                                  Oito2InfoType.information,
+                                ),
+                                task(
+                                  'Pushups',
+                                  'Health',
+                                  Oito2InfoType.success,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          width: 240,
+                          child: Oito2Island(
+                            padding: EdgeInsets.all(spacing.lg),
+                            child: const Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [Oito2PageHeader(title: Text('Inbox'))],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _ChromeScene extends StatelessWidget {
   const _ChromeScene();
 
@@ -1794,6 +1965,16 @@ void main() {
         const _ComponentsScene(),
         name: 'components_$name',
         colors: colors,
+      );
+    });
+
+    testWidgets('frame and islands in $name', (tester) async {
+      await expectGoldenScene(
+        tester,
+        const _FrameScene(),
+        name: 'frame_$name',
+        colors: colors,
+        size: const Size(1000, 520),
       );
     });
 
