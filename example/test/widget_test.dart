@@ -15,6 +15,7 @@
 
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -79,6 +80,7 @@ void main() {
     String? slug,
     ShowcaseOptions options = const ShowcaseOptions(),
     Size size = const Size(1400, 1000),
+    Oito2WindowController? windowController,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -86,7 +88,11 @@ void main() {
     await tester.pumpWidget(
       Oito2SystemScope(
         settings: settings,
-        child: ShowcaseApp(initialSlug: slug ?? '', initialOptions: options),
+        child: ShowcaseApp(
+          initialSlug: slug ?? '',
+          initialOptions: options,
+          windowController: windowController,
+        ),
       ),
     );
     await _settle(tester);
@@ -343,6 +349,34 @@ void main() {
     await _settle(tester);
     expect(find.byType(Oito2NavigationRail), findsOneWidget);
     expect(find.byType(Oito2MasterDetailPage), findsNothing);
+  });
+
+  testWidgets('the settings dialog switches the window decoration', (
+    tester,
+  ) async {
+    await pumpShowcase(tester);
+    await tester.tap(find.text('Settings'));
+    await _settle(tester);
+    // A window that can't switch its decorations offers no choice.
+    expect(find.text('Window decoration'), findsNothing);
+    await tester.tap(find.byType(Oito2WindowControl).last);
+    await _settle(tester);
+
+    final window = _DecoratorWindow();
+    addTearDown(window.dispose);
+    await pumpShowcase(tester, windowController: window);
+    await tester.tap(find.text('Settings'));
+    await _settle(tester);
+    expect(find.text('Window decoration'), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(SegmentedButton<Oito2DecorationMode>),
+        matching: find.text('System'),
+      ),
+    );
+    await _settle(tester);
+    expect(window.modes, [Oito2DecorationMode.serverSide]);
+    expect(window.state.value.isServerDecorated, isTrue);
   });
 
   testWidgets('touch control size rebuilds the theme for touch', (
@@ -792,3 +826,43 @@ Future<void> _scrollToPage(WidgetTester tester, String title) =>
           )
           .first,
     );
+
+/// A window controller that records the decoration modes it is given.
+class _DecoratorWindow implements Oito2WindowController, Oito2WindowDecorator {
+  final _state = ValueNotifier(const Oito2WindowState());
+
+  /// The modes given to [setDecorationMode], in order.
+  final modes = <Oito2DecorationMode>[];
+
+  @override
+  Oito2DecorationMode decorationMode = Oito2DecorationMode.auto;
+
+  @override
+  ValueListenable<Oito2WindowState> get state => _state;
+
+  @override
+  Future<void> setDecorationMode(Oito2DecorationMode mode) async {
+    modes.add(mode);
+    decorationMode = mode;
+    _state.value = _state.value.copyWith(
+      isServerDecorated: mode == Oito2DecorationMode.serverSide,
+    );
+  }
+
+  void dispose() => _state.dispose();
+
+  @override
+  Future<void> close() async {}
+
+  @override
+  Future<void> minimize() async {}
+
+  @override
+  Future<void> showMenu() async {}
+
+  @override
+  Future<void> startDrag() async {}
+
+  @override
+  Future<void> toggleMaximize() async {}
+}

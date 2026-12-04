@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/semantics.dart' show SemanticsBinding;
 import 'package:material_ui/material_ui.dart';
@@ -101,7 +103,23 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
   late Oito2SystemSettings _system;
 
   @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_applyDecoration);
+  }
+
+  /// Hands the decoration option to the window controller, when it can
+  /// switch the decorations.
+  void _applyDecoration() {
+    if (widget.windowController case final Oito2WindowDecorator window
+        when window.decorationMode != _controller.value.decoration) {
+      unawaited(window.setDecorationMode(_controller.value.decoration));
+    }
+  }
+
+  @override
   void dispose() {
+    _controller.removeListener(_applyDecoration);
     _router.dispose();
     _routeInformation.dispose();
     _location.dispose();

@@ -26,6 +26,15 @@ void main() {
     expect(state.isFullScreen, isFalse);
     expect(state.isActive, isTrue);
     expect(state.canShowMenu, isFalse);
+    expect(state.isServerDecorated, isFalse);
+    expect(
+      state.copyWith(isServerDecorated: true),
+      isNot(state.copyWith(isServerDecorated: false)),
+    );
+    expect(
+      state.copyWith(isServerDecorated: true).toString(),
+      contains('isServerDecorated: true'),
+    );
     final changed = state.copyWith(isMaximized: true, canShowMenu: true);
     expect(changed.isMaximized, isTrue);
     expect(changed.canShowMenu, isTrue);

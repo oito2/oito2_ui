@@ -24,4 +24,5 @@ Future<Oito2WindowController?> ensureInitialized({
   Size? size,
   Size? minimumSize,
   bool center = true,
+  Oito2DecorationMode decoration = Oito2DecorationMode.auto,
 }) async => null;

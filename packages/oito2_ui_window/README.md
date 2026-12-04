@@ -19,6 +19,7 @@ Window chrome integration for oito2_ui: client-side decorations and window contr
 oito2_ui_window is part of the [oito2_ui](https://github.com/oito2/oito2_ui) design system for Flutter apps on the desktop, mobile and the web.
 
 - `Oito2Window.ensureInitialized` hides the native title bar (keeping the macOS traffic lights) and returns an `Oito2WindowController` backed by `window_manager`.
+- Client-side or server-side decorations by the desktop: the app draws its title bar on Windows, macOS, GNOME, COSMIC, KDE Plasma, Budgie and Pantheon, and the system draws it on Cinnamon, Xfce, MATE, LXQt, Unity, tiling window managers and unknown desktops. `ensureInitialized(decoration: ...)` picks one instead, and the controller, an `Oito2WindowDecorator`, switches them while the app runs. With server-side decorations `Oito2WindowTitleBar` is a toolbar below the system title bar, without window buttons, and the app draws no resize edges.
 - The controller drives the `oito2_ui` title bars: minimize, maximize, close, drag and the window menu, and follows the window state.
 - On Linux, where the hidden title bar leaves the window without resize borders, the `Oito2WindowScope` places invisible resize edges, with resize cursors, along the borders of the app; `Oito2WindowScope(resizeEdges: false)` turns them off. Windows and macOS keep their native borders.
 - `Oito2NativeWindowController` asks the close handlers, such as an `Oito2UnsavedChangesGuard` with unsaved changes, before the window closes.
@@ -84,6 +85,8 @@ Future<void> main() async {
     title: 'Notes',
     size: const Size(1024, 720),
     minimumSize: const Size(480, 360),
+    // The default: the app or the system draws the title bar, by desktop.
+    decoration: Oito2DecorationMode.auto,
   );
   runApp(
     Oito2WindowScope(
@@ -97,6 +100,14 @@ Future<void> main() async {
       ),
     ),
   );
+}
+```
+
+To let the user pick the decorations, for example in the app preferences, call `setDecorationMode` on a controller that is an `Oito2WindowDecorator`:
+
+```dart
+if (window case final Oito2WindowDecorator decorator) {
+  await decorator.setDecorationMode(Oito2DecorationMode.serverSide);
 }
 ```
 

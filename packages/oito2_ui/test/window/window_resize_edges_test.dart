@@ -226,6 +226,24 @@ void main() {
       expect(find.text('taps 1'), findsOneWidget);
     });
 
+    testWidgets('no edges while the system decorates the window', (
+      tester,
+    ) async {
+      final controller = FakeResizableWindowController(
+        initial: const Oito2WindowState(isServerDecorated: true),
+      );
+      await _pump(tester, controller);
+      expect(
+        await _dragFrom(tester, controller, const Offset(2, 300)),
+        isEmpty,
+      );
+      controller.value = const Oito2WindowState();
+      await tester.pump();
+      expect(await _dragFrom(tester, controller, const Offset(2, 300)), [
+        Oito2WindowEdge.left,
+      ]);
+    });
+
     testWidgets('no edges when the window has native ones', (tester) async {
       final controller = FakeResizableWindowController(needsResizeEdges: false);
       await _pump(tester, controller);

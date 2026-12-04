@@ -24,7 +24,8 @@ import 'window_controller.dart';
 ///
 /// Each edge shows its resize cursor, and pressing it and dragging calls
 /// [Oito2WindowResizer.startResize] of [resizer] with its edge. The edges
-/// leave while [state] is maximized or in full-screen mode. They are left
+/// leave while [state] is maximized, in full-screen mode or decorated by
+/// the system, whose borders resize the window then. They are left
 /// out of the semantics tree: the window manager offers resizing to
 /// assistive technologies.
 class Oito2WindowResizeEdges extends StatelessWidget {
@@ -42,8 +43,8 @@ class Oito2WindowResizeEdges extends StatelessWidget {
   /// How far a corner reaches along each side it joins, in logical pixels.
   static const double cornerSize = 16;
 
-  /// The window state, which hides the edges while the window is maximized
-  /// or in full-screen mode.
+  /// The window state, which hides the edges while the window is
+  /// maximized, in full-screen mode or decorated by the system.
   final ValueListenable<Oito2WindowState> state;
 
   /// Starts the resizes.
@@ -64,7 +65,9 @@ class Oito2WindowResizeEdges extends StatelessWidget {
         ValueListenableBuilder<Oito2WindowState>(
           valueListenable: state,
           builder: (context, state, _) {
-            if (state.isMaximized || state.isFullScreen) {
+            if (state.isMaximized ||
+                state.isFullScreen ||
+                state.isServerDecorated) {
               return const SizedBox.shrink();
             }
             return ExcludeSemantics(

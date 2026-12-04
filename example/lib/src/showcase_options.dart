@@ -45,6 +45,7 @@ class ShowcaseOptions {
     this.density = ShowcaseDensity.auto,
     this.roundness,
     this.spacing,
+    this.decoration = Oito2DecorationMode.auto,
   });
 
   /// Light, dark or system brightness for the base scheme. Presets have a
@@ -93,6 +94,10 @@ class ShowcaseOptions {
   /// The spacing density the theme uses with [system].
   Oito2Density spacingFor(Oito2SystemSettings system) =>
       spacing ?? system.density ?? Oito2Density.standard;
+
+  /// Who draws the window's title bar and borders, applied to a native
+  /// window whose controller is an [Oito2WindowDecorator].
+  final Oito2DecorationMode decoration;
 
   /// The platform the theme is built for: [system], or a desktop or touch
   /// platform when [density] forces one.
@@ -155,6 +160,7 @@ class ShowcaseOptions {
     bool clearRoundness = false,
     Oito2Density? spacing,
     bool clearSpacing = false,
+    Oito2DecorationMode? decoration,
   }) {
     return ShowcaseOptions(
       themeMode: themeMode ?? this.themeMode,
@@ -168,6 +174,7 @@ class ShowcaseOptions {
       density: density ?? this.density,
       roundness: clearRoundness ? null : roundness ?? this.roundness,
       spacing: clearSpacing ? null : spacing ?? this.spacing,
+      decoration: decoration ?? this.decoration,
     );
   }
 
@@ -184,7 +191,8 @@ class ShowcaseOptions {
       other.locale == locale &&
       other.density == density &&
       other.roundness == roundness &&
-      other.spacing == spacing;
+      other.spacing == spacing &&
+      other.decoration == decoration;
 
   @override
   int get hashCode => Object.hash(
@@ -199,6 +207,7 @@ class ShowcaseOptions {
     density,
     roundness,
     spacing,
+    decoration,
   );
 }
 

@@ -16,6 +16,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'window_decoration.dart';
 import 'window_resize_edges.dart';
 
 /// The state of the native window, as shown by the title bar.
@@ -27,6 +28,7 @@ class Oito2WindowState {
     this.isFullScreen = false,
     this.isActive = true,
     this.canShowMenu = false,
+    this.isServerDecorated = false,
   });
 
   /// Whether the window fills the work area.
@@ -41,18 +43,26 @@ class Oito2WindowState {
   /// Whether the platform can show the native window menu.
   final bool canShowMenu;
 
+  /// Whether the system draws the title bar and the borders of the window
+  /// (server-side decorations): the app's title bar then shows no window
+  /// buttons and doesn't move the window, and the app draws no resize
+  /// edges.
+  final bool isServerDecorated;
+
   /// Returns a copy with the given fields replaced.
   Oito2WindowState copyWith({
     bool? isMaximized,
     bool? isFullScreen,
     bool? isActive,
     bool? canShowMenu,
+    bool? isServerDecorated,
   }) {
     return Oito2WindowState(
       isMaximized: isMaximized ?? this.isMaximized,
       isFullScreen: isFullScreen ?? this.isFullScreen,
       isActive: isActive ?? this.isActive,
       canShowMenu: canShowMenu ?? this.canShowMenu,
+      isServerDecorated: isServerDecorated ?? this.isServerDecorated,
     );
   }
 
@@ -62,17 +72,23 @@ class Oito2WindowState {
       other.isMaximized == isMaximized &&
       other.isFullScreen == isFullScreen &&
       other.isActive == isActive &&
-      other.canShowMenu == canShowMenu;
+      other.canShowMenu == canShowMenu &&
+      other.isServerDecorated == isServerDecorated;
 
   @override
-  int get hashCode =>
-      Object.hash(isMaximized, isFullScreen, isActive, canShowMenu);
+  int get hashCode => Object.hash(
+    isMaximized,
+    isFullScreen,
+    isActive,
+    canShowMenu,
+    isServerDecorated,
+  );
 
   @override
   String toString() =>
       'Oito2WindowState(isMaximized: $isMaximized, '
       'isFullScreen: $isFullScreen, isActive: $isActive, '
-      'canShowMenu: $canShowMenu)';
+      'canShowMenu: $canShowMenu, isServerDecorated: $isServerDecorated)';
 }
 
 /// Controls the native window that hosts the app.
@@ -142,6 +158,23 @@ abstract interface class Oito2WindowMenuAnchor {
   Future<void> showMenuAt(Offset position);
 }
 
+/// A window controller that switches who draws the window's title bar and
+/// borders while the app runs.
+///
+/// An [Oito2WindowController] may also implement this interface; an app
+/// checks for it with `is`, for example to offer the choice in its
+/// preferences. [Oito2WindowState.isServerDecorated] follows the
+/// decoration in use.
+abstract interface class Oito2WindowDecorator {
+  /// The decoration mode the app asked for, [Oito2DecorationMode.auto]
+  /// included.
+  Oito2DecorationMode get decorationMode;
+
+  /// Switches the window to the decoration [mode] gives on this desktop
+  /// (see [Oito2DecorationMode.resolve]).
+  Future<void> setDecorationMode(Oito2DecorationMode mode);
+}
+
 /// An edge or corner of the window, by its physical side: [left] is the
 /// left side on screen in right-to-left layouts too.
 enum Oito2WindowEdge {
@@ -195,8 +228,9 @@ abstract interface class Oito2WindowResizer {
 /// resize edges, with resize cursors, along the borders of [child]: a
 /// 6-pixel band on each side and 16-pixel corners. Pressing one and
 /// dragging resizes the window. The edges cover the outermost pixels of
-/// the app, title bar included, and leave while the window is maximized
-/// or in full-screen mode.
+/// the app, title bar included, and leave while the window is maximized,
+/// in full-screen mode or decorated by the system
+/// ([Oito2WindowState.isServerDecorated]).
 class Oito2WindowScope extends StatelessWidget {
   /// Creates a scope that provides [controller] to [child].
   const Oito2WindowScope({

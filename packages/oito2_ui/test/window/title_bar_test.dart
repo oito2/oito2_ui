@@ -517,6 +517,56 @@ void main() {
       expect(tester.getTopLeft(find.byIcon(Icons.menu)).dx, lessThan(72));
     });
 
+    testWidgets('server-side decorations turn the bar into a toolbar', (
+      tester,
+    ) async {
+      final controller = FakeWindowController(
+        const Oito2WindowState(isServerDecorated: true),
+      );
+      await _pump(
+        tester,
+        settings: Oito2SystemSettings.fallback(
+          _linux,
+          desktopEnvironment: Oito2DesktopEnvironment.xfce,
+        ),
+        controller: controller,
+        appBar: const Oito2WindowTitleBar(
+          title: Text('Files'),
+          actions: [Icon(Icons.search)],
+          platform: _linux,
+        ),
+      );
+      expect(find.text('Files'), findsOneWidget);
+      expect(find.byIcon(Icons.search), findsOneWidget);
+      expect(find.byType(Oito2WindowControl), findsNothing);
+      expect(find.byType(Oito2TitleBarGestureDetector), findsNothing);
+
+      // Back to client-side decorations, the buttons and the drag area
+      // return.
+      controller.value = const Oito2WindowState();
+      await tester.pump();
+      expect(find.byType(Oito2WindowControl), findsWidgets);
+      expect(find.byType(Oito2TitleBarGestureDetector), findsOneWidget);
+    });
+
+    testWidgets('macOS with server-side decorations needs no traffic light '
+        'room', (tester) async {
+      final controller = FakeWindowController(
+        const Oito2WindowState(isServerDecorated: true),
+      );
+      await _pump(
+        tester,
+        settings: Oito2SystemSettings.fallback(_macos),
+        controller: controller,
+        appBar: const Oito2WindowTitleBar(
+          title: Text('Files'),
+          leading: Icon(Icons.menu),
+          platform: _macos,
+        ),
+      );
+      expect(tester.getTopLeft(find.byIcon(Icons.menu)).dx, lessThan(72));
+    });
+
     testWidgets('the web shows no window buttons and no drag area', (
       tester,
     ) async {

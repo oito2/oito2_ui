@@ -136,3 +136,4 @@ export 'src/window/title_bar_gesture_detector.dart';
 export 'src/window/title_bar_theme.dart';
 export 'src/window/window_control.dart';
 export 'src/window/window_controller.dart';
+export 'src/window/window_decoration.dart';

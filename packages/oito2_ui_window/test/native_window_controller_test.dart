@@ -80,6 +80,10 @@ class _FakeWindowPort implements NativeWindowPort {
   Future<void> close() => _call('close');
 
   @override
+  Future<void> setServerDecorated(bool serverSide) =>
+      _call('setServerDecorated($serverSide)');
+
+  @override
   Future<void> startDragging() => _call('startDragging');
 
   @override
@@ -156,6 +160,40 @@ void main() {
     expect(calls, [
       for (final edge in Oito2WindowEdge.values) 'startResizing ${edge.name}',
     ]);
+  });
+
+  test('the decoration switches while the app runs', () async {
+    // A desktop where auto gives server-side decorations.
+    final controller = await attachNativeWindowController(
+      port,
+      canShowMenu: true,
+      decorationMode: Oito2DecorationMode.auto,
+      isServerSide: (mode) => mode != Oito2DecorationMode.clientSide,
+    );
+    addTearDown(controller.dispose);
+    expect(controller, isA<Oito2WindowDecorator>());
+    expect(controller.decorationMode, Oito2DecorationMode.auto);
+    expect(controller.state.value.isServerDecorated, isTrue);
+    calls.clear();
+
+    await controller.setDecorationMode(Oito2DecorationMode.clientSide);
+    expect(controller.decorationMode, Oito2DecorationMode.clientSide);
+    expect(controller.state.value.isServerDecorated, isFalse);
+    expect(calls, ['setServerDecorated(false)']);
+
+    // A mode that keeps the decoration in use leaves the window alone.
+    await controller.setDecorationMode(Oito2DecorationMode.clientSide);
+    expect(calls, ['setServerDecorated(false)']);
+
+    await controller.setDecorationMode(Oito2DecorationMode.auto);
+    expect(controller.state.value.isServerDecorated, isTrue);
+    expect(calls, ['setServerDecorated(false)', 'setServerDecorated(true)']);
+  });
+
+  test('a window starts with client-side decorations by default', () async {
+    final controller = await attach();
+    expect(controller.decorationMode, Oito2DecorationMode.clientSide);
+    expect(controller.state.value.isServerDecorated, isFalse);
   });
 
   test('toggleMaximize maximizes or restores', () async {

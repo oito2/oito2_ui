@@ -32,12 +32,14 @@ import 'native_window_port_io.dart';
 ///
 /// Returns null on non-desktop platforms and when there is no native window
 /// to control. [title], [size], [minimumSize] and [center] become the
-/// initial window options.
+/// initial window options, and [decoration] the decorations, resolved for
+/// the desktop this process runs on.
 Future<Oito2WindowController?> ensureInitialized({
   String? title,
   Size? size,
   Size? minimumSize,
   bool center = true,
+  Oito2DecorationMode decoration = Oito2DecorationMode.auto,
 }) async {
   if (!(Platform.isLinux || Platform.isWindows || Platform.isMacOS)) {
     return null;
@@ -47,8 +49,10 @@ Future<Oito2WindowController?> ensureInitialized({
   // runs without window control.
   final window = _findAppWindow();
   if (window == null) return null;
+  final serverSide = isServerSideHere(decoration);
   _applyInitialOptions(
     window,
+    serverSide: serverSide,
     title: title,
     size: size,
     minimumSize: minimumSize,
@@ -61,7 +65,24 @@ Future<Oito2WindowController?> ensureInitialized({
   return attachNativeWindowController(
     WindowManagerPort(window),
     canShowMenu: tryNative(Window.isSystemMenuSupported) ?? false,
+    decorationMode: decoration,
+    isServerSide: isServerSideHere,
   );
+}
+
+/// Returns whether [mode] gives server-side decorations on the platform and
+/// the desktop environment this process runs on, read from the
+/// `XDG_CURRENT_DESKTOP` and `DESKTOP_SESSION` variables on Linux.
+bool isServerSideHere(Oito2DecorationMode mode) {
+  final env = Platform.environment;
+  return mode.resolve(
+        platform: Oito2Platform.current(),
+        desktop: Oito2DesktopEnvironment.detect(
+          xdgCurrentDesktop: env['XDG_CURRENT_DESKTOP'],
+          desktopSession: env['DESKTOP_SESSION'],
+        ),
+      ) ==
+      Oito2DecorationMode.serverSide;
 }
 
 /// Returns the app's window: the window the platform considers current or,
@@ -87,21 +108,19 @@ Window? _findHiddenWindowOnWindows() {
   return Window.createWithNativeWindow(Pointer<Void>.fromAddress(hwnd));
 }
 
-/// Hides the title bar of [window], keeping the native window buttons only
-/// on macOS, brings it back to its normal state and applies [size], the
-/// centered position when [center] is true, [minimumSize] and [title].
+/// Shows the system title bar of [window] when [serverSide] is true, or
+/// hides it, keeping the native window buttons only on macOS, brings the
+/// window back to its normal state and applies [size], the centered
+/// position when [center] is true, [minimumSize] and [title].
 void _applyInitialOptions(
   Window window, {
+  required bool serverSide,
   required String? title,
   required Size? size,
   required Size? minimumSize,
   required bool center,
 }) {
-  final wasFrameless = window.isFrameless;
-  window
-    ..titleBarStyle = TitleBarStyle.hidden
-    ..isWindowControlButtonsVisible = Platform.isMacOS;
-  if (Platform.isMacOS && wasFrameless) window.hasShadow = true;
+  applyDecoration(window, serverSide: serverSide);
 
   if (window.isFullScreen) window.isFullScreen = false;
   if (window.isMaximized) {

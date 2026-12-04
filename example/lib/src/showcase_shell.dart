@@ -763,7 +763,8 @@ class _SourceDialogState extends State<_SourceDialog> {
 }
 
 /// The showcase settings: layout, direction, language, control size,
-/// corner roundness and spacing.
+/// corner roundness, spacing and, for a native window that can switch
+/// them, the window decorations.
 class _SettingsDialog extends StatelessWidget {
   const _SettingsDialog({required this.controller});
 
@@ -898,6 +899,32 @@ class _SettingsDialog extends StatelessWidget {
                         },
                       ),
                     ),
+                    if (Oito2WindowScope.maybeOf(context)
+                        is Oito2WindowDecorator) ...[
+                      const SizedBox(height: Oito2Spacing.sm),
+                      Text('Window decoration', style: textTheme.titleSmall),
+                      SegmentedButton<Oito2DecorationMode>(
+                        showSelectedIcon: false,
+                        segments: const [
+                          ButtonSegment(
+                            value: Oito2DecorationMode.auto,
+                            label: Text('Automatic'),
+                          ),
+                          ButtonSegment(
+                            value: Oito2DecorationMode.clientSide,
+                            label: Text('App'),
+                          ),
+                          ButtonSegment(
+                            value: Oito2DecorationMode.serverSide,
+                            label: Text('System'),
+                          ),
+                        ],
+                        selected: {options.decoration},
+                        onSelectionChanged: (values) => controller.update(
+                          (o) => o.copyWith(decoration: values.single),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),

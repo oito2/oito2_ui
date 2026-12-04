@@ -101,6 +101,11 @@ final class WindowManagerPort implements NativeWindowPort {
   }
 
   @override
+  Future<void> setServerDecorated(bool serverSide) async {
+    tryNative(() => applyDecoration(_window, serverSide: serverSide));
+  }
+
+  @override
   Future<void> startResizing(Oito2WindowEdge edge) async {
     tryNative(() => _window.startResizing(resizeEdgeOf(edge)));
   }
@@ -132,6 +137,17 @@ final class WindowManagerPort implements NativeWindowPort {
     });
     return () => _window.removeListener(id);
   }
+}
+
+/// Shows the system title bar of [window] when [serverSide] is true, or
+/// hides it, keeping the native window buttons only on macOS, where a
+/// window that was frameless gets its shadow back.
+void applyDecoration(Window window, {required bool serverSide}) {
+  final wasFrameless = window.isFrameless;
+  window
+    ..titleBarStyle = serverSide ? TitleBarStyle.normal : TitleBarStyle.hidden
+    ..isWindowControlButtonsVisible = serverSide || Platform.isMacOS;
+  if (Platform.isMacOS && wasFrameless) window.hasShadow = true;
 }
 
 /// Returns where the system menu opens, relative to the window content:

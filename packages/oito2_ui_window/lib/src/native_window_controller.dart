@@ -25,14 +25,23 @@ import 'native_window_port.dart';
 /// window state and starts listening to window events.
 ///
 /// [canShowMenu] tells whether the platform supports the native window
-/// menu.
+/// menu. [decorationMode] is the decoration the window has, and
+/// [isServerSide] tells whether a decoration mode gives server-side
+/// decorations on this desktop.
 Future<Oito2NativeWindowController> attachNativeWindowController(
   NativeWindowPort port, {
   required bool canShowMenu,
+  Oito2DecorationMode decorationMode = Oito2DecorationMode.clientSide,
+  bool Function(Oito2DecorationMode mode)? isServerSide,
 }) async {
+  final serverSide =
+      isServerSide ?? (mode) => mode == Oito2DecorationMode.serverSide;
   final controller = Oito2NativeWindowController._(
     port,
     canShowMenu: canShowMenu,
+    decorationMode: decorationMode,
+    isServerDecorated: serverSide(decorationMode),
+    isServerSide: serverSide,
   );
   await controller.refresh();
   controller._removeListener = port.addListener(controller._onEvent);
@@ -57,17 +66,50 @@ Future<Oito2NativeWindowController> attachNativeWindowController(
 /// As an [Oito2WindowResizer], it asks for app-drawn resize edges on Linux,
 /// where the hidden title bar leaves the window without resize borders,
 /// and starts the native resize from them.
+///
+/// As an [Oito2WindowDecorator], it switches the window between client-side
+/// and server-side decorations while the app runs.
 final class Oito2NativeWindowController
     implements
         Oito2WindowController,
         Oito2WindowCloseGuard,
         Oito2WindowMenuAnchor,
-        Oito2WindowResizer {
-  Oito2NativeWindowController._(this._port, {required bool canShowMenu})
-    : _state = ValueNotifier(Oito2WindowState(canShowMenu: canShowMenu));
+        Oito2WindowResizer,
+        Oito2WindowDecorator {
+  Oito2NativeWindowController._(
+    this._port, {
+    required bool canShowMenu,
+    required this._decorationMode,
+    required bool isServerDecorated,
+    required this._isServerSide,
+  }) : _state = ValueNotifier(
+         Oito2WindowState(
+           canShowMenu: canShowMenu,
+           isServerDecorated: isServerDecorated,
+         ),
+       );
 
   final NativeWindowPort _port;
   final ValueNotifier<Oito2WindowState> _state;
+  final bool Function(Oito2DecorationMode mode) _isServerSide;
+  Oito2DecorationMode _decorationMode;
+
+  @override
+  Oito2DecorationMode get decorationMode => _decorationMode;
+
+  /// Shows or hides the system title bar and borders by what [mode] gives
+  /// on this desktop, and updates [Oito2WindowState.isServerDecorated].
+  ///
+  /// Does nothing after [dispose].
+  @override
+  Future<void> setDecorationMode(Oito2DecorationMode mode) async {
+    if (_disposed) return;
+    _decorationMode = mode;
+    final serverSide = _isServerSide(mode);
+    if (serverSide == _state.value.isServerDecorated) return;
+    await _port.setServerDecorated(serverSide);
+    _update((s) => s.copyWith(isServerDecorated: serverSide));
+  }
 
   /// Stops the window events, once listening started.
   void Function()? _removeListener;
@@ -202,8 +244,10 @@ final class Oito2NativeWindowController
     if (_state.value.canShowMenu) await _port.showSystemMenu(position);
   }
 
-  /// True on Linux, where the window has no native resize borders: an
-  /// `Oito2WindowScope` then places resize edges around the app.
+  /// True on Linux, where the window has no native resize borders while the
+  /// app draws the decorations: an `Oito2WindowScope` then places resize
+  /// edges around the app, and hides them while
+  /// [Oito2WindowState.isServerDecorated] is true.
   @override
   bool get needsResizeEdges => _port.needsResizeEdges;
 

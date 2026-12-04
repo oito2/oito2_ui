@@ -402,6 +402,10 @@ enum Oito2WindowButtonSides {
 ///   [Oito2WindowScope] controller.
 /// - On native macOS it keeps room for the native traffic lights instead
 ///   of drawing its own buttons.
+/// - On a native window decorated by the system
+///   ([Oito2WindowState.isServerDecorated]) it is a plain toolbar below the
+///   system title bar: no window buttons, and no window move, maximize or
+///   window menu from the bar.
 /// - On the web it shows the title and actions without window buttons,
 ///   since the browser owns the page lifecycle.
 /// - On touch platforms it is a regular [AppBar], which handles the
@@ -528,16 +532,21 @@ class Oito2WindowTitleBar extends StatelessWidget
       actions: actions,
       centerTitle: centerTitle,
       style: style,
-      controlStyle: nativeButtons
+      controlStyle: nativeButtons || state.isServerDecorated
           ? Oito2WindowControlStyle.none
           : settings.windowControlStyle,
+      isDraggable: !state.isServerDecorated,
       buttonLayout: Oito2WindowButtonLayout(
         leading: showLeading ? layout.leading : const [],
         trailing: showTrailing ? layout.trailing : const [],
       ),
       controller: controller,
       labels: labels,
-      leadingInset: nativeButtons && showLeading && !state.isFullScreen
+      leadingInset:
+          nativeButtons &&
+              showLeading &&
+              !state.isFullScreen &&
+              !state.isServerDecorated
           ? _macosTrafficLightsInset
           : 0,
       backgroundColor: backgroundColor,
@@ -545,9 +554,7 @@ class Oito2WindowTitleBar extends StatelessWidget
       interactiveTitle: interactiveTitle,
     );
 
-    if (controller == null || !nativeButtons) {
-      return bar(controller?.state.value ?? const Oito2WindowState());
-    }
+    if (controller == null) return bar(const Oito2WindowState());
     return ValueListenableBuilder<Oito2WindowState>(
       valueListenable: controller.state,
       builder: (context, state, _) => bar(state),

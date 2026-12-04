@@ -21,12 +21,21 @@ import 'window_stub.dart' if (dart.library.io) 'window_io.dart' as platform;
 
 /// Entry point for native window integration.
 abstract final class Oito2Window {
-  /// Hides the native title bar, applies the initial window options, shows
-  /// the window and returns an [Oito2WindowController] for it.
+  /// Sets up the window decorations, applies the initial window options,
+  /// shows the window and returns an [Oito2WindowController] for it.
   ///
   /// [title] sets the window title, [size] the initial size and
   /// [minimumSize] the smallest size the user can resize it to; when
   /// [center] is true the window opens centered on the screen.
+  ///
+  /// [decoration] says who draws the title bar and the borders; by default
+  /// ([Oito2DecorationMode.auto]) the app draws them on Windows, macOS and
+  /// the Linux desktops whose apps draw their own, and the system on the
+  /// others (see [Oito2DecorationMode.resolve]). With client-side
+  /// decorations the native title bar is hidden; with server-side ones it
+  /// stays, and `Oito2WindowTitleBar` becomes a toolbar without window
+  /// buttons. The controller, an [Oito2WindowDecorator], switches the
+  /// decorations while the app runs.
   ///
   /// Call it in `main` before `runApp`, and provide the result through an
   /// [Oito2WindowScope]. Returns null on the web, Android and iOS, where
@@ -35,22 +44,24 @@ abstract final class Oito2Window {
   /// desktop the controller is an [Oito2NativeWindowController], which the
   /// app can dispose when it no longer needs it; it is only created here.
   ///
-  /// On macOS the native traffic lights stay visible over the hidden
-  /// title bar. On Linux the hidden title bar leaves the window without
-  /// resize borders: the [Oito2WindowScope] that holds the controller
-  /// places resize edges along the borders of the app instead, unless its
-  /// `resizeEdges` is false.
+  /// With client-side decorations, on macOS the native traffic lights stay
+  /// visible over the hidden title bar, and on Linux the hidden title bar
+  /// leaves the window without resize borders: the [Oito2WindowScope] that
+  /// holds the controller places resize edges along the borders of the app
+  /// instead, unless its `resizeEdges` is false.
   static Future<Oito2WindowController?> ensureInitialized({
     String? title,
     Size? size,
     Size? minimumSize,
     bool center = true,
+    Oito2DecorationMode decoration = Oito2DecorationMode.auto,
   }) {
     return platform.ensureInitialized(
       title: title,
       size: size,
       minimumSize: minimumSize,
       center: center,
+      decoration: decoration,
     );
   }
 }

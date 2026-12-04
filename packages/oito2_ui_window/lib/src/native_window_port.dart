@@ -140,8 +140,13 @@ abstract interface class NativeWindowPort {
   Future<void> showSystemMenu([Offset? position]);
 
   /// Whether the window has no native resize borders, so the app draws its
-  /// own resize edges.
+  /// own resize edges, while the app draws the decorations.
   bool get needsResizeEdges;
+
+  /// Shows the system title bar and borders when [serverSide] is true, and
+  /// hides them otherwise, keeping only the native window buttons of
+  /// macOS.
+  Future<void> setServerDecorated(bool serverSide);
 
   /// Starts resizing the window from [edge] with the pointer that is
   /// currently pressed.
