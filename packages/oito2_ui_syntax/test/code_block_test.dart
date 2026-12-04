@@ -129,6 +129,29 @@ void main() {
     expect(find.byIcon(LucideIcons.copy), findsOneWidget);
   });
 
+  testWidgets('a one-line block holds the whole copy target on touch', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await _pump(
+      tester,
+      const SizedBox(width: 300, child: Oito2CodeBlock(code: 'x')),
+      theme: Oito2Theme.dark(
+        platform: const Oito2Platform(
+          targetPlatform: TargetPlatform.android,
+          isWeb: false,
+        ),
+      ),
+    );
+    final block = tester.getRect(find.byType(Oito2CodeBlock));
+    final button = tester.getRect(find.byType(IconButton));
+    expect(button.height, Oito2Sizes.minTouchTarget);
+    expect(block.top, lessThanOrEqualTo(button.top));
+    expect(block.bottom, greaterThanOrEqualTo(button.bottom));
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    semantics.dispose();
+  });
+
   testWidgets('the copy button can be hidden', (tester) async {
     await _pump(tester, const Oito2CodeBlock(code: 'x', showCopyButton: false));
     expect(find.byType(IconButton), findsNothing);

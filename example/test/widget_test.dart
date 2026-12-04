@@ -286,33 +286,71 @@ void main() {
     expect(find.text('Oito2Watermark'), findsNothing);
   });
 
-  testWidgets('the narrow layout pushes the page and goes back', (
-    tester,
-  ) async {
+  testWidgets('narrow windows open the sidebar as a drawer', (tester) async {
     await pumpShowcase(tester, size: const Size(500, 900));
+    expect(find.byType(Oito2Sidebar), findsNothing);
+    await tester.tap(find.byTooltip('Show sidebar'));
+    await _settle(tester);
+    expect(find.byType(Drawer), findsOneWidget);
     await _scrollToPage(tester, 'Oito2CheckButton');
     await tester.tap(find.text('Oito2CheckButton'));
     await _settle(tester);
+    expect(find.byType(Drawer), findsNothing);
     expect(find.text('Show hidden files'), findsOneWidget);
-    await tester.tap(find.byType(Oito2BackButton));
-    await _settle(tester);
-    expect(find.text('Show hidden files'), findsNothing);
-    await _scrollToPage(tester, 'Oito2CheckButton');
-    expect(find.text('Oito2CheckButton'), findsOneWidget);
   });
 
-  testWidgets('split title bars put each window button side on its pane', (
+  testWidgets('the page sits on an island under a header with its group', (
+    tester,
+  ) async {
+    await pumpShowcase(tester, slug: 'check-button');
+    expect(find.byType(Oito2WindowTitleBar), findsOneWidget);
+    final header = find.descendant(
+      of: find.byType(Oito2Island),
+      matching: find.byType(Oito2PageHeader),
+    );
+    expect(
+      find.descendant(of: header, matching: find.text('Oito2CheckButton')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: header, matching: find.text('Components')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: header, matching: find.byTooltip('View source')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the menus run the app commands', (tester) async {
+    await pumpShowcase(tester);
+    await tester.tap(find.text('View'));
+    await _settle(tester);
+    await tester.tap(find.text('Toggle compact mode'));
+    await _settle(tester);
+    expect(
+      tester.widget<Oito2Sidebar>(find.byType(Oito2Sidebar)).collapsed,
+      isTrue,
+    );
+    await tester.tap(find.text('Help'));
+    await _settle(tester);
+    await tester.tap(find.text('Keyboard shortcuts'));
+    await _settle(tester);
+    expect(find.byType(Oito2ShortcutsHelpView), findsOneWidget);
+  });
+
+  testWidgets('the sidebar toggle collapses and expands the sidebar', (
     tester,
   ) async {
     await pumpShowcase(tester);
-    final bars = tester
-        .widgetList<Oito2WindowTitleBar>(find.byType(Oito2WindowTitleBar))
-        .map((bar) => bar.buttonSides)
-        .toSet();
-    expect(bars, {
-      Oito2WindowButtonSides.leading,
-      Oito2WindowButtonSides.trailing,
-    });
+    Oito2Sidebar sidebar() => tester.widget(find.byType(Oito2Sidebar));
+    expect(sidebar().collapsed, isFalse);
+    await tester.tap(find.byTooltip('Hide sidebar'));
+    await _settle(tester);
+    expect(sidebar().collapsed, isTrue);
+    await tester.tap(find.byTooltip('Show sidebar'));
+    await _settle(tester);
+    expect(sidebar().collapsed, isFalse);
   });
 
   testWidgets('the scheme menu applies a preset', (tester) async {
@@ -347,8 +385,10 @@ void main() {
     await _settle(tester);
     await tester.tap(find.byType(Oito2WindowControl).last);
     await _settle(tester);
-    expect(find.byType(Oito2NavigationRail), findsOneWidget);
-    expect(find.byType(Oito2MasterDetailPage), findsNothing);
+    expect(
+      tester.widget<Oito2Sidebar>(find.byType(Oito2Sidebar)).collapsed,
+      isTrue,
+    );
   });
 
   testWidgets('the settings dialog switches the window decoration', (
@@ -549,17 +589,32 @@ void main() {
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'Page search');
   });
 
-  testWidgets('the page list highlights the search matches', (tester) async {
-    await pumpShowcase(tester);
-    await tester.enterText(find.byType(TextField).first, 'swap');
+  testWidgets('Ctrl+F expands the compact sidebar to search', (tester) async {
+    await pumpShowcase(
+      tester,
+      options: const ShowcaseOptions(compactMode: true),
+    );
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
     await _settle(tester);
     expect(
-      find.descendant(
-        of: find.byType(Oito2MasterTile),
-        matching: find.byType(Oito2HighlightedText),
-      ),
-      findsOneWidget,
+      tester.widget<Oito2Sidebar>(find.byType(Oito2Sidebar)).collapsed,
+      isFalse,
     );
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'Page search');
+  });
+
+  testWidgets('Ctrl+F opens the drawer to search on narrow windows', (
+    tester,
+  ) async {
+    await pumpShowcase(tester, size: const Size(500, 900));
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await _settle(tester);
+    expect(find.byType(Drawer), findsOneWidget);
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'Page search');
   });
 
   testWidgets('the app toaster shows toasts from a page', (tester) async {
@@ -638,12 +693,12 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.byType(shell.ShowcaseShell), findsOneWidget);
       expect(
-        find.widgetWithText(Oito2WindowTitleBar, 'Oito2Watermark'),
+        find.widgetWithText(Oito2PageHeader, 'Oito2Watermark'),
         findsOneWidget,
       );
       await pushAddress(tester, '/check-button');
       expect(
-        find.widgetWithText(Oito2WindowTitleBar, 'Oito2CheckButton'),
+        find.widgetWithText(Oito2PageHeader, 'Oito2CheckButton'),
         findsOneWidget,
       );
     });
@@ -659,7 +714,7 @@ void main() {
 
       /// The title bar of the watermark page.
       final watermarkTitle = find.widgetWithText(
-        Oito2WindowTitleBar,
+        Oito2PageHeader,
         'Oito2Watermark',
       );
 
@@ -701,20 +756,23 @@ void main() {
         await tester.tap(find.text('Keep editing'));
         await _settle(tester);
         expect(
-          find.widgetWithText(Oito2WindowTitleBar, 'Oito2Form'),
+          find.widgetWithText(Oito2PageHeader, 'Oito2Form'),
           findsOneWidget,
         );
         expect(find.text('Bo'), findsOneWidget);
       });
 
-      testWidgets('going back in the narrow layout asks first', (tester) async {
+      testWidgets('picking a page in the drawer asks first', (tester) async {
         await pumpEdited(tester, size: const Size(500, 900));
-        await tester.tap(find.byType(Oito2BackButton));
+        await tester.tap(find.byTooltip('Show sidebar'));
+        await _settle(tester);
+        await _scrollToPage(tester, 'Oito2Watermark');
+        await tester.tap(find.text('Oito2Watermark'));
         await _settle(tester);
         expect(find.text('Discard unsaved changes?'), findsOneWidget);
         await tester.tap(find.text('Discard'));
         await _settle(tester);
-        expect(find.byType(Oito2BackButton), findsNothing);
+        expect(watermarkTitle, findsOneWidget);
       });
 
       testWidgets('saving from the dialog with errors stays and shows them', (
@@ -741,7 +799,7 @@ void main() {
       );
       await pushAddress(tester, '/check-button');
       expect(
-        find.widgetWithText(Oito2WindowTitleBar, 'Oito2CheckButton'),
+        find.widgetWithText(Oito2PageHeader, 'Oito2CheckButton'),
         findsOneWidget,
       );
       expect(find.text('Show hidden files'), findsOneWidget);
@@ -775,57 +833,48 @@ void main() {
         ),
       );
       await pumpShowcase(tester, slug: 'banner');
+      await _scrollToPage(tester, 'Oito2Carousel');
       await tester.tap(find.text('Oito2Carousel').first);
       await _settle(tester);
       expect(reported.last, '/carousel');
     });
 
-    testWidgets('going back to the narrow list clears the address', (
-      tester,
-    ) async {
-      final reported = <String>[];
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        SystemChannels.navigation,
-        (call) async {
-          if (call.method == 'routeInformationUpdated') {
-            reported.add((call.arguments as Map)['uri'] as String);
-          }
-          return null;
-        },
-      );
-      addTearDown(
-        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-          SystemChannels.navigation,
-          null,
-        ),
-      );
-      await pumpShowcase(
-        tester,
-        slug: 'check-button',
-        size: const Size(500, 900),
-      );
-      expect(find.text('Show hidden files'), findsOneWidget);
-      await tester.tap(find.byType(Oito2BackButton));
-      await _settle(tester);
-      expect(find.text('Show hidden files'), findsNothing);
-      expect(reported.last, '/');
+    testWidgets('an empty address shows the first page', (tester) async {
+      await pumpShowcase(tester);
+      final first = find.widgetWithText(Oito2PageHeader, 'Getting Started');
+      expect(first, findsOneWidget);
+      await pushAddress(tester, '/check-button');
+      expect(first, findsNothing);
+      await pushAddress(tester, '/');
+      expect(first, findsOneWidget);
     });
   });
 }
 
-/// Scrolls the page list until the entry titled [title] is built and in
-/// view.
-Future<void> _scrollToPage(WidgetTester tester, String title) =>
-    tester.scrollUntilVisible(
-      find.text(title),
-      200,
-      scrollable: find
-          .descendant(
-            of: find.byType(Oito2MasterListView),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
+/// Scrolls the sidebar until the entry titled [title] is in view.
+Future<void> _scrollToPage(WidgetTester tester, String title) async {
+  final entry = find.descendant(
+    of: find.byType(Oito2Sidebar),
+    matching: find.text(title),
+  );
+  await tester.scrollUntilVisible(
+    entry,
+    200,
+    scrollable: find
+        .descendant(
+          of: find.descendant(
+            of: find.byType(Oito2Sidebar),
+            matching: find.byType(ListView),
+          ),
+          matching: find.byType(Scrollable),
+        )
+        .first,
+  );
+  // The entry may be built in the cache area below the list; this scrolls
+  // it into the list.
+  await tester.ensureVisible(entry);
+  await tester.pump();
+}
 
 /// A window controller that records the decoration modes it is given.
 class _DecoratorWindow implements Oito2WindowController, Oito2WindowDecorator {

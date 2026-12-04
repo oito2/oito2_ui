@@ -149,9 +149,13 @@ class _CodeEditorPageState extends State<CodeEditorPage> {
                 ),
                 Oito2FieldLabel(
                   label: 'Path to test, with "/" at the end for a folder',
-                  child: TextField(
-                    controller: _path,
-                    onChanged: (_) => setState(() {}),
+                  // A plain text field pads its touch target like the
+                  // library's fields.
+                  child: Oito2TouchTarget(
+                    child: TextField(
+                      controller: _path,
+                      onChanged: (_) => setState(() {}),
+                    ),
                   ),
                 ),
                 Text(verdict),

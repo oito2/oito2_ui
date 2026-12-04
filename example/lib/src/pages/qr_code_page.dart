@@ -124,9 +124,13 @@ class _QrCodePageState extends State<QrCodePage> {
               children: [
                 Oito2FieldLabel(
                   label: 'Text or link',
-                  child: TextField(
-                    controller: _text,
-                    onChanged: (_) => setState(() {}),
+                  // A plain text field pads its touch target like the
+                  // library's fields.
+                  child: Oito2TouchTarget(
+                    child: TextField(
+                      controller: _text,
+                      onChanged: (_) => setState(() {}),
+                    ),
                   ),
                 ),
                 Oito2ChoiceChipBar(

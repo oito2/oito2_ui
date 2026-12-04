@@ -35,8 +35,9 @@ import 'widget_helpers.dart';
 /// a click, Enter or Space calls [onPressed], or opens
 /// [showOito2CommandPalette] when [onPressed] is null. The shortcut is
 /// only shown: register it with a command, such as an [Oito2Command] in an
-/// `Oito2Commands` scope, so it opens the palette too. On touch platforms
-/// it is a search icon button with [hintText] as its tooltip.
+/// `Oito2Commands` scope, so it opens the palette too. On touch platforms,
+/// and where less than [minFieldWidth] pixels are left for it, it is a
+/// search icon button with [hintText] as its tooltip.
 class Oito2CommandSearchButton extends StatelessWidget {
   /// Creates the button.
   const Oito2CommandSearchButton({
@@ -60,20 +61,38 @@ class Oito2CommandSearchButton extends StatelessWidget {
   /// The widest the field grows.
   final double maxWidth;
 
+  /// The narrowest width that holds the field; with less room the button
+  /// is a search icon button.
+  static const double minFieldWidth = 160;
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final hint = hintText ?? Oito2Localizations.of(context).searchOrRunCommand;
     final keys = shortcut ?? Oito2Shortcut.primary(LogicalKeyboardKey.keyK);
     final open = onPressed ?? () => showOito2CommandPalette(context);
-    if (padsTapTargets(context)) {
-      return IconButton(
-        icon: const Icon(LucideIcons.search),
-        tooltip: hint,
-        onPressed: open,
-      );
-    }
+    final iconButton = IconButton(
+      icon: const Icon(LucideIcons.search),
+      tooltip: hint,
+      onPressed: open,
+    );
+    if (padsTapTargets(context)) return iconButton;
+    final field = _field(context, hint, keys, open);
+    return LayoutBuilder(
+      builder: (context, constraints) =>
+          constraints.maxWidth < minFieldWidth ? iconButton : field,
+    );
+  }
+
+  /// Returns the field look-alike that shows [hint] and the key caps of
+  /// [keys], and calls [open] on a press.
+  Widget _field(
+    BuildContext context,
+    String hint,
+    Oito2Shortcut keys,
+    VoidCallback open,
+  ) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final shape = Oito2ShapeTheme.of(context);
     final spacing = Oito2SpacingTheme.of(context);
     final fill =

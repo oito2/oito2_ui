@@ -347,6 +347,20 @@ void main() {
       expect(find.byTooltip('Search or run a command'), findsOneWidget);
       expect(find.byType(Oito2ShortcutLabel), findsNothing);
     });
+
+    testWidgets('is a search icon button when the room is too narrow', (
+      tester,
+    ) async {
+      await pumpOito2(
+        tester,
+        const Center(
+          child: SizedBox(width: 120, child: Oito2CommandSearchButton()),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.byType(IconButton), findsOneWidget);
+      expect(find.byType(Oito2ShortcutLabel), findsNothing);
+    });
   });
 
   group('Oito2Island and Oito2PageHeader', () {

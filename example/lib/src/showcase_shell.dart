@@ -13,7 +13,6 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui/oito2_ui.dart';
 import 'package:oito2_ui_syntax/oito2_ui_syntax.dart';
@@ -24,20 +23,33 @@ import 'showcase_catalog.dart';
 import 'showcase_options.dart';
 import 'showcase_router.dart';
 
-/// The width at which the page list and the page sit side by side.
+/// The width from which the sidebar sits beside the page; narrower
+/// windows open it as a drawer.
 const _breakpoint = 620.0;
+
+/// The width of the sidebar in the drawer.
+const _drawerWidth = 280.0;
+
+/// The id of the Settings entry at the foot of the sidebar.
+const _settingsId = '#settings';
 
 /// The GitHub URL of the repository folder that holds the page sources.
 const _sourceUrl =
     'https://github.com/oito2/oito2_ui/blob/main/example/lib/src/pages/';
 
-/// The showcase shell: the page list beside the selected page, or a
-/// navigation rail in compact mode, with the appearance actions in the
-/// title bar.
+/// The showcase shell, in the oito2 frame and islands layout: a bar with
+/// the sidebar toggle, the Pages, View and Help menus, the command search
+/// and the appearance actions; the sidebar with the pages by group; and
+/// the selected page on an island, under a header with its name and
+/// group.
+///
+/// Compact mode collapses the sidebar to its icons. On narrow windows and
+/// touch platforms the sidebar opens as a drawer from the toggle.
 ///
 /// The selected page is kept in [location], which the app's router mirrors
 /// in the web address as `#/<slug>`, so a page can be linked to and the
-/// browser's back and forward buttons move between pages.
+/// browser's back and forward buttons move between pages. An empty
+/// address shows the first page, Getting Started.
 class ShowcaseShell extends StatefulWidget {
   /// Creates the shell.
   const ShowcaseShell({
@@ -61,32 +73,23 @@ class ShowcaseShell extends StatefulWidget {
 }
 
 class _ShowcaseShellState extends State<ShowcaseShell> {
-  late final int _initialIndex = showcasePages.indexWhere(
-    (page) => page.slug == widget.location.value,
-  );
-  late ShowcasePage _selected =
-      showcasePages[_initialIndex < 0 ? 0 : _initialIndex];
-
-  /// The page list selection. Without a page in the launch route nothing
-  /// is selected, so the narrow layout opens on the list; the wide layout
-  /// shows the first page.
-  late final _listController = Oito2PageController(
-    length: showcasePages.length,
-    initialIndex: _initialIndex,
-  );
-
-  /// The navigation rail selection of the compact layout.
-  late final _railController = Oito2PageController(
-    length: showcasePages.length,
-    initialIndex: _initialIndex < 0 ? 0 : _initialIndex,
-  );
+  late ShowcasePage _selected = _pageAt(widget.location.value);
   String _query = '';
   final _searchFocus = FocusNode(debugLabel: 'Page search');
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
 
   /// The guards of the shown page with unsaved changes, asked before the
   /// shell switches pages.
   final _leave = Oito2UnsavedChangesController();
   final _searchController = TextEditingController();
+
+  /// Whether the last build put the sidebar in a drawer.
+  bool _drawer = false;
+
+  /// Returns the page of [slug], or the first page when no page has it.
+  static ShowcasePage _pageAt(String slug) =>
+      showcasePages.where((p) => p.slug == slug).firstOrNull ??
+      showcasePages.first;
 
   List<ShowcasePage> get _filtered => _query.isEmpty
       ? showcasePages
@@ -102,7 +105,6 @@ class _ShowcaseShellState extends State<ShowcaseShell> {
     super.initState();
     widget.location.addListener(_onLocation);
     widget.controller.addListener(_onOptionsChanged);
-    _listController.addListener(_onListSelection);
   }
 
   @override
@@ -124,8 +126,6 @@ class _ShowcaseShellState extends State<ShowcaseShell> {
     widget.controller.removeListener(_onOptionsChanged);
     _searchFocus.dispose();
     _searchController.dispose();
-    _listController.dispose();
-    _railController.dispose();
     super.dispose();
   }
 
@@ -133,50 +133,37 @@ class _ShowcaseShellState extends State<ShowcaseShell> {
   /// reads, such as the compact mode, take effect.
   void _onOptionsChanged() => setState(() {});
 
-  /// Shows [page] and writes its slug to the location, which the router
-  /// turns into a new history entry.
-  void _select(ShowcasePage page) {
-    setState(() => _selected = page);
-    _railController.index = showcasePages.indexOf(page);
-    widget.location.value = page.slug;
-  }
-
-  /// Follows an address change: shows the page it names, or goes back to
-  /// the page list when it names none.
+  /// Follows an address change: shows the page it names, or the first
+  /// page when it names none.
   void _onLocation() {
-    final slug = widget.location.value;
-    if (slug.isEmpty) {
-      if (_listController.hasSelection) _listController.index = -1;
-      return;
-    }
-    if (slug == _selected.slug && _listController.hasSelection) return;
-    final page = showcasePages.where((p) => p.slug == slug).firstOrNull;
-    if (page != null) _goTo(page);
+    final page = _pageAt(widget.location.value);
+    if (page != _selected) _goTo(page, publish: false);
   }
 
-  /// Whether the last master-detail layout showed both panes.
-  bool _wide = true;
+  /// Filters the sidebar pages by [query].
+  void _search(String query) => setState(() => _query = query);
 
-  /// Clears the address when the narrow layout goes back from a page to
-  /// the list, after the current frame since the list can change while
-  /// the navigator rebuilds.
-  void _onListSelection() {
-    if (_wide || _listController.hasSelection) return;
-    SchedulerBinding.instance.addPostFrameCallback((_) {
-      if (mounted && !_wide && !_listController.hasSelection) {
-        widget.location.value = '';
-      }
+  /// Moves the keyboard focus to the page search, opening the drawer or
+  /// expanding the collapsed sidebar first.
+  void _focusSearch() {
+    if (_drawer) {
+      _scaffoldKey.currentState?.openDrawer();
+    } else if (widget.controller.value.compactMode) {
+      widget.controller.update((o) => o.copyWith(compactMode: false));
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _searchFocus.requestFocus();
     });
   }
 
-  /// Filters the page list by [query], keeping the selected page selected
-  /// while it matches and clearing the selection otherwise.
-  void _search(String query) {
-    setState(() => _query = query);
-    final filtered = _filtered;
-    _listController
-      ..length = filtered.length
-      ..index = filtered.indexOf(_selected);
+  /// Opens the drawer on narrow windows and touch platforms; collapses or
+  /// expands the sidebar otherwise.
+  void _toggleSidebar() {
+    if (_drawer) {
+      _scaffoldKey.currentState?.openDrawer();
+    } else {
+      widget.controller.update((o) => o.copyWith(compactMode: !o.compactMode));
+    }
   }
 
   /// Opens the command palette with the commands available where the
@@ -224,8 +211,7 @@ class _ShowcaseShellState extends State<ShowcaseShell> {
         label: 'Search pages',
         icon: LucideIcons.search,
         shortcut: Oito2Shortcut.parse('Mod+F'),
-        enabled: !options.compactMode,
-        onInvoke: _searchFocus.requestFocus,
+        onInvoke: _focusSearch,
       ),
       Oito2Command(
         id: 'app.settings',
@@ -258,6 +244,7 @@ class _ShowcaseShellState extends State<ShowcaseShell> {
         label: 'Toggle compact mode',
         group: 'Appearance',
         icon: LucideIcons.panel_left,
+        keywords: const ['sidebar', 'collapse'],
         onInvoke: () => widget.controller.update(
           (o) => o.copyWith(compactMode: !o.compactMode),
         ),
@@ -294,47 +281,30 @@ class _ShowcaseShellState extends State<ShowcaseShell> {
       ),
   ];
 
-  /// Shows [page], clearing the search so it is in the list, once the
-  /// guards of the shown page allow leaving it. When they don't, the
-  /// address goes back to the shown page.
-  void _goTo(ShowcasePage page) {
+  /// Shows [page] once the guards of the shown page allow leaving it, and
+  /// writes its slug to the address when [publish]. When the guards
+  /// refuse, the address goes back to the shown page.
+  void _goTo(ShowcasePage page, {bool publish = true}) {
     if (page == _selected || !_leave.hasUnsavedChanges) {
-      _show(page);
+      _show(page, publish: publish);
       return;
     }
     _leave.confirmLeave().then((confirmed) {
       if (!mounted) return;
       if (confirmed) {
-        _show(page);
+        _show(page, publish: publish);
       } else if (widget.location.value != _selected.slug) {
         widget.location.value = _selected.slug;
       }
     });
   }
 
-  /// Shows [page], clearing the search so it is in the list.
-  void _show(ShowcasePage page) {
-    if (_query.isNotEmpty) {
-      _searchController.clear();
-      _search('');
-    }
-    _select(page);
-    _listController.index = showcasePages.indexOf(page);
+  /// Shows [page] and, when [publish], writes its slug to the location,
+  /// which the router turns into a new history entry.
+  void _show(ShowcasePage page, {bool publish = true}) {
+    setState(() => _selected = page);
+    if (publish) widget.location.value = page.slug;
   }
-
-  /// The title bar actions; [source] adds the button that shows the source
-  /// of the selected page.
-  List<Widget> _actions({bool source = false}) => [
-    IconButton(
-      tooltip: 'Commands',
-      icon: const Icon(LucideIcons.command),
-      onPressed: _openPalette,
-    ),
-    if (source) _sourceButton(_selected),
-    _ThemeModeButton(controller: widget.controller),
-    _SchemeMenu(controller: widget.controller),
-    _HighContrastButton(controller: widget.controller),
-  ];
 
   /// Shows the source of [page] in a dialog.
   void _showSource(ShowcasePage page) => showDialog<void>(
@@ -342,192 +312,242 @@ class _ShowcaseShellState extends State<ShowcaseShell> {
     builder: (context) => _SourceDialog(page: page),
   );
 
-  /// The title bar button that shows the source of [page].
-  Widget _sourceButton(ShowcasePage page) => IconButton(
-    tooltip: 'View source',
-    icon: const Icon(LucideIcons.file_code),
-    onPressed: () => _showSource(page),
-  );
-
   void _openSettings() => showDialog<void>(
     context: context,
     builder: (context) => _SettingsDialog(controller: widget.controller),
   );
 
-  Widget _body(BuildContext context, ShowcasePage page) =>
-      page.builder(context, widget.colors);
+  /// Shows the page or opens the settings for the sidebar entry [id], and
+  /// closes the drawer.
+  void _onSidebarSelected(Object id) {
+    if (_drawer) _scaffoldKey.currentState?.closeDrawer();
+    if (id == _settingsId) {
+      _openSettings();
+      return;
+    }
+    _goTo(showcasePages.firstWhere((page) => page.slug == id));
+  }
 
   @override
   Widget build(BuildContext context) {
     final platform = Oito2SystemScope.of(context).platform;
-    // The page list and the rail ask the guards of the shown page before
-    // they switch pages.
+    final commands = _commands();
+    // The sidebar and the commands ask the guards of the shown page
+    // before they switch pages.
     return Oito2UnsavedChangesScope(
       controller: _leave,
       child: Oito2Commands(
-        commands: _commands(),
+        commands: commands,
         // Gives the shell the initial focus, so the shortcuts work before
         // the user clicks anything.
         child: Focus(
           autofocus: true,
-          child: widget.controller.value.compactMode
-              ? _compact(platform)
-              : LayoutBuilder(
-                  builder: (context, constraints) => _masterDetail(
-                    platform,
-                    wide: constraints.maxWidth >= _breakpoint,
-                  ),
-                ),
-        ),
-      ),
-    );
-  }
-
-  /// The page list beside the selected page, with a search field above the
-  /// list; [wide] tells whether both panes are visible.
-  Widget _masterDetail(Oito2Platform platform, {required bool wide}) {
-    _wide = wide;
-    final filtered = _filtered;
-    final chrome = Oito2ChromeColors.maybeOf(context);
-    final bar = Oito2WindowTitleBar(
-      platform: platform,
-      title: const Text('oito2_ui'),
-      actions: _actions(),
-      backgroundColor: chrome?.mainbar,
-      buttonSides: wide
-          ? Oito2WindowButtonSides.leading
-          : Oito2WindowButtonSides.both,
-    );
-    const searchHeight = 56.0;
-    return Scaffold(
-      body: Oito2MasterDetailPage(
-        controller: _listController,
-        breakpoint: _breakpoint,
-        minPaneSize: 200,
-        onSelected: (index) => _select(_filtered[index]),
-        masterBar: PreferredSize(
-          preferredSize: Size.fromHeight(
-            bar.preferredSize.height + searchHeight,
-          ),
-          child: Column(
-            children: [
-              bar,
-              SizedBox(
-                height: searchHeight,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    Oito2Spacing.sm,
-                    Oito2Spacing.sm,
-                    Oito2Spacing.sm,
-                    0,
-                  ),
-                  child: Oito2SearchField(
-                    focusNode: _searchFocus,
-                    controller: _searchController,
-                    onChanged: _search,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        masterFooter: Padding(
-          padding: const EdgeInsets.all(Oito2Spacing.sm),
-          child: Oito2MasterTile(
-            leading: const Icon(LucideIcons.settings),
-            title: const Text('Settings'),
-            selected: false,
-            onTap: _openSettings,
-          ),
-        ),
-        emptyBuilder: (context) => const Center(child: Text('No pages')),
-        tileBuilder: (context, index, selected, width) {
-          final page = filtered[index];
-          final tile = Oito2MasterTile(
-            leading: Icon(page.icon),
-            title: Oito2HighlightedText(
-              page.title,
-              query: _query,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          );
-          if (index > 0 && filtered[index - 1].group == page.group) {
-            return tile;
-          }
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  Oito2Spacing.md,
-                  Oito2Spacing.md,
-                  Oito2Spacing.md,
-                  Oito2Spacing.xs,
-                ),
-                child: Text(
-                  page.group.label,
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-              tile,
-            ],
-          );
-        },
-        pageBuilder: (context, index) {
-          final page = filtered[index];
-          return Builder(
-            builder: (context) {
-              final canPop = ModalRoute.of(context)?.canPop ?? false;
-              return Oito2DetailPage(
-                appBar: Oito2WindowTitleBar(
-                  platform: platform,
-                  leading: canPop ? const Oito2BackButton() : null,
-                  title: Text(page.title),
-                  actions: [_sourceButton(page)],
-                  buttonSides: wide
-                      ? Oito2WindowButtonSides.trailing
-                      : Oito2WindowButtonSides.both,
-                ),
-                body: _body(context, page),
-              );
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              _drawer =
+                  platform.usesTouchInput || constraints.maxWidth < _breakpoint;
+              return _frame(context, platform, commands);
             },
-          );
-        },
+          ),
+        ),
       ),
     );
   }
 
-  /// The compact layout: the selected page beside a navigation rail.
-  Widget _compact(Oito2Platform platform) {
+  /// The frame: the bar, the sidebar beside the page island or in a
+  /// drawer, and the page island.
+  Widget _frame(
+    BuildContext context,
+    Oito2Platform platform,
+    List<Oito2Command> commands,
+  ) {
+    final frame = Oito2ChromeColors.maybeOf(context)?.frame;
+    final collapsed = widget.controller.value.compactMode;
+    const gap = Oito2Spacing.sm;
     return Scaffold(
+      key: _scaffoldKey,
+      backgroundColor: frame,
       appBar: Oito2WindowTitleBar(
         platform: platform,
-        title: Text(_selected.title),
-        actions: _actions(source: true),
-      ),
-      body: Oito2NavigationPage(
-        controller: _railController,
-        compactBreakpoint: 0,
-        extendedBreakpoint: 1000,
-        onSelected: (index) => _select(showcasePages[index]),
-        trailing: IconButton(
-          tooltip: 'Settings',
-          icon: const Icon(LucideIcons.settings),
-          onPressed: _openSettings,
-        ),
-        items: [
-          for (final page in showcasePages)
-            Oito2NavigationItem(
-              icon: Icon(page.icon),
-              label: page.title.replaceFirst('Oito2', ''),
-              tooltip: page.title,
+        backgroundColor: frame,
+        border: BorderSide.none,
+        interactiveTitle: true,
+        leadingWidth: 96,
+        leading: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Oito2SidebarToggleButton(
+              collapsed: _drawer || collapsed,
+              onPressed: _toggleSidebar,
             ),
+            Oito2MenuBar(children: _menus(commands)),
+          ],
+        ),
+        title: Oito2CommandSearchButton(onPressed: _openPalette),
+        actions: [
+          _ThemeModeButton(controller: widget.controller),
+          _SchemeMenu(controller: widget.controller),
+          _HighContrastButton(controller: widget.controller),
         ],
-        pageBuilder: (context, index) => _body(context, showcasePages[index]),
       ),
+      drawer: _drawer
+          ? Drawer(
+              width: _drawerWidth,
+              backgroundColor: frame,
+              child: SafeArea(child: _sidebar(width: _drawerWidth)),
+            )
+          : null,
+      body: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (!_drawer) _sidebar(collapsed: collapsed),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsetsDirectional.only(
+                start: _drawer ? gap : 0,
+                end: gap,
+                bottom: gap,
+              ),
+              child: Oito2Island(child: _page(_selected)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// The menus of the bar, built from [commands]: Pages, View and Help.
+  List<Widget> _menus(List<Oito2Command> commands) {
+    Widget item(String id) {
+      final command = commands.firstWhere((c) => c.id == id);
+      return _CommandMenuItem(command: command);
+    }
+
+    return [
+      SubmenuButton(
+        menuChildren: [
+          item('app.search'),
+          item('app.home'),
+          const Divider(height: 1),
+          item('app.settings'),
+        ],
+        child: const Text('Pages'),
+      ),
+      SubmenuButton(
+        menuChildren: [
+          item('app.theme'),
+          item('app.contrast'),
+          item('app.compact'),
+          const Divider(height: 1),
+          item('app.source'),
+        ],
+        child: const Text('View'),
+      ),
+      SubmenuButton(
+        menuChildren: [item('app.palette'), item(Oito2Command.shortcutsHelpId)],
+        child: const Text('Help'),
+      ),
+    ];
+  }
+
+  /// The sidebar: the page search, the pages by group and Settings at the
+  /// foot; [collapsed] shows only the icons.
+  Widget _sidebar({bool collapsed = false, double width = 220}) {
+    final filtered = _filtered;
+    return Oito2Sidebar(
+      collapsed: collapsed,
+      width: width,
+      selected: _selected.slug,
+      onSelected: _onSidebarSelected,
+      header: Oito2SearchField(
+        focusNode: _searchFocus,
+        controller: _searchController,
+        onChanged: _search,
+      ),
+      collapsedHeader: IconButton(
+        tooltip: 'Search pages',
+        icon: const Icon(LucideIcons.search),
+        onPressed: _focusSearch,
+      ),
+      sections: [
+        for (final group in ShowcaseGroup.values)
+          if (filtered.any((page) => page.group == group))
+            Oito2SidebarSection(
+              title: group.label,
+              items: [
+                for (final page in filtered)
+                  if (page.group == group)
+                    Oito2SidebarItem(
+                      id: page.slug,
+                      icon: Icon(page.icon),
+                      label: page.title,
+                    ),
+              ],
+            ),
+      ],
+      footer: const Oito2SidebarSection(
+        items: [
+          Oito2SidebarItem(
+            id: _settingsId,
+            icon: Icon(LucideIcons.settings),
+            label: 'Settings',
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// The content of the page island: the header with the name and group
+  /// of [page] and its source button, and the page below.
+  Widget _page(ShowcasePage page) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Oito2PageHeader(
+        title: Text(page.title),
+        subtitle: Text(page.group.label),
+        actions: [
+          IconButton(
+            tooltip: 'View source',
+            icon: const Icon(LucideIcons.file_code),
+            onPressed: () => _showSource(page),
+          ),
+        ],
+      ),
+      Expanded(
+        child: KeyedSubtree(
+          key: ValueKey(page.slug),
+          child: Builder(
+            builder: (context) => page.builder(context, widget.colors),
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+/// A menu entry that runs [command], with its icon and its shortcut.
+class _CommandMenuItem extends StatelessWidget {
+  const _CommandMenuItem({required this.command});
+
+  final Oito2Command command;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final shortcut = command.shortcut;
+    final icon = command.icon;
+    return MenuItemButton(
+      leadingIcon: icon == null ? null : Icon(icon),
+      trailingIcon: shortcut == null
+          ? null
+          : Text(
+              shortcut.label(theme.platform),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+      onPressed: command.enabled ? command.onInvoke : null,
+      child: Text(command.label),
     );
   }
 }
@@ -793,7 +813,7 @@ class _SettingsDialog extends StatelessWidget {
                     Oito2SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       title: const Text('Compact mode'),
-                      subtitle: const Text('Pages in a navigation rail'),
+                      subtitle: const Text('Icons-only sidebar'),
                       value: options.compactMode,
                       onChanged: (v) =>
                           controller.update((o) => o.copyWith(compactMode: v)),

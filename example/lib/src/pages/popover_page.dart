@@ -133,8 +133,12 @@ class _PopoverPageState extends State<PopoverPage> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 spacing: Oito2Spacing.sm,
                 children: [
-                  const TextField(
-                    decoration: InputDecoration(hintText: 'New name'),
+                  // A plain text field pads its touch target like the
+                  // library's fields.
+                  const Oito2TouchTarget(
+                    child: TextField(
+                      decoration: InputDecoration(hintText: 'New name'),
+                    ),
                   ),
                   FilledButton(
                     onPressed: controller.close,

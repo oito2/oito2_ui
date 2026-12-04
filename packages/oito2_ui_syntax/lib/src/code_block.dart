@@ -80,7 +80,10 @@ class Oito2CodeBlock extends StatefulWidget {
   /// block don't change.
   final Set<int> highlightedLines;
 
-  /// Whether the copy button is shown.
+  /// Whether the copy button is shown; with it, the block is at least
+  /// as tall as the button's tap target plus the gap around it, so a
+  /// one-line block doesn't cut the 48-pixel tap target on touch
+  /// platforms.
   final bool showCopyButton;
 
   /// The code text style; defaults to [Oito2CodeBlock.defaultTextStyle].
@@ -341,65 +344,77 @@ class _Oito2CodeBlockState extends State<Oito2CodeBlock> {
     };
     final direction = Directionality.of(context);
 
+    final gap = Oito2SpacingTheme.of(context).xs;
+    // The copy button's tap target, 48 pixels where the theme pads tap
+    // targets, fits inside the block, whose border clips it.
+    final copyTarget =
+        theme.materialTapTargetSize == MaterialTapTargetSize.padded
+        ? Oito2Sizes.minTouchTarget
+        : Oito2Sizes.buttonHeight;
     return Oito2BorderContainer(
       color: theme.colorScheme.surfaceContainer,
       borderRadius: widget.borderRadius ?? Oito2ShapeTheme.of(context).mAll,
-      child: Stack(
-        children: [
-          if (highlightedLines.isNotEmpty)
-            Positioned.fill(
-              child: CustomPaint(
-                painter: FixedLineHighlightPainter(
-                  lines: highlightedLines,
-                  top: padding.resolve(direction).top,
-                  lineHeight: _lineHeight(
-                    style,
-                    MediaQuery.textScalerOf(context),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight: showCopyButton ? copyTarget + gap * 2 : 0,
+        ),
+        child: Stack(
+          children: [
+            if (highlightedLines.isNotEmpty)
+              Positioned.fill(
+                child: CustomPaint(
+                  painter: FixedLineHighlightPainter(
+                    lines: highlightedLines,
+                    top: padding.resolve(direction).top,
+                    lineHeight: _lineHeight(
+                      style,
+                      MediaQuery.textScalerOf(context),
+                    ),
+                    colors: Oito2LineHighlight.of(context),
+                    direction: direction,
                   ),
-                  colors: Oito2LineHighlight.of(context),
-                  direction: direction,
                 ),
               ),
-            ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: padding,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (showLineNumbers) ...[
-                  ExcludeSemantics(
-                    child: Text(
-                      [for (var i = 1; i <= lineCount; i++) '$i'].join('\n'),
-                      textAlign: TextAlign.end,
-                      style: style.copyWith(color: palette.comment),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: padding,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (showLineNumbers) ...[
+                    ExcludeSemantics(
+                      child: Text(
+                        [for (var i = 1; i <= lineCount; i++) '$i'].join('\n'),
+                        textAlign: TextAlign.end,
+                        style: style.copyWith(color: palette.comment),
+                      ),
                     ),
-                  ),
-                  SizedBox(width: Oito2SpacingTheme.of(context).lg),
+                    SizedBox(width: Oito2SpacingTheme.of(context).lg),
+                  ],
+                  SelectableText.rich(span),
+                  if (showCopyButton)
+                    const SizedBox(width: Oito2Sizes.buttonHeight),
                 ],
-                SelectableText.rich(span),
-                if (showCopyButton)
-                  const SizedBox(width: Oito2Sizes.buttonHeight),
-              ],
+              ),
             ),
-          ),
-          if (showCopyButton)
-            PositionedDirectional(
-              top: Oito2SpacingTheme.of(context).xs,
-              end: Oito2SpacingTheme.of(context).xs,
-              child: Oito2CopyButton(text: code),
-            ),
-          if (_pending && _inBackground)
-            PositionedDirectional(
-              top: Oito2SpacingTheme.of(context).xs,
-              end: showCopyButton
-                  ? Oito2SpacingTheme.of(context).xs * 2 +
-                        Oito2Sizes.buttonHeight
-                  : Oito2SpacingTheme.of(context).xs,
-              height: Oito2Sizes.buttonHeight,
-              child: const Center(child: _HighlightingNotice()),
-            ),
-        ],
+            if (showCopyButton)
+              PositionedDirectional(
+                top: Oito2SpacingTheme.of(context).xs,
+                end: Oito2SpacingTheme.of(context).xs,
+                child: Oito2CopyButton(text: code),
+              ),
+            if (_pending && _inBackground)
+              PositionedDirectional(
+                top: Oito2SpacingTheme.of(context).xs,
+                end: showCopyButton
+                    ? Oito2SpacingTheme.of(context).xs * 2 +
+                          Oito2Sizes.buttonHeight
+                    : Oito2SpacingTheme.of(context).xs,
+                height: Oito2Sizes.buttonHeight,
+                child: const Center(child: _HighlightingNotice()),
+              ),
+          ],
+        ),
       ),
     );
   }
