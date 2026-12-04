@@ -55,6 +55,7 @@ class Oito2CodeBlock extends StatefulWidget {
     this.padding = const EdgeInsets.all(Oito2Spacing.lg),
     this.maxHighlightLength = defaultMaxHighlightLength,
     this.backgroundHighlightLength = defaultBackgroundHighlightLength,
+    this.borderRadius,
   }) : assert(maxHighlightLength >= 0),
        assert(backgroundHighlightLength >= 0);
 
@@ -87,6 +88,11 @@ class Oito2CodeBlock extends StatefulWidget {
 
   /// Space around the code.
   final EdgeInsetsGeometry padding;
+
+  /// The corners of the block; defaults to the `m` radius of
+  /// [Oito2ShapeTheme]. A block placed at the bottom of a bordered panel
+  /// can round only its bottom corners.
+  final BorderRadius? borderRadius;
 
   /// The longest code, in UTF-16 code units, that is highlighted; longer
   /// code shows as plain text in the foreground color.
@@ -335,7 +341,7 @@ class _Oito2CodeBlockState extends State<Oito2CodeBlock> {
 
     return Oito2BorderContainer(
       color: theme.colorScheme.surfaceContainer,
-      borderRadius: Oito2ShapeTheme.of(context).mAll,
+      borderRadius: widget.borderRadius ?? Oito2ShapeTheme.of(context).mAll,
       child: Stack(
         children: [
           if (highlightedLines.isNotEmpty)

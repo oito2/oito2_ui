@@ -290,7 +290,7 @@ class _Oito2SegmentGroupState<T> extends State<Oito2SegmentGroup<T>> {
       padding: const EdgeInsets.all(Oito2Spacing.xs),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerHigh,
-        borderRadius: Oito2ShapeTheme.of(context).fullAll,
+        borderRadius: groupTrackRadiusOf(context, Oito2Spacing.xs),
         border: Border.all(color: scheme.outlineVariant),
       ),
       child: Stack(

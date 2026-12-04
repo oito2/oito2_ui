@@ -135,14 +135,15 @@ class _Oito2ExpansionPanelState extends State<Oito2ExpansionPanel> {
         children: [
           for (var i = 0; i < widget.headers.length; i++) ...[
             if (i > 0 && widget.placeDividers) const Divider(height: 1),
-            Padding(
+            // Full-width headers with square corners, as the rows of a
+            // tile list.
+            Oito2Expandable(
+              header: widget.headers[i],
+              isExpanded: _expanded.contains(i),
+              onChanged: (expanded) => _change(i, expanded),
               padding: widget.padding,
-              child: Oito2Expandable(
-                header: widget.headers[i],
-                isExpanded: _expanded.contains(i),
-                onChanged: (expanded) => _change(i, expanded),
-                child: widget.children[i],
-              ),
+              headerBorderRadius: BorderRadius.zero,
+              child: widget.children[i],
             ),
           ],
         ],

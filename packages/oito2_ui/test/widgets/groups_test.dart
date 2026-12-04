@@ -226,4 +226,55 @@ void main() {
       handle.dispose();
     });
   });
+
+  testWidgets('a vertical group keeps the corners of a one-row pill', (
+    tester,
+  ) async {
+    /// Returns the corner radius of the outer track of the group [type].
+    double trackRadius(Type type) {
+      final box = tester.widget<Container>(
+        find
+            .descendant(of: find.byType(type), matching: find.byType(Container))
+            .first,
+      );
+      final decoration = box.decoration! as BoxDecoration;
+      return (decoration.borderRadius! as BorderRadius).topLeft.x;
+    }
+
+    for (final orientation in Axis.values) {
+      await pumpOito2(
+        tester,
+        Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Oito2SegmentGroup<String>(
+                segments: _fruits,
+                selected: 'apple',
+                orientation: orientation,
+                onChanged: (_) {},
+              ),
+              Oito2ToggleGroup<String>(
+                items: _styles,
+                selected: const {},
+                orientation: orientation,
+                onChanged: (_) {},
+              ),
+            ],
+          ),
+        ),
+      );
+      final height = Oito2Sizes.buttonHeight;
+      expect(
+        trackRadius(Oito2SegmentGroup<String>),
+        height / 2 + Oito2Spacing.xs,
+        reason: '$orientation segments',
+      );
+      expect(
+        trackRadius(Oito2ToggleGroup<String>),
+        height / 2 + Oito2Spacing.xxs,
+        reason: '$orientation toggles',
+      );
+    }
+  });
 }

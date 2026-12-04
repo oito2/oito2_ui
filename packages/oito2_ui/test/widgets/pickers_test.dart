@@ -18,6 +18,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui/oito2_ui.dart';
+import 'package:oito2_ui/src/widgets/widget_helpers.dart' show controlHeightOf;
 import 'package:oito2_ui_test_utils/oito2_ui_test_utils.dart';
 
 /// Hosts a value and rebuilds [builder] when it changes, so controlled
@@ -414,6 +415,27 @@ void main() {
       expect(_hostValue<String>(tester), 'Ideas');
     });
 
+    testWidgets('editing keeps the height and the text in place', (
+      tester,
+    ) async {
+      await pumpLabel(tester);
+      final viewHeight = tester.getSize(find.byType(Oito2EditableLabel)).height;
+      // The text offset from the start of the label.
+      Offset textOffset() =>
+          tester.getTopLeft(find.text('Notes')) -
+          tester.getTopLeft(find.byType(Oito2EditableLabel));
+      final viewText = textOffset();
+      await _key(tester, LogicalKeyboardKey.tab);
+      await _key(tester, LogicalKeyboardKey.f2);
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsOneWidget);
+      expect(
+        tester.getSize(find.byType(Oito2EditableLabel)).height,
+        viewHeight,
+      );
+      expect(textOffset(), viewText);
+    });
+
     testWidgets('F2 edits and Escape restores the text', (tester) async {
       await pumpLabel(tester);
       await _key(tester, LogicalKeyboardKey.tab);
@@ -488,6 +510,45 @@ void main() {
       await tester.pump();
       expect(fillOf('linux'), isNot(scheme.surfaceContainerHighest));
       expect(fillOf('dart'), scheme.surfaceContainerHighest);
+    });
+
+    testWidgets('the field is as tall as the other single-line fields', (
+      tester,
+    ) async {
+      for (final initial in [
+        <String>[],
+        ['dart'],
+      ]) {
+        await pumpTags(tester, initial: initial);
+        final height = controlHeightOf(
+          tester.element(find.byType(Oito2TagsField)),
+        );
+        expect(
+          tester.getSize(find.byType(InputDecorator).first).height,
+          height,
+          reason: 'tags: $initial',
+        );
+      }
+    });
+
+    testWidgets('the field reports the pointer over it, for the hover halo', (
+      tester,
+    ) async {
+      await pumpTags(tester, initial: ['dart']);
+      bool hovering() => tester
+          .widget<InputDecorator>(find.byType(InputDecorator).first)
+          .isHovering;
+      expect(hovering(), isFalse);
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(mouse.removePointer);
+      await mouse.addPointer(
+        location: tester.getCenter(find.byType(InputDecorator).first),
+      );
+      await tester.pump();
+      expect(hovering(), isTrue);
+      await mouse.moveTo(Offset.zero);
+      await tester.pump();
+      expect(hovering(), isFalse);
     });
 
     testWidgets('the clear button removes every tag', (tester) async {
@@ -929,6 +990,23 @@ void main() {
         ),
       ),
     );
+
+    testWidgets('the sample and the fields are as tall as other fields, '
+        'with the sample border over the color', (tester) async {
+      await pumpPicker(tester);
+      final height = controlHeightOf(tester.element(find.byType(TextField)));
+      expect(tester.getSize(find.byType(InputDecorator).first).height, height);
+      final sample = find.ancestor(
+        of: find.byWidgetPredicate(
+          (w) => w is ColoredBox && w.color == const Color(0xFF3584E4),
+        ),
+        matching: find.byType(Container),
+      );
+      expect(tester.getSize(sample.first).height, height);
+      final container = tester.widget<Container>(sample.first);
+      expect(container.foregroundDecoration, isA<BoxDecoration>());
+      expect(container.decoration, isNull);
+    });
 
     testWidgets('the hex field, the RGB fields and swatches set it', (
       tester,

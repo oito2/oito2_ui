@@ -242,6 +242,21 @@ void main() {
     );
   });
 
+  test('the roundness follows the system unless one is picked', () {
+    const linux = Oito2Platform(
+      targetPlatform: TargetPlatform.linux,
+      isWeb: false,
+    );
+    final none = Oito2SystemSettings.fallback(linux);
+    final cosmic = none.copyWith(roundness: Oito2Roundness.square);
+    const options = ShowcaseOptions();
+    expect(options.roundnessFor(none), Oito2Roundness.round);
+    expect(options.roundnessFor(cosmic), Oito2Roundness.square);
+    final picked = options.copyWith(roundness: Oito2Roundness.slightlyRound);
+    expect(picked.roundnessFor(cosmic), Oito2Roundness.slightlyRound);
+    expect(picked.copyWith(clearRoundness: true), options);
+  });
+
   testWidgets('the search field filters the page list', (tester) async {
     await pumpShowcase(tester);
     await tester.enterText(find.byType(TextField).first, 'button');

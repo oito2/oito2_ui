@@ -70,9 +70,9 @@ Padding(
 |---|---|---|---|---|
 | `xs` | Check boxes | 4 | 2 | 2 |
 | `s` | Text fields, menu and navigation items, chips, tooltips | 8 | 8 | 2 |
-| `m` | Cards, popovers, menus | 16 | 8 | 2 |
-| `l` | Dialogs and sheets | 32 | 8 | 2 |
-| `full` | Buttons, the search field, badges | pill | 8 | 2 |
+| `m` | Cards, popovers, menus, dialogs, sheets | 16 | 8 | 2 |
+| `l` | Large app surfaces (unused by the built-in widgets) | 32 | 8 | 2 |
+| `full` | Buttons, choice chips, the search field, badges | pill | 8 | 2 |
 
 ```dart
 MaterialApp(

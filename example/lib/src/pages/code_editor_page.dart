@@ -147,11 +147,11 @@ class _CodeEditorPageState extends State<CodeEditorPage> {
                     () => _matcher = Oito2GitignoreMatcher.parse(text),
                   ),
                 ),
-                TextField(
-                  controller: _path,
-                  onChanged: (_) => setState(() {}),
-                  decoration: const InputDecoration(
-                    labelText: 'Path to test, with "/" at the end for a folder',
+                Oito2FieldLabel(
+                  label: 'Path to test, with "/" at the end for a folder',
+                  child: TextField(
+                    controller: _path,
+                    onChanged: (_) => setState(() {}),
                   ),
                 ),
                 Text(verdict),

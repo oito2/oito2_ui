@@ -51,7 +51,7 @@ enum Oito2NavigationRailStyle {
   /// Icons only, with the label as a tooltip.
   compact,
 
-  /// Icons with a small label below.
+  /// Icons with a small label below, both on the selection pill.
   labelled,
 
   /// Icons with the label beside them, in a wider rail.
@@ -111,7 +111,7 @@ class Oito2NavigationRailItem extends StatelessWidget {
         ? Oito2Sizes.minTouchTarget
         : 40.0;
 
-    Widget pill(Widget child, {double? width, double height = 32}) =>
+    Widget pill(Widget child, {double? width, double? height}) =>
         Oito2FocusBorder(
           borderRadius: pillRadius,
           child: Material(
@@ -132,30 +132,35 @@ class Oito2NavigationRailItem extends StatelessWidget {
         message: item.tooltip ?? item.label,
         child: pill(Center(child: icon), width: 48, height: rowHeight),
       ),
-      Oito2NavigationRailStyle.labelled => MouseRegion(
-        cursor: onTap == null ? MouseCursor.defer : SystemMouseCursors.click,
-        child: GestureDetector(
-          // The label under the pill activates the item too.
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            spacing: Oito2Spacing.xxs,
-            children: [
-              pill(Center(child: icon), width: 56),
-              Text(
-                item.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: selected ? scheme.onSurface : scheme.onSurfaceVariant,
-                  fontWeight: selected ? FontWeight.w600 : null,
+      Oito2NavigationRailStyle.labelled => pill(
+        ConstrainedBox(
+          constraints: BoxConstraints(minHeight: rowHeight),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: Oito2Spacing.xxs,
+              vertical: Oito2Spacing.xs,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: Oito2Spacing.xxs,
+              children: [
+                icon,
+                Text(
+                  item.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: foreground,
+                    fontWeight: selected ? FontWeight.w600 : null,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
+        width: double.infinity,
       ),
       Oito2NavigationRailStyle.labelledExtended => pill(
         Padding(

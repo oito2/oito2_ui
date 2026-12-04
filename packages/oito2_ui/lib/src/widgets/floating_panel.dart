@@ -149,8 +149,13 @@ class _Oito2FloatingPanelState extends State<Oito2FloatingPanel> {
   /// Moves the panel with the pressed pointer, starting with the distance
   /// it has already travelled.
   void _startDrag() {
-    _dragging = true;
+    setState(() => _dragging = true);
     _move(_pointer - _pointerDown);
+  }
+
+  /// Ends a drag of the title bar.
+  void _endDrag() {
+    if (_dragging) setState(() => _dragging = false);
   }
 
   /// Minimizes the panel to its title bar or restores it, leaving the
@@ -284,33 +289,43 @@ class _Oito2FloatingPanelState extends State<Oito2FloatingPanel> {
               : placed;
           final bar = Oito2FocusBorder(
             borderRadius: BorderRadius.vertical(
-              top: Radius.circular(Oito2ShapeTheme.of(context).l),
+              top: Radius.circular(Oito2ShapeTheme.of(context).m),
             ),
             child: Focus(
               onKeyEvent: _onKey,
-              child: Listener(
-                onPointerDown: (e) {
-                  _pointerDown = e.position;
-                  _pointer = e.position;
-                },
-                onPointerMove: (e) {
-                  _pointer = e.position;
-                  if (_dragging) _move(e.delta);
-                },
-                onPointerUp: (_) => _dragging = false,
-                onPointerCancel: (_) => _dragging = false,
-                child: Oito2TitleBar(
-                  title: Text(widget.title),
-                  controller: _window,
-                  onClose: widget.onClose,
-                  controlStyle: widget.controlStyle,
-                  height: touch ? _barHeight : null,
-                  buttonLayout: Oito2WindowButtonLayout(
-                    trailing: [
-                      Oito2WindowButton.minimize,
-                      Oito2WindowButton.maximize,
-                      if (widget.onClose != null) Oito2WindowButton.close,
-                    ],
+              // The open hand over the title bar tells that it moves the
+              // panel, and the closed hand shows while it does; the window
+              // buttons keep their own cursor.
+              child: MouseRegion(
+                cursor: _maximized
+                    ? MouseCursor.defer
+                    : _dragging
+                    ? SystemMouseCursors.grabbing
+                    : SystemMouseCursors.grab,
+                child: Listener(
+                  onPointerDown: (e) {
+                    _pointerDown = e.position;
+                    _pointer = e.position;
+                  },
+                  onPointerMove: (e) {
+                    _pointer = e.position;
+                    if (_dragging) _move(e.delta);
+                  },
+                  onPointerUp: (_) => _endDrag(),
+                  onPointerCancel: (_) => _endDrag(),
+                  child: Oito2TitleBar(
+                    title: Text(widget.title),
+                    controller: _window,
+                    onClose: widget.onClose,
+                    controlStyle: widget.controlStyle,
+                    height: touch ? _barHeight : null,
+                    buttonLayout: Oito2WindowButtonLayout(
+                      trailing: [
+                        Oito2WindowButton.minimize,
+                        Oito2WindowButton.maximize,
+                        if (widget.onClose != null) Oito2WindowButton.close,
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -323,7 +338,7 @@ class _Oito2FloatingPanelState extends State<Oito2FloatingPanel> {
             shape: RoundedRectangleBorder(
               borderRadius: _maximized
                   ? BorderRadius.zero
-                  : Oito2ShapeTheme.of(context).lAll,
+                  : Oito2ShapeTheme.of(context).mAll,
               side: BorderSide(color: scheme.outlineVariant),
             ),
             clipBehavior: Clip.antiAlias,

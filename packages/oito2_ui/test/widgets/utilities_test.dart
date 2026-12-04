@@ -14,7 +14,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/semantics.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,6 +50,33 @@ void main() {
     await tester.pump();
     expect(ring()!.top.color, Oito2ColorTheme.light().semantic.primaryText);
     expect(ring()!.top.width, Oito2Sizes.focusBorderWidth);
+  });
+
+  testWidgets('Oito2FocusBorder follows the small radius by default', (
+    tester,
+  ) async {
+    await pumpOito2(
+      tester,
+      Center(
+        child: Oito2FocusBorder(
+          child: TextButton(onPressed: () {}, child: const Text('Go')),
+        ),
+      ),
+    );
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    final box = tester.widget<DecoratedBox>(
+      find
+          .descendant(
+            of: find.byType(Oito2FocusBorder),
+            matching: find.byType(DecoratedBox),
+          )
+          .first,
+    );
+    expect(
+      (box.decoration as BoxDecoration).borderRadius,
+      Oito2ShapeTheme.round.sAll,
+    );
   });
 
   testWidgets('Oito2EdgeFocusInterceptor keeps arrow focus inside', (
@@ -426,6 +453,35 @@ void main() {
     await tester.drag(find.byType(ColoredBox), const Offset(-100, 0));
     await tester.pumpAndSettle();
     expect(tester.getTopLeft(find.byType(ColoredBox)).dx, lessThan(0));
+  });
+
+  testWidgets('Oito2Draggable shows the grab cursor over content with its '
+      'own cursor', (tester) async {
+    await pumpOito2(
+      tester,
+      const Stack(
+        children: [
+          Oito2Draggable(
+            initialPosition: Offset(20, 20),
+            child: Chip(label: Text('Move')),
+          ),
+        ],
+      ),
+    );
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(mouse.removePointer);
+    await mouse.addPointer(location: tester.getCenter(find.byType(Chip)));
+    await tester.pump();
+    MouseCursor? cursor() =>
+        RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(1);
+    expect(cursor(), SystemMouseCursors.grab);
+    await mouse.down(tester.getCenter(find.byType(Chip)));
+    await mouse.moveBy(const Offset(30, 0));
+    await tester.pump();
+    expect(cursor(), SystemMouseCursors.grabbing);
+    await mouse.up();
+    await tester.pump();
+    expect(cursor(), SystemMouseCursors.grab);
   });
 
   testWidgets('Oito2Draggable ends a cancelled drag', (tester) async {

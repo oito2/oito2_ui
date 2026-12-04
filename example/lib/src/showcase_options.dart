@@ -43,6 +43,7 @@ class ShowcaseOptions {
     this.rtl = false,
     this.locale,
     this.density = ShowcaseDensity.auto,
+    this.roundness,
   });
 
   /// Light, dark or system brightness for the base scheme. Presets have a
@@ -75,6 +76,14 @@ class ShowcaseOptions {
 
   /// How the controls are sized.
   final ShowcaseDensity density;
+
+  /// The corner roundness, or null to follow the system, which only COSMIC
+  /// reports, then [Oito2Roundness.round].
+  final Oito2Roundness? roundness;
+
+  /// The roundness the theme uses with [system].
+  Oito2Roundness roundnessFor(Oito2SystemSettings system) =>
+      roundness ?? system.roundness ?? Oito2Roundness.round;
 
   /// The platform the theme is built for: [system], or a desktop or touch
   /// platform when [density] forces one.
@@ -118,8 +127,8 @@ class ShowcaseOptions {
   }
 
   /// Returns a copy with the given fields replaced. Pass [clearPreset] to
-  /// return to the base scheme and [clearLocale] to follow the system
-  /// language.
+  /// return to the base scheme, [clearLocale] to follow the system
+  /// language and [clearRoundness] to follow the system roundness.
   ShowcaseOptions copyWith({
     ThemeMode? themeMode,
     Oito2ThemePreset? preset,
@@ -132,6 +141,8 @@ class ShowcaseOptions {
     Locale? locale,
     bool clearLocale = false,
     ShowcaseDensity? density,
+    Oito2Roundness? roundness,
+    bool clearRoundness = false,
   }) {
     return ShowcaseOptions(
       themeMode: themeMode ?? this.themeMode,
@@ -143,6 +154,7 @@ class ShowcaseOptions {
       rtl: rtl ?? this.rtl,
       locale: clearLocale ? null : locale ?? this.locale,
       density: density ?? this.density,
+      roundness: clearRoundness ? null : roundness ?? this.roundness,
     );
   }
 
@@ -157,7 +169,8 @@ class ShowcaseOptions {
       other.compactMode == compactMode &&
       other.rtl == rtl &&
       other.locale == locale &&
-      other.density == density;
+      other.density == density &&
+      other.roundness == roundness;
 
   @override
   int get hashCode => Object.hash(
@@ -170,6 +183,7 @@ class ShowcaseOptions {
     rtl,
     locale,
     density,
+    roundness,
   );
 }
 

@@ -100,7 +100,7 @@ class Oito2TagsField extends StatefulWidget {
   /// Whether the same tag can be added twice.
   final bool allowDuplicates;
 
-  /// The field label.
+  /// The field label, shown above the field by [Oito2FieldLabel].
   final String? labelText;
 
   /// The hint shown in the input while there are no tags.
@@ -138,11 +138,17 @@ class Oito2TagsField extends StatefulWidget {
   State<Oito2TagsField> createState() => _Oito2TagsFieldState();
 }
 
+/// The height of one row of tags and of the text input.
+const double _rowHeight = 24;
+
 class _Oito2TagsFieldState extends State<Oito2TagsField>
     with OwnedFocusNodeMixin, Oito2FormFieldMixin {
   final _controller = TextEditingController();
   final List<FocusNode> _tagNodes = [];
   bool _hasFocus = false;
+
+  /// Whether the pointer is over the field.
+  bool _hovered = false;
 
   /// Whether the validation error shows, once the field lost focus.
   bool _showError = false;
@@ -525,56 +531,71 @@ class _Oito2TagsFieldState extends State<Oito2TagsField>
       }),
       child: MouseRegion(
         cursor: _enabled ? SystemMouseCursors.text : MouseCursor.defer,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _input.requestFocus,
           // The text input joins the node of the whole field, which is the
           // touch target that focuses it.
-          child: Oito2TouchTarget(
-            child: InputDecorator(
-              isFocused: _hasFocus,
-              isEmpty: widget.tags.isEmpty && _controller.text.isEmpty,
-              decoration: InputDecoration(
-                labelText: widget.labelText,
-                enabled: _enabled,
-                errorText: _showError || formShowsErrors
-                    ? formFieldError
-                    : null,
-                suffixIcon:
-                    widget.clearable && _enabled && widget.tags.isNotEmpty
-                    ? IconButton(
-                        onPressed: _clear,
-                        tooltip: Oito2Localizations.of(context).clear,
-                        icon: const Icon(LucideIcons.x),
-                      )
-                    : null,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: Oito2Spacing.sm,
-                  vertical: Oito2Spacing.xs + 1,
+          child: Oito2FieldLabel(
+            label: widget.labelText,
+            enabled: _enabled,
+            child: Oito2TouchTarget(
+              child: InputDecorator(
+                isFocused: _hasFocus,
+                isHovering: _hovered,
+                isEmpty: widget.tags.isEmpty && _controller.text.isEmpty,
+                decoration: InputDecoration(
+                  enabled: _enabled,
+                  errorText: _showError || formShowsErrors
+                      ? formFieldError
+                      : null,
+                  suffixIcon:
+                      widget.clearable && _enabled && widget.tags.isNotEmpty
+                      ? IconButton(
+                          onPressed: _clear,
+                          tooltip: Oito2Localizations.of(context).clear,
+                          icon: const Icon(LucideIcons.x),
+                        )
+                      : null,
+                  // Centers one 24-pixel row in the control height, net of the
+                  // visual density adjustment the decorator applies.
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: Oito2Spacing.sm,
+                    vertical:
+                        (controlHeightOf(context) -
+                            _rowHeight -
+                            Theme.of(context)
+                                .visualDensity
+                                .baseSizeAdjustment
+                                .dy) /
+                        2,
+                  ),
                 ),
-              ),
-              child: Wrap(
-                spacing: Oito2Spacing.xs,
-                runSpacing: Oito2Spacing.xs,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  for (var i = 0; i < widget.tags.length; i++)
-                    Oito2TouchTarget(mergeSemantics: true, child: _tag(i)),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 24),
-                    child: Align(
-                      widthFactor: 1,
-                      heightFactor: 1,
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: Oito2Spacing.xs,
+                child: Wrap(
+                  spacing: Oito2Spacing.xs,
+                  runSpacing: Oito2Spacing.xs,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    for (var i = 0; i < widget.tags.length; i++)
+                      Oito2TouchTarget(mergeSemantics: true, child: _tag(i)),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: _rowHeight),
+                      child: Align(
+                        widthFactor: 1,
+                        heightFactor: 1,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: Oito2Spacing.xs,
+                          ),
+                          child: input,
                         ),
-                        child: input,
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

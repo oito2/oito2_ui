@@ -592,7 +592,7 @@ class _SheetFrameState extends State<_SheetFrame>
       Oito2SheetSide.end => !rtl,
       Oito2SheetSide.bottom => true,
     };
-    final radius = Radius.circular(Oito2ShapeTheme.of(context).l);
+    final radius = Radius.circular(Oito2ShapeTheme.of(context).m);
     final BorderRadius corners;
     final AlignmentGeometry alignment;
     final BoxConstraints box;

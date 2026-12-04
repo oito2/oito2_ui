@@ -22,6 +22,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/oito2_localizations.dart';
 import '../tokens/geometry.dart';
 import 'popover.dart';
+import 'form.dart' show Oito2FieldLabel;
 import 'widget_helpers.dart';
 
 /// Returns the ISO 8601 week number of [date]: weeks start on Monday and week 1
@@ -593,7 +594,7 @@ class Oito2DatePicker extends StatefulWidget {
   /// Called with a picked range; setting it turns on range mode.
   final ValueChanged<DateTimeRange>? onRangeChanged;
 
-  /// The field label.
+  /// The field label, shown above the field by [Oito2FieldLabel].
   final String? labelText;
 
   /// The text shown when nothing is picked; defaults to the localized
@@ -676,16 +677,19 @@ class _Oito2DatePickerState extends State<Oito2DatePicker> {
           const SingleActivator(LogicalKeyboardKey.arrowDown, alt: true):
               controller.open,
         },
-        child: TextField(
-          controller: _text,
-          readOnly: true,
+        child: Oito2FieldLabel(
+          label: widget.labelText,
           enabled: enabled,
-          onTap: controller.toggle,
-          mouseCursor: SystemMouseCursors.click,
-          decoration: InputDecoration(
-            labelText: widget.labelText,
-            hintText: widget.hintText ?? l10n.dateHelpText,
-            suffixIcon: const Icon(LucideIcons.calendar, size: 18),
+          child: TextField(
+            controller: _text,
+            readOnly: true,
+            enabled: enabled,
+            onTap: controller.toggle,
+            mouseCursor: SystemMouseCursors.click,
+            decoration: InputDecoration(
+              hintText: widget.hintText ?? l10n.dateHelpText,
+              suffixIcon: const Icon(LucideIcons.calendar, size: 18),
+            ),
           ),
         ),
       ),

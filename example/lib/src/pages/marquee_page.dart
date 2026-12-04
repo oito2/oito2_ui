@@ -89,19 +89,19 @@ class MarqueePage extends StatelessWidget {
               child: Row(
                 spacing: Oito2Spacing.lg,
                 children: [
-                  for (final icon in [
-                    LucideIcons.monitor,
-                    LucideIcons.smartphone,
-                    LucideIcons.tablet,
-                    LucideIcons.globe,
-                    LucideIcons.laptop,
-                    LucideIcons.tv,
-                    LucideIcons.watch,
-                    LucideIcons.server,
-                    LucideIcons.cpu,
-                    LucideIcons.hard_drive,
+                  for (final (icon, label) in [
+                    (LucideIcons.monitor, 'Desktop'),
+                    (LucideIcons.smartphone, 'Phone'),
+                    (LucideIcons.tablet, 'Tablet'),
+                    (LucideIcons.globe, 'Web'),
+                    (LucideIcons.laptop, 'Laptop'),
+                    (LucideIcons.tv, 'TV'),
+                    (LucideIcons.server, 'Server'),
                   ])
-                    Icon(icon),
+                    Row(
+                      spacing: Oito2Spacing.xs,
+                      children: [Icon(icon), Text(label)],
+                    ),
                 ],
               ),
             ),

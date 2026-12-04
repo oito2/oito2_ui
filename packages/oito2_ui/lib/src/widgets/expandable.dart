@@ -50,6 +50,8 @@ class Oito2Expandable extends StatefulWidget {
     this.onChanged,
     this.buttonPosition = Oito2ExpandButtonPosition.end,
     this.gap = Oito2Spacing.xs,
+    this.padding = EdgeInsets.zero,
+    this.headerBorderRadius,
   });
 
   /// The always-visible header, usually a [Text].
@@ -74,6 +76,15 @@ class Oito2Expandable extends StatefulWidget {
 
   /// Space between the header and the content.
   final double gap;
+
+  /// Space around the header, inside its hover and press highlight, and
+  /// around the content; with it, the highlight spans the whole width of
+  /// an expandable placed in a container, as a list row does.
+  final EdgeInsetsGeometry padding;
+
+  /// The corners of the header highlight; defaults to the `s` radius of
+  /// [Oito2ShapeTheme]. Use [BorderRadius.zero] for full-width rows.
+  final BorderRadius? headerBorderRadius;
 
   @override
   State<Oito2Expandable> createState() => _Oito2ExpandableState();
@@ -110,6 +121,7 @@ class _Oito2ExpandableState extends State<Oito2Expandable> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final padding = widget.padding.resolve(Directionality.of(context));
     final icon = AnimatedRotation(
       turns: _expanded ? 0.5 : 0,
       duration: motionDuration(context, const Duration(milliseconds: 200)),
@@ -122,17 +134,24 @@ class _Oito2ExpandableState extends State<Oito2Expandable> {
     final atStart = widget.buttonPosition == Oito2ExpandButtonPosition.start;
     final reduced = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final collapsedChild = widget.collapsedChild;
+    // The content keeps the side and bottom padding; the header keeps
+    // the top one.
+    final bodyPadding = EdgeInsets.fromLTRB(
+      padding.left,
+      widget.gap,
+      padding.right,
+      padding.bottom,
+    );
     final body = _expanded
-        ? Padding(
-            padding: EdgeInsets.only(top: widget.gap),
-            child: widget.child,
-          )
+        ? Padding(padding: bodyPadding, child: widget.child)
         : collapsedChild == null
         ? const SizedBox(width: double.infinity)
-        : Padding(
-            padding: EdgeInsets.only(top: widget.gap),
-            child: collapsedChild,
-          );
+        : Padding(padding: bodyPadding, child: collapsedChild);
+    // Without content below, the header also keeps the bottom padding,
+    // so its highlight is even.
+    final headerBottom =
+        Oito2Spacing.xs +
+        (_expanded || collapsedChild != null ? 0 : padding.bottom);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -146,9 +165,15 @@ class _Oito2ExpandableState extends State<Oito2Expandable> {
             child: InkWell(
               mouseCursor: WidgetStateMouseCursor.clickable,
               onTap: _toggle,
-              borderRadius: Oito2ShapeTheme.of(context).sAll,
+              borderRadius:
+                  widget.headerBorderRadius ?? Oito2ShapeTheme.of(context).sAll,
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: Oito2Spacing.xs),
+                padding: EdgeInsets.fromLTRB(
+                  padding.left,
+                  padding.top + Oito2Spacing.xs,
+                  padding.right,
+                  headerBottom,
+                ),
                 child: _HeaderHeight(
                   child: Row(
                     spacing: Oito2Spacing.sm,

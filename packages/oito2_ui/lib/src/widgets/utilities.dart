@@ -92,7 +92,7 @@ class _Oito2FocusBorderState extends State<Oito2FocusBorder> {
       child: DecoratedBox(
         position: DecorationPosition.foreground,
         decoration: BoxDecoration(
-          borderRadius: widget.borderRadius,
+          borderRadius: widget.borderRadius ?? Oito2ShapeTheme.of(context).sAll,
           border: show
               ? Border.all(
                   color: semanticColorsOf(context).primaryText,
@@ -554,19 +554,30 @@ class _Oito2DraggableState extends State<Oito2Draggable> {
               CustomSemanticsAction(label: strings.moveRight): () =>
                   _move(Offset(step, 0)),
             },
-            child: MouseRegion(
-              cursor: _dragging
-                  ? SystemMouseCursors.grabbing
-                  : SystemMouseCursors.grab,
-              child: GestureDetector(
-                onPanStart: (_) {
-                  setState(() => _dragging = true);
-                  widget.onDragStart?.call();
-                },
-                onPanUpdate: (details) => _move(details.delta),
-                // A pointer cancelled mid-drag also ends here.
-                onPanEnd: (_) => _endDrag(),
-                child: widget.child,
+            child: GestureDetector(
+              onPanStart: (_) {
+                setState(() => _dragging = true);
+                widget.onDragStart?.call();
+              },
+              onPanUpdate: (details) => _move(details.delta),
+              // A pointer cancelled mid-drag also ends here.
+              onPanEnd: (_) => _endDrag(),
+              child: Stack(
+                children: [
+                  widget.child,
+                  // Lies over the content, so the grab cursor replaces
+                  // the cursor of the content while pointer events still
+                  // reach it.
+                  Positioned.fill(
+                    child: MouseRegion(
+                      opaque: false,
+                      hitTestBehavior: HitTestBehavior.translucent,
+                      cursor: _dragging
+                          ? SystemMouseCursors.grabbing
+                          : SystemMouseCursors.grab,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

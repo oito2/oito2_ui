@@ -72,7 +72,7 @@ class Oito2PasswordField extends StatefulWidget {
   /// The focus node; one is created when null.
   final FocusNode? focusNode;
 
-  /// The field label.
+  /// The field label, shown above the field by [Oito2FieldLabel].
   final String? labelText;
 
   /// The hint shown while the field is empty.
@@ -304,32 +304,35 @@ class _Oito2PasswordFieldState extends State<Oito2PasswordField>
             ],
           )
         : null;
-    final field = Oito2TouchTarget(
-      child: TextField(
-        controller: effectiveController,
-        focusNode: _focusNode,
-        autofocus: widget.autofocus,
-        enabled: widget.enabled,
-        obscureText: !_visible,
-        enableSuggestions: false,
-        autocorrect: false,
-        keyboardType: TextInputType.visiblePassword,
-        autofillHints: widget.autofillHints,
-        textInputAction: widget.textInputAction,
-        onChanged: widget.onChanged,
-        onSubmitted: widget.onSubmitted,
-        decoration: InputDecoration(
-          labelText: widget.labelText,
-          hintText: widget.hintText,
-          errorText: combinedError == null ? errorText : null,
-          error: combinedError,
-          helper: combinedError == null ? capsWarning : null,
-          suffixIcon: FieldIconButton(
-            icon: _visible ? LucideIcons.eye_off : LucideIcons.eye,
-            tooltip: _visible ? strings.hidePassword : strings.showPassword,
-            onPressed: widget.enabled
-                ? () => setState(() => _visible = !_visible)
-                : null,
+    final field = Oito2FieldLabel(
+      label: widget.labelText,
+      enabled: widget.enabled,
+      child: Oito2TouchTarget(
+        child: TextField(
+          controller: effectiveController,
+          focusNode: _focusNode,
+          autofocus: widget.autofocus,
+          enabled: widget.enabled,
+          obscureText: !_visible,
+          enableSuggestions: false,
+          autocorrect: false,
+          keyboardType: TextInputType.visiblePassword,
+          autofillHints: widget.autofillHints,
+          textInputAction: widget.textInputAction,
+          onChanged: widget.onChanged,
+          onSubmitted: widget.onSubmitted,
+          decoration: InputDecoration(
+            hintText: widget.hintText,
+            errorText: combinedError == null ? errorText : null,
+            error: combinedError,
+            helper: combinedError == null ? capsWarning : null,
+            suffixIcon: FieldIconButton(
+              icon: _visible ? LucideIcons.eye_off : LucideIcons.eye,
+              tooltip: _visible ? strings.hidePassword : strings.showPassword,
+              onPressed: widget.enabled
+                  ? () => setState(() => _visible = !_visible)
+                  : null,
+            ),
           ),
         ),
       ),

@@ -36,15 +36,15 @@ CardThemeData buildCardTheme(ComponentThemeContext c) {
   );
 }
 
-/// Returns the theme of dialogs: the chrome dialog tone with the window
-/// radius and a thin `outlineVariant` border.
+/// Returns the theme of dialogs: the chrome dialog tone with the `m`
+/// radius of cards and a thin `outlineVariant` border.
 DialogThemeData buildDialogTheme(ComponentThemeContext c) {
   return DialogThemeData(
     backgroundColor: c.chrome.dialog,
     surfaceTintColor: _noTint,
     elevation: 6,
     shape: RoundedRectangleBorder(
-      borderRadius: c.shape.lAll,
+      borderRadius: c.shape.mAll,
       side: BorderSide(color: c.scheme.outlineVariant),
     ),
     titleTextStyle: c.textTheme.titleLarge,
@@ -59,7 +59,7 @@ DialogThemeData buildDialogTheme(ComponentThemeContext c) {
 }
 
 /// Returns the theme of bottom sheets: the chrome dialog tone with the
-/// window radius on top, and a drag handle on touch platforms.
+/// `m` radius on top, and a drag handle on touch platforms.
 BottomSheetThemeData buildBottomSheetTheme(ComponentThemeContext c) {
   return BottomSheetThemeData(
     backgroundColor: c.chrome.dialog,
@@ -68,7 +68,7 @@ BottomSheetThemeData buildBottomSheetTheme(ComponentThemeContext c) {
     showDragHandle: c.isTouch,
     dragHandleColor: c.scheme.onSurfaceVariant,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(c.shape.l)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(c.shape.m)),
     ),
   );
 }

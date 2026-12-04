@@ -148,21 +148,25 @@ class _AccountFormState extends State<_AccountForm> {
             const Oito2FormErrorSummary(),
             Oito2FormFieldAdapter(
               label: 'Name',
-              child: TextFormField(
-                initialValue: 'Ana Souza',
-                decoration: const InputDecoration(labelText: 'Name'),
-                validator: (text) =>
-                    (text ?? '').trim().isEmpty ? 'Enter your name' : null,
+              child: Oito2FieldLabel(
+                label: 'Name',
+                child: TextFormField(
+                  initialValue: 'Ana Souza',
+                  validator: (text) =>
+                      (text ?? '').trim().isEmpty ? 'Enter your name' : null,
+                ),
               ),
             ),
             Oito2FormFieldAdapter(
               label: 'Email',
-              child: TextFormField(
-                decoration: const InputDecoration(labelText: 'Email'),
-                keyboardType: TextInputType.emailAddress,
-                validator: (text) => _email.hasMatch(text ?? '')
-                    ? null
-                    : 'Enter an email such as ana@example.com',
+              child: Oito2FieldLabel(
+                label: 'Email',
+                child: TextFormField(
+                  keyboardType: TextInputType.emailAddress,
+                  validator: (text) => _email.hasMatch(text ?? '')
+                      ? null
+                      : 'Enter an email such as ana@example.com',
+                ),
               ),
             ),
             Oito2DateEntry(

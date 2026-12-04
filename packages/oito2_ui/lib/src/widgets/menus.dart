@@ -21,7 +21,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../collections/list_collection.dart';
 import '../tokens/geometry.dart';
+import 'form.dart';
 import 'toggles.dart';
+import 'touch_target.dart';
+import 'widget_helpers.dart';
 
 /// A button that looks like a field and opens a menu of [menuChildren]
 /// below it, for choices that don't fit a segmented button.
@@ -298,6 +301,127 @@ class Oito2Select<T> extends StatelessWidget {
               child: placeholder ?? const SizedBox.shrink(),
             )
           : Text(collection.labelOf(selected)),
+    );
+  }
+}
+
+/// A [DropdownMenu] with the size and look of the oito2 fields: a text
+/// field that opens a menu of [entries] below it, where typing can filter
+/// ([enableFilter]) or search ([enableSearch]) the entries.
+///
+/// The field is as tall as the other single-line fields, with a chevron
+/// button at its end that turns up while the menu is open, and
+/// [labelText] above the field through [Oito2FieldLabel]. On touch
+/// platforms the field takes a 48-pixel touch target, keeping its drawn
+/// height. For a plain choice of a value, with no typing, use
+/// [Oito2Select].
+class Oito2DropdownMenu<T> extends StatelessWidget {
+  /// Creates a dropdown menu.
+  const Oito2DropdownMenu({
+    super.key,
+    required this.entries,
+    this.initialSelection,
+    this.onSelected,
+    this.controller,
+    this.focusNode,
+    this.enabled = true,
+    this.width,
+    this.menuHeight,
+    this.labelText,
+    this.hintText,
+    this.helperText,
+    this.errorText,
+    this.leadingIcon,
+    this.enableFilter = false,
+    this.enableSearch = true,
+    this.requestFocusOnTap,
+  });
+
+  /// The menu entries.
+  final List<DropdownMenuEntry<T>> entries;
+
+  /// The value of the entry selected at first, or null.
+  final T? initialSelection;
+
+  /// Called with the value of the entry the user selects.
+  final ValueChanged<T?>? onSelected;
+
+  /// The controller of the field text.
+  final TextEditingController? controller;
+
+  /// The focus node of the field.
+  final FocusNode? focusNode;
+
+  /// Whether the field takes input and opens the menu.
+  final bool enabled;
+
+  /// The width of the field and the menu; null fits the widest entry.
+  final double? width;
+
+  /// The maximum height of the menu; null fits the screen.
+  final double? menuHeight;
+
+  /// The field label, shown above the field by [Oito2FieldLabel].
+  final String? labelText;
+
+  /// The hint shown in the empty field.
+  final String? hintText;
+
+  /// The helper text below the field.
+  final String? helperText;
+
+  /// The error text below the field.
+  final String? errorText;
+
+  /// An optional icon at the start of the field.
+  final Widget? leadingIcon;
+
+  /// Whether typing filters the entries to the ones that contain the text.
+  final bool enableFilter;
+
+  /// Whether typing highlights the first entry that contains the text.
+  final bool enableSearch;
+
+  /// Whether tapping the field focuses it for typing; null focuses it on
+  /// desktop platforms only, as [DropdownMenu.requestFocusOnTap] does.
+  final bool? requestFocusOnTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final height = controlHeightOf(context);
+    final decoration = Theme.of(context).inputDecorationTheme;
+    return Oito2FieldLabel(
+      label: labelText,
+      enabled: enabled,
+      child: Oito2TouchTarget(
+        child: DropdownMenu<T>(
+          dropdownMenuEntries: entries,
+          initialSelection: initialSelection,
+          onSelected: onSelected,
+          controller: controller,
+          focusNode: focusNode,
+          enabled: enabled,
+          width: width,
+          menuHeight: menuHeight,
+          hintText: hintText,
+          helperText: helperText,
+          errorText: errorText,
+          leadingIcon: leadingIcon,
+          enableFilter: enableFilter,
+          enableSearch: enableSearch,
+          requestFocusOnTap: requestFocusOnTap,
+          trailingIcon: const Icon(LucideIcons.chevron_down),
+          selectedTrailingIcon: const Icon(LucideIcons.chevron_up),
+          // The chevron button sits in a fixed 4-pixel padding; capping
+          // its height keeps the field at the control height.
+          inputDecorationTheme: decoration.copyWith(
+            suffixIconConstraints: BoxConstraints(
+              minWidth: height,
+              maxHeight: height,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

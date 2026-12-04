@@ -414,7 +414,8 @@ final _goldenDesktops = Oito2ListCollection(
   isDisabled: (d) => d.$1 == 'lxqt',
 );
 
-/// The select, a list tile list, an expansion panel and a tab bar.
+/// The select, a dropdown menu, a list tile list, an expansion panel and a
+/// tab bar.
 class _MenusListsScene extends StatelessWidget {
   const _MenusListsScene();
 
@@ -442,6 +443,13 @@ class _MenusListsScene extends StatelessWidget {
                     value: null,
                     placeholder: const Text('Desktop'),
                     onChanged: (_) {},
+                  ),
+                  const Oito2DropdownMenu<String>(
+                    width: 150,
+                    initialSelection: 'gnome',
+                    entries: [
+                      DropdownMenuEntry(value: 'gnome', label: 'GNOME'),
+                    ],
                   ),
                   const Expanded(
                     child: Oito2TabBar(

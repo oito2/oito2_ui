@@ -480,7 +480,6 @@ class ExamplePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final names = [?region, ...regions];
     final sources = _DocRegions.of(context);
     return Padding(
@@ -506,17 +505,14 @@ class ExamplePanel extends StatelessWidget {
                   ];
                   if (found.isEmpty) return const SizedBox.shrink();
                   final code = found.join('\n\n');
-                  return DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: scheme.surfaceContainerLow,
-                      border: Border(
-                        top: BorderSide(color: scheme.outlineVariant),
-                      ),
-                    ),
-                    child: Oito2CodeBlock(
-                      code: code,
-                      language: 'dart',
-                      padding: const EdgeInsets.all(Oito2Spacing.md),
+                  // Square top corners join the code to the example
+                  // above; the bottom ones follow the panel.
+                  return Oito2CodeBlock(
+                    code: code,
+                    language: 'dart',
+                    padding: const EdgeInsets.all(Oito2Spacing.md),
+                    borderRadius: BorderRadius.vertical(
+                      bottom: Radius.circular(Oito2ShapeTheme.of(context).m),
                     ),
                   );
                 },

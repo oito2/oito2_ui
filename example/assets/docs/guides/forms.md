@@ -49,9 +49,11 @@ Oito2Form(
       const Oito2FormErrorSummary(),
       Oito2FormFieldAdapter(
         label: 'Name',
-        child: TextFormField(
-          decoration: const InputDecoration(labelText: 'Name'),
-          validator: (text) => text!.isEmpty ? 'Enter a name' : null,
+        child: Oito2FieldLabel(
+          label: 'Name',
+          child: TextFormField(
+            validator: (text) => text!.isEmpty ? 'Enter a name' : null,
+          ),
         ),
       ),
       Oito2DateEntry(
@@ -84,4 +86,4 @@ Oito2UnsavedChangesGuard(
 
 ## Labels and help
 
-Give every field a visible label, through `labelText` or the decoration. Assistive technologies read it, and the error text is announced when it appears.
+Give every field a visible label. The oito2 fields show their `labelText` above the field, outside the border; wrap a `TextField` or `TextFormField` in an `Oito2FieldLabel` to give it the same label. Assistive technologies read the label as the name of the field, and the error text is announced when it appears.

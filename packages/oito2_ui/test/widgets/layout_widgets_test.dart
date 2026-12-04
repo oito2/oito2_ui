@@ -348,6 +348,30 @@ void main() {
       expect(controller.index, -1);
     });
 
+    testWidgets('a narrow layout inside the wide page of another keeps its '
+        'back button', (tester) async {
+      await pumpOito2(
+        tester,
+        Oito2MasterDetailPage(
+          length: 1,
+          tileBuilder: (context, index, selected, width) =>
+              const Oito2MasterTile(title: Text('Outer')),
+          // The outer layout is wide in an 800-pixel view, and its page,
+          // beside the 280-pixel pane, is below the 620-pixel breakpoint.
+          pageBuilder: (context, index) => Oito2DetailPage(body: page()),
+        ),
+        size: const Size(800, 700),
+        scaffold: false,
+      );
+      await tester.tap(find.text('Item 1'));
+      await tester.pumpAndSettle();
+      expect(find.text('Body 1'), findsOneWidget);
+      expect(find.byType(Oito2BackButton), findsOneWidget);
+      await tester.tap(find.byType(Oito2BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text('Item 1'), findsOneWidget);
+    });
+
     testWidgets('the wide layout selects the page it shows', (tester) async {
       final controller = Oito2PageController(length: 3);
       await pumpOito2(tester, page(controller: controller), scaffold: false);
@@ -794,6 +818,45 @@ void main() {
   });
 
   group('Oito2NavigationRail', () {
+    testWidgets('the labelled selection surrounds the icon and the label', (
+      tester,
+    ) async {
+      await pumpOito2(
+        tester,
+        Row(
+          children: [
+            Oito2NavigationRail(
+              selectedIndex: 0,
+              onDestinationSelected: (_) {},
+              items: const [
+                Oito2NavigationItem(
+                  icon: Icon(LucideIcons.house),
+                  label: 'Home',
+                ),
+                Oito2NavigationItem(
+                  icon: Icon(LucideIcons.star),
+                  label: 'Starred',
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+      final scheme = Theme.of(tester.element(find.text('Home'))).colorScheme;
+      final pill = find.byWidgetPredicate(
+        (w) => w is Material && w.color == scheme.secondaryContainer,
+      );
+      expect(pill, findsOneWidget);
+      expect(
+        find.descendant(of: pill, matching: find.text('Home')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: pill, matching: find.byIcon(LucideIcons.house)),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('a destination selected by keyboard keeps the focus', (
       tester,
     ) async {

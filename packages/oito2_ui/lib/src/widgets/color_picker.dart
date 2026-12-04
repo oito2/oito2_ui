@@ -183,22 +183,10 @@ class _Oito2ColorPickerState extends State<Oito2ColorPicker> {
           Row(
             spacing: Oito2Spacing.sm,
             children: [
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  borderRadius: Oito2ShapeTheme.of(context).sAll,
-                  border: Border.all(
-                    color: Theme.of(context).colorScheme.outline,
-                  ),
-                ),
-                child: ClipRRect(
-                  borderRadius: Oito2ShapeTheme.of(context).sAll,
-                  child: CustomPaint(
-                    painter: _CheckerPainter(),
-                    child: ColoredBox(color: color),
-                  ),
-                ),
+              _ColorSample(
+                color: color,
+                size: controlHeightOf(context),
+                borderRadius: Oito2ShapeTheme.of(context).sAll,
               ),
               Expanded(
                 child: _ColorFields(
@@ -564,6 +552,40 @@ class _CheckerPainter extends CustomPainter {
   bool shouldRepaint(_CheckerPainter old) => false;
 }
 
+/// A square sample of [color] over a checkerboard, with an `outline`
+/// border drawn over the clipped sample so its rounded corners stay
+/// smooth.
+class _ColorSample extends StatelessWidget {
+  const _ColorSample({
+    required this.color,
+    required this.size,
+    required this.borderRadius,
+  });
+
+  final Color color;
+  final double size;
+  final BorderRadius borderRadius;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      foregroundDecoration: BoxDecoration(
+        borderRadius: borderRadius,
+        border: Border.all(color: Theme.of(context).colorScheme.outline),
+      ),
+      child: ClipRRect(
+        borderRadius: borderRadius,
+        child: CustomPaint(
+          painter: _CheckerPainter(),
+          child: ColoredBox(color: color),
+        ),
+      ),
+    );
+  }
+}
+
 /// The text fields of the color picker in one format.
 class _ColorFields extends StatelessWidget {
   const _ColorFields({
@@ -773,10 +795,17 @@ class _CommitFieldState extends State<_CommitField> {
             if (widget.numeric) FilteringTextInputFormatter.digitsOnly,
           ],
           onSubmitted: (_) => _commit(),
+          // Narrows the theme's horizontal padding and keeps its vertical
+          // padding, so the field is as tall as the other fields.
           decoration: InputDecoration(
             prefixText: '${widget.label} ',
-            contentPadding: const EdgeInsets.symmetric(
+            contentPadding: EdgeInsets.symmetric(
               horizontal: Oito2Spacing.sm,
+              vertical:
+                  Theme.of(context).inputDecorationTheme.contentPadding
+                      ?.resolve(Directionality.of(context))
+                      .top ??
+                  0,
             ),
           ),
         ),
@@ -818,7 +847,6 @@ class Oito2ColorPickerButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final onChanged = this.onChanged;
-    final scheme = Theme.of(context).colorScheme;
     final hex = oito2ColorToHex(value, withAlpha: showAlpha);
     return Oito2Popover(
       semanticLabel: semanticLabel,
@@ -830,20 +858,10 @@ class Oito2ColorPickerButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: Oito2Spacing.sm,
             children: [
-              Container(
-                width: 18,
-                height: 18,
-                decoration: BoxDecoration(
-                  borderRadius: Oito2ShapeTheme.of(context).xsAll,
-                  border: Border.all(color: scheme.outline),
-                ),
-                child: ClipRRect(
-                  borderRadius: Oito2ShapeTheme.of(context).xsAll,
-                  child: CustomPaint(
-                    painter: _CheckerPainter(),
-                    child: ColoredBox(color: value),
-                  ),
-                ),
+              _ColorSample(
+                color: value,
+                size: 18,
+                borderRadius: Oito2ShapeTheme.of(context).xsAll,
               ),
               Text(hex),
             ],

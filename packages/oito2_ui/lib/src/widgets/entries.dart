@@ -220,7 +220,8 @@ class Oito2DateEntry extends StatefulWidget {
   /// every day is when null.
   final SelectableDayPredicate? selectableDayPredicate;
 
-  /// The field label; defaults to the localized "Enter Date".
+  /// The field label, shown above the field by [Oito2FieldLabel];
+  /// defaults to the localized "Enter Date".
   final String? labelText;
 
   /// Whether an empty field is valid.
@@ -350,27 +351,29 @@ class _Oito2DateEntryState extends _ParsedEntryState<Oito2DateEntry, DateTime> {
       focusOnOpen: false,
       padding: const EdgeInsets.all(Oito2Spacing.sm),
       semanticLabel: _l10n.datePickerHelpText,
-      builder: (context, popover) => Oito2TouchTarget(
-        child: TextField(
-          controller: controller,
-          focusNode: focusNode,
-          autofocus: widget.autofocus,
-          keyboardType: TextInputType.datetime,
-          // Compact date patterns of some locales hold letters or native
-          // digits, so the parser validates the text instead of a filter.
-          onChanged: onTextChanged,
-          onSubmitted: onSubmitted,
-          decoration: InputDecoration(
-            labelText: widget.labelText ?? _l10n.dateInputLabel,
-            hintText: _l10n.dateHelpText,
-            errorText: visibleError,
-            suffixIcon: widget.showPickerButton
-                ? FieldIconButton(
-                    tooltip: _l10n.datePickerHelpText,
-                    onPressed: popover.toggle,
-                    icon: LucideIcons.calendar,
-                  )
-                : null,
+      builder: (context, popover) => Oito2FieldLabel(
+        label: widget.labelText ?? _l10n.dateInputLabel,
+        child: Oito2TouchTarget(
+          child: TextField(
+            controller: controller,
+            focusNode: focusNode,
+            autofocus: widget.autofocus,
+            keyboardType: TextInputType.datetime,
+            // Compact date patterns of some locales hold letters or native
+            // digits, so the parser validates the text instead of a filter.
+            onChanged: onTextChanged,
+            onSubmitted: onSubmitted,
+            decoration: InputDecoration(
+              hintText: _l10n.dateHelpText,
+              errorText: visibleError,
+              suffixIcon: widget.showPickerButton
+                  ? FieldIconButton(
+                      tooltip: _l10n.datePickerHelpText,
+                      onPressed: popover.toggle,
+                      icon: LucideIcons.calendar,
+                    )
+                  : null,
+            ),
           ),
         ),
       ),
@@ -438,7 +441,8 @@ class Oito2TimeEntry extends StatefulWidget {
   /// error.
   final bool required;
 
-  /// The field label; defaults to the localized "Enter time".
+  /// The field label, shown above the field by [Oito2FieldLabel];
+  /// defaults to the localized "Enter time".
   final String? labelText;
 
   /// Whether an empty field is valid.
@@ -564,24 +568,26 @@ class _Oito2TimeEntryState
 
   @override
   Widget build(BuildContext context) {
-    return Oito2TouchTarget(
-      child: TextField(
-        controller: controller,
-        focusNode: focusNode,
-        autofocus: widget.autofocus,
-        keyboardType: TextInputType.datetime,
-        onChanged: onTextChanged,
-        onSubmitted: onSubmitted,
-        decoration: InputDecoration(
-          labelText: widget.labelText ?? _l10n.timePickerInputHelpText,
-          errorText: visibleError,
-          suffixIcon: widget.showPickerButton
-              ? FieldIconButton(
-                  tooltip: _l10n.timePickerDialHelpText,
-                  onPressed: _pick,
-                  icon: LucideIcons.clock,
-                )
-              : null,
+    return Oito2FieldLabel(
+      label: widget.labelText ?? _l10n.timePickerInputHelpText,
+      child: Oito2TouchTarget(
+        child: TextField(
+          controller: controller,
+          focusNode: focusNode,
+          autofocus: widget.autofocus,
+          keyboardType: TextInputType.datetime,
+          onChanged: onTextChanged,
+          onSubmitted: onSubmitted,
+          decoration: InputDecoration(
+            errorText: visibleError,
+            suffixIcon: widget.showPickerButton
+                ? FieldIconButton(
+                    tooltip: _l10n.timePickerDialHelpText,
+                    onPressed: _pick,
+                    icon: LucideIcons.clock,
+                  )
+                : null,
+          ),
         ),
       ),
     );

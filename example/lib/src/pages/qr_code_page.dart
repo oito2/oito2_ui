@@ -122,10 +122,12 @@ class _QrCodePageState extends State<QrCodePage> {
             child: Column(
               spacing: Oito2Spacing.md,
               children: [
-                TextField(
-                  controller: _text,
-                  onChanged: (_) => setState(() {}),
-                  decoration: const InputDecoration(labelText: 'Text or link'),
+                Oito2FieldLabel(
+                  label: 'Text or link',
+                  child: TextField(
+                    controller: _text,
+                    onChanged: (_) => setState(() {}),
+                  ),
                 ),
                 Oito2ChoiceChipBar(
                   style: Oito2ChoiceChipBarStyle.wrap,

@@ -37,35 +37,40 @@ class ThemeTextFieldsView extends StatelessWidget {
           'States',
           children: [
             field(
-              const TextField(
-                decoration: InputDecoration(
-                  labelText: 'Name',
-                  hintText: 'Your full name',
+              const Oito2FieldLabel(
+                label: 'Name',
+                child: TextField(
+                  decoration: InputDecoration(hintText: 'Your full name'),
                 ),
               ),
             ),
             field(
-              const TextField(
-                decoration: InputDecoration(
-                  labelText: 'Username',
-                  helperText: 'Letters and numbers only',
+              const Oito2FieldLabel(
+                label: 'Username',
+                child: TextField(
+                  decoration: InputDecoration(
+                    helperText: 'Letters and numbers only',
+                  ),
                 ),
               ),
             ),
             field(
-              const TextField(
-                decoration: InputDecoration(
-                  labelText: 'E-mail',
-                  errorText: 'Enter a valid address',
+              const Oito2FieldLabel(
+                label: 'E-mail',
+                child: TextField(
+                  decoration: InputDecoration(
+                    errorText: 'Enter a valid address',
+                  ),
                 ),
               ),
             ),
             field(
-              const TextField(
+              const Oito2FieldLabel(
+                label: 'Disabled',
                 enabled: false,
-                decoration: InputDecoration(
-                  labelText: 'Disabled',
-                  hintText: 'Not editable',
+                child: TextField(
+                  enabled: false,
+                  decoration: InputDecoration(hintText: 'Not editable'),
                 ),
               ),
             ),
@@ -83,27 +88,31 @@ class ThemeTextFieldsView extends StatelessWidget {
               ),
             ),
             field(
-              const TextField(
-                obscureText: true,
-                decoration: InputDecoration(
-                  labelText: 'Password',
-                  suffixIcon: Icon(LucideIcons.eye),
+              const Oito2FieldLabel(
+                label: 'Password',
+                child: TextField(
+                  obscureText: true,
+                  decoration: InputDecoration(
+                    suffixIcon: Icon(LucideIcons.eye),
+                  ),
                 ),
               ),
             ),
             field(
-              const TextField(
-                decoration: InputDecoration(
-                  labelText: 'Price',
-                  prefixText: r'$ ',
-                  suffixText: 'USD',
+              const Oito2FieldLabel(
+                label: 'Price',
+                child: TextField(
+                  decoration: InputDecoration(
+                    prefixText: r'$ ',
+                    suffixText: 'USD',
+                  ),
                 ),
               ),
             ),
             field(
-              const TextField(
-                maxLength: 40,
-                decoration: InputDecoration(labelText: 'Title'),
+              const Oito2FieldLabel(
+                label: 'Title',
+                child: TextField(maxLength: 40),
               ),
             ),
           ],
@@ -112,13 +121,9 @@ class ThemeTextFieldsView extends StatelessWidget {
           'Multiline',
           children: [
             field(
-              const TextField(
-                minLines: 3,
-                maxLines: 5,
-                decoration: InputDecoration(
-                  labelText: 'Description',
-                  alignLabelWithHint: true,
-                ),
+              const Oito2FieldLabel(
+                label: 'Description',
+                child: TextField(minLines: 3, maxLines: 5),
               ),
             ),
           ],
@@ -126,14 +131,35 @@ class ThemeTextFieldsView extends StatelessWidget {
         ShowcaseSection(
           'Menus and search',
           children: [
-            DropdownMenu<String>(
+            SizedBox(
               width: 220,
-              initialSelection: 'GNOME',
-              label: const Text('Desktop'),
-              dropdownMenuEntries: [
-                for (final name in _desktops)
-                  DropdownMenuEntry(value: name, label: name),
-              ],
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: Oito2Spacing.xs,
+                children: [
+                  Oito2FieldLabel(
+                    label: 'Desktop',
+                    child: DropdownMenu<String>(
+                      width: 220,
+                      initialSelection: 'GNOME',
+                      dropdownMenuEntries: [
+                        for (final name in _desktops)
+                          DropdownMenuEntry(value: name, label: name),
+                      ],
+                    ),
+                  ),
+                  // The Material dropdown keeps its own 4-pixel padding
+                  // around the arrow button, which the theme can't change.
+                  Text(
+                    'Material DropdownMenu: 8 px taller than the other '
+                    'fields under the theme. Use Oito2DropdownMenu for the '
+                    'field height.',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
             ),
             field(
               Autocomplete<String>(
@@ -141,12 +167,12 @@ class ThemeTextFieldsView extends StatelessWidget {
                   (d) => d.toLowerCase().contains(value.text.toLowerCase()),
                 ),
                 fieldViewBuilder: (context, controller, focusNode, submit) =>
-                    TextField(
-                      controller: controller,
-                      focusNode: focusNode,
-                      onSubmitted: (_) => submit(),
-                      decoration: const InputDecoration(
-                        labelText: 'Autocomplete',
+                    Oito2FieldLabel(
+                      label: 'Autocomplete',
+                      child: TextField(
+                        controller: controller,
+                        focusNode: focusNode,
+                        onSubmitted: (_) => submit(),
                       ),
                     ),
               ),

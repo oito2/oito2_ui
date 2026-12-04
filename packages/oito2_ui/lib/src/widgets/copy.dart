@@ -21,6 +21,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
 import 'icon_buttons.dart';
+import 'form.dart' show Oito2FieldLabel;
 import 'swap.dart';
 import 'touch_target.dart';
 import 'widget_helpers.dart';
@@ -144,7 +145,7 @@ class Oito2CopyField extends StatefulWidget {
   /// The text shown and copied.
   final String value;
 
-  /// The field label.
+  /// The field label, shown above the field by [Oito2FieldLabel].
   final String? labelText;
 
   /// Whether the value shows as dots, such as for a secret.
@@ -181,18 +182,20 @@ class _Oito2CopyFieldState extends State<Oito2CopyField> {
   Widget build(BuildContext context) {
     // On touch platforms the field and its copy button reach 48-pixel tap
     // targets without growing the field.
-    return Oito2TouchTarget(
-      child: TextField(
-        controller: _controller,
-        readOnly: true,
-        obscureText: widget.obscure,
-        decoration: InputDecoration(
-          labelText: widget.labelText,
-          suffixIcon: FieldButtonSlot(
-            child: Oito2CopyButton(
-              text: widget.value,
-              onCopied: widget.onCopied,
-              onError: widget.onError,
+    return Oito2FieldLabel(
+      label: widget.labelText,
+      child: Oito2TouchTarget(
+        child: TextField(
+          controller: _controller,
+          readOnly: true,
+          obscureText: widget.obscure,
+          decoration: InputDecoration(
+            suffixIcon: FieldButtonSlot(
+              child: Oito2CopyButton(
+                text: widget.value,
+                onCopied: widget.onCopied,
+                onError: widget.onError,
+              ),
             ),
           ),
         ),

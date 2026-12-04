@@ -453,7 +453,7 @@ void main() {
         Text(name),
     ];
 
-    testWidgets('chips follow the chip theme unless shaped; the check mark '
+    testWidgets('chips have the button radius unless shaped; the check mark '
         'is optional', (tester) async {
       Widget bar({required bool check, OutlinedBorder? shape}) => SizedBox(
         width: 360,
@@ -467,14 +467,8 @@ void main() {
       );
       await pumpOito2(tester, bar(check: true));
       final chip = tester.widget<ChoiceChip>(find.byType(ChoiceChip).first);
-      // Without a shape, the chip theme's rounded rectangle applies.
-      expect(chip.shape, isNull);
-      final themed = ChipTheme.of(tester.element(find.byType(ChoiceChip).first))
-          .shape;
-      expect(
-        (themed! as RoundedRectangleBorder).borderRadius,
-        Oito2ShapeTheme.round.sAll,
-      );
+      // Without a shape, the chips take the full radius of the buttons.
+      expect(chip.shape, isA<StadiumBorder>());
       expect(chip.showCheckmark, isTrue);
       await pumpOito2(tester, bar(check: true, shape: const StadiumBorder()));
       expect(

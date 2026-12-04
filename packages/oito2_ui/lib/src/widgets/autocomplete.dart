@@ -86,7 +86,7 @@ class Oito2Autocomplete<T extends Object> extends StatefulWidget {
   /// The field focus node; give it together with [controller].
   final FocusNode? focusNode;
 
-  /// The field label.
+  /// The field label, shown above the field by [Oito2FieldLabel].
   final String? labelText;
 
   /// Checks the text and returns an error message, or null to accept it.
@@ -252,20 +252,22 @@ class _Oito2AutocompleteState<T extends Object>
             optionsBuilder: (value) => _options(value.text),
             onSelected: widget.onSelected,
             fieldViewBuilder: (context, controller, focusNode, onSubmitted) =>
-                Oito2TouchTarget(
-                  child: TextField(
-                    controller: controller,
-                    focusNode: focusNode,
-                    onSubmitted: (_) => onSubmitted(),
-                    decoration: InputDecoration(
-                      labelText: widget.labelText,
-                      hintText: widget.hintText,
-                      errorText: _showError || formShowsErrors
-                          ? formFieldError
-                          : null,
-                      suffixIcon: const Icon(
-                        LucideIcons.chevrons_up_down,
-                        size: Oito2Sizes.iconSize,
+                Oito2FieldLabel(
+                  label: widget.labelText,
+                  child: Oito2TouchTarget(
+                    child: TextField(
+                      controller: controller,
+                      focusNode: focusNode,
+                      onSubmitted: (_) => onSubmitted(),
+                      decoration: InputDecoration(
+                        hintText: widget.hintText,
+                        errorText: _showError || formShowsErrors
+                            ? formFieldError
+                            : null,
+                        suffixIcon: const Icon(
+                          LucideIcons.chevrons_up_down,
+                          size: Oito2Sizes.iconSize,
+                        ),
                       ),
                     ),
                   ),

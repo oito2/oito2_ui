@@ -113,6 +113,91 @@ void main() {
     });
   });
 
+  group('Oito2DropdownMenu', () {
+    const entries = [
+      DropdownMenuEntry(value: 'gnome', label: 'GNOME'),
+      DropdownMenuEntry(value: 'kde', label: 'KDE Plasma'),
+      DropdownMenuEntry(value: 'xfce', label: 'Xfce'),
+    ];
+
+    testWidgets('picks an entry, with the label above and a chevron that '
+        'turns up while open', (tester) async {
+      String? value;
+      await pumpOito2(
+        tester,
+        Center(
+          child: Oito2DropdownMenu<String>(
+            labelText: 'Desktop',
+            initialSelection: 'gnome',
+            entries: entries,
+            onSelected: (v) => value = v,
+          ),
+        ),
+      );
+      final label = tester.getRect(find.text('Desktop'));
+      final field = tester.getRect(find.byType(InputDecorator).first);
+      expect(label.bottom, lessThanOrEqualTo(field.top));
+      expect(
+        find.byIcon(LucideIcons.chevron_down).hitTestable(),
+        findsOneWidget,
+      );
+      await tester.tap(find.byIcon(LucideIcons.chevron_down).hitTestable());
+      await tester.pumpAndSettle();
+      expect(find.byIcon(LucideIcons.chevron_up).hitTestable(), findsOneWidget);
+      await tester.tap(find.text('Xfce').hitTestable());
+      await tester.pumpAndSettle();
+      expect(value, 'xfce');
+      expect(
+        find.byIcon(LucideIcons.chevron_down).hitTestable(),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('typing filters the entries when enableFilter is on', (
+      tester,
+    ) async {
+      await pumpOito2(
+        tester,
+        const Center(
+          child: Oito2DropdownMenu<String>(
+            entries: entries,
+            enableFilter: true,
+            requestFocusOnTap: true,
+          ),
+        ),
+      );
+      await tester.tap(find.byType(TextField));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'kd');
+      await tester.pumpAndSettle();
+      expect(find.text('KDE Plasma').hitTestable(), findsOneWidget);
+      expect(find.text('Xfce').hitTestable(), findsNothing);
+    });
+
+    testWidgets('keeps the field height inside a 48-pixel touch target', (
+      tester,
+    ) async {
+      await pumpOito2(
+        tester,
+        const Center(child: Oito2DropdownMenu<String>(entries: entries)),
+        theme: Oito2Theme.light(
+          platform: const Oito2Platform(
+            targetPlatform: TargetPlatform.android,
+            isWeb: false,
+          ),
+        ),
+      );
+      expect(
+        tester.getSize(find.byType(InputDecorator).first).height,
+        Oito2Sizes.touchButtonHeight,
+      );
+      expect(
+        tester.getSize(find.byType(Oito2TouchTarget)).height,
+        greaterThanOrEqualTo(48),
+      );
+    });
+  });
+
   group('Oito2Select', () {
     testWidgets('shows the selection and picks from groups', (tester) async {
       String? value = 'gnome';
@@ -342,6 +427,30 @@ void main() {
       expect(find.text('Second body'), findsOneWidget);
       expect(find.text('First body'), findsNothing);
       expect(changes, [(0, false), (1, true)]);
+    });
+
+    testWidgets('headers highlight the whole row with square corners, as '
+        'tile list rows', (tester) async {
+      await pumpOito2(
+        tester,
+        Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(width: 300, child: panel()),
+        ),
+      );
+      final header = find.ancestor(
+        of: find.text('Second'),
+        matching: find.byType(InkWell),
+      );
+      final panelRect = tester.getRect(find.byType(Oito2ExpansionPanel));
+      final headerRect = tester.getRect(header);
+      expect(headerRect.width, panelRect.width);
+      expect(tester.widget<InkWell>(header).borderRadius, BorderRadius.zero);
+      // The header text keeps the panel padding.
+      expect(
+        tester.getTopLeft(find.text('Second')).dx - headerRect.left,
+        Oito2Spacing.md,
+      );
     });
 
     testWidgets('a rebuild with unpaired headers is reported', (tester) async {

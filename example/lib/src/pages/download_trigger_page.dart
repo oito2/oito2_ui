@@ -66,9 +66,9 @@ class _DownloadTriggerPageState extends State<DownloadTriggerPage> {
                 // A plain text field pads its touch target like the
                 // library's fields.
                 Oito2TouchTarget(
-                  child: TextField(
-                    controller: _controller,
-                    decoration: const InputDecoration(labelText: 'Content'),
+                  child: Oito2FieldLabel(
+                    label: 'Content',
+                    child: TextField(controller: _controller),
                   ),
                 ),
                 Align(

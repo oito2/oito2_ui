@@ -19,6 +19,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../tokens/geometry.dart';
 import 'alert.dart';
 import 'info.dart';
 import 'row_drag.dart' show announceTo;
@@ -456,6 +457,56 @@ mixin Oito2FormFieldMixin<W extends StatefulWidget> on State<W> {
     _form?._unregister(this);
     _form = null;
     super.dispose();
+  }
+}
+
+/// Shows [label] above [child], outside the field border.
+///
+/// The fields of this package that take a `labelText` show it with this
+/// widget; wrap other fields, such as a `TextFormField`, to give them the
+/// same look. The label is read to assistive technologies as the name of
+/// the field, and is dimmed when [enabled] is false. Returns [child] alone
+/// when [label] is null.
+class Oito2FieldLabel extends StatelessWidget {
+  /// Creates a label above [child].
+  const Oito2FieldLabel({
+    super.key,
+    required this.label,
+    required this.child,
+    this.enabled = true,
+  });
+
+  /// The text above the field; null shows [child] alone.
+  final String? label;
+
+  /// The field.
+  final Widget child;
+
+  /// Whether the field is enabled; a disabled field has a dimmed label.
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = this.label;
+    if (label == null) return child;
+    final theme = Theme.of(context);
+    final color = theme.colorScheme.onSurface;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: Oito2Spacing.xs,
+      children: [
+        ExcludeSemantics(
+          child: Text(
+            label,
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: enabled ? color : color.withValues(alpha: 0.38),
+            ),
+          ),
+        ),
+        Semantics(label: label, child: child),
+      ],
+    );
   }
 }
 

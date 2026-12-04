@@ -35,9 +35,7 @@ ButtonStyle _baseButtonStyle(ComponentThemeContext c, {BorderSide? side}) {
     ),
     iconSize: WidgetStatePropertyAll(c.iconSize),
     textStyle: WidgetStatePropertyAll(c.textTheme.labelLarge),
-    shape: WidgetStatePropertyAll(
-      RoundedRectangleBorder(borderRadius: c.shape.fullAll),
-    ),
+    shape: WidgetStatePropertyAll(c.shape.fullShape()),
     side: c.focusRing(otherwise: side),
     tapTargetSize: c.isTouch
         ? MaterialTapTargetSize.padded
@@ -138,9 +136,7 @@ IconButtonThemeData buildIconButtonTheme(ComponentThemeContext c) {
           ? null
           : WidgetStatePropertyAll(Size.square(c.controlHeight)),
       padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-      shape: WidgetStatePropertyAll(
-        RoundedRectangleBorder(borderRadius: c.shape.fullAll),
-      ),
+      shape: WidgetStatePropertyAll(c.shape.fullShape()),
       side: c.focusRing(),
       tapTargetSize: c.isTouch
           ? MaterialTapTargetSize.padded
@@ -168,9 +164,7 @@ SegmentedButtonThemeData buildSegmentedButtonTheme(ComponentThemeContext c) {
     style: ButtonStyle(
       iconSize: WidgetStatePropertyAll(c.iconSize),
       textStyle: WidgetStatePropertyAll(c.textTheme.labelLarge),
-      shape: WidgetStatePropertyAll(
-        RoundedRectangleBorder(borderRadius: c.shape.fullAll),
-      ),
+      shape: WidgetStatePropertyAll(c.shape.fullShape()),
       side: c.focusRing(otherwise: BorderSide(color: c.scheme.outline)),
       tapTargetSize: c.isTouch
           ? MaterialTapTargetSize.padded

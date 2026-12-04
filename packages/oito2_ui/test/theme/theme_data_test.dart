@@ -19,6 +19,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui/oito2_ui.dart';
+import 'package:oito2_ui/src/theme/components/inputs.dart'
+    show HaloOutlineInputBorder;
 
 import '../support/sample_roles.dart';
 
@@ -136,14 +138,42 @@ void main() {
         final input = theme.inputDecorationTheme;
         expect(input.filled, isTrue);
         expect(input.fillColor, s.surfaceContainerHigh);
-        expect(input.enabledBorder!.borderSide.color, s.outline);
-        expect(input.focusedBorder!.borderSide.color, semantic.primaryText);
+        HaloOutlineInputBorder border(Set<WidgetState> states) =>
+            WidgetStateProperty.resolveAs(input.border, states)!
+                as HaloOutlineInputBorder;
+        expect(border({}).borderSide.color, s.outline);
+        expect(border({}).halo, BorderSide.none);
+        final focused = border({WidgetState.focused});
+        expect(focused.borderSide.color, semantic.primaryText);
+        expect(focused.borderSide.width, Oito2Sizes.focusBorderWidth);
         expect(
-          input.focusedBorder!.borderSide.width,
-          Oito2Sizes.focusBorderWidth,
+          border({WidgetState.error}).borderSide.color,
+          semantic.errorText,
         );
-        expect(input.errorBorder!.borderSide.color, semantic.errorText);
         expect(input.errorStyle!.color, semantic.errorText);
+        // Hovering adds a translucent halo of the focus or error tone.
+        final hovered = border({WidgetState.hovered});
+        expect(hovered.borderSide.color, s.outline);
+        expect(hovered.halo.width, HaloOutlineInputBorder.haloWidth);
+        expect(
+          hovered.halo.color,
+          semantic.primaryText.withValues(alpha: 0.16),
+        );
+        expect(
+          border({WidgetState.hovered, WidgetState.error}).halo.color,
+          semantic.errorText.withValues(alpha: 0.16),
+        );
+        expect(
+          border({WidgetState.hovered, WidgetState.focused}).halo,
+          BorderSide.none,
+        );
+        expect(
+          border({WidgetState.hovered, WidgetState.disabled}).halo,
+          BorderSide.none,
+        );
+        // The per-state fields stay null, so the resolved border applies.
+        expect(input.enabledBorder, isNull);
+        expect(input.focusedBorder, isNull);
       });
 
       test('text selection uses the primary at 35% alpha', () {
@@ -162,11 +192,11 @@ void main() {
         expect(shape.borderRadius, Oito2ShapeTheme.round.mAll);
       });
 
-      test('modals use the chrome dialog tone with the window radius', () {
+      test('modals use the chrome dialog tone with the card radius', () {
         expect(theme.dialogTheme.backgroundColor, colors.chrome.dialog);
         expect(
           (theme.dialogTheme.shape! as RoundedRectangleBorder).borderRadius,
-          Oito2ShapeTheme.round.lAll,
+          Oito2ShapeTheme.round.mAll,
         );
         expect(theme.bottomSheetTheme.backgroundColor, colors.chrome.dialog);
         expect(
@@ -363,8 +393,11 @@ void main() {
       for (final roundness in Oito2Roundness.values) {
         final shape = Oito2ShapeTheme.forRoundness(roundness);
         final theme = Oito2Theme.light(platform: _linux, roundness: roundness);
+        // A stadium is the full radius of the round level.
         BorderRadiusGeometry? radiusOf(ShapeBorder? border) =>
-            (border! as RoundedRectangleBorder).borderRadius;
+            border is StadiumBorder
+            ? Oito2ShapeTheme.round.fullAll
+            : (border! as RoundedRectangleBorder).borderRadius;
         expect(theme.extension<Oito2ShapeTheme>(), shape);
         expect(
           radiusOf(theme.filledButtonTheme.style!.shape!.resolve({})),
@@ -376,7 +409,11 @@ void main() {
           shape.fullAll,
         );
         expect(
-          (theme.inputDecorationTheme.enabledBorder! as OutlineInputBorder)
+          (WidgetStateProperty.resolveAs(
+                    theme.inputDecorationTheme.border,
+                    <WidgetState>{},
+                  )!
+                  as OutlineInputBorder)
               .borderRadius,
           shape.sAll,
         );
@@ -387,7 +424,7 @@ void main() {
         );
         expect(radiusOf(theme.cardTheme.shape), shape.mAll);
         expect(radiusOf(theme.menuTheme.style!.shape!.resolve({})), shape.mAll);
-        expect(radiusOf(theme.dialogTheme.shape), shape.lAll);
+        expect(radiusOf(theme.dialogTheme.shape), shape.mAll);
         expect(radiusOf(theme.checkboxTheme.shape), shape.xsAll);
       }
     });

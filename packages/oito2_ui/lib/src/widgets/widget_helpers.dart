@@ -14,6 +14,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
@@ -25,6 +26,7 @@ import '../foundation/contrast.dart';
 import '../l10n/oito2_localizations.dart';
 import '../theme/extensions/chrome_colors.dart';
 import '../theme/extensions/semantic_colors.dart';
+import '../theme/extensions/shape_theme.dart';
 import '../tokens/colors.dart';
 import '../tokens/geometry.dart';
 import 'avatar.dart';
@@ -162,6 +164,21 @@ bool padsTapTargets(BuildContext context) =>
 double controlHeightOf(BuildContext context) =>
     Theme.of(context).inputDecorationTheme.suffixIconConstraints?.minWidth ??
     Oito2Sizes.buttonHeight;
+
+/// Returns the corner radius of a group track that holds rows of
+/// controls [controlHeightOf] tall with [padding] around them: the `full`
+/// radius of [Oito2ShapeTheme], capped at half the control height plus
+/// [padding].
+///
+/// A horizontal group is then a pill, and a vertical group keeps the same
+/// corners and grows as a rounded rectangle instead of an oval.
+BorderRadius groupTrackRadiusOf(BuildContext context, double padding) =>
+    BorderRadius.circular(
+      math.min(
+        Oito2ShapeTheme.of(context).full,
+        controlHeightOf(context) / 2 + padding,
+      ),
+    );
 
 /// Returns an input decoration with no fill, border, padding or minimum
 /// size, overriding the theme, for a text field placed inside another

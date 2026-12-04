@@ -57,6 +57,19 @@ void main() {
     expect(material.color, colors.colorScheme.surfaceContainer);
   });
 
+  testWidgets('rounds the corners it is given, the m radius by default', (
+    tester,
+  ) async {
+    await _pump(tester, const Oito2CodeBlock(code: 'x'));
+    BorderRadiusGeometry? radius() => tester
+        .widget<Oito2BorderContainer>(find.byType(Oito2BorderContainer))
+        .borderRadius;
+    expect(radius(), Oito2ShapeTheme.round.mAll);
+    const bottom = BorderRadius.vertical(bottom: Radius.circular(16));
+    await _pump(tester, const Oito2CodeBlock(code: 'x', borderRadius: bottom));
+    expect(radius(), bottom);
+  });
+
   testWidgets('falls back to the base scheme without a syntax theme', (
     tester,
   ) async {

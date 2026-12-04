@@ -233,6 +233,7 @@ abstract final class Oito2Theme {
       progressIndicatorTheme: buildProgressIndicatorTheme(c),
       radioTheme: buildRadioTheme(c),
       scrollbarTheme: buildScrollbarTheme(c),
+      searchBarTheme: buildSearchBarTheme(c),
       segmentedButtonTheme: buildSegmentedButtonTheme(c),
       sliderTheme: buildSliderTheme(c),
       snackBarTheme: buildSnackBarTheme(c),

@@ -26,9 +26,9 @@ import '../../tokens/geometry.dart';
 /// - [xs]: check boxes and other very small marks;
 /// - [s]: text fields, menu and navigation items, chips, tooltips and
 ///   other small surfaces;
-/// - [m]: cards, popovers, menus and the window of client-side
-///   decorations;
-/// - [l]: dialogs and sheets;
+/// - [m]: cards, popovers, menus, dialogs, sheets and the window of
+///   client-side decorations;
+/// - [l]: large surfaces of the app, unused by the built-in widgets;
 /// - [full]: buttons, the search field and badges, a pill with [round].
 ///
 /// The theme built by `Oito2Theme` carries it; read it with [of].
@@ -101,10 +101,11 @@ class Oito2ShapeTheme extends ThemeExtension<Oito2ShapeTheme> {
   /// other small surfaces.
   final double s;
 
-  /// The radius of cards, popovers and menus.
+  /// The radius of cards, popovers, menus, dialogs and sheets.
   final double m;
 
-  /// The radius of dialogs and sheets.
+  /// The radius of large surfaces of the app, unused by the built-in
+  /// widgets.
   final double l;
 
   /// The radius of buttons, the search field and badges.
@@ -124,6 +125,15 @@ class Oito2ShapeTheme extends ThemeExtension<Oito2ShapeTheme> {
 
   /// [full] as a uniform [BorderRadius].
   BorderRadius get fullAll => BorderRadius.circular(full);
+
+  /// Returns the outline of a control with the [full] radius, with [side]
+  /// as its border: a [StadiumBorder] when [roundness] is
+  /// [Oito2Roundness.round], whose ends are exact half circles, and a
+  /// [RoundedRectangleBorder] with [fullAll] otherwise.
+  OutlinedBorder fullShape({BorderSide side = BorderSide.none}) =>
+      roundness == Oito2Roundness.round
+      ? StadiumBorder(side: side)
+      : RoundedRectangleBorder(borderRadius: fullAll, side: side);
 
   @override
   Oito2ShapeTheme copyWith({

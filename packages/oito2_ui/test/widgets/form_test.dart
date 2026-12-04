@@ -18,10 +18,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui/oito2_ui.dart';
 import 'package:oito2_ui_test_utils/oito2_ui_test_utils.dart';
 
-/// Returns the text field whose decoration has [label].
-Finder _field(String label) => find.byWidgetPredicate(
-  (widget) => widget is TextField && widget.decoration?.labelText == label,
-);
+/// Returns the text field labelled [label], in its decoration or above it.
+Finder _field(String label) => find.byElementPredicate((element) {
+  final widget = element.widget;
+  return widget is TextField &&
+      (widget.decoration?.labelText == label ||
+          element.findAncestorWidgetOfExactType<Oito2FieldLabel>()?.label ==
+              label);
+});
 
 /// Returns the focus node of the text field labelled [label].
 FocusNode _focusOf(WidgetTester tester, String label) => tester
@@ -644,6 +648,48 @@ void main() {
         [for (final e in form.errors) (e.label, e.message)],
         [('Find', 'This field is required')],
       );
+    });
+  });
+
+  group('Oito2FieldLabel', () {
+    testWidgets('shows the label above the field and names the field', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await pumpOito2(
+        tester,
+        const Padding(
+          padding: EdgeInsets.all(16),
+          child: Column(
+            children: [
+              Oito2PasswordField(labelText: 'Password'),
+              Oito2FieldLabel(label: 'Name', child: TextField()),
+            ],
+          ),
+        ),
+      );
+      for (final label in ['Password', 'Name']) {
+        final field = _field(label);
+        // The label sits wholly above the field border.
+        expect(
+          tester.getBottomLeft(find.text(label)).dy,
+          lessThanOrEqualTo(tester.getTopLeft(field).dy),
+        );
+        expect(tester.getSemantics(field).label, startsWith(label));
+      }
+      expect(
+        tester.widget<TextField>(_field('Password')).decoration?.labelText,
+        isNull,
+      );
+      handle.dispose();
+    });
+
+    testWidgets('shows the field alone without a label', (tester) async {
+      await pumpOito2(
+        tester,
+        const Oito2FieldLabel(label: null, child: TextField()),
+      );
+      expect(find.byType(Column), findsNothing);
     });
   });
 

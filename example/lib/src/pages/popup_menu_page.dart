@@ -35,7 +35,7 @@ final _desktops = Oito2ListCollection(
 // #endregion
 
 /// Documents [Oito2PopupMenuButton] with single and multiple choices, and
-/// [Oito2Select] over a grouped collection.
+/// [Oito2Select] over a grouped collection and [Oito2DropdownMenu].
 class PopupMenuPage extends StatefulWidget {
   /// Creates the popup menu page.
   const PopupMenuPage({super.key});
@@ -135,6 +135,39 @@ class _PopupMenuPageState extends State<PopupMenuPage> {
           ),
           // #endregion
         ),
+        const DocHeading('Dropdown menu', level: 3),
+        const DocText(
+          '`Oito2DropdownMenu` is a text field that opens a menu of '
+          '`DropdownMenuEntry` values below it, as tall as the other fields. '
+          'Typing searches the entries, or filters them with `enableFilter`; '
+          'the chevron turns up while the menu is open. Use it for long '
+          'lists where typing helps, and `Oito2Select` for a plain choice.',
+        ),
+        ExamplePanel(
+          region: 'dropdown',
+          // #region dropdown
+          child: SizedBox(
+            width: 240,
+            child: Oito2DropdownMenu<String>(
+              labelText: 'Time zone',
+              width: 240,
+              enableFilter: true,
+              requestFocusOnTap: true,
+              initialSelection: 'America/Sao_Paulo',
+              entries: [
+                for (final zone in [
+                  'America/Sao_Paulo',
+                  'America/New_York',
+                  'Europe/Lisbon',
+                  'Europe/Berlin',
+                  'Asia/Tokyo',
+                ])
+                  DropdownMenuEntry(value: zone, label: zone),
+              ],
+            ),
+          ),
+          // #endregion
+        ),
         const DocHeading('Disabled', level: 3),
         const DocText(
           'With `enabled: false` the button greys out and does not open its '
@@ -173,6 +206,7 @@ class _PopupMenuPageState extends State<PopupMenuPage> {
           'Oito2CheckedMenuItem',
           'Oito2MultiSelectMenuItem',
           'Oito2Select',
+          'Oito2DropdownMenu',
         ]),
       ],
     );

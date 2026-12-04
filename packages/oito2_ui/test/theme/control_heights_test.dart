@@ -79,6 +79,54 @@ void main() {
                       lastDate: DateTime(2030),
                     ),
                   ),
+                  measured('search bar', const SearchBar()),
+                  measured(
+                    'autocomplete',
+                    Oito2Autocomplete<String>(
+                      collection: Oito2ListCollection(const ['Lisbon']),
+                    ),
+                  ),
+                  measured('password field', const Oito2PasswordField()),
+                  measured(
+                    'number entry',
+                    Oito2NumberEntry(value: 1, onChanged: (_) {}),
+                  ),
+                  // On touch, the copy button keeps the field height only
+                  // with the padded tap targets this test turns off.
+                  if (name == 'pointer')
+                    measured('copy field', const Oito2CopyField(value: 'abc')),
+                  measured(
+                    'tags field',
+                    Oito2TagsField(tags: const ['dart'], onChanged: (_) {}),
+                  ),
+                  measured(
+                    'dropdown menu',
+                    const Oito2DropdownMenu<String>(
+                      initialSelection: 'GNOME',
+                      entries: [
+                        DropdownMenuEntry(value: 'GNOME', label: 'GNOME'),
+                        DropdownMenuEntry(value: 'KDE', label: 'KDE'),
+                      ],
+                    ),
+                  ),
+                  measured(
+                    'labelled dropdown menu',
+                    const Oito2DropdownMenu<String>(
+                      labelText: 'Desktop',
+                      entries: [
+                        DropdownMenuEntry(value: 'GNOME', label: 'GNOME'),
+                      ],
+                    ),
+                  ),
+                  measured('time entry', const Oito2TimeEntry()),
+                  measured(
+                    'date picker',
+                    Oito2DatePicker(
+                      firstDate: DateTime(2000),
+                      lastDate: DateTime(2030),
+                      onChanged: (_) {},
+                    ),
+                  ),
                   measured(
                     'button',
                     FilledButton(
@@ -126,8 +174,23 @@ void main() {
         ),
       );
       for (final MapEntry(key: label, value: key) in keys.entries) {
-        final box = key.currentContext!.findRenderObject()! as RenderBox;
-        expect(box.size.height, height, reason: label);
+        // A field with a label above it is measured without the label.
+        final labelled = find
+            .descendant(
+              of: find.byKey(key),
+              matching: find.byType(Oito2FieldLabel),
+            )
+            .evaluate()
+            .isNotEmpty;
+        final measuredBox = labelled
+            ? find
+                  .descendant(
+                    of: find.byKey(key),
+                    matching: find.byType(InputDecorator),
+                  )
+                  .first
+            : find.byKey(key);
+        expect(tester.getSize(measuredBox).height, height, reason: label);
       }
     });
   }

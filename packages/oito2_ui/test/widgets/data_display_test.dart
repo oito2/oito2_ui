@@ -593,6 +593,43 @@ void main() {
   });
 
   group('Oito2FloatingPanel', () {
+    testWidgets('the title bar shows the open hand, and the closed hand '
+        'while it moves the panel', (tester) async {
+      await pumpOito2(
+        tester,
+        const Stack(
+          children: [
+            Oito2FloatingPanel(
+              title: 'Notes',
+              initialRect: Rect.fromLTWH(50, 50, 300, 200),
+              child: SizedBox.expand(),
+            ),
+          ],
+        ),
+      );
+      MouseCursor? cursor() =>
+          RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(1);
+      final title = tester.getCenter(find.text('Notes'));
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(mouse.removePointer);
+      await mouse.addPointer(location: title);
+      await tester.pump();
+      expect(cursor(), SystemMouseCursors.grab);
+      await mouse.down(title);
+      await mouse.moveBy(const Offset(40, 0));
+      await tester.pump();
+      expect(cursor(), SystemMouseCursors.grabbing);
+      await mouse.up();
+      await tester.pump();
+      expect(cursor(), SystemMouseCursors.grab);
+      await mouse.moveTo(tester.getCenter(find.bySemanticsLabel('Minimize')));
+      await tester.pump();
+      expect(cursor(), SystemMouseCursors.click);
+      // Lets the tooltip of the button finish.
+      await mouse.moveTo(Offset.zero);
+      await tester.pumpAndSettle(const Duration(seconds: 2));
+    });
+
     testWidgets('minimizing keeps the content state', (tester) async {
       await pumpOito2(
         tester,

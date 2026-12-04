@@ -42,6 +42,24 @@ void main() {
     expect(shape.fullAll, BorderRadius.circular(shape.full));
   });
 
+  test('the full shape is a stadium at the round level only', () {
+    const side = BorderSide(width: 2);
+    expect(
+      Oito2ShapeTheme.round.fullShape(side: side),
+      const StadiumBorder(side: side),
+    );
+    for (final roundness in [
+      Oito2Roundness.slightlyRound,
+      Oito2Roundness.square,
+    ]) {
+      final shape = Oito2ShapeTheme.forRoundness(roundness);
+      expect(
+        shape.fullShape(side: side),
+        RoundedRectangleBorder(borderRadius: shape.fullAll, side: side),
+      );
+    }
+  });
+
   test('the shape theme copies, compares and interpolates', () {
     const round = Oito2ShapeTheme.round;
     const square = Oito2ShapeTheme.square;

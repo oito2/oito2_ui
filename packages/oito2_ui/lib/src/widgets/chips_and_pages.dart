@@ -34,8 +34,9 @@ enum Oito2ChoiceChipBarStyle {
   wrap,
 }
 
-/// A bar of [ChoiceChip]s for picking one or more filters, shaped by the
-/// chip theme unless [shape] is given.
+/// A bar of [ChoiceChip]s for picking one or more filters, shaped like the
+/// buttons, with the `full` radius of [Oito2ShapeTheme], unless [shape] is
+/// given.
 ///
 /// A selected chip shows the secondary container fill and, with
 /// [showCheckmark], a check mark before its label.
@@ -92,8 +93,8 @@ class Oito2ChoiceChipBar extends StatefulWidget {
   /// marks the selection.
   final bool showCheckmark;
 
-  /// The outline of the chips, such as a `StadiumBorder` for pills; the
-  /// chip theme's rounded rectangle when null.
+  /// The outline of the chips; a rounded rectangle with the `full` radius
+  /// of [Oito2ShapeTheme], as the buttons have, when null.
   final OutlinedBorder? shape;
 
   @override
@@ -164,7 +165,7 @@ class _Oito2ChoiceChipBarState extends State<Oito2ChoiceChipBar> {
         label: widget.labels[i],
         selected: widget.isSelected[i],
         showCheckmark: widget.showCheckmark,
-        shape: widget.shape,
+        shape: widget.shape ?? Oito2ShapeTheme.of(context).fullShape(),
         mouseCursor: WidgetStateMouseCursor.clickable,
         onSelected: widget.onSelected == null
             ? null

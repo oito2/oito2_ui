@@ -142,12 +142,17 @@ class _Oito2EditableLabelState extends State<Oito2EditableLabel>
             focusNode: _fieldFocus,
             style: style,
             onSubmitted: (_) => _finish(keep: true),
-            decoration: const InputDecoration(
+            // Keeps the text where the label shows it: the outlined
+            // decorator already insets the text by the border gap
+            // horizontally, and the vertical padding undoes the visual
+            // density adjustment the decorator applies.
+            decoration: InputDecoration(
               contentPadding: EdgeInsets.symmetric(
-                horizontal: Oito2Spacing.xs,
-                vertical: Oito2Spacing.xs,
+                vertical:
+                    Oito2Spacing.xs -
+                    theme.visualDensity.baseSizeAdjustment.dy / 2,
               ),
-              constraints: BoxConstraints(),
+              constraints: const BoxConstraints(),
             ),
           ),
         ),

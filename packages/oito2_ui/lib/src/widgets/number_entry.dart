@@ -89,7 +89,7 @@ class Oito2NumberEntry extends StatefulWidget {
   /// The number of decimal places shown and kept, from 0 to 20.
   final int decimals;
 
-  /// The field label.
+  /// The field label, shown above the field by [Oito2FieldLabel].
   final String? labelText;
 
   /// The hint shown while the field is empty.
@@ -376,25 +376,30 @@ class _Oito2NumberEntryState extends State<Oito2NumberEntry>
             const SingleActivator(LogicalKeyboardKey.end): () =>
                 _set(widget.max),
         },
-        child: Oito2TouchTarget(
-          child: TextField(
-            controller: _controller,
-            focusNode: _focusNode,
-            autofocus: widget.autofocus,
-            readOnly: !_enabled,
-            textAlign: TextAlign.end,
-            keyboardType: TextInputType.numberWithOptions(
-              signed: widget.min < 0,
-              decimal: widget.decimals > 0,
-            ),
-            inputFormatters: [?_filter],
-            onChanged: (_) => setState(() {}),
-            onSubmitted: (_) => _commit(),
-            decoration: InputDecoration(
-              labelText: widget.labelText,
-              hintText: widget.hintText,
-              errorText: _showError || formShowsErrors ? formFieldError : null,
-              suffixIcon: buttons,
+        child: Oito2FieldLabel(
+          label: widget.labelText,
+          enabled: _enabled,
+          child: Oito2TouchTarget(
+            child: TextField(
+              controller: _controller,
+              focusNode: _focusNode,
+              autofocus: widget.autofocus,
+              readOnly: !_enabled,
+              textAlign: TextAlign.end,
+              keyboardType: TextInputType.numberWithOptions(
+                signed: widget.min < 0,
+                decimal: widget.decimals > 0,
+              ),
+              inputFormatters: [?_filter],
+              onChanged: (_) => setState(() {}),
+              onSubmitted: (_) => _commit(),
+              decoration: InputDecoration(
+                hintText: widget.hintText,
+                errorText: _showError || formShowsErrors
+                    ? formFieldError
+                    : null,
+                suffixIcon: buttons,
+              ),
             ),
           ),
         ),

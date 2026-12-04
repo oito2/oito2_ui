@@ -762,7 +762,8 @@ class _SourceDialogState extends State<_SourceDialog> {
   }
 }
 
-/// The showcase settings: layout, direction, language and density.
+/// The showcase settings: layout, direction, language, density and
+/// corner roundness.
 class _SettingsDialog extends StatelessWidget {
   const _SettingsDialog({required this.controller});
 
@@ -841,6 +842,33 @@ class _SettingsDialog extends StatelessWidget {
                       selected: {options.density},
                       onSelectionChanged: (values) => controller.update(
                         (o) => o.copyWith(density: values.single),
+                      ),
+                    ),
+                    const SizedBox(height: Oito2Spacing.sm),
+                    Text('Roundness', style: textTheme.titleSmall),
+                    SegmentedButton<Oito2Roundness?>(
+                      showSelectedIcon: false,
+                      segments: const [
+                        ButtonSegment(value: null, label: Text('System')),
+                        ButtonSegment(
+                          value: Oito2Roundness.round,
+                          label: Text('Round'),
+                        ),
+                        ButtonSegment(
+                          value: Oito2Roundness.slightlyRound,
+                          label: Text('Slightly round'),
+                        ),
+                        ButtonSegment(
+                          value: Oito2Roundness.square,
+                          label: Text('Square'),
+                        ),
+                      ],
+                      selected: {options.roundness},
+                      onSelectionChanged: (values) => controller.update(
+                        (o) => switch (values.single) {
+                          null => o.copyWith(clearRoundness: true),
+                          final roundness => o.copyWith(roundness: roundness),
+                        },
                       ),
                     ),
                   ],

@@ -45,6 +45,7 @@ class FocusBorderPage extends StatelessWidget {
                   // #region preview
                   for (final label in ['First', 'Second', 'Third'])
                     Oito2FocusBorder(
+                      borderRadius: Oito2ShapeTheme.of(context).mAll,
                       child: Focus(
                         child: Builder(
                           builder: (context) => MouseRegion(

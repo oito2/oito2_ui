@@ -122,6 +122,7 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
           ThemeData theme(Brightness brightness) => Oito2Theme.fromColors(
             options.colorsFor(brightness, system),
             platform: platform,
+            roundness: options.roundnessFor(system),
           );
           return MaterialApp.router(
             title: 'oito2_ui',

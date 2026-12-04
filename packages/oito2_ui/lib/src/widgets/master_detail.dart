@@ -239,6 +239,7 @@ class _Oito2MasterDetailPageState extends State<Oito2MasterDetailPage>
                   _master(context, pane.maxWidth, index),
             ),
             page: _WideDetailScope(
+              wide: true,
               child: KeyedSubtree(
                 key: ValueKey(index),
                 child: widget.pageBuilder(context, index),
@@ -261,7 +262,12 @@ class _Oito2MasterDetailPageState extends State<Oito2MasterDetailPage>
               if (index >= 0)
                 MaterialPage<void>(
                   key: ValueKey(index),
-                  child: widget.pageBuilder(context, index),
+                  // Hides any wide layout of an enclosing master-detail
+                  // page, so the pushed page shows its back button.
+                  child: _WideDetailScope(
+                    wide: false,
+                    child: widget.pageBuilder(context, index),
+                  ),
                 ),
             ],
             onDidRemovePage: (page) {
@@ -277,14 +283,19 @@ class _Oito2MasterDetailPageState extends State<Oito2MasterDetailPage>
 /// Marks the detail page shown beside the master in the wide layout of an
 /// [Oito2MasterDetailPage], where there is nothing to go back to.
 class _WideDetailScope extends InheritedWidget {
-  const _WideDetailScope({required super.child});
+  const _WideDetailScope({required this.wide, required super.child});
 
-  /// Whether [context] is inside the detail page of a wide layout.
+  /// Whether the page is shown beside the master; false for a page pushed
+  /// by the narrow layout.
+  final bool wide;
+
+  /// Whether [context] is inside the detail page of a wide layout, judged
+  /// by the closest master-detail page around it.
   static bool of(BuildContext context) =>
-      context.getInheritedWidgetOfExactType<_WideDetailScope>() != null;
+      context.getInheritedWidgetOfExactType<_WideDetailScope>()?.wide ?? false;
 
   @override
-  bool updateShouldNotify(_WideDetailScope oldWidget) => false;
+  bool updateShouldNotify(_WideDetailScope oldWidget) => wide != oldWidget.wide;
 }
 
 /// The list of an [Oito2MasterDetailPage] master pane: one tile per item,

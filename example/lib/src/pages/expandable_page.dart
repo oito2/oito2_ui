@@ -46,9 +46,10 @@ class _ExpandablePageState extends State<ExpandablePage> {
           child: SizedBox(
             width: 420,
             child: Oito2BorderContainer(
-              padding: const EdgeInsets.all(Oito2Spacing.md),
               // #region preview
               child: Oito2Expandable(
+                padding: const EdgeInsets.all(Oito2Spacing.md),
+                headerBorderRadius: BorderRadius.zero,
                 header: const Text('Advanced options'),
                 collapsedChild: Text(
                   '3 options hidden',

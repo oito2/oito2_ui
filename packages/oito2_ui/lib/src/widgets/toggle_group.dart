@@ -268,7 +268,7 @@ class _Oito2ToggleGroupState<T> extends State<Oito2ToggleGroup<T>> {
       crossAxisAlignment: vertical
           ? CrossAxisAlignment.stretch
           : CrossAxisAlignment.center,
-      spacing: 1,
+      spacing: Oito2Spacing.xs,
       children: [
         for (var i = 0; i < widget.items.length; i++) _item(i, tabStop),
       ],
@@ -277,7 +277,7 @@ class _Oito2ToggleGroupState<T> extends State<Oito2ToggleGroup<T>> {
       padding: const EdgeInsets.all(Oito2Spacing.xxs),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerHigh,
-        borderRadius: Oito2ShapeTheme.of(context).fullAll,
+        borderRadius: groupTrackRadiusOf(context, Oito2Spacing.xxs),
         border: Border.all(color: scheme.outlineVariant),
       ),
       child: vertical ? IntrinsicWidth(child: flex) : flex,
