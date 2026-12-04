@@ -26,6 +26,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `Oito2CodeBlock.backgroundHighlightLength` and `Oito2CodeBlock.defaultBackgroundHighlightLength` (5 000 UTF-16 code units): longer code, up to `maxHighlightLength`, is highlighted in another isolate. Meanwhile it shows as plain text with the same layout and a small "Applying syntax highlighting…" notice in the top end corner, announced once to assistive technologies, that ignores pointers, takes no focus and stays still when animations are disabled; the colors then replace the plain text. A change of code, language or highlighter discards a pending result, and a theme change reuses the tokens. On the web the highlighting runs on the UI thread after the plain text shows.
 - `Oito2Highlighter.tokenize` and `Oito2HighlightTokens`: the tokens of a piece of code, with no colors, that can be sent between isolates and are colored with any palette by `Oito2HighlightTokens.toSpan`.
 
+### Changed
+
+- `Oito2CodeBlock.padding` is nullable and follows the density of the theme when null (the `lg` step of `Oito2SpacingTheme`), as do the spacing of the copy button and the line numbers.
+
 ### Fixed
 
 - The text of `Oito2CodeBlock.highlightedLines` keeps the text contrast target over the line tint: the themes now check the syntax colors against the tinted line. `Oito2LineHighlight.of` takes its opacity from `Oito2SyntaxPalette.highlightedLineOpacity`.

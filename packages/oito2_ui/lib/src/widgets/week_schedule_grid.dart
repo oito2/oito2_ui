@@ -23,6 +23,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'info.dart';
 import 'touch_target.dart';
@@ -521,7 +522,7 @@ class _Oito2WeekScheduleGridState<T> extends State<Oito2WeekScheduleGrid<T>> {
           shortNames
               .map((name) => _textWidth(name, dayStyle))
               .reduce(math.max) +
-          Oito2Spacing.md,
+          Oito2SpacingTheme.of(context).md,
       labels: labels,
       labelWidth: _labelsWidth(labels, labelStyle),
     );
@@ -750,7 +751,9 @@ class _Oito2WeekScheduleGridState<T> extends State<Oito2WeekScheduleGrid<T>> {
             child: SingleChildScrollView(
               controller: _scroll,
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.only(bottom: Oito2Spacing.sm),
+              padding: EdgeInsets.only(
+                bottom: Oito2SpacingTheme.of(context).sm,
+              ),
               child: content,
             ),
           );
@@ -766,7 +769,7 @@ class _Oito2WeekScheduleGridState<T> extends State<Oito2WeekScheduleGrid<T>> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Oito2Spacing.sm,
+        spacing: Oito2SpacingTheme.of(context).sm,
         children: [
           Focus(
             focusNode: _focus,
@@ -776,8 +779,8 @@ class _Oito2WeekScheduleGridState<T> extends State<Oito2WeekScheduleGrid<T>> {
           ),
           if (widget.showLegend)
             Wrap(
-              spacing: Oito2Spacing.sm,
-              runSpacing: Oito2Spacing.xs,
+              spacing: Oito2SpacingTheme.of(context).sm,
+              runSpacing: Oito2SpacingTheme.of(context).xs,
               children: [
                 for (final (index, value) in widget.values.indexed)
                   _LegendChip(
@@ -815,13 +818,13 @@ class _LegendChip extends StatelessWidget {
     final scheme = theme.colorScheme;
     final ring = semanticColorsOf(context).primaryText;
     final content = Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: Oito2Spacing.sm,
-        vertical: Oito2Spacing.xs,
+      padding: EdgeInsets.symmetric(
+        horizontal: Oito2SpacingTheme.of(context).sm,
+        vertical: Oito2SpacingTheme.of(context).xs,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: Oito2Spacing.xs + 2,
+        spacing: Oito2SpacingTheme.of(context).xs + 2,
         children: [
           Container(
             width: 14,

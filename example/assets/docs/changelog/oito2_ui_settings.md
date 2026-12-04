@@ -8,6 +8,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `Oito2SystemSettingsReader` reads the COSMIC interface density, the `com.system76.CosmicTk/v1/interface_density` key, into `Oito2SystemSettings.density`, and watches it for changes (`Oito2ConfigParsers.cosmicDensity`).
 - On COSMIC, `Oito2SystemSettingsReader` reads the corner roundness of the active theme from `com.system76.CosmicTheme.Dark/v2/corner_radii` or `com.system76.CosmicTheme.Light/v2/corner_radii` (as `is_dark` selects, falling back to the `v1` key) into `Oito2SystemSettings.roundness`, and reads again when either file changes. `Oito2ConfigParsers.cosmicRoundness` parses the setting.
 - Initial package skeleton.
 - `Oito2Settings.load`, `Oito2Settings.watch` and `Oito2Settings.reader`: read the operating system preferences into `Oito2SystemSettings`.

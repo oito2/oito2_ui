@@ -17,6 +17,7 @@ import '../theme/extensions/shape_theme.dart';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'utilities.dart';
 import 'widget_helpers.dart';
@@ -100,7 +101,7 @@ class Oito2NavigationRailItem extends StatelessWidget {
         ? scheme.onSecondaryContainer
         : scheme.onSurfaceVariant;
     final icon = IconTheme.merge(
-      data: IconThemeData(color: foreground, size: Oito2Sizes.iconSize),
+      data: IconThemeData(color: foreground, size: Oito2Sizes.iconSizeLarge),
       child: selected ? item.selectedIcon ?? item.icon : item.icon,
     );
     final pillColor = selected ? scheme.secondaryContainer : null;
@@ -136,9 +137,9 @@ class Oito2NavigationRailItem extends StatelessWidget {
         ConstrainedBox(
           constraints: BoxConstraints(minHeight: rowHeight),
           child: Padding(
-            padding: const EdgeInsets.symmetric(
+            padding: EdgeInsets.symmetric(
               horizontal: Oito2Spacing.xxs,
-              vertical: Oito2Spacing.xs,
+              vertical: Oito2SpacingTheme.of(context).xs,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -164,9 +165,11 @@ class Oito2NavigationRailItem extends StatelessWidget {
       ),
       Oito2NavigationRailStyle.labelledExtended => pill(
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Oito2Spacing.md),
+          padding: EdgeInsets.symmetric(
+            horizontal: Oito2SpacingTheme.of(context).md,
+          ),
           child: Row(
-            spacing: Oito2Spacing.md,
+            spacing: Oito2SpacingTheme.of(context).md,
             children: [
               icon,
               Expanded(
@@ -195,9 +198,9 @@ class Oito2NavigationRailItem extends StatelessWidget {
       onTap: onTap,
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: Oito2Spacing.sm,
+          horizontal: Oito2SpacingTheme.of(context).sm,
           vertical: style == Oito2NavigationRailStyle.labelled
-              ? Oito2Spacing.xs
+              ? Oito2SpacingTheme.of(context).xs
               : Oito2Spacing.xxs,
         ),
         child: content,
@@ -227,7 +230,7 @@ class Oito2NavigationRail extends StatefulWidget {
     this.leading,
     this.trailing,
     this.backgroundColor,
-    this.padding = const EdgeInsets.symmetric(vertical: Oito2Spacing.sm),
+    this.padding,
   });
 
   /// The destinations, in order.
@@ -251,8 +254,9 @@ class Oito2NavigationRail extends StatefulWidget {
   /// The rail background; defaults to the chrome sidebar color.
   final Color? backgroundColor;
 
-  /// Space around the destinations.
-  final EdgeInsetsGeometry padding;
+  /// Space around the destinations; the `sm` step of [Oito2SpacingTheme]
+  /// above and below when null.
+  final EdgeInsetsGeometry? padding;
 
   @override
   State<Oito2NavigationRail> createState() => _Oito2NavigationRailState();
@@ -312,7 +316,11 @@ class _Oito2NavigationRailState extends State<Oito2NavigationRail> {
           minWidth: 0,
           maxWidth: style.width,
           child: Padding(
-            padding: widget.padding,
+            padding:
+                widget.padding ??
+                EdgeInsets.symmetric(
+                  vertical: Oito2SpacingTheme.of(context).sm,
+                ),
             child: Column(
               crossAxisAlignment:
                   style == Oito2NavigationRailStyle.labelledExtended

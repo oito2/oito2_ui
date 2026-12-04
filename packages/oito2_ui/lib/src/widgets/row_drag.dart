@@ -24,6 +24,7 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'widget_helpers.dart';
 
@@ -376,13 +377,13 @@ class _FeedbackChip extends StatelessWidget {
           ],
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: Oito2Spacing.sm,
-            vertical: Oito2Spacing.xs,
+          padding: EdgeInsets.symmetric(
+            horizontal: Oito2SpacingTheme.of(context).sm,
+            vertical: Oito2SpacingTheme.of(context).xs,
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: Oito2Spacing.xs,
+            spacing: Oito2SpacingTheme.of(context).xs,
             children: [
               if (!allowed)
                 Icon(

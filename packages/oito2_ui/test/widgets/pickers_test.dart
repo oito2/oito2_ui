@@ -1168,6 +1168,33 @@ void main() {
       expect(find.text('August 2027'), findsOneWidget);
     });
 
+    testWidgets('day cells sit on whole pixels, so their borders stay sharp', (
+      tester,
+    ) async {
+      await pumpOito2(
+        tester,
+        Align(
+          alignment: Alignment.topLeft,
+          child: Oito2Calendar(
+            firstDate: DateTime(2020),
+            lastDate: DateTime(2030),
+            currentDate: DateTime(2026, 3, 18),
+            selectedDate: DateTime(2026, 3, 15),
+            onDateSelected: (_) {},
+          ),
+        ),
+      );
+      for (final day in ['1', '15', '18', '31']) {
+        final cell = tester.getRect(
+          find
+              .ancestor(of: find.text(day), matching: find.byType(Container))
+              .first,
+        );
+        expect(cell.top, cell.top.roundToDouble(), reason: day);
+        expect(cell.left, cell.left.roundToDouble(), reason: day);
+      }
+    });
+
     test('ISO week numbers', () {
       expect(oito2IsoWeekNumber(DateTime(2026, 1, 1)), 1);
       expect(oito2IsoWeekNumber(DateTime(2027, 1, 1)), 53);

@@ -19,7 +19,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../tokens/geometry.dart';
+import '../theme/extensions/spacing_theme.dart';
 import 'anchored_panel.dart';
 import 'widget_helpers.dart';
 
@@ -102,7 +102,7 @@ class Oito2Popover extends StatefulWidget {
     this.matchAnchorWidth = false,
     this.maxWidth = 360,
     this.maxHeight = double.infinity,
-    this.padding = const EdgeInsets.all(Oito2Spacing.md),
+    this.padding,
     this.closeOnTapOutside = true,
     this.focusOnOpen = true,
     this.onOpenChanged,
@@ -136,8 +136,9 @@ class Oito2Popover extends StatefulWidget {
   /// The largest panel height; the content scrolls itself beyond it.
   final double maxHeight;
 
-  /// The space around the content inside the panel.
-  final EdgeInsetsGeometry padding;
+  /// The space around the content inside the panel; the `md` step of
+  /// [Oito2SpacingTheme] on every side when null.
+  final EdgeInsetsGeometry? padding;
 
   /// Whether a tap outside the anchor and the panel closes the panel.
   final bool closeOnTapOutside;
@@ -246,7 +247,11 @@ class _Oito2PopoverState extends State<Oito2Popover>
       _contentBuild = _builds;
       _content = widget.popoverBuilder(context, _controller);
     }
-    Widget content = Padding(padding: widget.padding, child: _content);
+    Widget content = Padding(
+      padding:
+          widget.padding ?? EdgeInsets.all(Oito2SpacingTheme.of(context).md),
+      child: _content,
+    );
     content = Semantics(
       container: true,
       explicitChildNodes: true,

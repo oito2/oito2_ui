@@ -18,6 +18,7 @@ import '../theme/extensions/shape_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../collections/list_collection.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'highlighted_text.dart';
 import 'widget_helpers.dart';
@@ -63,12 +64,12 @@ class AutocompleteOptionsView<T extends Object> extends StatelessWidget {
     return Align(
       alignment: AlignmentDirectional.topStart,
       child: Padding(
-        padding: const EdgeInsets.only(top: Oito2Spacing.xs),
+        padding: EdgeInsets.only(top: Oito2SpacingTheme.of(context).xs),
         child: Material(
           color: scheme.surfaceContainer,
           elevation: 4,
           shape: RoundedRectangleBorder(
-            borderRadius: Oito2ShapeTheme.of(context).mAll,
+            borderRadius: Oito2ShapeTheme.of(context).xsAll,
             side: BorderSide(color: scheme.outlineVariant),
           ),
           clipBehavior: Clip.antiAlias,
@@ -76,7 +77,9 @@ class AutocompleteOptionsView<T extends Object> extends StatelessWidget {
             constraints: BoxConstraints(maxHeight: maxHeight, maxWidth: width),
             child: ListView.builder(
               shrinkWrap: true,
-              padding: const EdgeInsets.symmetric(vertical: Oito2Spacing.xs),
+              padding: EdgeInsets.symmetric(
+                vertical: Oito2SpacingTheme.of(context).xs,
+              ),
               itemCount: options.length,
               itemBuilder: (context, index) {
                 final option = options[index];
@@ -121,9 +124,9 @@ class AutocompleteOptionsView<T extends Object> extends StatelessWidget {
               ? const BoxConstraints(minHeight: Oito2Sizes.minTouchTarget)
               : null,
           alignment: touch ? AlignmentDirectional.centerStart : null,
-          padding: const EdgeInsets.symmetric(
-            horizontal: Oito2Spacing.md,
-            vertical: Oito2Spacing.sm,
+          padding: EdgeInsets.symmetric(
+            horizontal: Oito2SpacingTheme.of(context).md,
+            vertical: Oito2SpacingTheme.of(context).sm,
           ),
           child: Oito2HighlightedText(
             collection.labelOf(option),

@@ -673,6 +673,29 @@ void main() {
       }
     });
 
+    test('COSMIC reports its interface density', () async {
+      const key = 'cosmic/com.system76.CosmicTk/v1/interface_density';
+      Future<Oito2Density?> read(
+        Map<String, String> files, {
+        String desktop = 'COSMIC',
+      }) async => (await _reader(
+        desktop: desktop,
+        files: FakeConfigFiles(files),
+      ).read()).density;
+
+      expect(await read({key: 'Compact'}), Oito2Density.compact);
+      expect(await read({key: 'Spacious\n'}), Oito2Density.spacious);
+      expect(await read({key: 'Dense'}), isNull);
+      expect(await read({}), isNull);
+      for (final desktop in ['GNOME', 'KDE', 'XFCE']) {
+        expect(
+          await read({key: 'Compact'}, desktop: desktop),
+          isNull,
+          reason: desktop,
+        );
+      }
+    });
+
     test('the portal and the platform add reduced motion', () async {
       for (final desktop in ['XFCE', 'COSMIC', 'GNOME']) {
         final reducedMotion = FakeReducedMotion(false);

@@ -15,7 +15,7 @@
 
 import 'dart:ui' show Color;
 
-import 'package:oito2_ui/oito2_ui.dart' show Oito2Roundness;
+import 'package:oito2_ui/oito2_ui.dart' show Oito2Density, Oito2Roundness;
 
 /// Parsers for the configuration file formats of Linux desktops.
 abstract final class Oito2ConfigParsers {
@@ -95,6 +95,18 @@ abstract final class Oito2ConfigParsers {
     if ((value - 8).abs() < 0.5) return Oito2Roundness.slightlyRound;
     return Oito2Roundness.square;
   }
+
+  /// Parses [content] as the COSMIC `interface_density` setting, a RON
+  /// enum value: `Compact`, `Standard` or `Spacious`.
+  ///
+  /// Returns null for any other content.
+  static Oito2Density? cosmicDensity(String content) =>
+      switch (content.trim()) {
+        'Compact' => Oito2Density.compact,
+        'Standard' => Oito2Density.standard,
+        'Spacious' => Oito2Density.spacious,
+        _ => null,
+      };
 
   /// Parses [value] as a KDE `r,g,b` color, such as the value of
   /// `AccentColor=61,174,233`, or returns null when it isn't one with

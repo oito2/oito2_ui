@@ -119,18 +119,18 @@ class ThemeTokensView extends StatelessWidget {
           ],
         ),
         ShowcaseSection(
-          'Spacing',
+          'Spacing (${Oito2SpacingTheme.of(context).density.name})',
           children: [
             for (final (name, value) in [
               ('xxs', Oito2Spacing.xxs),
-              ('xs', Oito2Spacing.xs),
-              ('sm', Oito2Spacing.sm),
-              ('md', Oito2Spacing.md),
-              ('lg', Oito2Spacing.lg),
+              ('xs', Oito2SpacingTheme.of(context).xs),
+              ('sm', Oito2SpacingTheme.of(context).sm),
+              ('md', Oito2SpacingTheme.of(context).md),
+              ('lg', Oito2SpacingTheme.of(context).lg),
               ('page', Oito2Spacing.page),
-              ('xl', Oito2Spacing.xl),
-              ('xxl', Oito2Spacing.xxl),
-              ('xxxl', Oito2Spacing.xxxl),
+              ('xl', Oito2SpacingTheme.of(context).xl),
+              ('xxl', Oito2SpacingTheme.of(context).xxl),
+              ('xxxl', Oito2SpacingTheme.of(context).xxxl),
             ])
               Column(
                 children: [
@@ -173,6 +173,7 @@ class ThemeTokensView extends StatelessWidget {
               ('titleBarHeight', Oito2Sizes.titleBarHeight),
               ('titleBarItemHeight', Oito2Sizes.titleBarItemHeight),
               ('iconSize', Oito2Sizes.iconSize),
+              ('iconSizeLarge', Oito2Sizes.iconSizeLarge),
               ('focusBorderWidth', Oito2Sizes.focusBorderWidth),
               ('windowControlSize', Oito2Sizes.windowControlSize),
               (

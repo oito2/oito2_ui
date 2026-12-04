@@ -15,7 +15,6 @@
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../tokens/geometry.dart';
 import 'component_context.dart';
 
 const _noTint = Color(0x00000000);
@@ -49,11 +48,11 @@ DialogThemeData buildDialogTheme(ComponentThemeContext c) {
     ),
     titleTextStyle: c.textTheme.titleLarge,
     contentTextStyle: c.textTheme.bodyMedium,
-    actionsPadding: const EdgeInsets.fromLTRB(
-      Oito2Spacing.xl,
+    actionsPadding: EdgeInsets.fromLTRB(
+      c.spacing.xl,
       0,
-      Oito2Spacing.xl,
-      Oito2Spacing.xl,
+      c.spacing.xl,
+      c.spacing.xl,
     ),
   );
 }
@@ -121,9 +120,9 @@ TooltipThemeData buildTooltipTheme(ComponentThemeContext c) {
     textStyle: c.textTheme.bodySmall?.copyWith(
       color: c.scheme.onInverseSurface,
     ),
-    padding: const EdgeInsets.symmetric(
-      horizontal: Oito2Spacing.sm,
-      vertical: Oito2Spacing.xs,
+    padding: EdgeInsets.symmetric(
+      horizontal: c.spacing.sm,
+      vertical: c.spacing.xs,
     ),
     waitDuration: c.isTouch ? null : const Duration(milliseconds: 500),
   );

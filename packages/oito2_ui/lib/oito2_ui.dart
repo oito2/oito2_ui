@@ -49,6 +49,7 @@ export 'src/theme/extensions/navigation_themes.dart';
 export 'src/theme/extensions/progress_theme.dart';
 export 'src/theme/extensions/semantic_colors.dart';
 export 'src/theme/extensions/shape_theme.dart';
+export 'src/theme/extensions/spacing_theme.dart';
 export 'src/theme/extensions/syntax_theme.dart';
 export 'src/theme/page_transitions.dart';
 export 'src/theme/theme_data.dart';

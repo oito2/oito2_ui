@@ -18,6 +18,7 @@ import '../theme/extensions/shape_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'touch_target.dart';
 import 'utilities.dart';
@@ -191,7 +192,9 @@ class _Oito2SegmentGroupState<T> extends State<Oito2SegmentGroup<T>> {
     Widget content = Container(
       key: _segmentKeys[index],
       constraints: BoxConstraints(minHeight: controlHeightOf(context)),
-      padding: const EdgeInsets.symmetric(horizontal: Oito2Spacing.md),
+      padding: EdgeInsets.symmetric(
+        horizontal: Oito2SpacingTheme.of(context).md,
+      ),
       // The selected segment carries the marker itself until it is
       // measured.
       decoration: selected && _marker == null ? _markerDecoration() : null,
@@ -210,7 +213,7 @@ class _Oito2SegmentGroupState<T> extends State<Oito2SegmentGroup<T>> {
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: Oito2Spacing.sm,
+              spacing: Oito2SpacingTheme.of(context).sm,
               children: [?segment.icon, segment.label],
             ),
           ),
@@ -287,10 +290,13 @@ class _Oito2SegmentGroupState<T> extends State<Oito2SegmentGroup<T>> {
           ).firstWhere(_canSelect, orElse: () => -1);
     final marker = _marker;
     return Container(
-      padding: const EdgeInsets.all(Oito2Spacing.xs),
+      padding: EdgeInsets.all(Oito2SpacingTheme.of(context).xs),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerHigh,
-        borderRadius: groupTrackRadiusOf(context, Oito2Spacing.xs),
+        borderRadius: groupTrackRadiusOf(
+          context,
+          Oito2SpacingTheme.of(context).xs,
+        ),
         border: Border.all(color: scheme.outlineVariant),
       ),
       child: Stack(

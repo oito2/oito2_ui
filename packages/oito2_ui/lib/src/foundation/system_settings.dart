@@ -22,7 +22,8 @@ import 'window_button_layout.dart';
 
 /// The operating system preferences that shape an `oito2_ui` app: platform,
 /// desktop environment, window controls, accent color, color scheme,
-/// contrast, motion, text scaling, cursor size and corner roundness.
+/// contrast, motion, text scaling, cursor size, corner roundness and
+/// density.
 ///
 /// [Oito2SystemSettings.fallback] derives every value from the platform
 /// alone. The `oito2_ui_settings` package reads the real values from the
@@ -42,6 +43,7 @@ class Oito2SystemSettings {
     this.textScaleFactor,
     this.cursorSize,
     this.roundness,
+    this.density,
   });
 
   /// Creates settings derived from [platform] only.
@@ -52,7 +54,7 @@ class Oito2SystemSettings {
   /// [Oito2WindowControlStyle.resolve] and
   /// [Oito2WindowButtonLayout.defaultFor]. There is no accent color, no
   /// color scheme preference and high contrast is off; the motion, text
-  /// scaling, cursor size and roundness preferences are unknown.
+  /// scaling, cursor size, roundness and density preferences are unknown.
   factory Oito2SystemSettings.fallback(
     Oito2Platform platform, {
     Oito2DesktopEnvironment? desktopEnvironment,
@@ -116,11 +118,15 @@ class Oito2SystemSettings {
   /// has no such setting, as on every desktop but COSMIC, or it is unknown.
   final Oito2Roundness? roundness;
 
+  /// The interface density the desktop asks for, or null when the desktop
+  /// has no such setting, as on every desktop but COSMIC, or it is unknown.
+  final Oito2Density? density;
+
   /// Returns a copy with the given fields replaced.
   ///
   /// [accentColor], [colorScheme], [desktopEnvironment], [reduceMotion],
-  /// [textScaleFactor], [cursorSize] and [roundness] can't be reset to null
-  /// through this method; create a new instance for that.
+  /// [textScaleFactor], [cursorSize], [roundness] and [density] can't be
+  /// reset to null through this method; create a new instance for that.
   Oito2SystemSettings copyWith({
     Oito2Platform? platform,
     Oito2DesktopEnvironment? desktopEnvironment,
@@ -133,6 +139,7 @@ class Oito2SystemSettings {
     double? textScaleFactor,
     int? cursorSize,
     Oito2Roundness? roundness,
+    Oito2Density? density,
   }) {
     return Oito2SystemSettings(
       platform: platform ?? this.platform,
@@ -146,6 +153,7 @@ class Oito2SystemSettings {
       textScaleFactor: textScaleFactor ?? this.textScaleFactor,
       cursorSize: cursorSize ?? this.cursorSize,
       roundness: roundness ?? this.roundness,
+      density: density ?? this.density,
     );
   }
 
@@ -162,7 +170,8 @@ class Oito2SystemSettings {
       other.reduceMotion == reduceMotion &&
       other.textScaleFactor == textScaleFactor &&
       other.cursorSize == cursorSize &&
-      other.roundness == roundness;
+      other.roundness == roundness &&
+      other.density == density;
 
   @override
   int get hashCode => Object.hash(
@@ -177,6 +186,7 @@ class Oito2SystemSettings {
     textScaleFactor,
     cursorSize,
     roundness,
+    density,
   );
 
   @override
@@ -188,7 +198,7 @@ class Oito2SystemSettings {
       'accentColor: $accentColor, colorScheme: ${colorScheme?.name}, '
       'highContrast: $highContrast, reduceMotion: $reduceMotion, '
       'textScaleFactor: $textScaleFactor, cursorSize: $cursorSize, '
-      'roundness: ${roundness?.name})';
+      'roundness: ${roundness?.name}, density: ${density?.name})';
 }
 
 /// Exposes [Oito2SystemSettings] to the widgets below it.

@@ -238,6 +238,7 @@ List<Object> systemSettings() => [
               'textScaleFactor': settings.textScaleFactor,
               'cursorSize': settings.cursorSize,
               'roundness': settings.roundness?.name,
+              'density': settings.density?.name,
             },
           };
         }(),

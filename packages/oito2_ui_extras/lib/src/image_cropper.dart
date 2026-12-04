@@ -409,8 +409,8 @@ class _Oito2ImageCropperState extends State<Oito2ImageCropper> {
       builder: (context, constraints) {
         final viewport = Size(constraints.maxWidth, widget.height);
         final room = Size(
-          math.max(1, viewport.width - Oito2Spacing.xl * 2),
-          math.max(1, viewport.height - Oito2Spacing.xl * 2),
+          math.max(1, viewport.width - Oito2SpacingTheme.of(context).xl * 2),
+          math.max(1, viewport.height - Oito2SpacingTheme.of(context).xl * 2),
         );
         final box = room.width / room.height > _aspect
             ? Size(room.height * _aspect, room.height)
@@ -499,13 +499,13 @@ class _Oito2ImageCropperState extends State<Oito2ImageCropper> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Oito2Spacing.sm,
+      spacing: Oito2SpacingTheme.of(context).sm,
       children: [
         keyed,
         Wrap(
           alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: Oito2Spacing.xs,
+          spacing: Oito2SpacingTheme.of(context).xs,
           children: [
             Oito2IconButton(
               tooltip: strings.zoomOut,

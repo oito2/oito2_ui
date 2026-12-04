@@ -67,11 +67,11 @@ NavigationRailThemeData buildNavigationRailTheme(ComponentThemeContext c) {
     indicatorColor: c.scheme.secondaryContainer,
     selectedIconTheme: IconThemeData(
       color: c.scheme.onSecondaryContainer,
-      size: c.iconSize,
+      size: c.navigationIconSize,
     ),
     unselectedIconTheme: IconThemeData(
       color: c.scheme.onSurfaceVariant,
-      size: c.iconSize,
+      size: c.navigationIconSize,
     ),
     selectedLabelTextStyle: c.textTheme.labelMedium?.copyWith(
       color: c.scheme.onSurface,
@@ -94,7 +94,7 @@ NavigationBarThemeData buildNavigationBarTheme(ComponentThemeContext c) {
     indicatorColor: c.scheme.secondaryContainer,
     iconTheme: WidgetStateProperty.resolveWith(
       (states) => IconThemeData(
-        size: c.iconSize,
+        size: c.navigationIconSize,
         color: states.contains(WidgetState.selected)
             ? c.scheme.onSecondaryContainer
             : c.scheme.onSurfaceVariant,
@@ -128,7 +128,7 @@ ListTileThemeData buildListTileTheme(ComponentThemeContext c) {
   return ListTileThemeData(
     shape: RoundedRectangleBorder(borderRadius: c.shape.sAll),
     contentPadding: EdgeInsets.symmetric(
-      horizontal: c.isTouch ? Oito2Spacing.lg : Oito2Spacing.md,
+      horizontal: c.isTouch ? c.spacing.lg : c.spacing.md,
     ),
     iconColor: c.scheme.onSurfaceVariant,
     textColor: c.scheme.onSurface,
@@ -139,7 +139,7 @@ ListTileThemeData buildListTileTheme(ComponentThemeContext c) {
       color: c.scheme.onSurfaceVariant,
     ),
     visualDensity: c.platform.visualDensity,
-    minVerticalPadding: c.isTouch ? null : Oito2Spacing.xs,
+    minVerticalPadding: c.isTouch ? null : c.spacing.xs,
   );
 }
 

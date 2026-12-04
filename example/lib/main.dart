@@ -123,6 +123,7 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
             options.colorsFor(brightness, system),
             platform: platform,
             roundness: options.roundnessFor(system),
+            density: options.spacingFor(system),
           );
           return MaterialApp.router(
             title: 'oito2_ui',

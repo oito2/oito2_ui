@@ -15,6 +15,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'widget_helpers.dart';
 
@@ -313,7 +314,7 @@ class _SliderFrame extends StatelessWidget {
         : vertical
         ? Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: Oito2Spacing.xs,
+            spacing: Oito2SpacingTheme.of(context).xs,
             children: [
               track,
               SizedBox(height: length, child: _marks(context, vertical)),
@@ -321,7 +322,7 @@ class _SliderFrame extends StatelessWidget {
           )
         : Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: Oito2Spacing.xs,
+            spacing: Oito2SpacingTheme.of(context).xs,
             children: [track, _marks(context, vertical)],
           );
     final valueText = this.valueText;
@@ -334,13 +335,13 @@ class _SliderFrame extends StatelessWidget {
       crossAxisAlignment: vertical
           ? CrossAxisAlignment.start
           : CrossAxisAlignment.stretch,
-      spacing: Oito2Spacing.xs,
+      spacing: Oito2SpacingTheme.of(context).xs,
       children: [
         DefaultTextStyle.merge(
           style: headerStyle,
           child: Row(
             mainAxisSize: vertical ? MainAxisSize.min : MainAxisSize.max,
-            spacing: Oito2Spacing.sm,
+            spacing: Oito2SpacingTheme.of(context).sm,
             children: [
               if (label case final label?)
                 vertical ? label : Expanded(child: label),
@@ -387,7 +388,7 @@ class _SliderFrame extends StatelessWidget {
           final content = vertical
               ? Row(
                   mainAxisSize: MainAxisSize.min,
-                  spacing: Oito2Spacing.xs,
+                  spacing: Oito2SpacingTheme.of(context).xs,
                   children: [dot, ?text],
                 )
               : Column(
@@ -440,7 +441,9 @@ class _SliderFrame extends StatelessWidget {
       if (painter.width > widest) widest = painter.width;
       painter.dispose();
     }
-    return widest == 0 ? 4 : 4 + Oito2Spacing.xs + widest.ceilToDouble();
+    return widest == 0
+        ? 4
+        : 4 + Oito2SpacingTheme.of(context).xs + widest.ceilToDouble();
   }
 }
 

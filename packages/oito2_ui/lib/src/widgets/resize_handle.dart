@@ -17,6 +17,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'widget_helpers.dart';
 
@@ -24,10 +25,10 @@ import 'widget_helpers.dart';
 /// the arrow keys and assistive-technology adjustments.
 ///
 /// It is [extentOf] thick across [axis] and fills the other direction:
-/// [Oito2Spacing.sm] on pointer platforms, and the 48-pixel minimum tap
+/// [Oito2SpacingTheme.of(context).sm] on pointer platforms, and the 48-pixel minimum tap
 /// target when the theme pads tap targets, as on touch platforms. The
 /// line stays 1 pixel thick in the middle; a double click toggles only on
-/// the central [Oito2Spacing.sm] band, and the rest of the wider touch
+/// the central [Oito2SpacingTheme.of(context).sm] band, and the rest of the wider touch
 /// area only takes drags, so taps there still reach the widgets beneath.
 /// The line is highlighted while hovered or focused, and thicker while
 /// focused. Movements come in screen coordinates: positive toward the
@@ -54,9 +55,10 @@ class ResizeHandle extends StatefulWidget {
 
   /// Returns the thickness of a handle across its axis under the closest
   /// theme: the 48-pixel minimum tap target when it pads tap targets, as
-  /// on touch platforms, and [Oito2Spacing.sm] otherwise.
-  static double extentOf(BuildContext context) =>
-      padsTapTargets(context) ? Oito2Sizes.minTouchTarget : Oito2Spacing.sm;
+  /// on touch platforms, and [Oito2SpacingTheme.of(context).sm] otherwise.
+  static double extentOf(BuildContext context) => padsTapTargets(context)
+      ? Oito2Sizes.minTouchTarget
+      : Oito2SpacingTheme.of(context).sm;
 
   /// The axis the divider moves along.
   final Axis axis;
@@ -146,8 +148,8 @@ class _ResizeHandleState extends State<ResizeHandle> {
     final line = _focused ? 2.0 : 1.0;
     final extent = ResizeHandle.extentOf(context);
     final band = SizedBox(
-      width: _horizontal ? Oito2Spacing.sm : double.infinity,
-      height: _horizontal ? double.infinity : Oito2Spacing.sm,
+      width: _horizontal ? Oito2SpacingTheme.of(context).sm : double.infinity,
+      height: _horizontal ? double.infinity : Oito2SpacingTheme.of(context).sm,
       child: Center(
         child: Container(
           width: _horizontal ? line : null,

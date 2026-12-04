@@ -72,6 +72,45 @@ void main() {
     expect(round.hashCode, Oito2ShapeTheme.round.copyWith().hashCode);
   });
 
+  test('each density has the COSMIC spacing scale', () {
+    List<double> scale(Oito2SpacingTheme t) => [
+      t.xs,
+      t.sm,
+      t.md,
+      t.lg,
+      t.xl,
+      t.xxl,
+      t.xxxl,
+    ];
+    expect(scale(Oito2SpacingTheme.compact), [4, 4, 8, 8, 16, 24, 32]);
+    expect(scale(Oito2SpacingTheme.standard), [4, 8, 12, 16, 24, 32, 48]);
+    expect(scale(Oito2SpacingTheme.spacious), [8, 12, 16, 24, 32, 48, 64]);
+    expect(scale(Oito2SpacingTheme.standard), [
+      Oito2Spacing.xs,
+      Oito2Spacing.sm,
+      Oito2Spacing.md,
+      Oito2Spacing.lg,
+      Oito2Spacing.xl,
+      Oito2Spacing.xxl,
+      Oito2Spacing.xxxl,
+    ]);
+    for (final density in Oito2Density.values) {
+      expect(Oito2SpacingTheme.forDensity(density).density, density);
+    }
+  });
+
+  test('the spacing theme copies, compares and interpolates', () {
+    const compact = Oito2SpacingTheme.compact;
+    const spacious = Oito2SpacingTheme.spacious;
+    expect(compact.copyWith(), compact);
+    expect(compact.copyWith(md: 2).md, 2);
+    expect(compact.lerp(spacious, 0), compact);
+    expect(compact.lerp(spacious, 1), spacious);
+    expect(compact.lerp(spacious, 0.5).lg, 16);
+    expect(compact.lerp(null, 0.5), compact);
+    expect(compact.hashCode, Oito2SpacingTheme.compact.copyWith().hashCode);
+  });
+
   test('spacing follows the 4-point scale above xxs', () {
     const spacing = [
       Oito2Spacing.xs,

@@ -15,12 +15,11 @@
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../tokens/geometry.dart';
 import 'component_context.dart';
 
 /// Returns the surface shared by menus and dropdown lists: the container
-/// surface with a thin `outlineVariant` border, the `m` radius of the shape theme, a small
-/// shadow and no surface tint.
+/// surface with a thin `outlineVariant` border, the `xs` radius of the
+/// shape theme, a small shadow and no surface tint.
 MenuStyle buildMenuStyle(ComponentThemeContext c) {
   return MenuStyle(
     backgroundColor: WidgetStatePropertyAll(c.scheme.surfaceContainer),
@@ -28,12 +27,12 @@ MenuStyle buildMenuStyle(ComponentThemeContext c) {
     elevation: const WidgetStatePropertyAll(4),
     shape: WidgetStatePropertyAll(
       RoundedRectangleBorder(
-        borderRadius: c.shape.mAll,
+        borderRadius: c.shape.xsAll,
         side: BorderSide(color: c.scheme.outlineVariant),
       ),
     ),
-    padding: const WidgetStatePropertyAll(
-      EdgeInsets.symmetric(vertical: Oito2Spacing.xs),
+    padding: WidgetStatePropertyAll(
+      EdgeInsets.symmetric(vertical: c.spacing.xs),
     ),
   );
 }
@@ -55,8 +54,8 @@ MenuBarThemeData buildMenuBarTheme(ComponentThemeContext c) {
 }
 
 /// Returns the theme of menu items: at least the control height,
-/// offsetting the visual density the item applies on top of it, the small
-/// radius and the medium body text. Items draw no border: hover, keyboard
+/// offsetting the visual density the item applies on top of it, the `xs`
+/// radius of the menus and the medium body text. Items draw no border: hover, keyboard
 /// focus and the selected item show only the highlighted background,
 /// without the focus ring the button themes add.
 MenuButtonThemeData buildMenuButtonTheme(ComponentThemeContext c) {
@@ -66,13 +65,13 @@ MenuButtonThemeData buildMenuButtonTheme(ComponentThemeContext c) {
       minimumSize: WidgetStatePropertyAll(
         Size(64, c.controlHeight - density.dy),
       ),
-      padding: const WidgetStatePropertyAll(
-        EdgeInsets.symmetric(horizontal: Oito2Spacing.md),
+      padding: WidgetStatePropertyAll(
+        EdgeInsets.symmetric(horizontal: c.spacing.md),
       ),
       iconSize: WidgetStatePropertyAll(c.iconSize),
       textStyle: WidgetStatePropertyAll(c.textTheme.bodyMedium),
       shape: WidgetStatePropertyAll(
-        RoundedRectangleBorder(borderRadius: c.shape.sAll),
+        RoundedRectangleBorder(borderRadius: c.shape.xsAll),
       ),
       side: const WidgetStatePropertyAll(BorderSide.none),
       visualDensity: c.platform.visualDensity,
@@ -89,11 +88,11 @@ PopupMenuThemeData buildPopupMenuTheme(ComponentThemeContext c) {
     surfaceTintColor: const Color(0x00000000),
     elevation: 4,
     shape: RoundedRectangleBorder(
-      borderRadius: c.shape.mAll,
+      borderRadius: c.shape.xsAll,
       side: BorderSide(color: c.scheme.outlineVariant),
     ),
     textStyle: c.textTheme.bodyMedium,
-    menuPadding: const EdgeInsets.symmetric(vertical: Oito2Spacing.xs),
+    menuPadding: EdgeInsets.symmetric(vertical: c.spacing.xs),
     mouseCursor: WidgetStateMouseCursor.clickable,
   );
 }

@@ -52,7 +52,7 @@ class Oito2CodeBlock extends StatefulWidget {
     this.highlightedLines = const {},
     this.showCopyButton = true,
     this.textStyle,
-    this.padding = const EdgeInsets.all(Oito2Spacing.lg),
+    this.padding,
     this.maxHighlightLength = defaultMaxHighlightLength,
     this.backgroundHighlightLength = defaultBackgroundHighlightLength,
     this.borderRadius,
@@ -86,8 +86,9 @@ class Oito2CodeBlock extends StatefulWidget {
   /// The code text style; defaults to [Oito2CodeBlock.defaultTextStyle].
   final TextStyle? textStyle;
 
-  /// Space around the code.
-  final EdgeInsetsGeometry padding;
+  /// Space around the code; the `lg` step of [Oito2SpacingTheme] on every
+  /// side when null.
+  final EdgeInsetsGeometry? padding;
 
   /// The corners of the block; defaults to the `m` radius of
   /// [Oito2ShapeTheme]. A block placed at the bottom of a bordered panel
@@ -327,7 +328,8 @@ class _Oito2CodeBlockState extends State<Oito2CodeBlock> {
     final textStyle = widget.textStyle;
     final showLineNumbers = widget.showLineNumbers;
     final showCopyButton = widget.showCopyButton;
-    final padding = widget.padding;
+    final padding =
+        widget.padding ?? EdgeInsets.all(Oito2SpacingTheme.of(context).lg);
     final theme = Theme.of(context);
     final palette = Oito2SyntaxTheme.of(context);
     final style = Oito2CodeBlock.defaultTextStyle.merge(textStyle);
@@ -373,7 +375,7 @@ class _Oito2CodeBlockState extends State<Oito2CodeBlock> {
                       style: style.copyWith(color: palette.comment),
                     ),
                   ),
-                  const SizedBox(width: Oito2Spacing.lg),
+                  SizedBox(width: Oito2SpacingTheme.of(context).lg),
                 ],
                 SelectableText.rich(span),
                 if (showCopyButton)
@@ -383,16 +385,17 @@ class _Oito2CodeBlockState extends State<Oito2CodeBlock> {
           ),
           if (showCopyButton)
             PositionedDirectional(
-              top: Oito2Spacing.xs,
-              end: Oito2Spacing.xs,
+              top: Oito2SpacingTheme.of(context).xs,
+              end: Oito2SpacingTheme.of(context).xs,
               child: Oito2CopyButton(text: code),
             ),
           if (_pending && _inBackground)
             PositionedDirectional(
-              top: Oito2Spacing.xs,
+              top: Oito2SpacingTheme.of(context).xs,
               end: showCopyButton
-                  ? Oito2Spacing.xs * 2 + Oito2Sizes.buttonHeight
-                  : Oito2Spacing.xs,
+                  ? Oito2SpacingTheme.of(context).xs * 2 +
+                        Oito2Sizes.buttonHeight
+                  : Oito2SpacingTheme.of(context).xs,
               height: Oito2Sizes.buttonHeight,
               child: const Center(child: _HighlightingNotice()),
             ),
@@ -422,13 +425,13 @@ class _HighlightingNotice extends StatelessWidget {
           shape: StadiumBorder(side: BorderSide(color: scheme.outlineVariant)),
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: Oito2Spacing.sm,
-            vertical: Oito2Spacing.xs,
+          padding: EdgeInsets.symmetric(
+            horizontal: Oito2SpacingTheme.of(context).sm,
+            vertical: Oito2SpacingTheme.of(context).xs,
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: Oito2Spacing.xs,
+            spacing: Oito2SpacingTheme.of(context).xs,
             children: [
               const ExcludeSemantics(
                 child: Oito2CircularProgressIndicator(size: 12, strokeWidth: 2),

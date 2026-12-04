@@ -166,7 +166,7 @@ class _Oito2FileUploadState extends State<Oito2FileUpload> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
-      spacing: Oito2Spacing.sm,
+      spacing: Oito2SpacingTheme.of(context).sm,
       children: [
         Oito2FileDropZone(
           onFiles: controller.add,
@@ -289,13 +289,13 @@ class _FileRow extends StatelessWidget {
       ),
     );
     return Container(
-      padding: const EdgeInsets.all(Oito2Spacing.sm),
+      padding: EdgeInsets.all(Oito2SpacingTheme.of(context).sm),
       decoration: BoxDecoration(
         border: Border.all(color: scheme.outlineVariant),
         borderRadius: Oito2ShapeTheme.of(context).sAll,
       ),
       child: Row(
-        spacing: Oito2Spacing.sm,
+        spacing: Oito2SpacingTheme.of(context).sm,
         children: [
           thumbnail,
           Expanded(

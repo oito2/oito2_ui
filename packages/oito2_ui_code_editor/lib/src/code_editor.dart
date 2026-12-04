@@ -313,9 +313,9 @@ class _Oito2CodeEditorState extends State<Oito2CodeEditor> {
     final mode = language == null ? null : highlighter.modeOf(language);
     final readOnly = widget.readOnly;
 
-    const padding = EdgeInsets.symmetric(
-      horizontal: Oito2Spacing.md,
-      vertical: Oito2Spacing.sm,
+    final padding = EdgeInsets.symmetric(
+      horizontal: Oito2SpacingTheme.of(context).md,
+      vertical: Oito2SpacingTheme.of(context).sm,
     );
     double? height;
     final minLines = widget.minLines;
@@ -536,7 +536,9 @@ class _Gutter extends StatelessWidget {
     final hasMarkers = markers.isNotEmpty;
     if (!showLineNumbers && !hasMarkers) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsetsDirectional.only(start: Oito2Spacing.sm),
+      padding: EdgeInsetsDirectional.only(
+        start: Oito2SpacingTheme.of(context).sm,
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -548,7 +550,9 @@ class _Gutter extends StatelessWidget {
             ),
           if (showLineNumbers)
             Padding(
-              padding: const EdgeInsetsDirectional.only(start: Oito2Spacing.xs),
+              padding: EdgeInsetsDirectional.only(
+                start: Oito2SpacingTheme.of(context).xs,
+              ),
               // A press on a number selects its line.
               child: MouseRegion(
                 cursor: SystemMouseCursors.click,

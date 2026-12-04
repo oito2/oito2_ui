@@ -18,6 +18,7 @@ import '../theme/extensions/shape_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'touch_target.dart';
 import 'utilities.dart';
@@ -196,7 +197,9 @@ class _Oito2ToggleGroupState<T> extends State<Oito2ToggleGroup<T>> {
       onTap: () => _toggle(index),
       child: Container(
         constraints: BoxConstraints(minWidth: height, minHeight: height),
-        padding: const EdgeInsets.symmetric(horizontal: Oito2Spacing.sm),
+        padding: EdgeInsets.symmetric(
+          horizontal: Oito2SpacingTheme.of(context).sm,
+        ),
         child: Align(
           widthFactor: 1,
           heightFactor: 1,
@@ -268,7 +271,7 @@ class _Oito2ToggleGroupState<T> extends State<Oito2ToggleGroup<T>> {
       crossAxisAlignment: vertical
           ? CrossAxisAlignment.stretch
           : CrossAxisAlignment.center,
-      spacing: Oito2Spacing.xs,
+      spacing: Oito2SpacingTheme.of(context).xs,
       children: [
         for (var i = 0; i < widget.items.length; i++) _item(i, tabStop),
       ],

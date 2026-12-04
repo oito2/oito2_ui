@@ -22,6 +22,7 @@ import '../color_theme.dart';
 import '../extensions/chrome_colors.dart';
 import '../extensions/semantic_colors.dart';
 import '../extensions/shape_theme.dart';
+import '../extensions/spacing_theme.dart';
 
 /// The inputs shared by every component theme builder: the resolved
 /// colors, the platform and the text theme, plus the metrics derived from
@@ -34,6 +35,7 @@ class ComponentThemeContext {
     required this.platform,
     required this.textTheme,
     this.shape = Oito2ShapeTheme.round,
+    this.spacing = Oito2SpacingTheme.standard,
   });
 
   /// The resolved colors.
@@ -47,6 +49,9 @@ class ComponentThemeContext {
 
   /// The corner radii of the components.
   final Oito2ShapeTheme shape;
+
+  /// The inner spacing of the components.
+  final Oito2SpacingTheme spacing;
 
   /// The Material color scheme.
   ColorScheme get scheme => colors.colorScheme;
@@ -77,9 +82,14 @@ class ComponentThemeContext {
   double get controlHeight =>
       isTouch ? Oito2Sizes.touchButtonHeight : Oito2Sizes.buttonHeight;
 
-  /// Size of icons inside controls: 24 for touch input, otherwise
-  /// [Oito2Sizes.iconSize].
-  double get iconSize => isTouch ? 24 : Oito2Sizes.iconSize;
+  /// Size of icons inside controls: [Oito2Sizes.iconSizeLarge] for touch
+  /// input, otherwise [Oito2Sizes.iconSize].
+  double get iconSize =>
+      isTouch ? Oito2Sizes.iconSizeLarge : Oito2Sizes.iconSize;
+
+  /// Size of navigation icons: 24 for touch input, otherwise
+  /// [Oito2Sizes.iconSizeLarge].
+  double get navigationIconSize => isTouch ? 24 : Oito2Sizes.iconSizeLarge;
 
   /// The color for selected toggles, indicators and focus rings: the
   /// text-safe primary tone, which reaches the text contrast target against

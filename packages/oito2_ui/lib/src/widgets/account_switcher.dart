@@ -20,6 +20,7 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'avatar.dart';
 import 'touch_target.dart';
@@ -143,7 +144,7 @@ class Oito2AccountSwitcher extends StatelessWidget {
             ],
           ),
         ),
-        if (hasExtras) const Divider(height: Oito2Spacing.sm),
+        if (hasExtras) Divider(height: Oito2SpacingTheme.of(context).sm),
         if (onAdd case final onAdd?)
           MenuItemButton(
             leadingIcon: const Icon(
@@ -232,12 +233,12 @@ class _AccountButton extends StatelessWidget {
     } else {
       final subtitle = account.subtitle;
       content = Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Oito2Spacing.sm,
-          vertical: Oito2Spacing.xs,
+        padding: EdgeInsets.symmetric(
+          horizontal: Oito2SpacingTheme.of(context).sm,
+          vertical: Oito2SpacingTheme.of(context).xs,
         ),
         child: Row(
-          spacing: Oito2Spacing.sm,
+          spacing: Oito2SpacingTheme.of(context).sm,
           children: [
             avatar,
             Expanded(
@@ -302,8 +303,8 @@ class _AccountButton extends StatelessWidget {
           ? const {}
           : {const SingleActivator(LogicalKeyboardKey.arrowDown): onOpen},
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Oito2Spacing.sm,
+        padding: EdgeInsets.symmetric(
+          horizontal: Oito2SpacingTheme.of(context).sm,
           vertical: Oito2Spacing.xxs,
         ),
         // On touch platforms the button reaches a 48-pixel tap target.
@@ -349,11 +350,14 @@ class _AccountMenuItem extends StatelessWidget {
         label: _describe(strings, account),
         child: MenuItemButton(
           onPressed: onPressed,
-          style: const ButtonStyle(
+          style: ButtonStyle(
+            // The standard density keeps the padding as given, without the
+            // pointer platforms' shrinking.
+            visualDensity: VisualDensity.standard,
             padding: WidgetStatePropertyAll(
               EdgeInsets.symmetric(
-                horizontal: Oito2Spacing.md,
-                vertical: Oito2Spacing.xs,
+                horizontal: Oito2SpacingTheme.of(context).md,
+                vertical: Oito2SpacingTheme.of(context).sm,
               ),
             ),
           ),
@@ -368,7 +372,7 @@ class _AccountMenuItem extends StatelessWidget {
           trailingIcon: ExcludeSemantics(
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: Oito2Spacing.sm,
+              spacing: Oito2SpacingTheme.of(context).sm,
               children: [
                 if (account.count > 0) Badge(label: Text(countText)),
                 if (checked)

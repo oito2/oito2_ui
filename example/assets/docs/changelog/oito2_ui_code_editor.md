@@ -14,5 +14,6 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The padding around the code and the gutter spacing of `Oito2CodeEditor` follow the density of the theme (`Oito2SpacingTheme`).
 - `Oito2CodeEditor`: the accessibility value holds the first 20 000 characters of the code, and an edit is told from a selection change without comparing the whole text, so long files no longer slow down every keystroke.
 

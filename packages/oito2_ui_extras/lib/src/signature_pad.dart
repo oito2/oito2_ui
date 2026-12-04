@@ -397,9 +397,9 @@ class _Oito2SignaturePadState extends State<Oito2SignaturePad> {
                   ),
                 ),
               PositionedDirectional(
-                start: Oito2Spacing.lg,
-                end: Oito2Spacing.lg,
-                bottom: Oito2Spacing.xl,
+                start: Oito2SpacingTheme.of(context).lg,
+                end: Oito2SpacingTheme.of(context).lg,
+                bottom: Oito2SpacingTheme.of(context).xl,
                 child: Container(height: 1, color: scheme.outlineVariant),
               ),
               Positioned.fill(
@@ -435,8 +435,8 @@ class _Oito2SignaturePadState extends State<Oito2SignaturePad> {
               ),
               if (widget.showActions)
                 PositionedDirectional(
-                  top: Oito2Spacing.xs,
-                  end: Oito2Spacing.xs,
+                  top: Oito2SpacingTheme.of(context).xs,
+                  end: Oito2SpacingTheme.of(context).xs,
                   child: Row(
                     children: [
                       Oito2IconButton(

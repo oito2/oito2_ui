@@ -89,6 +89,16 @@ void main() {
     expect(changed.copyWith().hashCode, changed.hashCode);
   });
 
+  test('the density defaults to null and takes part in equality', () {
+    final base = Oito2SystemSettings.fallback(_linux);
+    expect(base.density, isNull);
+    final compact = base.copyWith(density: Oito2Density.compact);
+    expect(compact.density, Oito2Density.compact);
+    expect(compact, isNot(base));
+    expect(compact.hashCode, isNot(base.hashCode));
+    expect(compact.toString(), contains('density: compact'));
+  });
+
   test('the roundness defaults to null and takes part in equality', () {
     final base = Oito2SystemSettings.fallback(_linux);
     expect(base.roundness, isNull);

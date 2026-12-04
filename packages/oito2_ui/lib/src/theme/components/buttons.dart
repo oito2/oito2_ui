@@ -15,7 +15,6 @@
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../tokens/geometry.dart';
 import 'component_context.dart';
 
 /// Returns the shape, size, padding, text style and click cursor shared by
@@ -30,8 +29,8 @@ ButtonStyle _baseButtonStyle(ComponentThemeContext c, {BorderSide? side}) {
   final density = c.platform.visualDensity.baseSizeAdjustment;
   return ButtonStyle(
     minimumSize: WidgetStatePropertyAll(Size(64, c.controlHeight - density.dy)),
-    padding: const WidgetStatePropertyAll(
-      EdgeInsets.symmetric(horizontal: Oito2Spacing.lg),
+    padding: WidgetStatePropertyAll(
+      EdgeInsets.symmetric(horizontal: c.spacing.lg),
     ),
     iconSize: WidgetStatePropertyAll(c.iconSize),
     textStyle: WidgetStatePropertyAll(c.textTheme.labelLarge),
@@ -112,8 +111,8 @@ OutlinedButtonThemeData buildOutlinedButtonTheme(ComponentThemeContext c) {
 TextButtonThemeData buildTextButtonTheme(ComponentThemeContext c) {
   return TextButtonThemeData(
     style: _baseButtonStyle(c).copyWith(
-      padding: const WidgetStatePropertyAll(
-        EdgeInsets.symmetric(horizontal: Oito2Spacing.md),
+      padding: WidgetStatePropertyAll(
+        EdgeInsets.symmetric(horizontal: c.spacing.md),
       ),
       foregroundColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.disabled)

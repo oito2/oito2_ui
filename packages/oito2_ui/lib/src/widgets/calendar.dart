@@ -20,9 +20,10 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
-import 'popover.dart';
 import 'form.dart' show Oito2FieldLabel;
+import 'popover.dart';
 import 'widget_helpers.dart';
 
 /// Returns the ISO 8601 week number of [date]: weeks start on Monday and week 1
@@ -427,7 +428,9 @@ class _Oito2CalendarState extends State<Oito2Calendar> {
 
     Widget headingCell(String text, {String? semantics}) => SizedBox(
       width: size,
-      height: size * 0.75,
+      // A whole number of pixels keeps the day rows, and their 1-pixel
+      // borders, on the pixel grid.
+      height: (size * 0.75).roundToDouble(),
       child: Center(
         child: Text(text, style: muted, semanticsLabel: semantics),
       ),
@@ -448,8 +451,8 @@ class _Oito2CalendarState extends State<Oito2Calendar> {
             children: [
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    start: Oito2Spacing.sm,
+                  padding: EdgeInsetsDirectional.only(
+                    start: Oito2SpacingTheme.of(context).sm,
                   ),
                   child: Semantics(
                     liveRegion: true,
@@ -668,7 +671,7 @@ class _Oito2DatePickerState extends State<Oito2DatePicker> {
     return Oito2Popover(
       controller: _popover,
       focusOnOpen: false,
-      padding: const EdgeInsets.all(Oito2Spacing.sm),
+      padding: EdgeInsets.all(Oito2SpacingTheme.of(context).sm),
       semanticLabel: widget.labelText ?? l10n.datePickerHelpText,
       builder: (context, controller) => CallbackShortcuts(
         bindings: {

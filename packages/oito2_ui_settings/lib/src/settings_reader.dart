@@ -98,6 +98,10 @@ import 'sources.dart';
 /// [Oito2ConfigParsers.cosmicRoundness] does. Other desktops have no such
 /// setting and report null.
 ///
+/// The interface density also comes from COSMIC alone: the
+/// `com.system76.CosmicTk/v1/interface_density` key, read as
+/// [Oito2ConfigParsers.cosmicDensity] does; other desktops report null.
+///
 /// Missing values fall back to each desktop's defaults. On other
 /// platforms the accent comes from [accent], the color scheme from
 /// [platformBrightness], reduced motion from [platformReduceMotion] and
@@ -228,6 +232,8 @@ class Oito2SystemSettingsReader {
   static const _cosmicMaximize =
       'cosmic/com.system76.CosmicTk/v1/show_maximize';
   static const _cosmicDark = 'cosmic/com.system76.CosmicTheme.Mode/v1/is_dark';
+  static const _cosmicDensity =
+      'cosmic/com.system76.CosmicTk/v1/interface_density';
   static const _cosmicDarkRadii =
       'cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii';
   static const _cosmicLightRadii =
@@ -269,6 +275,7 @@ class Oito2SystemSettingsReader {
     final double? textScaleFactor;
     final int? cursorSize;
     final Oito2Roundness? roundness;
+    final Oito2Density? density;
     if (environment == null) {
       layout = null;
       accentColor = await _safe(accent.read);
@@ -278,6 +285,7 @@ class Oito2SystemSettingsReader {
       textScaleFactor = platformTextScaleFactor();
       cursorSize = null;
       roundness = null;
+      density = null;
     } else {
       final files = _FileReads(configFiles);
       final bool linuxHighContrast;
@@ -290,6 +298,7 @@ class Oito2SystemSettingsReader {
         textScaleFactor,
         cursorSize,
         roundness,
+        density,
       ) = await (
         _buttonLayout(environment, files),
         _linuxAccent(environment, files),
@@ -299,6 +308,7 @@ class Oito2SystemSettingsReader {
         _linuxTextScaleFactor(environment, files),
         _linuxCursorSize(environment, files),
         _linuxRoundness(environment, files),
+        _linuxDensity(environment, files),
       ).wait;
       highContrast = platformHighContrast() || linuxHighContrast;
     }
@@ -314,6 +324,7 @@ class Oito2SystemSettingsReader {
       textScaleFactor: textScaleFactor,
       cursorSize: cursorSize,
       roundness: roundness,
+      density: density,
     );
   }
 
@@ -404,6 +415,7 @@ class Oito2SystemSettingsReader {
         yield configFiles.changes(_cosmicCursorSize);
         yield configFiles.changes(_cosmicDarkRadii);
         yield configFiles.changes(_cosmicLightRadii);
+        yield configFiles.changes(_cosmicDensity);
       case Oito2DesktopEnvironment.cinnamon:
         yield gsettings.changes(_cinnamonWm);
         yield gsettings.changes(_cinnamonInterface);
@@ -695,6 +707,18 @@ class Oito2SystemSettingsReader {
         : (_cosmicLightRadii, _cosmicLightRadiiV1);
     final content = await files.read(current) ?? await files.read(previous);
     return content == null ? null : Oito2ConfigParsers.cosmicRoundness(content);
+  }
+
+  /// Reads the interface density of COSMIC from its `interface_density`
+  /// key. Returns null on other desktops and when the key is missing or
+  /// unreadable.
+  Future<Oito2Density?> _linuxDensity(
+    Oito2DesktopEnvironment environment,
+    _FileReads files,
+  ) async {
+    if (environment != Oito2DesktopEnvironment.cosmic) return null;
+    final content = await files.read(_cosmicDensity);
+    return content == null ? null : Oito2ConfigParsers.cosmicDensity(content);
   }
 
   /// Reads the cursor size of [environment], or null when it is unknown or

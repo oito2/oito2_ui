@@ -168,14 +168,17 @@ void main() {
       expect(values, [true]);
     });
 
-    testWidgets('is 34 px on pointer and 48 px on touch platforms', (
+    testWidgets('is 32 px on pointer and 48 px on touch platforms', (
       tester,
     ) async {
       await pumpOito2(
         tester,
         Center(child: Oito2Checkbox(value: false, onChanged: (_) {})),
       );
-      expect(tester.getSize(find.byType(Oito2Checkbox)).height, 34);
+      expect(
+        tester.getSize(find.byType(Oito2Checkbox)).height,
+        Oito2Sizes.buttonHeight,
+      );
 
       await tester.pumpWidget(
         MaterialApp(
@@ -315,7 +318,10 @@ void main() {
         tester,
         Center(child: Oito2Switch(value: false, onChanged: (_) {})),
       );
-      expect(tester.getSize(find.byType(Oito2Switch)), const Size(50, 34));
+      expect(
+        tester.getSize(find.byType(Oito2Switch)),
+        const Size(50, Oito2Sizes.buttonHeight),
+      );
     });
   });
 

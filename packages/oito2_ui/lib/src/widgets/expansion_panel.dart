@@ -15,7 +15,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
-import '../tokens/geometry.dart';
+import '../theme/extensions/spacing_theme.dart';
 import 'containers.dart';
 import 'expandable.dart';
 
@@ -40,10 +40,7 @@ class Oito2ExpansionPanel extends StatefulWidget {
     this.initiallyExpanded = const {},
     this.collapseOnExpand = true,
     this.placeDividers = true,
-    this.padding = const EdgeInsets.symmetric(
-      horizontal: Oito2Spacing.md,
-      vertical: Oito2Spacing.sm,
-    ),
+    this.padding,
     this.onExpansionChanged,
   });
 
@@ -63,8 +60,9 @@ class Oito2ExpansionPanel extends StatefulWidget {
   /// Whether dividers separate the sections.
   final bool placeDividers;
 
-  /// Space around each section.
-  final EdgeInsetsGeometry padding;
+  /// Space around each section; the `md` step of [Oito2SpacingTheme] on
+  /// the sides and its `sm` step above and below when null.
+  final EdgeInsetsGeometry? padding;
 
   /// Called with the index of each section that opens or closes and
   /// whether it is now open, including the sections [collapseOnExpand]
@@ -141,7 +139,12 @@ class _Oito2ExpansionPanelState extends State<Oito2ExpansionPanel> {
               header: widget.headers[i],
               isExpanded: _expanded.contains(i),
               onChanged: (expanded) => _change(i, expanded),
-              padding: widget.padding,
+              padding:
+                  widget.padding ??
+                  EdgeInsets.symmetric(
+                    horizontal: Oito2SpacingTheme.of(context).md,
+                    vertical: Oito2SpacingTheme.of(context).sm,
+                  ),
               headerBorderRadius: BorderRadius.zero,
               child: widget.children[i],
             ),

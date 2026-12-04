@@ -96,10 +96,10 @@ class _Oito2FileDropZoneState extends State<Oito2FileDropZone> {
     final choose = widget.multiple ? strings.chooseFiles : strings.chooseFile;
     final hint = widget.hint;
     final content = Padding(
-      padding: const EdgeInsets.all(Oito2Spacing.lg),
+      padding: EdgeInsets.all(Oito2SpacingTheme.of(context).lg),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: Oito2Spacing.sm,
+        spacing: Oito2SpacingTheme.of(context).sm,
         children: [
           DecoratedBox(
             decoration: BoxDecoration(
@@ -107,7 +107,7 @@ class _Oito2FileDropZoneState extends State<Oito2FileDropZone> {
               shape: BoxShape.circle,
             ),
             child: Padding(
-              padding: const EdgeInsets.all(Oito2Spacing.sm),
+              padding: EdgeInsets.all(Oito2SpacingTheme.of(context).sm),
               child: Icon(
                 LucideIcons.upload,
                 color: active ? accent : scheme.onSurfaceVariant,

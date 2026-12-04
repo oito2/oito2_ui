@@ -18,6 +18,7 @@ import 'package:material_ui/material_ui.dart';
 import '../collections/async_list_controller.dart';
 import '../collections/list_collection.dart';
 import '../collections/selection_controller.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'table_column.dart';
 import 'table_columns_customization.dart';
@@ -228,8 +229,8 @@ class _Oito2DataTableState<T> extends State<Oito2DataTable<T>>
   final _columnWidths = TableColumnWidths();
 
   /// The space around the rows and inside them, on both sides.
-  static const _margin = Oito2Spacing.xs;
-  static const _padding = Oito2Spacing.sm;
+  double get _margin => Oito2SpacingTheme.of(context).xs;
+  double get _padding => Oito2SpacingTheme.of(context).sm;
 
   @override
   List<Oito2TableColumn<T>> get declaredColumns => widget.columns;
@@ -321,7 +322,7 @@ class _Oito2DataTableState<T> extends State<Oito2DataTable<T>>
           SizedBox(
             width: widths[i],
             child: Padding(
-              padding: tableCellPadding(i),
+              padding: tableCellPadding(context, i),
               child: Align(
                 alignment: columns[i].alignment,
                 child:
@@ -360,8 +361,8 @@ class _Oito2DataTableState<T> extends State<Oito2DataTable<T>>
             ? null
             : (context) => buildColumnsHeader(
                 height: height,
-                margin: const EdgeInsets.symmetric(horizontal: _margin),
-                padding: const EdgeInsets.symmetric(horizontal: _padding),
+                margin: EdgeInsets.symmetric(horizontal: _margin),
+                padding: EdgeInsets.symmetric(horizontal: _padding),
                 onResize: _resize,
                 onResizeEnd: _endResize,
                 sort: widget.sort,

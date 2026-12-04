@@ -23,11 +23,12 @@ import '../../tokens/geometry.dart';
 ///
 /// The scale has five steps, assigned by role:
 ///
-/// - [xs]: check boxes and other very small marks;
-/// - [s]: text fields, menu and navigation items, chips, tooltips and
-///   other small surfaces;
-/// - [m]: cards, popovers, menus, dialogs, sheets and the window of
-///   client-side decorations;
+/// - [xs]: check boxes and other very small marks, and menus and
+///   dropdown lists with their items;
+/// - [s]: text fields, navigation items, chips, tooltips and other small
+///   surfaces;
+/// - [m]: cards, popovers, dialogs, sheets and the window of client-side
+///   decorations;
 /// - [l]: large surfaces of the app, unused by the built-in widgets;
 /// - [full]: buttons, the search field and badges, a pill with [round].
 ///

@@ -13,7 +13,7 @@ fails when they are stale.
 
 | File | Content |
 |---|---|
-| `tokens.json` | Radii of the three roundness levels (`round`, `slightlyRound`, `square`; `full` 9999 is a pill), spacing, sizes, accent colors, neutral and status palettes, typography scale |
+| `tokens.json` | Radii of the three roundness levels (`round`, `slightlyRound`, `square`; `full` 9999 is a pill), spacing, the spacing steps of the three densities (`spacingDensity`: `compact`, `standard`, `spacious`; the kit names `xs` to `xxxl` are the COSMIC steps `xxxs` to `xl`), sizes, accent colors, neutral and status palettes, typography scale |
 | `schemes.json` | Theme family palettes, every resolved color of the base schemes (light, dark, each accent, high contrast) and of the presets |
 | `foundation.json` | Contrast ratios and adjustments, desktop environment detection, window button layouts, platform flags, fallback system settings |
 | `l10n.json` | Every `Oito2Localizations` string in English and Brazilian Portuguese, plus the Material strings, calendar data (first weekday, narrow weekdays), date and time formats and the date and time entry parser results the widgets use |

@@ -20,15 +20,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../foundation/contrast.dart';
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'toggles.dart';
 import 'widget_helpers.dart';
-
-/// The default padding of the check, radio and switch buttons.
-const _rowPadding = EdgeInsets.symmetric(
-  horizontal: Oito2Spacing.xs,
-  vertical: Oito2Spacing.xxs,
-);
 
 /// A desktop check box with a clickable label: an [Oito2Checkbox] in an
 /// [Oito2ToggleButton].
@@ -41,7 +36,7 @@ class Oito2CheckButton extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.tristate = false,
-    this.padding = _rowPadding,
+    this.padding,
   });
 
   /// Whether the box is checked; null is the mixed state when [tristate].
@@ -59,8 +54,9 @@ class Oito2CheckButton extends StatelessWidget {
   /// Whether the box cycles through a mixed state.
   final bool tristate;
 
-  /// Space around the row.
-  final EdgeInsetsGeometry padding;
+  /// Space around the row; the `xs` step of [Oito2SpacingTheme] on the
+  /// sides and 2 above and below when null.
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
@@ -94,7 +90,7 @@ class Oito2RadioButton<T> extends StatelessWidget {
     required this.onChanged,
     required this.title,
     this.subtitle,
-    this.padding = _rowPadding,
+    this.padding,
     this.toggleable = false,
   });
 
@@ -117,8 +113,9 @@ class Oito2RadioButton<T> extends StatelessWidget {
   /// Secondary text below the label.
   final Widget? subtitle;
 
-  /// Space around the row.
-  final EdgeInsetsGeometry padding;
+  /// Space around the row; the `xs` step of [Oito2SpacingTheme] on the
+  /// sides and 2 above and below when null.
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
@@ -155,7 +152,7 @@ class Oito2SwitchButton extends StatelessWidget {
     required this.onChanged,
     required this.title,
     this.subtitle,
-    this.padding = _rowPadding,
+    this.padding,
   });
 
   /// Whether the switch is on.
@@ -170,8 +167,9 @@ class Oito2SwitchButton extends StatelessWidget {
   /// Secondary text below the label.
   final Widget? subtitle;
 
-  /// Space around the row.
-  final EdgeInsetsGeometry padding;
+  /// Space around the row; the `xs` step of [Oito2SpacingTheme] on the
+  /// sides and 2 above and below when null.
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
@@ -297,8 +295,8 @@ class Oito2SplitButton extends StatelessWidget {
                 _shape(
                   endRadius,
                   minimumHeight,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Oito2Spacing.sm,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Oito2SpacingTheme.of(context).sm,
                   ),
                 ),
                 enabled

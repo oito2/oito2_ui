@@ -16,7 +16,7 @@
 import 'dart:ui' show Color;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:oito2_ui/oito2_ui.dart' show Oito2Roundness;
+import 'package:oito2_ui/oito2_ui.dart' show Oito2Density, Oito2Roundness;
 import 'package:oito2_ui_settings/oito2_ui_settings.dart';
 
 void main() {
@@ -113,6 +113,18 @@ ButtonsOnLeft=ignored
     expect(Oito2ConfigParsers.cosmicOptionalInt(' 24 '), 24);
     expect(Oito2ConfigParsers.cosmicOptionalInt('None'), isNull);
     expect(Oito2ConfigParsers.cosmicOptionalInt('Some(big)'), isNull);
+  });
+
+  test('cosmicDensity reads the three densities and nothing else', () {
+    expect(Oito2ConfigParsers.cosmicDensity('Compact'), Oito2Density.compact);
+    expect(
+      Oito2ConfigParsers.cosmicDensity(' Standard\n'),
+      Oito2Density.standard,
+    );
+    expect(Oito2ConfigParsers.cosmicDensity('Spacious'), Oito2Density.spacious);
+    expect(Oito2ConfigParsers.cosmicDensity('compact'), isNull);
+    expect(Oito2ConfigParsers.cosmicDensity('Some(Compact)'), isNull);
+    expect(Oito2ConfigParsers.cosmicDensity(''), isNull);
   });
 
   test('cosmicRoundness reads the level from radius_m', () {

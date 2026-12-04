@@ -29,6 +29,7 @@ import '../collections/async_list_controller.dart';
 import '../collections/list_collection.dart';
 import '../collections/selection_controller.dart';
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'list_box.dart';
 import 'list_reorder.dart';
@@ -241,7 +242,7 @@ class _Oito2VirtualListState<T> extends State<Oito2VirtualList<T>>
   bool get _multiple => _selection.mode == Oito2SelectionMode.multiple;
 
   /// The space around the rows.
-  static const _padding = Oito2Spacing.xs;
+  double get _padding => Oito2SpacingTheme.of(context).xs;
 
   /// The space above and below the tappable part of each row.
   static const _rowGap = 1.0;
@@ -640,8 +641,8 @@ class _Oito2VirtualListState<T> extends State<Oito2VirtualList<T>>
                   ? Oito2Sizes.minTouchTarget
                   : 30,
             ),
-            padding: const EdgeInsets.symmetric(
-              horizontal: Oito2Spacing.sm,
+            padding: EdgeInsets.symmetric(
+              horizontal: Oito2SpacingTheme.of(context).sm,
               vertical: Oito2Spacing.xxs,
             ),
             decoration: BoxDecoration(
@@ -662,7 +663,7 @@ class _Oito2VirtualListState<T> extends State<Oito2VirtualList<T>>
               child: DefaultTextStyle.merge(
                 style: theme.textTheme.bodyMedium?.copyWith(color: foreground),
                 child: Row(
-                  spacing: Oito2Spacing.sm,
+                  spacing: Oito2SpacingTheme.of(context).sm,
                   children: [
                     if (handle)
                       RowDragHandle(onStart: drag, dragging: reorderDragging),
@@ -700,12 +701,12 @@ class _Oito2VirtualListState<T> extends State<Oito2VirtualList<T>>
     if (async.error != null) {
       return Padding(
         key: const ValueKey('oito2-virtual-list-error'),
-        padding: const EdgeInsets.symmetric(
-          horizontal: Oito2Spacing.sm,
-          vertical: Oito2Spacing.xs,
+        padding: EdgeInsets.symmetric(
+          horizontal: Oito2SpacingTheme.of(context).sm,
+          vertical: Oito2SpacingTheme.of(context).xs,
         ),
         child: Row(
-          spacing: Oito2Spacing.sm,
+          spacing: Oito2SpacingTheme.of(context).sm,
           children: [
             Icon(
               LucideIcons.circle_x,
@@ -736,7 +737,7 @@ class _Oito2VirtualListState<T> extends State<Oito2VirtualList<T>>
         height: _extent,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          spacing: Oito2Spacing.sm,
+          spacing: Oito2SpacingTheme.of(context).sm,
           children: [
             const Oito2CircularProgressIndicator(size: 14, strokeWidth: 2),
             Semantics(
@@ -799,7 +800,7 @@ class _Oito2VirtualListState<T> extends State<Oito2VirtualList<T>>
                     child: KeyedSubtree(key: _headerKey, child: header),
                   ),
                 SliverPadding(
-                  padding: const EdgeInsets.all(_padding),
+                  padding: EdgeInsets.all(_padding),
                   sliver: widget.variableHeight
                       ? SliverList(delegate: delegate)
                       : SliverFixedExtentList(

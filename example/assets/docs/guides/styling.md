@@ -45,17 +45,18 @@ Text('Saved', style: TextStyle(color: colors.success));
 
 ## Design tokens
 
-Spacing and sizes are constants, so custom widgets line up with the components. Corner radii come from the theme, because they follow the roundness the user or the system picks.
+Sizes are constants, so custom widgets line up with the components. Corner radii and the inner spacing of the components come from the theme, because they follow the roundness and the density the user or the system picks. `Oito2Spacing` keeps the standard spacing as constants, for spacing that should stay fixed.
 
 | Token | Examples |
 |---|---|
-| `Oito2Spacing` | `xxs` (2), `xs` (4), `sm` (8), `md` (12), `lg` (16), `xl` (24), `xxl` (32) |
+| `Oito2SpacingTheme.of(context)` | `xs`, `sm`, `md`, `lg`, `xl`, `xxl` and `xxxl`, by density |
+| `Oito2Spacing` | `xxs` (2), `xs` (4), `sm` (8), `md` (12), `lg` (16), `xl` (24), `xxl` (32): the standard density |
 | `Oito2ShapeTheme.of(context)` | `xs`, `s`, `m`, `l` and `full`, with `xsAll`, `sAll`, `mAll`, `lAll` and `fullAll` |
-| `Oito2Sizes` | `buttonHeight` (34), `touchButtonHeight` (40), `iconSize` (20) |
+| `Oito2Sizes` | `buttonHeight` (32), `touchButtonHeight` (40), `titleBarHeight` (40), `iconSize` (16), `iconSizeLarge` (20) |
 
 ```dart
 Padding(
-  padding: const EdgeInsets.all(Oito2Spacing.md),
+  padding: EdgeInsets.all(Oito2SpacingTheme.of(context).md),
   child: DecoratedBox(
     decoration: BoxDecoration(borderRadius: Oito2ShapeTheme.of(context).mAll),
   ),
@@ -68,11 +69,11 @@ Padding(
 
 | Step | Used by | `round` (default) | `slightlyRound` | `square` |
 |---|---|---|---|---|
-| `xs` | Check boxes | 4 | 2 | 2 |
-| `s` | Text fields, menu and navigation items, chips, tooltips | 8 | 8 | 2 |
-| `m` | Cards, popovers, menus, dialogs, sheets | 16 | 8 | 2 |
+| `xs` | Check boxes, menus and dropdown lists with their items | 4 | 2 | 2 |
+| `s` | Text fields, navigation items, chips, tooltips | 8 | 8 | 2 |
+| `m` | Cards, popovers, dialogs, sheets | 16 | 8 | 2 |
 | `l` | Large app surfaces (unused by the built-in widgets) | 32 | 8 | 2 |
-| `full` | Buttons, choice chips, the search field, badges | pill | 8 | 2 |
+| `full` | Buttons, the search field, badges | pill | 8 | 2 |
 
 ```dart
 MaterialApp(
@@ -80,6 +81,29 @@ MaterialApp(
   darkTheme: Oito2Theme.dark(roundness: Oito2Roundness.slightlyRound),
 );
 ```
+
+## Density
+
+`Oito2Theme.light`, `dark` and `fromColors` also take a `density`, one of the three densities of the COSMIC desktop; `Oito2Theme.fromSystem` uses the density COSMIC reports when the app passes none. The density changes the inner spacing of the components, never radii, font sizes or control heights. On touch platforms the spacing stays standard.
+
+| Step | `compact` | `standard` (default) | `spacious` |
+|---|---|---|---|
+| `xs` | 4 | 4 | 8 |
+| `sm` | 4 | 8 | 12 |
+| `md` | 8 | 12 | 16 |
+| `lg` | 8 | 16 | 24 |
+| `xl` | 16 | 24 | 32 |
+| `xxl` | 24 | 32 | 48 |
+| `xxxl` | 32 | 48 | 64 |
+
+```dart
+MaterialApp(
+  theme: Oito2Theme.light(density: Oito2Density.compact),
+  darkTheme: Oito2Theme.dark(density: Oito2Density.compact),
+);
+```
+
+Padding parameters of the components, such as `Oito2Tile.padding` or `Oito2Popover.padding`, default to null and then follow the density; a value given to them stays fixed.
 
 ## Component variants
 

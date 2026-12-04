@@ -17,6 +17,7 @@ import '../theme/extensions/shape_theme.dart';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 
 /// A container with a thin `outlineVariant` border, the large radius and
@@ -120,7 +121,7 @@ class Oito2Section extends StatelessWidget {
     this.headline,
     this.actions = const [],
     required this.child,
-    this.padding = const EdgeInsets.all(Oito2Spacing.lg),
+    this.padding,
     this.margin,
   });
 
@@ -134,8 +135,9 @@ class Oito2Section extends StatelessWidget {
   /// The section content.
   final Widget child;
 
-  /// Space inside the bordered container.
-  final EdgeInsetsGeometry padding;
+  /// Space inside the bordered container; the `lg` step of
+  /// [Oito2SpacingTheme] on every side when null.
+  final EdgeInsetsGeometry? padding;
 
   /// Space around the whole section.
   final EdgeInsetsGeometry? margin;
@@ -151,9 +153,9 @@ class Oito2Section extends StatelessWidget {
         children: [
           if (headline != null || actions.isNotEmpty)
             Padding(
-              padding: const EdgeInsetsDirectional.only(
-                start: Oito2Spacing.xs,
-                bottom: Oito2Spacing.sm,
+              padding: EdgeInsetsDirectional.only(
+                start: Oito2SpacingTheme.of(context).xs,
+                bottom: Oito2SpacingTheme.of(context).sm,
               ),
               child: Row(
                 children: [
@@ -172,7 +174,11 @@ class Oito2Section extends StatelessWidget {
                 ],
               ),
             ),
-          Oito2BorderContainer(padding: padding, child: child),
+          Oito2BorderContainer(
+            padding:
+                padding ?? EdgeInsets.all(Oito2SpacingTheme.of(context).lg),
+            child: child,
+          ),
         ],
       ),
     );
@@ -194,10 +200,7 @@ class Oito2Tile extends StatelessWidget {
     this.trailing,
     this.onTap,
     this.enabled = true,
-    this.padding = const EdgeInsets.symmetric(
-      horizontal: Oito2Spacing.lg,
-      vertical: Oito2Spacing.md,
-    ),
+    this.padding,
   });
 
   /// A widget before the text, usually an icon.
@@ -222,8 +225,9 @@ class Oito2Tile extends StatelessWidget {
   /// Whether the tile can be interacted with; disabled tiles are dimmed.
   final bool enabled;
 
-  /// Space around the content.
-  final EdgeInsetsGeometry padding;
+  /// Space around the content; the `lg` step of [Oito2SpacingTheme] on
+  /// the sides and its `md` step above and below when null.
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
@@ -253,7 +257,12 @@ class Oito2Tile extends StatelessWidget {
     }
 
     Widget content = Padding(
-      padding: padding,
+      padding:
+          padding ??
+          EdgeInsets.symmetric(
+            horizontal: Oito2SpacingTheme.of(context).lg,
+            vertical: Oito2SpacingTheme.of(context).md,
+          ),
       child: Row(
         children: [
           if (leading != null) ...[
@@ -261,7 +270,7 @@ class Oito2Tile extends StatelessWidget {
               data: IconThemeData(color: secondary),
               child: leading,
             ),
-            const SizedBox(width: Oito2Spacing.md),
+            SizedBox(width: Oito2SpacingTheme.of(context).md),
           ],
           Expanded(
             child: Column(
@@ -286,7 +295,7 @@ class Oito2Tile extends StatelessWidget {
             ),
           ),
           if (trailing != null) ...[
-            const SizedBox(width: Oito2Spacing.md),
+            SizedBox(width: Oito2SpacingTheme.of(context).md),
             trailing,
           ],
         ],

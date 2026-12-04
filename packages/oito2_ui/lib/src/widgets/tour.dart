@@ -21,7 +21,7 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
-import '../tokens/geometry.dart';
+import '../theme/extensions/spacing_theme.dart';
 import 'anchored_panel.dart';
 
 /// One step of an [Oito2Tour].
@@ -341,16 +341,16 @@ class _Oito2TourState extends State<Oito2Tour> with TickerProviderStateMixin {
           child: Material(
             type: MaterialType.transparency,
             child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                Oito2Spacing.lg,
-                Oito2Spacing.sm,
-                Oito2Spacing.sm,
-                Oito2Spacing.md,
+              padding: EdgeInsetsDirectional.fromSTEB(
+                Oito2SpacingTheme.of(context).lg,
+                Oito2SpacingTheme.of(context).sm,
+                Oito2SpacingTheme.of(context).sm,
+                Oito2SpacingTheme.of(context).md,
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: Oito2Spacing.xs,
+                spacing: Oito2SpacingTheme.of(context).xs,
                 children: [
                   Row(
                     children: [
@@ -373,14 +373,14 @@ class _Oito2TourState extends State<Oito2Tour> with TickerProviderStateMixin {
                   ),
                   if (description != null)
                     Padding(
-                      padding: const EdgeInsetsDirectional.only(
-                        end: Oito2Spacing.sm,
+                      padding: EdgeInsetsDirectional.only(
+                        end: Oito2SpacingTheme.of(context).sm,
                       ),
                       child: Text(description),
                     ),
-                  const SizedBox(height: Oito2Spacing.xs),
+                  SizedBox(height: Oito2SpacingTheme.of(context).xs),
                   Row(
-                    spacing: Oito2Spacing.sm,
+                    spacing: Oito2SpacingTheme.of(context).sm,
                     children: [
                       Expanded(
                         child: Text(

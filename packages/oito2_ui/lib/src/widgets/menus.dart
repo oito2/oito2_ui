@@ -20,6 +20,7 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../collections/list_collection.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'form.dart';
 import 'toggles.dart';
@@ -92,9 +93,9 @@ class Oito2PopupMenuButton extends StatelessWidget {
                 backgroundColor: scheme.surfaceContainerHigh,
                 foregroundColor: scheme.onSurface,
                 alignment: AlignmentDirectional.centerStart,
-                padding: const EdgeInsetsDirectional.only(
-                  start: Oito2Spacing.md,
-                  end: Oito2Spacing.sm,
+                padding: EdgeInsetsDirectional.only(
+                  start: Oito2SpacingTheme.of(context).md,
+                  end: Oito2SpacingTheme.of(context).sm,
                 ),
                 side: BorderSide(color: scheme.outline),
                 shape: RoundedRectangleBorder(
@@ -103,7 +104,7 @@ class Oito2PopupMenuButton extends StatelessWidget {
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
-                spacing: Oito2Spacing.sm,
+                spacing: Oito2SpacingTheme.of(context).sm,
                 children: [
                   ?leading,
                   Flexible(
@@ -269,10 +270,10 @@ class Oito2Select<T> extends StatelessWidget {
         for (final group in collection.groups) ...[
           if (group.group case final name?)
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                Oito2Spacing.md,
-                Oito2Spacing.sm,
-                Oito2Spacing.md,
+              padding: EdgeInsets.fromLTRB(
+                Oito2SpacingTheme.of(context).md,
+                Oito2SpacingTheme.of(context).sm,
+                Oito2SpacingTheme.of(context).md,
                 Oito2Spacing.xxs,
               ),
               child: Semantics(

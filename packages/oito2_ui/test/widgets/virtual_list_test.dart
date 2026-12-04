@@ -219,18 +219,18 @@ void main() {
       );
       await _key(tester, LogicalKeyboardKey.tab);
       await _key(tester, LogicalKeyboardKey.pageDown);
-      // The 300-pixel list shows 8 rows of 34 pixels; a page moves 7.
+      // The 300-pixel list shows 9 rows of 32 pixels; a page moves 8.
       await _key(tester, LogicalKeyboardKey.space);
-      expect(controller.selectedValues, ['Row 7']);
+      expect(controller.selectedValues, ['Row 8']);
       await _key(tester, LogicalKeyboardKey.end);
       expect(find.text('Row 9999'), findsOneWidget);
       expect(find.text('Row 0'), findsNothing);
       await _key(tester, LogicalKeyboardKey.space);
       await _key(tester, LogicalKeyboardKey.pageUp, shift: true);
       expect(controller.selectedValues, [
-        for (var i = 9992; i < 10000; i++) 'Row $i',
+        for (var i = 9991; i < 10000; i++) 'Row $i',
       ]);
-      expect(find.text('Row 9992'), findsOneWidget);
+      expect(find.text('Row 9991'), findsOneWidget);
     });
 
     testWidgets('builds only the rows in view of 10,000', (tester) async {
@@ -253,13 +253,13 @@ void main() {
           ),
         ),
       );
-      // 400 pixels of 34-pixel rows.
+      // 400 pixels of 32-pixel rows.
       expect(built.length, lessThanOrEqualTo(13));
       expect(built.first, 'Row 0');
       built.clear();
       await tester.drag(
         find.byType(Oito2VirtualList<String>),
-        const Offset(0, -3400),
+        const Offset(0, -3200),
       );
       await tester.pump();
       expect(built.length, lessThanOrEqualTo(26));
@@ -420,7 +420,7 @@ void main() {
       await tester.pump();
       expect(reached, 0);
       final list = find.byType(Oito2VirtualList<String>);
-      // 50 rows of 34 pixels, 8 of padding, minus the 340-pixel view.
+      // 50 rows of 32 pixels, 8 of padding, minus the 340-pixel view.
       await tester.drag(list, const Offset(0, -1300));
       await tester.pump();
       expect(reached, 1);

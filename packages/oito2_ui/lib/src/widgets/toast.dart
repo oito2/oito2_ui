@@ -23,8 +23,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../foundation/contrast.dart';
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/colors.dart';
-import '../tokens/geometry.dart';
 import 'info.dart';
 import 'progress.dart';
 import 'widget_helpers.dart';
@@ -371,7 +371,7 @@ class Oito2ToasterState extends State<Oito2Toaster> {
       child: Align(
         alignment: placement.alignment,
         child: Padding(
-          padding: const EdgeInsets.all(Oito2Spacing.md),
+          padding: EdgeInsets.all(Oito2SpacingTheme.of(context).md),
           child: Semantics(
             container: true,
             explicitChildNodes: true,
@@ -535,11 +535,11 @@ class _ToastViewState extends State<_ToastView>
         borderRadius: Oito2ShapeTheme.of(context).mAll,
       ),
       child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          Oito2Spacing.lg,
-          Oito2Spacing.sm,
-          Oito2Spacing.sm,
-          Oito2Spacing.sm,
+        padding: EdgeInsetsDirectional.fromSTEB(
+          Oito2SpacingTheme.of(context).lg,
+          Oito2SpacingTheme.of(context).sm,
+          Oito2SpacingTheme.of(context).sm,
+          Oito2SpacingTheme.of(context).sm,
         ),
         child: IconTheme.merge(
           data: IconThemeData(color: foreground),
@@ -547,13 +547,13 @@ class _ToastViewState extends State<_ToastView>
             style: theme.textTheme.bodyMedium?.copyWith(color: foreground),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: Oito2Spacing.sm,
+              spacing: Oito2SpacingTheme.of(context).sm,
               children: [
                 ?leading,
                 Flexible(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: Oito2Spacing.xs,
+                    padding: EdgeInsets.symmetric(
+                      vertical: Oito2SpacingTheme.of(context).xs,
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -624,7 +624,9 @@ class _ToastViewState extends State<_ToastView>
             end: Offset.zero,
           ).animate(curved),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: Oito2Spacing.xs),
+            padding: EdgeInsets.symmetric(
+              vertical: Oito2SpacingTheme.of(context).xs,
+            ),
             child: content,
           ),
         ),

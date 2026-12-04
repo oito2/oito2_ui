@@ -20,6 +20,7 @@ import 'dart:ui' show PathMetric;
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'utilities.dart';
 import 'widget_helpers.dart';
@@ -292,7 +293,7 @@ class _ToggleWidgetState extends State<_Toggle>
 /// and a tap cycles unchecked → checked → mixed. Space and Enter toggle it
 /// while focused, and the focus ring shows in keyboard navigation.
 ///
-/// The box is 20 pixels on pointer platforms, in a 34-pixel target, and
+/// The box is 20 pixels on pointer platforms, in a 32-pixel target, and
 /// 24 pixels on touch platforms, in a 48-pixel target.
 class Oito2Checkbox extends StatelessWidget {
   /// Creates a check box.
@@ -626,7 +627,7 @@ class Oito2Switch extends StatelessWidget {
       selected: value,
       enabled: onChanged != null,
       onActivate: () => onChanged!(!value),
-      size: Size(track.width + Oito2Spacing.sm, target),
+      size: Size(track.width + Oito2SpacingTheme.of(context).sm, target),
       focusNode: focusNode,
       autofocus: autofocus,
       semantics: SemanticsProperties(
@@ -759,10 +760,7 @@ class Oito2ToggleButton extends StatelessWidget {
     this.subtitle,
     this.onToggled,
     this.controlAtEnd = false,
-    this.padding = const EdgeInsets.symmetric(
-      horizontal: Oito2Spacing.xs,
-      vertical: Oito2Spacing.xxs,
-    ),
+    this.padding,
     this.focusNode,
     this.autofocus = false,
   });
@@ -785,8 +783,9 @@ class Oito2ToggleButton extends StatelessWidget {
   /// Whether [control] follows the text instead of preceding it.
   final bool controlAtEnd;
 
-  /// Space around the row content.
-  final EdgeInsetsGeometry padding;
+  /// Space around the row content; the `xs` step of [Oito2SpacingTheme]
+  /// on the sides and 2 above and below when null.
+  final EdgeInsetsGeometry? padding;
 
   /// The focus node of the row; one is created when null.
   final FocusNode? focusNode;
@@ -837,10 +836,15 @@ class Oito2ToggleButton extends StatelessWidget {
             focusColor: const Color(0x00000000),
             borderRadius: Oito2ShapeTheme.of(context).sAll,
             child: Padding(
-              padding: padding,
+              padding:
+                  padding ??
+                  EdgeInsets.symmetric(
+                    horizontal: Oito2SpacingTheme.of(context).xs,
+                    vertical: Oito2Spacing.xxs,
+                  ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
-                spacing: Oito2Spacing.sm,
+                spacing: Oito2SpacingTheme.of(context).sm,
                 children: controlAtEnd ? [text, control] : [control, text],
               ),
             ),

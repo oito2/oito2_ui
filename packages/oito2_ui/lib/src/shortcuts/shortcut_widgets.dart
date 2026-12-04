@@ -20,6 +20,7 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import '../widgets/icon_buttons.dart';
 import '../widgets/touch_target.dart';
@@ -52,8 +53,8 @@ class Oito2ShortcutLabel extends StatelessWidget {
     );
     Widget cap(String text) => Container(
       constraints: const BoxConstraints(minWidth: 20),
-      padding: const EdgeInsets.symmetric(
-        horizontal: Oito2Spacing.xs,
+      padding: EdgeInsets.symmetric(
+        horizontal: Oito2SpacingTheme.of(context).xs,
         vertical: 1,
       ),
       decoration: BoxDecoration(
@@ -67,7 +68,7 @@ class Oito2ShortcutLabel extends StatelessWidget {
       label: shortcut.label(target),
       excludeSemantics: true,
       child: Wrap(
-        spacing: Oito2Spacing.sm,
+        spacing: Oito2SpacingTheme.of(context).sm,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           for (final chord in shortcut.chords)
@@ -204,7 +205,7 @@ class _Oito2ShortcutRecorderState extends State<Oito2ShortcutRecorder> {
         : Oito2ShortcutLabel(value);
     return Row(
       mainAxisSize: MainAxisSize.min,
-      spacing: Oito2Spacing.xs,
+      spacing: Oito2SpacingTheme.of(context).xs,
       children: [
         // On touch platforms the recorder reaches a 48-pixel tap target.
         Oito2TouchTarget(
@@ -234,8 +235,8 @@ class _Oito2ShortcutRecorderState extends State<Oito2ShortcutRecorder> {
                     child: Container(
                       height: Oito2Sizes.buttonHeight,
                       constraints: const BoxConstraints(minWidth: 140),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: Oito2Spacing.md,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: Oito2SpacingTheme.of(context).md,
                       ),
                       alignment: AlignmentDirectional.centerStart,
                       decoration: BoxDecoration(

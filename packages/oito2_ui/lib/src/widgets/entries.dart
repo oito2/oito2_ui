@@ -19,7 +19,7 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
-import '../tokens/geometry.dart';
+import '../theme/extensions/spacing_theme.dart';
 import 'calendar.dart';
 import 'form.dart';
 import 'popover.dart';
@@ -349,7 +349,7 @@ class _Oito2DateEntryState extends _ParsedEntryState<Oito2DateEntry, DateTime> {
     return Oito2Popover(
       controller: _popover,
       focusOnOpen: false,
-      padding: const EdgeInsets.all(Oito2Spacing.sm),
+      padding: EdgeInsets.all(Oito2SpacingTheme.of(context).sm),
       semanticLabel: _l10n.datePickerHelpText,
       builder: (context, popover) => Oito2FieldLabel(
         label: widget.labelText ?? _l10n.dateInputLabel,
@@ -721,7 +721,7 @@ class _Oito2DateTimeEntryState extends State<Oito2DateTimeEntry> {
     final validator = widget.validator;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: Oito2Spacing.sm,
+      spacing: Oito2SpacingTheme.of(context).sm,
       children: [
         Expanded(
           flex: 3,
@@ -1042,7 +1042,7 @@ class _Oito2SegmentedEntryState extends State<Oito2SegmentedEntry>
       )..layout();
       final width = painter.width;
       painter.dispose();
-      return width + Oito2Spacing.md * 2 + 2;
+      return width + Oito2SpacingTheme.of(context).md * 2 + 2;
     });
   }
 
@@ -1066,9 +1066,9 @@ class _Oito2SegmentedEntryState extends State<Oito2SegmentedEntry>
       children: [
         row,
         Padding(
-          padding: const EdgeInsetsDirectional.only(
-            start: Oito2Spacing.md,
-            top: Oito2Spacing.xs,
+          padding: EdgeInsetsDirectional.only(
+            start: Oito2SpacingTheme.of(context).md,
+            top: Oito2SpacingTheme.of(context).xs,
           ),
           child: Semantics(
             liveRegion: true,
@@ -1095,7 +1095,9 @@ class _Oito2SegmentedEntryState extends State<Oito2SegmentedEntry>
         for (var i = 0; i < count; i++) ...[
           if (i > 0)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Oito2Spacing.xs),
+              padding: EdgeInsets.symmetric(
+                horizontal: Oito2SpacingTheme.of(context).xs,
+              ),
               child: ExcludeSemantics(child: Text(widget.delimiter)),
             ),
           Oito2TouchTarget(
@@ -1124,9 +1126,9 @@ class _Oito2SegmentedEntryState extends State<Oito2SegmentedEntry>
                   onChanged: (text) => _onChanged(i, text),
                   decoration: InputDecoration(
                     hintText: widget.segments[i].hint,
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: Oito2Spacing.md,
-                      vertical: Oito2Spacing.sm,
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: Oito2SpacingTheme.of(context).md,
+                      vertical: Oito2SpacingTheme.of(context).sm,
                     ),
                   ),
                 ),

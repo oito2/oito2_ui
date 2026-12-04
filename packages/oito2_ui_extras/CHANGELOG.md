@@ -17,6 +17,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The inner spacing of `Oito2SignaturePad`, `Oito2ImageCropper` and `Oito2NavigationMenu` follows the density of the theme (`Oito2SpacingTheme`).
 - `Oito2QrCode` with a center image uses the high error level and clears the image area from the modules only.
 - `Oito2SignatureController.strokes` returns read-only copies of the strokes.
 

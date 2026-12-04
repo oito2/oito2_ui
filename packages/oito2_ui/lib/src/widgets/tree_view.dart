@@ -30,6 +30,7 @@ import '../collections/selection_controller.dart';
 import '../collections/text_folding.dart';
 import '../collections/tree_collection.dart';
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'context_menu.dart';
 import 'highlighted_text.dart';
@@ -573,7 +574,7 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
   TableColumnWidths get columnWidths => _columnWidths;
 
   @override
-  double get columnsStartInset => _rowMargin + Oito2Spacing.xs;
+  double get columnsStartInset => _rowMargin + Oito2SpacingTheme.of(context).xs;
 
   @override
   void initState() {
@@ -708,7 +709,7 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
   double get _rowHeight => widget.rowHeight ?? controlHeightOf(context);
 
   /// The space above the first row and below the last one.
-  static const _listPadding = Oito2Spacing.xs;
+  double get _listPadding => Oito2SpacingTheme.of(context).xs;
 
   /// Scrolls the row at [index] fully into view, with the list padding
   /// around it.
@@ -1066,7 +1067,7 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
   }
 
   /// The horizontal space around each row.
-  static const _rowMargin = Oito2Spacing.xs;
+  double get _rowMargin => Oito2SpacingTheme.of(context).xs;
 
   /// The global position of the bottom-start corner of the row at
   /// [index], or null before the list is laid out.
@@ -1579,7 +1580,7 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
     }
     final icon = widget.iconBuilder?.call(node, open);
     final content = Row(
-      spacing: Oito2Spacing.xs,
+      spacing: Oito2SpacingTheme.of(context).xs,
       children: [
         disclosure,
         if (widget.checkable)
@@ -1653,7 +1654,7 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
             ? null
             : (details) => _showContextMenu(node, details.globalPosition),
         child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: _rowMargin),
+          margin: EdgeInsets.symmetric(horizontal: _rowMargin),
           padding: padding,
           decoration: BoxDecoration(
             color: selected ? scheme.secondaryContainer : null,
@@ -1688,8 +1689,10 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
           frame(
             content,
             EdgeInsetsDirectional.only(
-              start: Oito2Spacing.xs + entry.depth * widget.indent,
-              end: Oito2Spacing.sm,
+              start:
+                  Oito2SpacingTheme.of(context).xs +
+                  entry.depth * widget.indent,
+              end: Oito2SpacingTheme.of(context).sm,
             ),
           ),
         ),
@@ -1701,13 +1704,15 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
     final needed =
         indent +
         _disclosureWidth(context) +
-        (widget.checkable ? kMinInteractiveDimension + Oito2Spacing.xs : 0) +
-        (icon == null ? 0 : 16 + Oito2Spacing.xs) +
-        Oito2Spacing.xs +
+        (widget.checkable
+            ? kMinInteractiveDimension + Oito2SpacingTheme.of(context).xs
+            : 0) +
+        (icon == null ? 0 : 16 + Oito2SpacingTheme.of(context).xs) +
+        Oito2SpacingTheme.of(context).xs +
         24 +
         (_handle
             ? (padsTapTargets(context) ? Oito2Sizes.minTouchTarget : 24) +
-                  Oito2Spacing.xs
+                  Oito2SpacingTheme.of(context).xs
             : 0);
     return _decorate(
       context,
@@ -1737,9 +1742,9 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
               SizedBox(
                 width: _columnWidths.widths[i],
                 child: Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    start: Oito2Spacing.xs,
-                    end: Oito2Spacing.sm,
+                  padding: EdgeInsetsDirectional.only(
+                    start: Oito2SpacingTheme.of(context).xs,
+                    end: Oito2SpacingTheme.of(context).sm,
                   ),
                   child: Align(
                     alignment: columns[i].alignment,
@@ -1749,9 +1754,9 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
               ),
           ],
         ),
-        const EdgeInsetsDirectional.only(
-          start: Oito2Spacing.xs,
-          end: Oito2Spacing.sm,
+        EdgeInsetsDirectional.only(
+          start: Oito2SpacingTheme.of(context).xs,
+          end: Oito2SpacingTheme.of(context).sm,
         ),
       ),
     );
@@ -1781,7 +1786,7 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
               drop.valid &&
               !drop.noop &&
               drop.placement == DropPlacement.inside)) {
-        mark = const DropInsideFrame(
+        mark = DropInsideFrame(
           margin: EdgeInsets.symmetric(horizontal: _rowMargin),
         );
       } else if (drop != null &&
@@ -1790,7 +1795,10 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
           !drop.noop) {
         mark = DropLine(
           placement: drop.placement,
-          start: _rowMargin + Oito2Spacing.xs + drop.depth * widget.indent,
+          start:
+              _rowMargin +
+              Oito2SpacingTheme.of(context).xs +
+              drop.depth * widget.indent,
         );
       } else {
         mark = null;
@@ -1822,7 +1830,7 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
           key: _listKey,
           controller: _scroll,
           itemExtent: _rowHeight,
-          padding: const EdgeInsets.symmetric(vertical: _listPadding),
+          padding: EdgeInsets.symmetric(vertical: _listPadding),
           itemCount: _entries.length,
           itemBuilder: (context, index) => _row(context, _entries[index]),
         ),
@@ -1840,18 +1848,19 @@ class _Oito2TreeViewState<T> extends State<Oito2TreeView<T>>
           : TableColumnsView(
               controller: _horizontalScroll,
               // Margins on both sides, and the row's start and end padding.
-              chrome: 2 * _rowMargin + Oito2Spacing.xs + Oito2Spacing.sm,
+              chrome:
+                  2 * _rowMargin +
+                  Oito2SpacingTheme.of(context).xs +
+                  Oito2SpacingTheme.of(context).sm,
               resolve: (available) => _columnWidths.resolve(columns, available),
               header: !widget.showHeader
                   ? null
                   : (context) => buildColumnsHeader(
                       height: _rowHeight,
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: _rowMargin,
-                      ),
-                      padding: const EdgeInsetsDirectional.only(
-                        start: Oito2Spacing.xs,
-                        end: Oito2Spacing.sm,
+                      margin: EdgeInsets.symmetric(horizontal: _rowMargin),
+                      padding: EdgeInsetsDirectional.only(
+                        start: Oito2SpacingTheme.of(context).xs,
+                        end: Oito2SpacingTheme.of(context).sm,
                       ),
                       onResize: _resizeColumn,
                       onResizeEnd: _endResize,

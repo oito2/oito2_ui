@@ -23,6 +23,7 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'widget_helpers.dart';
 
@@ -142,7 +143,7 @@ class Oito2Sheet extends StatelessWidget {
     required this.child,
     this.actions = const [],
     this.showCloseButton = true,
-    this.padding = const EdgeInsets.all(Oito2Spacing.lg),
+    this.padding,
   });
 
   /// The heading.
@@ -157,8 +158,9 @@ class Oito2Sheet extends StatelessWidget {
   /// Whether the header shows a close button.
   final bool showCloseButton;
 
-  /// The space around the header and the body.
-  final EdgeInsetsGeometry padding;
+  /// The space around the header and the body; the `lg` step of
+  /// [Oito2SpacingTheme] on every side when null.
+  final EdgeInsetsGeometry? padding;
 
   /// Closes the closest sheet shown by [showOito2Sheet] with [result];
   /// does nothing outside a sheet.
@@ -172,15 +174,15 @@ class Oito2Sheet extends StatelessWidget {
     final title = this.title;
     final hasHeader = title != null || actions.isNotEmpty || showCloseButton;
     return Padding(
-      padding: padding,
+      padding: padding ?? EdgeInsets.all(Oito2SpacingTheme.of(context).lg),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Oito2Spacing.md,
+        spacing: Oito2SpacingTheme.of(context).md,
         children: [
           if (hasHeader)
             Row(
-              spacing: Oito2Spacing.sm,
+              spacing: Oito2SpacingTheme.of(context).sm,
               children: [
                 Expanded(
                   child: title == null
@@ -516,7 +518,7 @@ class _SheetFrameState extends State<_SheetFrame>
     );
     if (snaps == null || snaps.length < 2) {
       return Padding(
-        padding: const EdgeInsets.only(top: Oito2Spacing.sm),
+        padding: EdgeInsets.only(top: Oito2SpacingTheme.of(context).sm),
         child: Center(child: ExcludeSemantics(child: pill)),
       );
     }
@@ -554,7 +556,7 @@ class _SheetFrameState extends State<_SheetFrame>
                     // minimum tap target.
                     height: padsTapTargets(context)
                         ? Oito2Sizes.minTouchTarget
-                        : Oito2Spacing.xl,
+                        : Oito2SpacingTheme.of(context).xl,
                     alignment: Alignment.center,
                     child: Container(
                       padding: const EdgeInsets.all(Oito2Spacing.xxs),

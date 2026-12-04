@@ -21,6 +21,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'utilities.dart';
 import 'widget_helpers.dart';
@@ -55,7 +56,7 @@ class Oito2ChoiceChipBar extends StatefulWidget {
     required this.isSelected,
     required this.onSelected,
     this.style = Oito2ChoiceChipBarStyle.row,
-    this.spacing = Oito2Spacing.sm,
+    this.spacing,
     this.scrollStep = 200,
     this.previousLabel,
     this.nextLabel,
@@ -75,8 +76,9 @@ class Oito2ChoiceChipBar extends StatefulWidget {
   /// How chips that don't fit are laid out.
   final Oito2ChoiceChipBarStyle style;
 
-  /// The space between chips, and between rows in the wrap style.
-  final double spacing;
+  /// The space between chips, and between rows in the wrap style; the
+  /// `sm` step of [Oito2SpacingTheme] when null.
+  final double? spacing;
 
   /// The distance, in logical pixels, one arrow button press scrolls.
   final double scrollStep;
@@ -93,8 +95,8 @@ class Oito2ChoiceChipBar extends StatefulWidget {
   /// marks the selection.
   final bool showCheckmark;
 
-  /// The outline of the chips; a rounded rectangle with the `full` radius
-  /// of [Oito2ShapeTheme], as the buttons have, when null.
+  /// The outline of the chips; the chip theme outline, as the other chips
+  /// have, when null.
   final OutlinedBorder? shape;
 
   @override
@@ -165,7 +167,7 @@ class _Oito2ChoiceChipBarState extends State<Oito2ChoiceChipBar> {
         label: widget.labels[i],
         selected: widget.isSelected[i],
         showCheckmark: widget.showCheckmark,
-        shape: widget.shape ?? Oito2ShapeTheme.of(context).fullShape(),
+        shape: widget.shape,
         mouseCursor: WidgetStateMouseCursor.clickable,
         onSelected: widget.onSelected == null
             ? null
@@ -177,8 +179,8 @@ class _Oito2ChoiceChipBarState extends State<Oito2ChoiceChipBar> {
   Widget build(BuildContext context) {
     if (widget.style == Oito2ChoiceChipBarStyle.wrap) {
       return Wrap(
-        spacing: widget.spacing,
-        runSpacing: widget.spacing,
+        spacing: widget.spacing ?? Oito2SpacingTheme.of(context).sm,
+        runSpacing: widget.spacing ?? Oito2SpacingTheme.of(context).sm,
         children: _chips(),
       );
     }
@@ -203,7 +205,10 @@ class _Oito2ChoiceChipBarState extends State<Oito2ChoiceChipBar> {
               child: SingleChildScrollView(
                 controller: _controller,
                 scrollDirection: Axis.horizontal,
-                child: Row(spacing: widget.spacing, children: _chips()),
+                child: Row(
+                  spacing: widget.spacing ?? Oito2SpacingTheme.of(context).sm,
+                  children: _chips(),
+                ),
               ),
             ),
           ),

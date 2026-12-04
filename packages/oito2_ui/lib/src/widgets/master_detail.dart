@@ -15,15 +15,15 @@
 
 import 'package:material_ui/material_ui.dart';
 
-import '../tokens/geometry.dart';
-import '../window/title_bar.dart';
 import '../theme/extensions/navigation_themes.dart';
+import '../theme/extensions/spacing_theme.dart';
+import '../window/title_bar.dart';
 import '../window/title_bar_theme.dart';
 import 'icon_buttons.dart';
 import 'page_controller.dart';
 import 'paned_view.dart';
-import 'utilities.dart';
 import 'unsaved_changes.dart';
+import 'utilities.dart';
 import 'widget_helpers.dart';
 
 /// Builds the master list tile at [index]; [selected] tells whether its
@@ -418,11 +418,12 @@ class _Oito2MasterListViewState extends State<Oito2MasterListView> {
 
   @override
   Widget build(BuildContext context) {
-    final spacing = widget.tileSpacing ?? Oito2Spacing.xs;
+    final spacing = widget.tileSpacing ?? Oito2SpacingTheme.of(context).xs;
     return Oito2ScrollViewUndershoot(
       child: ListView.builder(
         controller: _scroll,
-        padding: widget.padding ?? const EdgeInsets.all(Oito2Spacing.sm),
+        padding:
+            widget.padding ?? EdgeInsets.all(Oito2SpacingTheme.of(context).sm),
         itemCount: widget.length,
         itemBuilder: (context, index) {
           final selected = index == widget.selectedIndex;

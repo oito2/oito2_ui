@@ -56,7 +56,7 @@ InputDecorationThemeData buildInputDecorationTheme(ComponentThemeContext c) {
     fillColor: c.scheme.surfaceContainerHigh,
     isDense: true,
     contentPadding: EdgeInsets.symmetric(
-      horizontal: Oito2Spacing.md,
+      horizontal: c.spacing.md,
       vertical:
           (height -
               inputLineHeight(c) -
@@ -150,8 +150,8 @@ SearchBarThemeData buildSearchBarTheme(ComponentThemeContext c) {
     shape: WidgetStatePropertyAll(
       RoundedRectangleBorder(borderRadius: c.shape.sAll),
     ),
-    padding: const WidgetStatePropertyAll(
-      EdgeInsets.symmetric(horizontal: Oito2Spacing.sm),
+    padding: WidgetStatePropertyAll(
+      EdgeInsets.symmetric(horizontal: c.spacing.sm),
     ),
     textStyle: WidgetStatePropertyAll(c.textTheme.bodyLarge),
     hintStyle: WidgetStatePropertyAll(

@@ -20,6 +20,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
 import '../theme/extensions/semantic_colors.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'widget_helpers.dart';
 
@@ -121,7 +122,7 @@ class Oito2InfoBox extends StatelessWidget {
       container: true,
       liveRegion: type == Oito2InfoType.danger || type == Oito2InfoType.warning,
       child: Container(
-        padding: const EdgeInsets.all(Oito2Spacing.md),
+        padding: EdgeInsets.all(Oito2SpacingTheme.of(context).md),
         decoration: BoxDecoration(
           color: background,
           borderRadius: Oito2ShapeTheme.of(context).mAll,
@@ -140,12 +141,12 @@ class Oito2InfoBox extends StatelessWidget {
                     semanticLabel: type.labelIn(Oito2Localizations.of(context)),
                   ),
             ),
-            const SizedBox(width: Oito2Spacing.md),
+            SizedBox(width: Oito2SpacingTheme.of(context).md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
-                spacing: Oito2Spacing.xs,
+                spacing: Oito2SpacingTheme.of(context).xs,
                 children: [
                   if (title != null)
                     DefaultTextStyle.merge(
@@ -166,7 +167,7 @@ class Oito2InfoBox extends StatelessWidget {
               ),
             ),
             if (trailing != null) ...[
-              const SizedBox(width: Oito2Spacing.sm),
+              SizedBox(width: Oito2SpacingTheme.of(context).sm),
               trailing,
             ],
           ],
@@ -192,8 +193,8 @@ class Oito2InfoBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final (background, foreground) = infoColorsOf(context, type, 0.14);
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: Oito2Spacing.sm,
+      padding: EdgeInsets.symmetric(
+        horizontal: Oito2SpacingTheme.of(context).sm,
         vertical: Oito2Spacing.xxs,
       ),
       decoration: ShapeDecoration(

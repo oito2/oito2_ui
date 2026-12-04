@@ -20,6 +20,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'widget_helpers.dart';
 
@@ -237,10 +238,12 @@ class _Oito2TableOfContentsState extends State<Oito2TableOfContents> {
                 constraints: BoxConstraints(minHeight: minHeight),
                 alignment: AlignmentDirectional.centerStart,
                 padding: EdgeInsetsDirectional.only(
-                  start: Oito2Spacing.md + widget.entries[i].depth * 12.0,
-                  end: Oito2Spacing.sm,
-                  top: Oito2Spacing.xs + 2,
-                  bottom: Oito2Spacing.xs + 2,
+                  start:
+                      Oito2SpacingTheme.of(context).md +
+                      widget.entries[i].depth * 12.0,
+                  end: Oito2SpacingTheme.of(context).sm,
+                  top: Oito2SpacingTheme.of(context).xs + 2,
+                  bottom: Oito2SpacingTheme.of(context).xs + 2,
                 ),
                 decoration: BoxDecoration(
                   border: BorderDirectional(

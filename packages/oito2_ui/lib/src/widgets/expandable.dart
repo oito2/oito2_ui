@@ -18,6 +18,7 @@ import '../theme/extensions/shape_theme.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'widget_helpers.dart';
 
@@ -49,7 +50,7 @@ class Oito2Expandable extends StatefulWidget {
     this.isExpanded = false,
     this.onChanged,
     this.buttonPosition = Oito2ExpandButtonPosition.end,
-    this.gap = Oito2Spacing.xs,
+    this.gap,
     this.padding = EdgeInsets.zero,
     this.headerBorderRadius,
   });
@@ -74,8 +75,9 @@ class Oito2Expandable extends StatefulWidget {
   /// Where the expand button sits.
   final Oito2ExpandButtonPosition buttonPosition;
 
-  /// Space between the header and the content.
-  final double gap;
+  /// Space between the header and the content; the `xs` step of
+  /// [Oito2SpacingTheme] when null.
+  final double? gap;
 
   /// Space around the header, inside its hover and press highlight, and
   /// around the content; with it, the highlight spans the whole width of
@@ -138,7 +140,7 @@ class _Oito2ExpandableState extends State<Oito2Expandable> {
     // the top one.
     final bodyPadding = EdgeInsets.fromLTRB(
       padding.left,
-      widget.gap,
+      widget.gap ?? Oito2SpacingTheme.of(context).xs,
       padding.right,
       padding.bottom,
     );
@@ -150,7 +152,7 @@ class _Oito2ExpandableState extends State<Oito2Expandable> {
     // Without content below, the header also keeps the bottom padding,
     // so its highlight is even.
     final headerBottom =
-        Oito2Spacing.xs +
+        Oito2SpacingTheme.of(context).xs +
         (_expanded || collapsedChild != null ? 0 : padding.bottom);
 
     return Column(
@@ -170,13 +172,13 @@ class _Oito2ExpandableState extends State<Oito2Expandable> {
               child: Padding(
                 padding: EdgeInsets.fromLTRB(
                   padding.left,
-                  padding.top + Oito2Spacing.xs,
+                  padding.top + Oito2SpacingTheme.of(context).xs,
                   padding.right,
                   headerBottom,
                 ),
                 child: _HeaderHeight(
                   child: Row(
-                    spacing: Oito2Spacing.sm,
+                    spacing: Oito2SpacingTheme.of(context).sm,
                     children: [
                       if (atStart) icon,
                       Expanded(
@@ -223,8 +225,9 @@ class _HeaderHeight extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!padsTapTargets(context)) return child;
     return ConstrainedBox(
-      constraints: const BoxConstraints(
-        minHeight: Oito2Sizes.minTouchTarget - 2 * Oito2Spacing.xs,
+      constraints: BoxConstraints(
+        minHeight:
+            Oito2Sizes.minTouchTarget - 2 * Oito2SpacingTheme.of(context).xs,
       ),
       child: child,
     );

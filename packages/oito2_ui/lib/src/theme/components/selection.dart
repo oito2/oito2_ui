@@ -157,9 +157,9 @@ ChipThemeData buildChipTheme(ComponentThemeContext c) {
     checkmarkColor: c.scheme.onSecondaryContainer,
     labelStyle: c.textTheme.labelLarge,
     iconTheme: IconThemeData(size: Oito2Sizes.iconSize - 2),
-    padding: const EdgeInsets.symmetric(horizontal: Oito2Spacing.xs),
+    padding: EdgeInsets.symmetric(horizontal: c.spacing.xs),
     labelPadding: EdgeInsets.symmetric(
-      horizontal: Oito2Spacing.sm,
+      horizontal: c.spacing.sm,
       vertical: labelPadding,
     ),
   );

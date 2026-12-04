@@ -20,6 +20,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../collections/text_folding.dart';
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import '../widgets/highlighted_text.dart';
 import '../widgets/icon_buttons.dart';
@@ -83,10 +84,10 @@ class _ShortcutsHelpDialog extends StatelessWidget {
     return Dialog(
       clipBehavior: Clip.antiAlias,
       insetPadding: narrow
-          ? const EdgeInsets.all(Oito2Spacing.md)
-          : const EdgeInsets.symmetric(
-              horizontal: Oito2Spacing.xxl,
-              vertical: Oito2Spacing.xl,
+          ? EdgeInsets.all(Oito2SpacingTheme.of(context).md)
+          : EdgeInsets.symmetric(
+              horizontal: Oito2SpacingTheme.of(context).xxl,
+              vertical: Oito2SpacingTheme.of(context).xl,
             ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 760, maxHeight: 600),
@@ -100,10 +101,10 @@ class _ShortcutsHelpDialog extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  Oito2Spacing.lg,
-                  Oito2Spacing.sm,
-                  Oito2Spacing.sm,
+                padding: EdgeInsetsDirectional.fromSTEB(
+                  Oito2SpacingTheme.of(context).lg,
+                  Oito2SpacingTheme.of(context).sm,
+                  Oito2SpacingTheme.of(context).sm,
                   0,
                 ),
                 child: Row(
@@ -297,7 +298,7 @@ class _Oito2ShortcutsHelpViewState extends State<Oito2ShortcutsHelpView> {
       (groups[entry.command.group] ??= []).add(entry);
     }
     final search = Padding(
-      padding: const EdgeInsets.all(Oito2Spacing.md),
+      padding: EdgeInsets.all(Oito2SpacingTheme.of(context).md),
       child: Oito2SearchField(
         focusNode: _searchFocus,
         autofocus: widget.autofocus,
@@ -312,7 +313,7 @@ class _Oito2ShortcutsHelpViewState extends State<Oito2ShortcutsHelpView> {
         if (matches.isEmpty) {
           _order = const [];
           body = Padding(
-            padding: const EdgeInsets.all(Oito2Spacing.xl),
+            padding: EdgeInsets.all(Oito2SpacingTheme.of(context).xl),
             child: Semantics(
               liveRegion: true,
               child: Text(
@@ -326,11 +327,11 @@ class _Oito2ShortcutsHelpViewState extends State<Oito2ShortcutsHelpView> {
           );
         } else {
           body = Padding(
-            padding: const EdgeInsets.fromLTRB(
-              Oito2Spacing.sm,
+            padding: EdgeInsets.fromLTRB(
+              Oito2SpacingTheme.of(context).sm,
               0,
-              Oito2Spacing.sm,
-              Oito2Spacing.md,
+              Oito2SpacingTheme.of(context).sm,
+              Oito2SpacingTheme.of(context).md,
             ),
             child: _columns(
               groups,
@@ -414,7 +415,7 @@ class _Oito2ShortcutsHelpViewState extends State<Oito2ShortcutsHelpView> {
     );
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: Oito2Spacing.lg,
+      spacing: Oito2SpacingTheme.of(context).lg,
       children: [
         Expanded(child: column(items.take(split))),
         Expanded(child: column(items.skip(split))),
@@ -426,11 +427,11 @@ class _Oito2ShortcutsHelpViewState extends State<Oito2ShortcutsHelpView> {
   Widget _heading(String text, ThemeData theme) => Semantics(
     header: true,
     child: Padding(
-      padding: const EdgeInsets.fromLTRB(
-        Oito2Spacing.md,
-        Oito2Spacing.md,
-        Oito2Spacing.md,
-        Oito2Spacing.xs,
+      padding: EdgeInsets.fromLTRB(
+        Oito2SpacingTheme.of(context).md,
+        Oito2SpacingTheme.of(context).md,
+        Oito2SpacingTheme.of(context).md,
+        Oito2SpacingTheme.of(context).xs,
       ),
       child: Text(
         text,
@@ -468,12 +469,12 @@ class _Oito2ShortcutsHelpViewState extends State<Oito2ShortcutsHelpView> {
                   minHeight: Oito2Sizes.minTouchTarget,
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Oito2Spacing.md,
-                    vertical: Oito2Spacing.xs,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Oito2SpacingTheme.of(context).md,
+                    vertical: Oito2SpacingTheme.of(context).xs,
                   ),
                   child: Row(
-                    spacing: Oito2Spacing.md,
+                    spacing: Oito2SpacingTheme.of(context).md,
                     children: [
                       Expanded(
                         child: Column(
@@ -499,7 +500,7 @@ class _Oito2ShortcutsHelpViewState extends State<Oito2ShortcutsHelpView> {
                       ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 220),
                         child: Wrap(
-                          spacing: Oito2Spacing.sm,
+                          spacing: Oito2SpacingTheme.of(context).sm,
                           runSpacing: Oito2Spacing.xxs,
                           alignment: WrapAlignment.end,
                           children: [

@@ -19,6 +19,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'form.dart';
 import 'text_form_field_state.dart';
@@ -238,7 +239,7 @@ class _Oito2PinEntryState extends State<Oito2PinEntry>
     final cells = ExcludeSemantics(
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: Oito2Spacing.sm,
+        spacing: Oito2SpacingTheme.of(context).sm,
         children: [for (var i = 0; i < widget.length; i++) cell(i)],
       ),
     );
@@ -289,7 +290,7 @@ class _Oito2PinEntryState extends State<Oito2PinEntry>
       children: [
         entry,
         Padding(
-          padding: const EdgeInsets.only(top: Oito2Spacing.xs),
+          padding: EdgeInsets.only(top: Oito2SpacingTheme.of(context).xs),
           child: Semantics(
             liveRegion: true,
             child: Text(

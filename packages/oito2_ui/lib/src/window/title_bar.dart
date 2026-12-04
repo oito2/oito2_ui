@@ -17,10 +17,11 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-import '../l10n/oito2_localizations.dart';
 import '../foundation/platform_info.dart';
 import '../foundation/system_settings.dart';
 import '../foundation/window_button_layout.dart';
+import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import '../widgets/navigation_page.dart';
 import '../widgets/widget_helpers.dart';
@@ -281,9 +282,9 @@ class Oito2TitleBar extends StatelessWidget implements PreferredSizeWidget {
     final gap = switch (controlStyle) {
       _ when touchControls => 0.0,
       Oito2WindowControlStyle.windows || Oito2WindowControlStyle.macos => 0.0,
-      _ => Oito2Spacing.sm,
+      _ => Oito2SpacingTheme.of(context).sm,
     };
-    final edge = isWindows ? 0.0 : Oito2Spacing.sm;
+    final edge = isWindows ? 0.0 : Oito2SpacingTheme.of(context).sm;
 
     Widget controls(List<Oito2WindowButton> buttons) {
       if (!showControls || buttons.isEmpty) return const SizedBox.shrink();
@@ -300,14 +301,14 @@ class Oito2TitleBar extends StatelessWidget implements PreferredSizeWidget {
 
     final toolbar = NavigationToolbar(
       centerMiddle: centerTitle ?? barTheme.centerTitle ?? true,
-      middleSpacing: Oito2Spacing.lg,
+      middleSpacing: Oito2SpacingTheme.of(context).lg,
       leading: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(width: leadingInset + edge),
           leadingControls,
           if (leading case final leading?) ...[
-            const SizedBox(width: Oito2Spacing.xs),
+            SizedBox(width: Oito2SpacingTheme.of(context).xs),
             leading,
           ],
         ],
@@ -328,13 +329,15 @@ class Oito2TitleBar extends StatelessWidget implements PreferredSizeWidget {
         children: [
           for (final action in actions)
             Padding(
-              padding: const EdgeInsetsDirectional.only(end: Oito2Spacing.xs),
+              padding: EdgeInsetsDirectional.only(
+                end: Oito2SpacingTheme.of(context).xs,
+              ),
               child: action,
             ),
           if (showControls && buttonLayout.trailing.isNotEmpty)
             Padding(
               padding: EdgeInsetsDirectional.only(
-                start: actions.isEmpty ? 0 : Oito2Spacing.xs,
+                start: actions.isEmpty ? 0 : Oito2SpacingTheme.of(context).xs,
               ),
               child: trailingControls,
             ),

@@ -8,8 +8,10 @@ The theme reads the platform once, through `Oito2Platform`, and sizes every cont
 
 | | Pointer | Touch |
 |---|---|---|
-| Control height (buttons, fields, list and table rows) | 34 px (`Oito2Sizes.buttonHeight`) | 40 px (`Oito2Sizes.touchButtonHeight`) |
-| Icon size in controls | 20 px (`Oito2Sizes.iconSize`) | 24 px |
+| Control height (buttons, fields, list and table rows) | 32 px (`Oito2Sizes.buttonHeight`) | 40 px (`Oito2Sizes.touchButtonHeight`) |
+| Icon size in controls | 16 px (`Oito2Sizes.iconSize`) | 20 px (`Oito2Sizes.iconSizeLarge`) |
+| Navigation icon size | 20 px (`Oito2Sizes.iconSizeLarge`) | 24 px |
+| Inner spacing | The theme `density` (`Oito2SpacingTheme`) | Always standard |
 | Tap target | The control itself (`MaterialTapTargetSize.shrinkWrap`) | At least 48 × 48 px (`MaterialTapTargetSize.padded`, `Oito2Sizes.minTouchTarget`) |
 | `VisualDensity` | `VisualDensity.comfortable` | `VisualDensity.standard` |
 

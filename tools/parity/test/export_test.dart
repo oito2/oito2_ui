@@ -109,12 +109,28 @@ void main() {
         'xxl': Oito2Spacing.xxl,
         'xxxl': Oito2Spacing.xxxl,
       },
+      'spacingDensity': {
+        for (final density in Oito2Density.values)
+          density.name: () {
+            final spacing = Oito2SpacingTheme.forDensity(density);
+            return {
+              'xs': spacing.xs,
+              'sm': spacing.sm,
+              'md': spacing.md,
+              'lg': spacing.lg,
+              'xl': spacing.xl,
+              'xxl': spacing.xxl,
+              'xxxl': spacing.xxxl,
+            };
+          }(),
+      },
       'sizes': {
         'buttonHeight': Oito2Sizes.buttonHeight,
         'touchButtonHeight': Oito2Sizes.touchButtonHeight,
         'titleBarHeight': Oito2Sizes.titleBarHeight,
         'titleBarItemHeight': Oito2Sizes.titleBarItemHeight,
         'iconSize': Oito2Sizes.iconSize,
+        'iconSizeLarge': Oito2Sizes.iconSizeLarge,
         'progressHeight': Oito2Sizes.progressHeight,
         'focusBorderWidth': Oito2Sizes.focusBorderWidth,
         'windowControlSize': Oito2Sizes.windowControlSize,

@@ -423,7 +423,15 @@ void main() {
           shape.sAll,
         );
         expect(radiusOf(theme.cardTheme.shape), shape.mAll);
-        expect(radiusOf(theme.menuTheme.style!.shape!.resolve({})), shape.mAll);
+        expect(
+          radiusOf(theme.menuTheme.style!.shape!.resolve({})),
+          shape.xsAll,
+        );
+        expect(radiusOf(theme.popupMenuTheme.shape), shape.xsAll);
+        expect(
+          radiusOf(theme.menuButtonTheme.style!.shape!.resolve({})),
+          shape.xsAll,
+        );
         expect(radiusOf(theme.dialogTheme.shape), shape.mAll);
         expect(radiusOf(theme.checkboxTheme.shape), shape.xsAll);
       }
@@ -454,6 +462,66 @@ void main() {
         ).extension<Oito2ShapeTheme>(),
         Oito2ShapeTheme.round,
       );
+    });
+
+    test('the theme carries the spacing of its density on pointer '
+        'platforms, and the standard spacing on touch', () {
+      for (final density in Oito2Density.values) {
+        expect(
+          Oito2Theme.light(
+            platform: _linux,
+            density: density,
+          ).extension<Oito2SpacingTheme>(),
+          Oito2SpacingTheme.forDensity(density),
+        );
+        expect(
+          Oito2Theme.dark(
+            platform: const Oito2Platform(
+              targetPlatform: TargetPlatform.android,
+              isWeb: false,
+            ),
+            density: density,
+          ).extension<Oito2SpacingTheme>(),
+          Oito2SpacingTheme.standard,
+        );
+      }
+    });
+
+    test('fromSystem takes the density the system reports', () {
+      final settings = Oito2SystemSettings.fallback(_linux)
+          .copyWith(density: Oito2Density.compact);
+      expect(
+        Oito2Theme.fromSystem(
+          settings,
+          brightness: Brightness.light,
+        ).extension<Oito2SpacingTheme>(),
+        Oito2SpacingTheme.compact,
+      );
+      expect(
+        Oito2Theme.fromSystem(
+          settings,
+          brightness: Brightness.light,
+          density: Oito2Density.spacious,
+        ).extension<Oito2SpacingTheme>(),
+        Oito2SpacingTheme.spacious,
+      );
+      expect(
+        Oito2Theme.fromSystem(
+          Oito2SystemSettings.fallback(_linux),
+          brightness: Brightness.dark,
+        ).extension<Oito2SpacingTheme>(),
+        Oito2SpacingTheme.standard,
+      );
+    });
+
+    test('themes with another density are cached apart', () {
+      final standard = Oito2Theme.light(platform: _linux);
+      final compact = Oito2Theme.light(
+        platform: _linux,
+        density: Oito2Density.compact,
+      );
+      expect(identical(standard, compact), isFalse);
+      expect(identical(standard, Oito2Theme.light(platform: _linux)), isTrue);
     });
 
     test('themes with another roundness are cached apart', () {
@@ -630,7 +698,7 @@ void main() {
       );
     });
 
-    testWidgets('buttons are 34 tall on pointer platforms', (tester) async {
+    testWidgets('buttons are 32 tall on pointer platforms', (tester) async {
       await pump(
         tester,
         _linux,

@@ -16,6 +16,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'info.dart';
 import 'progress.dart';
@@ -91,10 +92,10 @@ class Oito2StatusPill extends StatelessWidget {
       hint: this.tooltip,
       excludeSemantics: true,
       child: Container(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          Oito2Spacing.sm,
+        padding: EdgeInsetsDirectional.fromSTEB(
+          Oito2SpacingTheme.of(context).sm,
           Oito2Spacing.xxs,
-          Oito2Spacing.sm + 2,
+          Oito2SpacingTheme.of(context).sm + 2,
           Oito2Spacing.xxs,
         ),
         decoration: ShapeDecoration(
@@ -105,7 +106,7 @@ class Oito2StatusPill extends StatelessWidget {
           data: IconThemeData(color: foreground, size: 14),
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: Oito2Spacing.xs + 2,
+            spacing: Oito2SpacingTheme.of(context).xs + 2,
             children: [
               SizedBox.square(dimension: 14, child: Center(child: leading)),
               Flexible(

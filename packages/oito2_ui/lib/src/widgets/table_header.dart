@@ -24,6 +24,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../collections/async_list_controller.dart';
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'resize_handle.dart';
 import 'table_column.dart';
@@ -33,10 +34,11 @@ import 'widget_helpers.dart';
 
 /// Returns the padding of the cell in the column at [index] of a widget
 /// with table columns: none at the start of the first column.
-EdgeInsetsDirectional tableCellPadding(int index) => EdgeInsetsDirectional.only(
-  start: index == 0 ? 0 : Oito2Spacing.xs,
-  end: Oito2Spacing.sm,
-);
+EdgeInsetsDirectional tableCellPadding(BuildContext context, int index) =>
+    EdgeInsetsDirectional.only(
+      start: index == 0 ? 0 : Oito2SpacingTheme.of(context).xs,
+      end: Oito2SpacingTheme.of(context).sm,
+    );
 
 /// The column widths of a widget with table columns: the widths of the
 /// last layout and the widths set by resizing, kept until the app
@@ -403,7 +405,7 @@ class TableHeader<R> extends StatelessWidget {
   /// label in its padding, wrapped by [wrapCell].
   Widget _cell(BuildContext context, int index) {
     final cell = Padding(
-      padding: tableCellPadding(index),
+      padding: tableCellPadding(context, index),
       child: Align(
         alignment: columns[index].alignment,
         child: _label(context, index),

@@ -20,6 +20,7 @@ import 'dart:ui' show SemanticsRole;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'utilities.dart';
 import 'widget_helpers.dart';
@@ -52,7 +53,7 @@ class Oito2Tab extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
-        spacing: Oito2Spacing.sm,
+        spacing: Oito2SpacingTheme.of(context).sm,
         children: [
           if (icon case final icon?)
             IconTheme.merge(
@@ -139,6 +140,8 @@ class Oito2TabBar extends StatelessWidget implements PreferredSizeWidget {
     // The subtle tabs always keep their own width, so they line up at the
     // leading edge.
     final scrollable = isScrollable || subtle;
+    // The padding stays fixed: it is part of [preferredSize], which has
+    // no context to read the spacing theme from.
     return Padding(
       padding: const EdgeInsets.all(Oito2Spacing.xs),
       child: TabBar(
@@ -166,7 +169,9 @@ class Oito2TabBar extends StatelessWidget implements PreferredSizeWidget {
         unselectedLabelColor: scheme.onSurfaceVariant,
         labelStyle: theme.textTheme.labelLarge,
         unselectedLabelStyle: theme.textTheme.labelLarge,
-        labelPadding: const EdgeInsets.symmetric(horizontal: Oito2Spacing.md),
+        labelPadding: EdgeInsets.symmetric(
+          horizontal: Oito2SpacingTheme.of(context).md,
+        ),
         overlayColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.hovered)
               ? scheme.onSurface.withValues(alpha: 0.06)
@@ -413,8 +418,8 @@ class _Oito2VerticalTabBarState extends State<Oito2VerticalTabBar> {
               child: SizedBox(
                 height: height,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Oito2Spacing.md,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Oito2SpacingTheme.of(context).md,
                   ),
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
@@ -486,7 +491,7 @@ class Oito2VerticalTabs extends StatelessWidget {
         SizedBox(
           width: tabBarWidth,
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(Oito2Spacing.xs),
+            padding: EdgeInsets.all(Oito2SpacingTheme.of(context).xs),
             child: Oito2VerticalTabBar(
               tabs: tabs,
               controller: controller,

@@ -30,15 +30,15 @@ class ShowcaseSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: Oito2Spacing.xl),
+      padding: EdgeInsets.only(bottom: Oito2SpacingTheme.of(context).xl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(title, style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: Oito2Spacing.md),
+          SizedBox(height: Oito2SpacingTheme.of(context).md),
           Wrap(
-            spacing: Oito2Spacing.md,
-            runSpacing: Oito2Spacing.md,
+            spacing: Oito2SpacingTheme.of(context).md,
+            runSpacing: Oito2SpacingTheme.of(context).md,
             children: children,
           ),
         ],
@@ -84,7 +84,7 @@ class Swatch extends StatelessWidget {
     return Container(
       width: 160,
       constraints: const BoxConstraints(minHeight: 72),
-      padding: const EdgeInsets.all(Oito2Spacing.sm),
+      padding: EdgeInsets.all(Oito2SpacingTheme.of(context).sm),
       decoration: BoxDecoration(
         color: background,
         borderRadius: Oito2ShapeTheme.of(context).mAll,
@@ -99,7 +99,7 @@ class Swatch extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
-            const SizedBox(height: Oito2Spacing.sm),
+            SizedBox(height: Oito2SpacingTheme.of(context).sm),
             Text(
               '#$hex · ${ratio.toStringAsFixed(1)}:1',
               style: const TextStyle(fontSize: 12),
@@ -186,7 +186,7 @@ class _ShowcaseFrameState extends State<ShowcaseFrame> {
             ),
           ],
         ),
-        const SizedBox(height: Oito2Spacing.sm),
+        SizedBox(height: Oito2SpacingTheme.of(context).sm),
         SizedBox(
           width: _width,
           height: widget.height,

@@ -1763,6 +1763,30 @@ void main() {
     });
   }
 
+  for (final density in [Oito2Density.compact, Oito2Density.spacious]) {
+    testWidgets('components ${density.name}', (tester) async {
+      await expectGoldenScene(
+        tester,
+        const _ComponentsScene(),
+        name: 'components_${density.name}',
+        colors: goldenSchemes['light']!,
+        // The spacious density needs more room than the default scene.
+        size: const Size(640, 560),
+        density: density,
+      );
+    });
+
+    testWidgets('menus and lists ${density.name}', (tester) async {
+      await expectGoldenScene(
+        tester,
+        const _MenusListsScene(),
+        name: 'menus_lists_${density.name}',
+        colors: goldenSchemes['light']!,
+        density: density,
+      );
+    });
+  }
+
   for (final MapEntry(key: name, value: colors) in goldenSchemes.entries) {
     testWidgets('components in $name', (tester) async {
       await expectGoldenScene(

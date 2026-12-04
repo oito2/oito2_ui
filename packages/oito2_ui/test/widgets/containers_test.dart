@@ -19,6 +19,39 @@ import 'package:oito2_ui/oito2_ui.dart';
 import 'package:oito2_ui_test_utils/oito2_ui_test_utils.dart';
 
 void main() {
+  testWidgets('inner spacing follows the density of the theme', (tester) async {
+    Future<(double, double)> measure(Oito2Density density) async {
+      await pumpOito2(
+        tester,
+        const Center(
+          child: Oito2Tile(
+            leading: Icon(LucideIcons.wifi),
+            title: Text('Wi-Fi'),
+          ),
+        ),
+        theme: Oito2Theme.light(platform: testPlatform, density: density),
+      );
+      // The app animates from the previous theme to the new one.
+      await tester.pumpAndSettle();
+      final tile = tester.getRect(find.byType(Oito2Tile));
+      final title = tester.getRect(find.text('Wi-Fi'));
+      return (tile.height, title.left - tile.left);
+    }
+
+    final (compactHeight, compactInset) = await measure(Oito2Density.compact);
+    final (height, inset) = await measure(Oito2Density.standard);
+    final (spaciousHeight, spaciousInset) = await measure(
+      Oito2Density.spacious,
+    );
+    // The tile pads its content with the md step above and below (8, 12,
+    // 16), and puts the lg step (8, 16, 24) and the md step around the
+    // leading icon.
+    expect(height - compactHeight, 2 * (12 - 8));
+    expect(spaciousHeight - height, 2 * (16 - 12));
+    expect(inset - compactInset, (16 - 8) + (12 - 8));
+    expect(spaciousInset - inset, (24 - 16) + (16 - 12));
+  });
+
   final colors = Oito2ColorTheme.light();
 
   testWidgets('Oito2BorderContainer draws the outline and surface', (

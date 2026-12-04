@@ -22,7 +22,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../tokens/geometry.dart';
+import '../theme/extensions/spacing_theme.dart';
 import 'chips_and_pages.dart';
 import 'icon_buttons.dart';
 import 'utilities.dart';
@@ -305,7 +305,7 @@ class _Oito2CarouselState extends State<Oito2Carousel>
                     Positioned.fill(child: pages),
                     if (widget.navigationControls) ...[
                       PositionedDirectional(
-                        start: Oito2Spacing.sm,
+                        start: Oito2SpacingTheme.of(context).sm,
                         top: 0,
                         bottom: 0,
                         child: Center(
@@ -320,7 +320,7 @@ class _Oito2CarouselState extends State<Oito2Carousel>
                         ),
                       ),
                       PositionedDirectional(
-                        end: Oito2Spacing.sm,
+                        end: Oito2SpacingTheme.of(context).sm,
                         top: 0,
                         bottom: 0,
                         child: Center(
@@ -340,7 +340,9 @@ class _Oito2CarouselState extends State<Oito2Carousel>
               ),
               if (widget.pageIndicator && count > 1)
                 Padding(
-                  padding: const EdgeInsets.only(top: Oito2Spacing.sm),
+                  padding: EdgeInsets.only(
+                    top: Oito2SpacingTheme.of(context).sm,
+                  ),
                   child: Oito2PageIndicator(
                     length: count,
                     page: _page.clamp(0, count - 1),

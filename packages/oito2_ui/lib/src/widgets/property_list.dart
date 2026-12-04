@@ -18,6 +18,7 @@ import 'dart:math' as math;
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'copy.dart';
 import 'widget_helpers.dart';
@@ -158,8 +159,8 @@ class Oito2PropertyList extends StatelessWidget {
                   SelectionContainer.disabled(
                     child: Padding(
                       padding: EdgeInsets.only(
-                        top: index == 0 ? 0 : Oito2Spacing.md,
-                        bottom: Oito2Spacing.xs,
+                        top: index == 0 ? 0 : Oito2SpacingTheme.of(context).md,
+                        bottom: Oito2SpacingTheme.of(context).xs,
                       ),
                       child: Semantics(
                         header: true,
@@ -168,7 +169,7 @@ class Oito2PropertyList extends StatelessWidget {
                     ),
                   )
                 else if (index > 0)
-                  const SizedBox(height: Oito2Spacing.md),
+                  SizedBox(height: Oito2SpacingTheme.of(context).md),
                 for (final property in group.properties)
                   _PropertyRow(
                     property: property,
@@ -242,7 +243,7 @@ class _PropertyRowState extends State<_PropertyRow> {
             )
           : Row(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: Oito2Spacing.md,
+              spacing: Oito2SpacingTheme.of(context).md,
               children: [
                 SizedBox(
                   width: widget.labelWidth,

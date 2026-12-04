@@ -21,6 +21,7 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'info.dart';
 import 'widget_helpers.dart';
@@ -137,8 +138,8 @@ class Oito2Alert extends StatelessWidget {
     Widget actionRow() => TextButtonTheme(
       data: TextButtonThemeData(style: actionStyle.merge(buttonStyle)),
       child: Wrap(
-        spacing: Oito2Spacing.xs,
-        runSpacing: Oito2Spacing.xs,
+        spacing: Oito2SpacingTheme.of(context).xs,
+        runSpacing: Oito2SpacingTheme.of(context).xs,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: actions,
       ),
@@ -147,12 +148,12 @@ class Oito2Alert extends StatelessWidget {
     final Widget body;
     if (compact) {
       body = Row(
-        spacing: Oito2Spacing.sm,
+        spacing: Oito2SpacingTheme.of(context).sm,
         children: [
           iconWidget,
           Expanded(
             child: Wrap(
-              spacing: Oito2Spacing.sm,
+              spacing: Oito2SpacingTheme.of(context).sm,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [?titleText, ?messageText],
             ),
@@ -164,20 +165,22 @@ class Oito2Alert extends StatelessWidget {
     } else {
       body = Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: Oito2Spacing.md,
+        spacing: Oito2SpacingTheme.of(context).md,
         children: [
           Padding(padding: const EdgeInsets.only(top: 1), child: iconWidget),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
-              spacing: Oito2Spacing.xs,
+              spacing: Oito2SpacingTheme.of(context).xs,
               children: [
                 ?titleText,
                 ?messageText,
                 if (actions.isNotEmpty)
                   Padding(
-                    padding: const EdgeInsets.only(top: Oito2Spacing.xs),
+                    padding: EdgeInsets.only(
+                      top: Oito2SpacingTheme.of(context).xs,
+                    ),
                     child: Transform.translate(
                       offset: Offset(startShift, 0),
                       child: actionRow(),
@@ -195,17 +198,19 @@ class Oito2Alert extends StatelessWidget {
       liveRegion: type == Oito2InfoType.danger || type == Oito2InfoType.warning,
       child: Container(
         padding: compact
-            ? const EdgeInsetsDirectional.fromSTEB(
-                Oito2Spacing.md,
-                Oito2Spacing.xs,
-                Oito2Spacing.xs,
-                Oito2Spacing.xs,
+            ? EdgeInsetsDirectional.fromSTEB(
+                Oito2SpacingTheme.of(context).md,
+                Oito2SpacingTheme.of(context).xs,
+                Oito2SpacingTheme.of(context).xs,
+                Oito2SpacingTheme.of(context).xs,
               )
             : EdgeInsetsDirectional.fromSTEB(
-                Oito2Spacing.md,
-                Oito2Spacing.md,
-                dismiss == null ? Oito2Spacing.md : Oito2Spacing.sm,
-                Oito2Spacing.md,
+                Oito2SpacingTheme.of(context).md,
+                Oito2SpacingTheme.of(context).md,
+                dismiss == null
+                    ? Oito2SpacingTheme.of(context).md
+                    : Oito2SpacingTheme.of(context).sm,
+                Oito2SpacingTheme.of(context).md,
               ),
         constraints: BoxConstraints(minHeight: compact ? 40 : 0),
         decoration: BoxDecoration(
@@ -236,7 +241,7 @@ class Oito2AlertStack extends StatefulWidget {
     super.key,
     required this.alerts,
     this.maxVisible = 3,
-    this.spacing = Oito2Spacing.sm,
+    this.spacing,
   }) : assert(maxVisible > 0, 'maxVisible must be positive'),
        assert(
          alerts.every((alert) => alert.key != null) &&
@@ -251,8 +256,9 @@ class Oito2AlertStack extends StatefulWidget {
   /// more" button.
   final int maxVisible;
 
-  /// The gap between alerts.
-  final double spacing;
+  /// The gap between alerts; the `sm` step of [Oito2SpacingTheme] when
+  /// null.
+  final double? spacing;
 
   /// Returns which alerts a stack shows, for alerts of [types] given in
   /// the order they were added.
@@ -372,6 +378,7 @@ class _Oito2AlertStackState extends State<Oito2AlertStack> {
     }
     final animateIn = _built;
     _built = true;
+    final spacing = widget.spacing ?? Oito2SpacingTheme.of(context).sm;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -381,13 +388,13 @@ class _Oito2AlertStackState extends State<Oito2AlertStack> {
             key: key,
             leaving: entry.leaving,
             animateIn: animateIn,
-            gap: index == 0 ? 0 : widget.spacing,
+            gap: index == 0 ? 0 : spacing,
             onRemoved: () => _remove(key),
             child: entry.alert,
           ),
         if (hidden > 0)
           Padding(
-            padding: EdgeInsets.only(top: widget.spacing / 2),
+            padding: EdgeInsets.only(top: spacing / 2),
             child: Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(

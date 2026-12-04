@@ -257,6 +257,21 @@ void main() {
     expect(picked.copyWith(clearRoundness: true), options);
   });
 
+  test('the spacing follows the system unless one is picked', () {
+    const linux = Oito2Platform(
+      targetPlatform: TargetPlatform.linux,
+      isWeb: false,
+    );
+    final none = Oito2SystemSettings.fallback(linux);
+    final cosmic = none.copyWith(density: Oito2Density.compact);
+    const options = ShowcaseOptions();
+    expect(options.spacingFor(none), Oito2Density.standard);
+    expect(options.spacingFor(cosmic), Oito2Density.compact);
+    final picked = options.copyWith(spacing: Oito2Density.spacious);
+    expect(picked.spacingFor(cosmic), Oito2Density.spacious);
+    expect(picked.copyWith(clearSpacing: true), options);
+  });
+
   testWidgets('the search field filters the page list', (tester) async {
     await pumpShowcase(tester);
     await tester.enterText(find.byType(TextField).first, 'button');

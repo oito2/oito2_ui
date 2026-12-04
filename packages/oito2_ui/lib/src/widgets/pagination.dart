@@ -19,6 +19,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../collections/list_collection.dart';
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'icon_buttons.dart';
 import 'menus.dart';
@@ -155,7 +156,7 @@ class Oito2Pagination extends StatelessWidget {
         ? null
         : Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: Oito2Spacing.sm,
+            spacing: Oito2SpacingTheme.of(context).sm,
             children: [
               Flexible(
                 child: Text(
@@ -180,8 +181,8 @@ class Oito2Pagination extends StatelessWidget {
         final pages = compact
             ? <Widget>[
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Oito2Spacing.sm,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Oito2SpacingTheme.of(context).sm,
                   ),
                   child: Text(strings.pageOf(page, pageCount)),
                 ),
@@ -210,8 +211,8 @@ class Oito2Pagination extends StatelessWidget {
               ];
         return Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: Oito2Spacing.lg,
-          runSpacing: Oito2Spacing.sm,
+          spacing: Oito2SpacingTheme.of(context).lg,
+          runSpacing: Oito2SpacingTheme.of(context).sm,
           children: [
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -253,7 +254,9 @@ class _PageButton extends StatelessWidget {
         onPressed: onPressed,
         style: TextButton.styleFrom(
           minimumSize: Size(height, densityOffsetHeight(context, height)),
-          padding: const EdgeInsets.symmetric(horizontal: Oito2Spacing.sm),
+          padding: EdgeInsets.symmetric(
+            horizontal: Oito2SpacingTheme.of(context).sm,
+          ),
           backgroundColor: current ? fill.fill : null,
           foregroundColor: current ? fill.onFill : scheme.onSurface,
         ),

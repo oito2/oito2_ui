@@ -33,6 +33,7 @@ import 'components/surfaces.dart';
 import 'extensions/navigation_themes.dart';
 import 'extensions/progress_theme.dart';
 import 'extensions/shape_theme.dart';
+import 'extensions/spacing_theme.dart';
 import 'extensions/syntax_theme.dart';
 import 'page_transitions.dart';
 
@@ -43,30 +44,34 @@ import 'page_transitions.dart';
 /// optional [Oito2Platform] that defaults to [Oito2Platform.current];
 /// [fromSystem] takes it from the settings.
 abstract final class Oito2Theme {
-  /// The light oito2 base theme with [accent] as the primary hue and the
-  /// corner radii of [roundness].
+  /// The light oito2 base theme with [accent] as the primary hue, the
+  /// corner radii of [roundness] and the spacing of [density].
   static ThemeData light({
     Color? accent,
     bool highContrast = false,
     Oito2Platform? platform,
     Oito2Roundness roundness = Oito2Roundness.round,
+    Oito2Density density = Oito2Density.standard,
   }) => fromColors(
     Oito2ColorTheme.light(accent: accent, highContrast: highContrast),
     platform: platform,
     roundness: roundness,
+    density: density,
   );
 
-  /// The dark oito2 base theme with [accent] as the primary hue and the
-  /// corner radii of [roundness].
+  /// The dark oito2 base theme with [accent] as the primary hue, the
+  /// corner radii of [roundness] and the spacing of [density].
   static ThemeData dark({
     Color? accent,
     bool highContrast = false,
     Oito2Platform? platform,
     Oito2Roundness roundness = Oito2Roundness.round,
+    Oito2Density density = Oito2Density.standard,
   }) => fromColors(
     Oito2ColorTheme.dark(accent: accent, highContrast: highContrast),
     platform: platform,
     roundness: roundness,
+    density: density,
   );
 
   /// The theme that follows the system [settings] for [brightness].
@@ -80,28 +85,34 @@ abstract final class Oito2Theme {
   ///
   /// The corner radii follow [roundness], otherwise the roundness the
   /// system reports, which only COSMIC does, otherwise
-  /// [Oito2Roundness.round].
+  /// [Oito2Roundness.round]. The spacing follows [density], otherwise the
+  /// density the system reports, which only COSMIC does, otherwise
+  /// [Oito2Density.standard].
   static ThemeData fromSystem(
     Oito2SystemSettings settings, {
     required Brightness brightness,
     Color? accent,
     bool followSystemAccent = false,
     Oito2Roundness? roundness,
+    Oito2Density? density,
   }) {
     final color = followSystemAccent ? settings.accentColor ?? accent : accent;
     final shape = roundness ?? settings.roundness ?? Oito2Roundness.round;
+    final spacing = density ?? settings.density ?? Oito2Density.standard;
     return brightness == Brightness.dark
         ? dark(
             accent: color,
             highContrast: settings.highContrast,
             platform: settings.platform,
             roundness: shape,
+            density: spacing,
           )
         : light(
             accent: color,
             highContrast: settings.highContrast,
             platform: settings.platform,
             roundness: shape,
+            density: spacing,
           );
   }
 
@@ -112,18 +123,23 @@ abstract final class Oito2Theme {
   /// [Oito2ColorTheme.chrome] and [Oito2ColorTheme.syntax] wrapped in
   /// [Oito2SyntaxTheme]); the theme also carries the navigation, progress
   /// and title bar extensions derived from them, and the
-  /// [Oito2ShapeTheme] of [roundness], which also shapes the components.
+  /// [Oito2ShapeTheme] of [roundness], which also shapes the components,
+  /// and the [Oito2SpacingTheme] of [density], which also spaces them. On
+  /// touch platforms the spacing is always [Oito2Density.standard].
   ///
-  /// Calls with an equal [colors], platform and [roundness] return the same
+  /// Calls with an equal [colors], platform, [roundness] and [density]
+  /// return the same
   /// [ThemeData] instance while it stays among the 16 most recently used.
   static ThemeData fromColors(
     Oito2ColorTheme colors, {
     Oito2Platform? platform,
     Oito2Roundness roundness = Oito2Roundness.round,
+    Oito2Density density = Oito2Density.standard,
   }) {
     _registerFontLicense();
     final target = platform ?? Oito2Platform.current();
-    final key = (colors, target, roundness);
+    final spacing = target.usesTouchInput ? Oito2Density.standard : density;
+    final key = (colors, target, roundness, spacing);
     final cached = _cache.remove(key);
     if (cached != null) return _cache[key] = cached;
     if (_cache.length >= 16) _cache.remove(_cache.keys.first);
@@ -131,13 +147,17 @@ abstract final class Oito2Theme {
       colors,
       target,
       Oito2ShapeTheme.forRoundness(roundness),
+      Oito2SpacingTheme.forDensity(spacing),
     );
   }
 
   /// The 16 most recently used themes, by scheme and platform, in least
   /// to most recently used order, so rebuilding an app with the same
   /// inputs returns the same theme.
-  static final Map<(Oito2ColorTheme, Oito2Platform, Oito2Roundness), ThemeData>
+  static final Map<
+    (Oito2ColorTheme, Oito2Platform, Oito2Roundness, Oito2Density),
+    ThemeData
+  >
   _cache = {};
 
   /// Builds the theme of [colors] for [target], with every component theme
@@ -146,6 +166,7 @@ abstract final class Oito2Theme {
     Oito2ColorTheme colors,
     Oito2Platform target,
     Oito2ShapeTheme shape,
+    Oito2SpacingTheme spacing,
   ) {
     final scheme = colors.colorScheme;
     final textTheme = Oito2Typography.textTheme(colors.brightness)
@@ -155,6 +176,7 @@ abstract final class Oito2Theme {
       platform: target,
       textTheme: textTheme,
       shape: shape,
+      spacing: spacing,
     );
     final inputDecorationTheme = buildInputDecorationTheme(c);
     final menuStyle = buildMenuStyle(c);
@@ -181,6 +203,7 @@ abstract final class Oito2Theme {
       pageTransitionsTheme: oito2PageTransitionsTheme(),
       extensions: [
         shape,
+        spacing,
         colors.semantic,
         colors.chrome,
         Oito2SyntaxTheme(colors.syntax),

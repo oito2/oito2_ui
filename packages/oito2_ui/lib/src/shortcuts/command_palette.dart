@@ -19,7 +19,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../collections/text_folding.dart';
 import '../l10n/oito2_localizations.dart';
-import '../tokens/geometry.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../widgets/highlighted_text.dart';
 import '../widgets/search.dart';
 import 'commands.dart';
@@ -165,7 +165,7 @@ class _CommandPaletteState extends State<_CommandPalette> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(Oito2Spacing.md),
+                  padding: EdgeInsets.all(Oito2SpacingTheme.of(context).md),
                   child: Oito2SearchField(
                     autofocus: true,
                     hintText: l10n.commandPaletteHint,
@@ -181,7 +181,7 @@ class _CommandPaletteState extends State<_CommandPalette> {
                 ),
                 if (matches.isEmpty)
                   Padding(
-                    padding: const EdgeInsets.all(Oito2Spacing.xl),
+                    padding: EdgeInsets.all(Oito2SpacingTheme.of(context).xl),
                     child: Text(
                       l10n.noCommandsFound,
                       style: theme.textTheme.bodyMedium?.copyWith(
@@ -194,7 +194,9 @@ class _CommandPaletteState extends State<_CommandPalette> {
                     child: ListView.builder(
                       controller: _scroll,
                       shrinkWrap: true,
-                      padding: const EdgeInsets.only(bottom: Oito2Spacing.sm),
+                      padding: EdgeInsets.only(
+                        bottom: Oito2SpacingTheme.of(context).sm,
+                      ),
                       itemCount: matches.length,
                       itemBuilder: (context, index) {
                         final command = matches[index];

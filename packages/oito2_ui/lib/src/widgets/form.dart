@@ -19,7 +19,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
-import '../tokens/geometry.dart';
+import '../theme/extensions/spacing_theme.dart';
 import 'alert.dart';
 import 'info.dart';
 import 'row_drag.dart' show announceTo;
@@ -494,7 +494,7 @@ class Oito2FieldLabel extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: Oito2Spacing.xs,
+      spacing: Oito2SpacingTheme.of(context).xs,
       children: [
         ExcludeSemantics(
           child: Text(

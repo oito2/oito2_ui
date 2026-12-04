@@ -21,6 +21,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../collections/list_collection.dart';
 import '../collections/selection_controller.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'list_reorder.dart';
 import 'row_drag.dart';
@@ -362,9 +363,9 @@ class _Oito2ListBoxState<T> extends State<Oito2ListBox<T>>
           constraints: BoxConstraints(
             minHeight: padsTapTargets(context) ? Oito2Sizes.minTouchTarget : 32,
           ),
-          padding: const EdgeInsets.symmetric(
-            horizontal: Oito2Spacing.sm,
-            vertical: Oito2Spacing.xs,
+          padding: EdgeInsets.symmetric(
+            horizontal: Oito2SpacingTheme.of(context).sm,
+            vertical: Oito2SpacingTheme.of(context).xs,
           ),
           decoration: BoxDecoration(
             color: selected ? scheme.secondaryContainer : null,
@@ -381,7 +382,7 @@ class _Oito2ListBoxState<T> extends State<Oito2ListBox<T>>
             child: DefaultTextStyle.merge(
               style: theme.textTheme.bodyMedium?.copyWith(color: foreground),
               child: Row(
-                spacing: Oito2Spacing.sm,
+                spacing: Oito2SpacingTheme.of(context).sm,
                 children: [
                   if (handle)
                     RowDragHandle(onStart: drag, dragging: reorderDragging),
@@ -425,7 +426,7 @@ class _Oito2ListBoxState<T> extends State<Oito2ListBox<T>>
             cursor: reorderCursor,
             child: SingleChildScrollView(
               controller: _scroll,
-              padding: const EdgeInsets.all(Oito2Spacing.xs),
+              padding: EdgeInsets.all(Oito2SpacingTheme.of(context).xs),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: 2,
@@ -433,10 +434,10 @@ class _Oito2ListBoxState<T> extends State<Oito2ListBox<T>>
                   for (final group in groups) ...[
                     if (group.group != null)
                       Padding(
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                          Oito2Spacing.sm,
-                          Oito2Spacing.sm,
-                          Oito2Spacing.sm,
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                          Oito2SpacingTheme.of(context).sm,
+                          Oito2SpacingTheme.of(context).sm,
+                          Oito2SpacingTheme.of(context).sm,
                           Oito2Spacing.xxs,
                         ),
                         child: Semantics(

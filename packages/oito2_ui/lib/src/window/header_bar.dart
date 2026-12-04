@@ -18,6 +18,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../foundation/platform_info.dart';
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import '../widgets/icon_buttons.dart';
 import '../widgets/search.dart';
@@ -242,7 +243,7 @@ class _Oito2HeaderBarState extends State<Oito2HeaderBar> {
           ? null
           : Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: Oito2Spacing.xs,
+              spacing: Oito2SpacingTheme.of(context).xs,
               children: widget.start,
             ),
       // On touch, the AppBar gives the leading slot a single button's
@@ -250,8 +251,8 @@ class _Oito2HeaderBarState extends State<Oito2HeaderBar> {
       // between them and a small inset.
       leadingWidth: starts > 1
           ? starts * Oito2Sizes.minTouchTarget +
-                (starts - 1) * Oito2Spacing.xs +
-                Oito2Spacing.sm
+                (starts - 1) * Oito2SpacingTheme.of(context).xs +
+                Oito2SpacingTheme.of(context).sm
           : null,
       actions: [
         ...widget.end,

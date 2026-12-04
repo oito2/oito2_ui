@@ -20,6 +20,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'controls.dart';
 import 'popover.dart';
@@ -156,7 +157,7 @@ class _Oito2ColorPickerState extends State<Oito2ColorPicker> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Oito2Spacing.md,
+        spacing: Oito2SpacingTheme.of(context).md,
         children: [
           _SaturationArea(hsv: _hsv, onChanged: _set),
           _ChannelSlider(
@@ -181,7 +182,7 @@ class _Oito2ColorPickerState extends State<Oito2ColorPicker> {
               onChanged: (v) => _set(_hsv.withAlpha(v)),
             ),
           Row(
-            spacing: Oito2Spacing.sm,
+            spacing: Oito2SpacingTheme.of(context).sm,
             children: [
               _ColorSample(
                 color: color,
@@ -647,7 +648,7 @@ class _ColorFields extends StatelessWidget {
               ),
             );
         return Row(
-          spacing: Oito2Spacing.xs,
+          spacing: Oito2SpacingTheme.of(context).xs,
           children: [
             field('R', strings.red, channel(color.r), 0),
             field('G', strings.green, channel(color.g), 1),
@@ -681,7 +682,7 @@ class _ColorFields extends StatelessWidget {
           ),
         );
         return Row(
-          spacing: Oito2Spacing.xs,
+          spacing: Oito2SpacingTheme.of(context).xs,
           children: [
             field(
               'H',
@@ -800,7 +801,7 @@ class _CommitFieldState extends State<_CommitField> {
           decoration: InputDecoration(
             prefixText: '${widget.label} ',
             contentPadding: EdgeInsets.symmetric(
-              horizontal: Oito2Spacing.sm,
+              horizontal: Oito2SpacingTheme.of(context).sm,
               vertical:
                   Theme.of(context).inputDecorationTheme.contentPadding
                       ?.resolve(Directionality.of(context))
@@ -856,7 +857,7 @@ class Oito2ColorPickerButton extends StatelessWidget {
           onPressed: onChanged == null ? null : controller.toggle,
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: Oito2Spacing.sm,
+            spacing: Oito2SpacingTheme.of(context).sm,
             children: [
               _ColorSample(
                 color: value,

@@ -17,6 +17,7 @@ import '../theme/extensions/shape_theme.dart';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'touch_target.dart';
 import 'widget_helpers.dart';
@@ -134,7 +135,7 @@ class Oito2SelectableContainer extends StatelessWidget {
     required this.child,
     required this.selected,
     this.onTap,
-    this.padding = const EdgeInsets.all(Oito2Spacing.sm),
+    this.padding,
     this.borderRadius,
     this.selectionColor,
   });
@@ -148,8 +149,9 @@ class Oito2SelectableContainer extends StatelessWidget {
   /// Called when the container is activated.
   final VoidCallback? onTap;
 
-  /// Space around the content.
-  final EdgeInsetsGeometry padding;
+  /// Space around the content; the `sm` step of [Oito2SpacingTheme] on
+  /// every side when null.
+  final EdgeInsetsGeometry? padding;
 
   /// The corner radius; defaults to the `m` radius of [Oito2ShapeTheme].
   final BorderRadius? borderRadius;
@@ -168,7 +170,7 @@ class Oito2SelectableContainer extends StatelessWidget {
       borderColor: const Color(0x00000000),
       hoverBorderColor: scheme.outlineVariant,
       borderRadius: borderRadius ?? Oito2ShapeTheme.of(context).mAll,
-      padding: padding,
+      padding: padding ?? EdgeInsets.all(Oito2SpacingTheme.of(context).sm),
       selectedColor: selectionColor,
       child: child,
     );
@@ -191,7 +193,7 @@ class Oito2Banner extends StatelessWidget {
     this.selected = false,
     this.color,
     this.tint,
-    this.padding = const EdgeInsets.all(Oito2Spacing.lg),
+    this.padding,
   });
 
   /// Creates a banner with [icon] before a [title] and an optional
@@ -206,7 +208,7 @@ class Oito2Banner extends StatelessWidget {
     bool selected = false,
     Color? color,
     Color? tint,
-    EdgeInsetsGeometry padding = const EdgeInsets.all(Oito2Spacing.lg),
+    EdgeInsetsGeometry? padding,
   }) : this(
          key: key,
          onTap: onTap,
@@ -237,8 +239,9 @@ class Oito2Banner extends StatelessWidget {
   /// A color blended lightly over the background.
   final Color? tint;
 
-  /// Space around the content.
-  final EdgeInsetsGeometry padding;
+  /// Space around the content; the `lg` step of [Oito2SpacingTheme] on
+  /// every side when null.
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
@@ -255,7 +258,7 @@ class Oito2Banner extends StatelessWidget {
       borderColor: scheme.outlineVariant,
       hoverBorderColor: scheme.outline,
       borderRadius: Oito2ShapeTheme.of(context).mAll,
-      padding: padding,
+      padding: padding ?? EdgeInsets.all(Oito2SpacingTheme.of(context).lg),
       child: child,
     );
   }
@@ -276,14 +279,14 @@ class _BannerTile extends StatelessWidget {
     final icon = this.icon;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: Oito2Spacing.lg,
+      spacing: Oito2SpacingTheme.of(context).lg,
       children: [
         ?icon,
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
-            spacing: Oito2Spacing.xs,
+            spacing: Oito2SpacingTheme.of(context).xs,
             children: [
               DefaultTextStyle.merge(
                 style: theme.textTheme.titleMedium,

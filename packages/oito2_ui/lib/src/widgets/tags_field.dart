@@ -22,6 +22,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../collections/list_collection.dart';
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'form.dart';
 import 'options_view.dart';
@@ -408,8 +409,10 @@ class _Oito2TagsFieldState extends State<Oito2TagsField>
           hint: _enabled ? strings.removeTagHint : null,
           child: Container(
             padding: EdgeInsetsDirectional.only(
-              start: Oito2Spacing.sm,
-              end: _enabled ? Oito2Spacing.xxs : Oito2Spacing.sm,
+              start: Oito2SpacingTheme.of(context).sm,
+              end: _enabled
+                  ? Oito2Spacing.xxs
+                  : Oito2SpacingTheme.of(context).sm,
             ),
             decoration: BoxDecoration(
               color: fill,
@@ -442,7 +445,9 @@ class _Oito2TagsFieldState extends State<Oito2TagsField>
                         canRequestFocus: false,
                         radius: 12,
                         child: Padding(
-                          padding: const EdgeInsets.all(Oito2Spacing.xs),
+                          padding: EdgeInsets.all(
+                            Oito2SpacingTheme.of(context).xs,
+                          ),
                           child: Icon(
                             LucideIcons.x,
                             size: 14,
@@ -562,7 +567,7 @@ class _Oito2TagsFieldState extends State<Oito2TagsField>
                   // Centers one 24-pixel row in the control height, net of the
                   // visual density adjustment the decorator applies.
                   contentPadding: EdgeInsets.symmetric(
-                    horizontal: Oito2Spacing.sm,
+                    horizontal: Oito2SpacingTheme.of(context).sm,
                     vertical:
                         (controlHeightOf(context) -
                             _rowHeight -
@@ -574,8 +579,8 @@ class _Oito2TagsFieldState extends State<Oito2TagsField>
                   ),
                 ),
                 child: Wrap(
-                  spacing: Oito2Spacing.xs,
-                  runSpacing: Oito2Spacing.xs,
+                  spacing: Oito2SpacingTheme.of(context).xs,
+                  runSpacing: Oito2SpacingTheme.of(context).xs,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     for (var i = 0; i < widget.tags.length; i++)
@@ -587,8 +592,8 @@ class _Oito2TagsFieldState extends State<Oito2TagsField>
                         heightFactor: 1,
                         alignment: AlignmentDirectional.centerStart,
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: Oito2Spacing.xs,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: Oito2SpacingTheme.of(context).xs,
                           ),
                           child: input,
                         ),

@@ -108,11 +108,11 @@ class _DocPageState extends State<DocPage> {
     final description = widget.description;
     final content = SingleChildScrollView(
       controller: _scroll,
-      padding: const EdgeInsets.fromLTRB(
-        Oito2Spacing.xl,
-        Oito2Spacing.xl,
-        Oito2Spacing.xl,
-        Oito2Spacing.xxl * 2,
+      padding: EdgeInsets.fromLTRB(
+        Oito2SpacingTheme.of(context).xl,
+        Oito2SpacingTheme.of(context).xl,
+        Oito2SpacingTheme.of(context).xl,
+        Oito2SpacingTheme.of(context).xxl * 2,
       ),
       child: Align(
         alignment: AlignmentDirectional.topStart,
@@ -128,10 +128,10 @@ class _DocPageState extends State<DocPage> {
                 ),
               ),
               if (description != null) ...[
-                const SizedBox(height: Oito2Spacing.sm),
+                SizedBox(height: Oito2SpacingTheme.of(context).sm),
                 DocText(description, style: theme.textTheme.bodyLarge),
               ],
-              const SizedBox(height: Oito2Spacing.md),
+              SizedBox(height: Oito2SpacingTheme.of(context).md),
               ...body,
             ],
           ),
@@ -152,17 +152,19 @@ class _DocPageState extends State<DocPage> {
               SizedBox(
                 width: 220,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
+                  padding: EdgeInsets.fromLTRB(
                     0,
-                    Oito2Spacing.xl,
-                    Oito2Spacing.lg,
-                    Oito2Spacing.lg,
+                    Oito2SpacingTheme.of(context).xl,
+                    Oito2SpacingTheme.of(context).lg,
+                    Oito2SpacingTheme.of(context).lg,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(bottom: Oito2Spacing.sm),
+                        padding: EdgeInsets.only(
+                          bottom: Oito2SpacingTheme.of(context).sm,
+                        ),
                         child: Text(
                           'On this page',
                           style: theme.textTheme.labelLarge,
@@ -265,8 +267,10 @@ class DocHeading extends StatelessWidget {
     };
     return Padding(
       padding: EdgeInsets.only(
-        top: level <= 2 ? Oito2Spacing.xl : Oito2Spacing.lg,
-        bottom: Oito2Spacing.sm,
+        top: level <= 2
+            ? Oito2SpacingTheme.of(context).xl
+            : Oito2SpacingTheme.of(context).lg,
+        bottom: Oito2SpacingTheme.of(context).sm,
       ),
       child: Semantics(
         header: true,
@@ -291,7 +295,7 @@ class DocText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: Oito2Spacing.sm),
+      padding: EdgeInsets.only(bottom: Oito2SpacingTheme.of(context).sm),
       child: SelectionArea(
         child: DocInlineText(
           text,
@@ -436,13 +440,13 @@ class DocCode extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: Oito2Spacing.md),
+      padding: EdgeInsets.only(bottom: Oito2SpacingTheme.of(context).md),
       child: Oito2BorderContainer(
         borderRadius: Oito2ShapeTheme.of(context).mAll,
         child: Oito2CodeBlock(
           code: code,
           language: language,
-          padding: const EdgeInsets.all(Oito2Spacing.md),
+          padding: EdgeInsets.all(Oito2SpacingTheme.of(context).md),
         ),
       ),
     );
@@ -459,7 +463,7 @@ class ExamplePanel extends StatelessWidget {
     this.region,
     this.regions = const [],
     this.minHeight = 120,
-    this.padding = const EdgeInsets.all(Oito2Spacing.xl),
+    this.padding,
   });
 
   /// The example.
@@ -475,15 +479,16 @@ class ExamplePanel extends StatelessWidget {
   /// The smallest height of the example area.
   final double minHeight;
 
-  /// The space around the example.
-  final EdgeInsetsGeometry padding;
+  /// The space around the example; the `xl` step of [Oito2SpacingTheme]
+  /// on every side when null.
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
     final names = [?region, ...regions];
     final sources = _DocRegions.of(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: Oito2Spacing.lg),
+      padding: EdgeInsets.only(bottom: Oito2SpacingTheme.of(context).lg),
       child: Oito2BorderContainer(
         borderRadius: Oito2ShapeTheme.of(context).mAll,
         child: Column(
@@ -492,7 +497,8 @@ class ExamplePanel extends StatelessWidget {
             ConstrainedBox(
               constraints: BoxConstraints(minHeight: minHeight),
               child: Padding(
-                padding: padding,
+                padding:
+                    padding ?? EdgeInsets.all(Oito2SpacingTheme.of(context).xl),
                 child: Center(child: child),
               ),
             ),
@@ -510,7 +516,7 @@ class ExamplePanel extends StatelessWidget {
                   return Oito2CodeBlock(
                     code: code,
                     language: 'dart',
-                    padding: const EdgeInsets.all(Oito2Spacing.md),
+                    padding: EdgeInsets.all(Oito2SpacingTheme.of(context).md),
                     borderRadius: BorderRadius.vertical(
                       bottom: Radius.circular(Oito2ShapeTheme.of(context).m),
                     ),
@@ -538,7 +544,7 @@ class DocNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: Oito2Spacing.md),
+      padding: EdgeInsets.only(bottom: Oito2SpacingTheme.of(context).md),
       child: Oito2InfoBox(type: type, subtitle: DocInlineText(text)),
     );
   }
@@ -560,9 +566,9 @@ class DocTable extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     Widget cell(String text, {bool head = false}) => Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: Oito2Spacing.md,
-        vertical: Oito2Spacing.sm,
+      padding: EdgeInsets.symmetric(
+        horizontal: Oito2SpacingTheme.of(context).md,
+        vertical: Oito2SpacingTheme.of(context).sm,
       ),
       child: DocInlineText(
         text,
@@ -570,7 +576,7 @@ class DocTable extends StatelessWidget {
       ),
     );
     return Padding(
-      padding: const EdgeInsets.only(bottom: Oito2Spacing.md),
+      padding: EdgeInsets.only(bottom: Oito2SpacingTheme.of(context).md),
       child: Oito2BorderContainer(
         borderRadius: Oito2ShapeTheme.of(context).mAll,
         child: Table(
@@ -670,7 +676,7 @@ class _DocList extends StatelessWidget {
     // after a shallower item.
     final counters = <int>[];
     return Padding(
-      padding: const EdgeInsets.only(bottom: Oito2Spacing.sm),
+      padding: EdgeInsets.only(bottom: Oito2SpacingTheme.of(context).sm),
       child: SelectionArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -679,7 +685,7 @@ class _DocList extends StatelessWidget {
               Padding(
                 padding: EdgeInsetsDirectional.only(
                   start: 24.0 * list.depthOf(i),
-                  bottom: Oito2Spacing.xs,
+                  bottom: Oito2SpacingTheme.of(context).xs,
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -747,7 +753,7 @@ class _ApiEntryView extends StatelessWidget {
         '${entry.kind} · package:${entry.package}',
         style: theme.textTheme.labelMedium?.copyWith(color: muted),
       ),
-      const SizedBox(height: Oito2Spacing.xs),
+      SizedBox(height: Oito2SpacingTheme.of(context).xs),
       if (summary.isNotEmpty) DocText(summary),
       if (entry.signature.isNotEmpty) DocCode(entry.signature),
     ];
@@ -855,14 +861,14 @@ class _ApiList extends StatelessWidget {
     );
     final subtitle = this.subtitle;
     return Padding(
-      padding: const EdgeInsets.only(bottom: Oito2Spacing.md),
+      padding: EdgeInsets.only(bottom: Oito2SpacingTheme.of(context).md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(title, style: theme.textTheme.titleSmall),
           if (subtitle != null && subtitle.isNotEmpty)
             DocText(subtitle.replaceAll('\n', ' ')),
-          const SizedBox(height: Oito2Spacing.xs),
+          SizedBox(height: Oito2SpacingTheme.of(context).xs),
           Oito2BorderContainer(
             borderRadius: Oito2ShapeTheme.of(context).mAll,
             child: Column(
@@ -870,9 +876,9 @@ class _ApiList extends StatelessWidget {
               children: [
                 for (var i = 0; i < rows.length; i++)
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: Oito2Spacing.md,
-                      vertical: Oito2Spacing.sm,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Oito2SpacingTheme.of(context).md,
+                      vertical: Oito2SpacingTheme.of(context).sm,
                     ),
                     decoration: BoxDecoration(
                       border: i == 0
@@ -887,7 +893,7 @@ class _ApiList extends StatelessWidget {
                         spacing: Oito2Spacing.xxs,
                         children: [
                           Wrap(
-                            spacing: Oito2Spacing.sm,
+                            spacing: Oito2SpacingTheme.of(context).sm,
                             runSpacing: Oito2Spacing.xxs,
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [

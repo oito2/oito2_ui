@@ -19,7 +19,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
-import '../tokens/geometry.dart';
+import '../theme/extensions/spacing_theme.dart';
 import 'touch_target.dart';
 import 'utilities.dart';
 import 'widget_helpers.dart';
@@ -149,7 +149,7 @@ class _Oito2EditableLabelState extends State<Oito2EditableLabel>
             decoration: InputDecoration(
               contentPadding: EdgeInsets.symmetric(
                 vertical:
-                    Oito2Spacing.xs -
+                    Oito2SpacingTheme.of(context).xs -
                     theme.visualDensity.baseSizeAdjustment.dy / 2,
               ),
               constraints: const BoxConstraints(),
@@ -184,7 +184,7 @@ class _Oito2EditableLabelState extends State<Oito2EditableLabel>
                       ? MouseCursor.defer
                       : SystemMouseCursors.text,
                   child: Padding(
-                    padding: const EdgeInsets.all(Oito2Spacing.xs),
+                    padding: EdgeInsets.all(Oito2SpacingTheme.of(context).xs),
                     child: Text(
                       empty ? (widget.placeholder ?? '') : widget.text,
                       style: empty

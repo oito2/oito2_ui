@@ -26,7 +26,28 @@ enum Oito2Roundness {
   square,
 }
 
+/// How much space components leave around and between their parts, in the
+/// three densities of the COSMIC desktop.
+///
+/// The density changes spacing only, never radii, font sizes or control
+/// heights.
+enum Oito2Density {
+  /// Less space: each step of the scale drops by about one step.
+  compact,
+
+  /// The default spacing.
+  standard,
+
+  /// More space: each step of the scale rises by about one step.
+  spacious,
+}
+
 /// Spacing tokens on a 4-point scale, for padding, gaps and margins.
+///
+/// These are the values of the standard density and never change. The
+/// components take their inner spacing from `Oito2SpacingTheme`, which has
+/// the same names and follows the density of the theme; use it where the
+/// spacing should follow the density too.
 abstract final class Oito2Spacing {
   /// Extra-extra-small spacing: 2.
   static const double xxs = 2;
@@ -59,21 +80,26 @@ abstract final class Oito2Spacing {
 /// Size tokens for controls and chrome.
 abstract final class Oito2Sizes {
   /// Height of buttons and single-line input fields on pointer platforms:
-  /// 34.
-  static const double buttonHeight = 34;
+  /// 32.
+  static const double buttonHeight = 32;
 
   /// Height of buttons and single-line input fields on touch platforms:
   /// 40, with the tap target padded to [minTouchTarget].
   static const double touchButtonHeight = 40;
 
-  /// Height of the window title bar: 46.
-  static const double titleBarHeight = 46;
+  /// Height of the window title bar: 40.
+  static const double titleBarHeight = 40;
 
-  /// Height of the items placed inside the title bar: 34.
-  static const double titleBarItemHeight = 34;
+  /// Height of the items placed inside the title bar: 32.
+  static const double titleBarItemHeight = 32;
 
-  /// Default icon size: 20.
-  static const double iconSize = 20;
+  /// Default icon size, for icons inside controls on pointer platforms:
+  /// 16.
+  static const double iconSize = 16;
+
+  /// Large icon size, for icons inside controls on touch platforms and for
+  /// navigation on pointer platforms: 20.
+  static const double iconSizeLarge = 20;
 
   /// Thickness of linear progress bars, Material and oito2 alike: 6.
   static const double progressHeight = 6;

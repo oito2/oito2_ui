@@ -228,7 +228,7 @@ class _Oito2NavigationMenuState extends State<Oito2NavigationMenu> {
           : item.onPressed,
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: Oito2Spacing.xs,
+        spacing: Oito2SpacingTheme.of(context).xs,
         children: [
           Text(item.label),
           if (hasPanel)
@@ -252,7 +252,7 @@ class _Oito2NavigationMenuState extends State<Oito2NavigationMenu> {
       controller: _popovers[index],
       focusOnOpen: _keyboard,
       maxWidth: widget.panelMaxWidth,
-      padding: const EdgeInsets.all(Oito2Spacing.lg),
+      padding: EdgeInsets.all(Oito2SpacingTheme.of(context).lg),
       semanticLabel: item.label,
       onOpenChanged: (isOpen) {
         if (!isOpen && _open == index) setState(() => _open = null);
@@ -295,7 +295,7 @@ class _Oito2NavigationMenuState extends State<Oito2NavigationMenu> {
         children: [
           Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: Oito2Spacing.xs,
+            spacing: Oito2SpacingTheme.of(context).xs,
             children: [
               for (var i = 0; i < widget.items.length; i++)
                 _trigger(context, i),
@@ -307,8 +307,8 @@ class _Oito2NavigationMenuState extends State<Oito2NavigationMenu> {
                   ? Duration.zero
                   : const Duration(milliseconds: 220),
               curve: Curves.easeOutCubic,
-              left: indicator.left + Oito2Spacing.sm,
-              width: indicator.width - Oito2Spacing.sm * 2,
+              left: indicator.left + Oito2SpacingTheme.of(context).sm,
+              width: indicator.width - Oito2SpacingTheme.of(context).sm * 2,
               top: indicator.bottom - 2,
               height: 2,
               child: IgnorePointer(

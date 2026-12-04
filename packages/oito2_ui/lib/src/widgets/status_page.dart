@@ -17,7 +17,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-import '../tokens/geometry.dart';
+import '../theme/extensions/spacing_theme.dart';
 
 /// A centered message for a page or pane without content to show, such
 /// as an empty folder, no search results or a failed load: a large
@@ -72,7 +72,9 @@ class Oito2StatusPage extends StatelessWidget {
           if (icon != null)
             Padding(
               padding: EdgeInsets.only(
-                bottom: compact ? Oito2Spacing.md : Oito2Spacing.xl,
+                bottom: compact
+                    ? Oito2SpacingTheme.of(context).md
+                    : Oito2SpacingTheme.of(context).xl,
               ),
               child: IconTheme.merge(
                 data: IconThemeData(
@@ -94,7 +96,7 @@ class Oito2StatusPage extends StatelessWidget {
           ),
           if (description != null)
             Padding(
-              padding: const EdgeInsets.only(top: Oito2Spacing.sm),
+              padding: EdgeInsets.only(top: Oito2SpacingTheme.of(context).sm),
               child: DefaultTextStyle.merge(
                 textAlign: TextAlign.center,
                 style:
@@ -108,24 +110,28 @@ class Oito2StatusPage extends StatelessWidget {
           if (actions.isNotEmpty)
             Padding(
               padding: EdgeInsets.only(
-                top: compact ? Oito2Spacing.md : Oito2Spacing.xl,
+                top: compact
+                    ? Oito2SpacingTheme.of(context).md
+                    : Oito2SpacingTheme.of(context).xl,
               ),
               child: Wrap(
                 alignment: WrapAlignment.center,
-                spacing: Oito2Spacing.sm,
-                runSpacing: Oito2Spacing.sm,
+                spacing: Oito2SpacingTheme.of(context).sm,
+                runSpacing: Oito2SpacingTheme.of(context).sm,
                 children: actions,
               ),
             ),
           if (child != null)
             Padding(
-              padding: const EdgeInsets.only(top: Oito2Spacing.md),
+              padding: EdgeInsets.only(top: Oito2SpacingTheme.of(context).md),
               child: child,
             ),
         ],
       ),
     );
-    final padding = compact ? Oito2Spacing.md : Oito2Spacing.xl;
+    final padding = compact
+        ? Oito2SpacingTheme.of(context).md
+        : Oito2SpacingTheme.of(context).xl;
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
         padding: EdgeInsets.all(padding),

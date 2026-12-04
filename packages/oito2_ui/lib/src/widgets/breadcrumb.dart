@@ -22,6 +22,7 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'touch_target.dart';
 import 'utilities.dart';
@@ -180,13 +181,13 @@ class _Oito2BreadcrumbState<T> extends State<Oito2Breadcrumb<T>> {
   bool _editing = false;
 
   /// The horizontal padding of a segment button.
-  static const _padding = Oito2Spacing.sm;
+  double get _padding => Oito2SpacingTheme.of(context).sm;
 
   /// The size of a segment icon.
   static const _iconSize = 16.0;
 
   /// The space between a segment icon and its label.
-  static const _iconGap = Oito2Spacing.xs;
+  double get _iconGap => Oito2SpacingTheme.of(context).xs;
 
   /// The width of a separator.
   static const _separatorWidth = Oito2Breadcrumb.separatorWidth;
@@ -384,7 +385,7 @@ class _Oito2BreadcrumbState<T> extends State<Oito2Breadcrumb<T>> {
       minSegmentWidth: _minButtonWidth,
       editWidth: widget.onSubmitted == null
           ? 0
-          : _iconButtonWidth + Oito2Spacing.xs,
+          : _iconButtonWidth + Oito2SpacingTheme.of(context).xs,
     );
     return collapsedEnd > collapsedStart
         ? (collapsedStart, collapsedEnd)
@@ -532,7 +533,9 @@ class _Oito2BreadcrumbState<T> extends State<Oito2Breadcrumb<T>> {
           order.add(node);
           row.add(
             Padding(
-              padding: const EdgeInsetsDirectional.only(start: Oito2Spacing.xs),
+              padding: EdgeInsetsDirectional.only(
+                start: Oito2SpacingTheme.of(context).xs,
+              ),
               child: _SegmentButton(
                 focusNode: node,
                 height: _buttonHeight,

@@ -22,6 +22,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'utilities.dart';
 import 'widget_helpers.dart';
@@ -95,7 +96,7 @@ class Oito2Steps extends StatelessWidget {
       return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Oito2Spacing.lg,
+        spacing: Oito2SpacingTheme.of(context).lg,
         children: [
           LayoutBuilder(
             builder: (context, constraints) {
@@ -113,10 +114,10 @@ class Oito2Steps extends StatelessWidget {
                     if (i > 0)
                       Expanded(
                         child: Padding(
-                          padding: const EdgeInsets.only(
+                          padding: EdgeInsets.only(
                             top: 14,
-                            left: Oito2Spacing.sm,
-                            right: Oito2Spacing.sm,
+                            left: Oito2SpacingTheme.of(context).sm,
+                            right: Oito2SpacingTheme.of(context).sm,
                           ),
                           child: _Connector(
                             done: i <= current,
@@ -152,21 +153,23 @@ class Oito2Steps extends StatelessWidget {
                 PositionedDirectional(
                   start: 0,
                   width: _indicatorSize,
-                  top: _indicatorSize + Oito2Spacing.xs,
-                  bottom: Oito2Spacing.xs,
+                  top: _indicatorSize + Oito2SpacingTheme.of(context).xs,
+                  bottom: Oito2SpacingTheme.of(context).xs,
                   child: _Connector(done: i < current, vertical: true),
                 ),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _Indicator(index: i, steps: this),
-                  const SizedBox(width: Oito2Spacing.md),
+                  SizedBox(width: Oito2SpacingTheme.of(context).md),
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.only(bottom: Oito2Spacing.lg),
+                      padding: EdgeInsets.only(
+                        bottom: Oito2SpacingTheme.of(context).lg,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: Oito2Spacing.sm,
+                        spacing: Oito2SpacingTheme.of(context).sm,
                         children: [
                           _StepHeader(index: i, steps: this, vertical: true),
                           if (i == current && steps[i].content != null)
@@ -345,7 +348,7 @@ class _StepHeader extends StatelessWidget {
           )
         : Column(
             mainAxisSize: MainAxisSize.min,
-            spacing: Oito2Spacing.xs,
+            spacing: Oito2SpacingTheme.of(context).xs,
             children: [
               _Indicator(index: index, steps: steps),
               text,

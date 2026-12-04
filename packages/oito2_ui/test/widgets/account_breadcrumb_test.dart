@@ -79,6 +79,24 @@ void main() {
       await tester.tap(find.text('Ana Souza'));
       await tester.pumpAndSettle();
       expect(find.text('Bruno Lima'), findsOneWidget);
+      // Each account row leaves the sm step above and below its avatar.
+      final row = tester.getRect(
+        find.ancestor(
+          of: find.text('Bruno Lima'),
+          matching: find.byType(MenuItemButton),
+        ),
+      );
+      final avatar = tester.getRect(
+        find.descendant(
+          of: find.ancestor(
+            of: find.text('Bruno Lima'),
+            matching: find.byType(MenuItemButton),
+          ),
+          matching: find.byType(Oito2Avatar),
+        ),
+      );
+      expect(avatar.top - row.top, greaterThanOrEqualTo(Oito2Spacing.sm));
+      expect(row.bottom - avatar.bottom, greaterThanOrEqualTo(Oito2Spacing.sm));
       expect(find.text('99+'), findsOneWidget);
       expect(find.text('Add account'), findsOneWidget);
       // Only the current account has a check mark.

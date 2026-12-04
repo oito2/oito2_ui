@@ -17,7 +17,7 @@ import '../theme/extensions/shape_theme.dart';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../tokens/geometry.dart';
+import '../theme/extensions/spacing_theme.dart';
 import 'utilities.dart';
 import 'widget_helpers.dart';
 
@@ -51,7 +51,7 @@ class Oito2ListTile extends StatelessWidget {
     this.centerTitle = false,
     this.borderRadius,
     this.contentPadding,
-    this.horizontalGap = Oito2Spacing.md,
+    this.horizontalGap,
     this.focusNode,
     this.autofocus = false,
   }) : assert(title == null || titleText == null),
@@ -74,7 +74,7 @@ class Oito2ListTile extends StatelessWidget {
     this.enabled = true,
     this.centerTitle = false,
     this.contentPadding,
-    this.horizontalGap = Oito2Spacing.md,
+    this.horizontalGap,
     this.focusNode,
     this.autofocus = false,
   }) : borderRadius = BorderRadius.zero,
@@ -119,8 +119,9 @@ class Oito2ListTile extends StatelessWidget {
   /// extra-small vertical spacing.
   final EdgeInsetsGeometry? contentPadding;
 
-  /// Space between [leading], the text and [trailing].
-  final double horizontalGap;
+  /// Space between [leading], the text and [trailing]; the `md` step of
+  /// [Oito2SpacingTheme] when null.
+  final double? horizontalGap;
 
   /// The focus node of the row; one is created when null.
   final FocusNode? focusNode;
@@ -165,12 +166,12 @@ class Oito2ListTile extends StatelessWidget {
       child: Padding(
         padding:
             contentPadding ??
-            const EdgeInsets.symmetric(
-              horizontal: Oito2Spacing.md,
-              vertical: Oito2Spacing.xs,
+            EdgeInsets.symmetric(
+              horizontal: Oito2SpacingTheme.of(context).md,
+              vertical: Oito2SpacingTheme.of(context).xs,
             ),
         child: Row(
-          spacing: horizontalGap,
+          spacing: horizontalGap ?? Oito2SpacingTheme.of(context).md,
           children: [
             if (leading != null)
               IconTheme.merge(

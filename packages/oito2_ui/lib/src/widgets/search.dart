@@ -17,6 +17,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import 'form.dart';
 import 'text_form_field_state.dart';
@@ -339,7 +340,7 @@ class _Oito2SearchTitleFieldState extends State<Oito2SearchTitleField> {
                 : Padding(
                     key: const ValueKey('title'),
                     padding: EdgeInsetsDirectional.only(
-                      start: buttonSize + Oito2Spacing.sm,
+                      start: buttonSize + Oito2SpacingTheme.of(context).sm,
                     ),
                     child: widget.title,
                   ),
