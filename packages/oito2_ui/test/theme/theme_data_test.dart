@@ -74,6 +74,13 @@ void main() {
         expect(body.color, s.onSurface);
       });
 
+      test('body text has no extra letter spacing', () {
+        final text = theme.textTheme;
+        for (final style in [text.bodyLarge, text.bodyMedium, text.bodySmall]) {
+          expect(style!.letterSpacing, 0);
+        }
+      });
+
       test('text buttons and outlined buttons use the text-safe tone', () {
         expect(
           theme.textButtonTheme.style!.foregroundColor!.resolve(_none),
@@ -198,6 +205,11 @@ void main() {
           (theme.dialogTheme.shape! as RoundedRectangleBorder).borderRadius,
           Oito2ShapeTheme.round.mAll,
         );
+        // Dialogs stand out by their shadow, with no border line.
+        expect(
+          (theme.dialogTheme.shape! as RoundedRectangleBorder).side,
+          BorderSide.none,
+        );
         expect(theme.bottomSheetTheme.backgroundColor, colors.chrome.dialog);
         expect(
           theme.bottomSheetTheme.modalBackgroundColor,
@@ -239,6 +251,25 @@ void main() {
         Oito2Theme.light(platform: _linux),
         same(Oito2Theme.light(platform: _linux)),
       );
+    });
+
+    test('another font family reaches the text and the components', () {
+      final theme = Oito2Theme.light(platform: _linux, fontFamily: 'Noto Sans');
+      expect(theme.textTheme.bodyMedium!.fontFamily, 'Noto Sans');
+      expect(theme.textTheme.titleLarge!.fontFamily, 'Noto Sans');
+      expect(
+        theme.filledButtonTheme.style!.textStyle!.resolve(_none)!.fontFamily,
+        'Noto Sans',
+      );
+      expect(
+        theme.textTheme.bodyMedium!.fontFamilyFallback,
+        Oito2Typography.fontFamilyFallback,
+      );
+      expect(
+        Oito2Theme.light(platform: _linux, fontFamily: 'Noto Sans'),
+        same(theme),
+      );
+      expect(Oito2Theme.light(platform: _linux), isNot(same(theme)));
     });
 
     test('fromRoles honors high contrast', () {

@@ -19,8 +19,8 @@ import 'package:material_ui/material_ui.dart';
 import 'widget_helpers.dart';
 
 /// A square icon button sized by the oito2 icon button theme to the
-/// control height: 32 pixels on pointer platforms and 40 on touch
-/// platforms, where the tap target is padded to 48.
+/// control height: 40 pixels, or 32 inside a title bar on pointer
+/// platforms; on touch platforms the tap target is padded to 48.
 ///
 /// With [isSelected], it is a toggle: the selected state fills the button
 /// with the secondary container and shows [selectedIcon] when given, and

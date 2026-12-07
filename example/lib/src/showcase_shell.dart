@@ -502,16 +502,26 @@ class _ShowcaseShellState extends State<ShowcaseShell> {
   Widget _page(ShowcasePage page) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Oito2PageHeader(
-        title: Text(page.title),
-        subtitle: Text(page.group.label),
-        actions: [
-          IconButton(
-            tooltip: 'View source',
-            icon: const Icon(LucideIcons.file_code),
-            onPressed: () => _showSource(page),
-          ),
-        ],
+      // The header lines up with the page content, which keeps the lg
+      // spacing from the island edges.
+      Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          Oito2Spacing.lg,
+          Oito2Spacing.md,
+          Oito2Spacing.md,
+          0,
+        ),
+        child: Oito2PageHeader(
+          title: Text(page.title),
+          subtitle: Text(page.group.label),
+          actions: [
+            IconButton(
+              tooltip: 'View source',
+              icon: const Icon(LucideIcons.file_code),
+              onPressed: () => _showSource(page),
+            ),
+          ],
+        ),
       ),
       Expanded(
         child: KeyedSubtree(
@@ -804,148 +814,179 @@ class _SettingsDialog extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Oito2DialogTitleBar(title: Text('Settings')),
-              Padding(
-                padding: const EdgeInsets.all(Oito2Spacing.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: Oito2Spacing.sm,
-                  children: [
-                    Oito2SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('Compact mode'),
-                      subtitle: const Text('Icons-only sidebar'),
-                      value: options.compactMode,
-                      onChanged: (v) =>
-                          controller.update((o) => o.copyWith(compactMode: v)),
-                    ),
-                    Oito2SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('Right to left'),
-                      value: options.rtl,
-                      onChanged: (v) =>
-                          controller.update((o) => o.copyWith(rtl: v)),
-                    ),
-                    Text('Language', style: textTheme.titleSmall),
-                    SegmentedButton<String>(
-                      showSelectedIcon: false,
-                      segments: const [
-                        ButtonSegment(value: '', label: Text('System')),
-                        ButtonSegment(value: 'en', label: Text('English')),
-                        ButtonSegment(value: 'pt', label: Text('Português')),
-                      ],
-                      selected: {options.locale?.languageCode ?? ''},
-                      onSelectionChanged: (values) => controller.update(
-                        (o) => switch (values.single) {
-                          'en' => o.copyWith(locale: const Locale('en')),
-                          'pt' => o.copyWith(locale: const Locale('pt', 'BR')),
-                          _ => o.copyWith(clearLocale: true),
-                        },
+              // Scrolls when the window is too short for every setting.
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(Oito2Spacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: Oito2Spacing.sm,
+                    children: [
+                      Oito2SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('Compact mode'),
+                        subtitle: const Text('Icons-only sidebar'),
+                        value: options.compactMode,
+                        onChanged: (v) => controller.update(
+                          (o) => o.copyWith(compactMode: v),
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: Oito2Spacing.sm),
-                    Text('Control size', style: textTheme.titleSmall),
-                    SegmentedButton<ShowcaseDensity>(
-                      showSelectedIcon: false,
-                      segments: const [
-                        ButtonSegment(
-                          value: ShowcaseDensity.auto,
-                          label: Text('Automatic'),
-                        ),
-                        ButtonSegment(
-                          value: ShowcaseDensity.desktop,
-                          label: Text('Desktop'),
-                        ),
-                        ButtonSegment(
-                          value: ShowcaseDensity.touch,
-                          label: Text('Touch'),
-                        ),
-                      ],
-                      selected: {options.density},
-                      onSelectionChanged: (values) => controller.update(
-                        (o) => o.copyWith(density: values.single),
+                      Oito2SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('Right to left'),
+                        value: options.rtl,
+                        onChanged: (v) =>
+                            controller.update((o) => o.copyWith(rtl: v)),
                       ),
-                    ),
-                    const SizedBox(height: Oito2Spacing.sm),
-                    Text('Roundness', style: textTheme.titleSmall),
-                    SegmentedButton<Oito2Roundness?>(
-                      showSelectedIcon: false,
-                      segments: const [
-                        ButtonSegment(value: null, label: Text('System')),
-                        ButtonSegment(
-                          value: Oito2Roundness.round,
-                          label: Text('Round'),
+                      Text('Language', style: textTheme.titleSmall),
+                      SegmentedButton<String>(
+                        showSelectedIcon: false,
+                        segments: const [
+                          ButtonSegment(value: '', label: Text('System')),
+                          ButtonSegment(value: 'en', label: Text('English')),
+                          ButtonSegment(value: 'pt', label: Text('Português')),
+                        ],
+                        selected: {options.locale?.languageCode ?? ''},
+                        onSelectionChanged: (values) => controller.update(
+                          (o) => switch (values.single) {
+                            'en' => o.copyWith(locale: const Locale('en')),
+                            'pt' => o.copyWith(
+                              locale: const Locale('pt', 'BR'),
+                            ),
+                            _ => o.copyWith(clearLocale: true),
+                          },
                         ),
-                        ButtonSegment(
-                          value: Oito2Roundness.slightlyRound,
-                          label: Text('Slightly round'),
-                        ),
-                        ButtonSegment(
-                          value: Oito2Roundness.square,
-                          label: Text('Square'),
-                        ),
-                      ],
-                      selected: {options.roundness},
-                      onSelectionChanged: (values) => controller.update(
-                        (o) => switch (values.single) {
-                          null => o.copyWith(clearRoundness: true),
-                          final roundness => o.copyWith(roundness: roundness),
-                        },
                       ),
-                    ),
-                    const SizedBox(height: Oito2Spacing.sm),
-                    Text('Spacing', style: textTheme.titleSmall),
-                    SegmentedButton<Oito2Density?>(
-                      showSelectedIcon: false,
-                      segments: const [
-                        ButtonSegment(value: null, label: Text('System')),
-                        ButtonSegment(
-                          value: Oito2Density.compact,
-                          label: Text('Compact'),
-                        ),
-                        ButtonSegment(
-                          value: Oito2Density.standard,
-                          label: Text('Standard'),
-                        ),
-                        ButtonSegment(
-                          value: Oito2Density.spacious,
-                          label: Text('Spacious'),
-                        ),
-                      ],
-                      selected: {options.spacing},
-                      onSelectionChanged: (values) => controller.update(
-                        (o) => switch (values.single) {
-                          null => o.copyWith(clearSpacing: true),
-                          final spacing => o.copyWith(spacing: spacing),
-                        },
-                      ),
-                    ),
-                    if (Oito2WindowScope.maybeOf(context)
-                        is Oito2WindowDecorator) ...[
                       const SizedBox(height: Oito2Spacing.sm),
-                      Text('Window decoration', style: textTheme.titleSmall),
-                      SegmentedButton<Oito2DecorationMode>(
+                      Text('Control size', style: textTheme.titleSmall),
+                      SegmentedButton<ShowcaseDensity>(
                         showSelectedIcon: false,
                         segments: const [
                           ButtonSegment(
-                            value: Oito2DecorationMode.auto,
+                            value: ShowcaseDensity.auto,
                             label: Text('Automatic'),
                           ),
                           ButtonSegment(
-                            value: Oito2DecorationMode.clientSide,
-                            label: Text('App'),
+                            value: ShowcaseDensity.desktop,
+                            label: Text('Desktop'),
                           ),
                           ButtonSegment(
-                            value: Oito2DecorationMode.serverSide,
+                            value: ShowcaseDensity.touch,
+                            label: Text('Touch'),
+                          ),
+                        ],
+                        selected: {options.density},
+                        onSelectionChanged: (values) => controller.update(
+                          (o) => o.copyWith(density: values.single),
+                        ),
+                      ),
+                      const SizedBox(height: Oito2Spacing.sm),
+                      Text('Roundness', style: textTheme.titleSmall),
+                      SegmentedButton<Oito2Roundness?>(
+                        showSelectedIcon: false,
+                        segments: const [
+                          ButtonSegment(value: null, label: Text('System')),
+                          ButtonSegment(
+                            value: Oito2Roundness.round,
+                            label: Text('Round'),
+                          ),
+                          ButtonSegment(
+                            value: Oito2Roundness.slightlyRound,
+                            label: Text('Slightly round'),
+                          ),
+                          ButtonSegment(
+                            value: Oito2Roundness.square,
+                            label: Text('Square'),
+                          ),
+                        ],
+                        selected: {options.roundness},
+                        onSelectionChanged: (values) => controller.update(
+                          (o) => switch (values.single) {
+                            null => o.copyWith(clearRoundness: true),
+                            final roundness => o.copyWith(roundness: roundness),
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: Oito2Spacing.sm),
+                      Text('Spacing', style: textTheme.titleSmall),
+                      SegmentedButton<Oito2Density?>(
+                        showSelectedIcon: false,
+                        segments: const [
+                          ButtonSegment(value: null, label: Text('System')),
+                          ButtonSegment(
+                            value: Oito2Density.compact,
+                            label: Text('Compact'),
+                          ),
+                          ButtonSegment(
+                            value: Oito2Density.standard,
+                            label: Text('Standard'),
+                          ),
+                          ButtonSegment(
+                            value: Oito2Density.spacious,
+                            label: Text('Spacious'),
+                          ),
+                        ],
+                        selected: {options.spacing},
+                        onSelectionChanged: (values) => controller.update(
+                          (o) => switch (values.single) {
+                            null => o.copyWith(clearSpacing: true),
+                            final spacing => o.copyWith(spacing: spacing),
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: Oito2Spacing.sm),
+                      Text('Font', style: textTheme.titleSmall),
+                      SegmentedButton<ShowcaseFont>(
+                        showSelectedIcon: false,
+                        segments: const [
+                          ButtonSegment(
+                            value: ShowcaseFont.inter,
+                            label: Text('Inter'),
+                          ),
+                          ButtonSegment(
+                            value: ShowcaseFont.notoSans,
+                            label: Text('Noto Sans'),
+                          ),
+                          ButtonSegment(
+                            value: ShowcaseFont.system,
                             label: Text('System'),
                           ),
                         ],
-                        selected: {options.decoration},
-                        onSelectionChanged: (values) => controller.update(
-                          (o) => o.copyWith(decoration: values.single),
-                        ),
+                        selected: {options.font},
+                        onSelectionChanged: (values) async {
+                          final font = values.single;
+                          await font.load();
+                          controller.update((o) => o.copyWith(font: font));
+                        },
                       ),
+                      if (Oito2WindowScope.maybeOf(context)
+                          is Oito2WindowDecorator) ...[
+                        const SizedBox(height: Oito2Spacing.sm),
+                        Text('Window decoration', style: textTheme.titleSmall),
+                        SegmentedButton<Oito2DecorationMode>(
+                          showSelectedIcon: false,
+                          segments: const [
+                            ButtonSegment(
+                              value: Oito2DecorationMode.auto,
+                              label: Text('Automatic'),
+                            ),
+                            ButtonSegment(
+                              value: Oito2DecorationMode.clientSide,
+                              label: Text('App'),
+                            ),
+                            ButtonSegment(
+                              value: Oito2DecorationMode.serverSide,
+                              label: Text('System'),
+                            ),
+                          ],
+                          selected: {options.decoration},
+                          onSelectionChanged: (values) => controller.update(
+                            (o) => o.copyWith(decoration: values.single),
+                          ),
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ],

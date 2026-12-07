@@ -155,7 +155,7 @@ void main() {
     });
 
     // Only touch controls promise 48-pixel targets; pointer controls are
-    // 34 pixels high on purpose.
+    // 40 pixels high on purpose.
     if (!_touchTargetExceptions.containsKey(page.slug)) {
       testWidgets('${page.slug} has 48-pixel targets with touch controls', (
         tester,
@@ -320,6 +320,63 @@ void main() {
       find.descendant(of: header, matching: find.byTooltip('View source')),
       findsOneWidget,
     );
+    // The header keeps the page content's spacing from the island edges.
+    final island = tester.getRect(find.byType(Oito2Island));
+    final headerRect = tester.getRect(header);
+    expect(headerRect.left - island.left, Oito2Spacing.lg);
+    expect(headerRect.top - island.top, Oito2Spacing.md);
+  });
+
+  testWidgets('the settings dialog scrolls in a short window', (tester) async {
+    await pumpShowcase(tester, size: const Size(1000, 560));
+    await tester.tap(find.text('Settings'));
+    await _settle(tester);
+    expect(tester.takeException(), isNull);
+    await tester.scrollUntilVisible(
+      find.text('Spacing'),
+      100,
+      scrollable: find
+          .descendant(
+            of: find.byType(Dialog),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(find.text('Spacing'), findsOneWidget);
+  });
+
+  testWidgets('the font setting switches the text font', (tester) async {
+    await pumpShowcase(tester, size: const Size(1000, 900));
+    await tester.tap(find.text('Settings'));
+    await _settle(tester);
+    final dialog = find
+        .descendant(of: find.byType(Dialog), matching: find.byType(Scrollable))
+        .first;
+    await tester.scrollUntilVisible(
+      find.text('Noto Sans'),
+      100,
+      scrollable: dialog,
+    );
+    String family() =>
+        Theme.of(tester.element(find.text('Font')))
+            .textTheme
+            .bodyMedium!
+            .fontFamily!;
+    expect(family(), Oito2Typography.fontFamily);
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Noto Sans'));
+      await ShowcaseFont.notoSans.load();
+    });
+    await _settle(tester);
+    expect(family(), ShowcaseFont.notoSans.family);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(SegmentedButton<ShowcaseFont>),
+        matching: find.text('System'),
+      ),
+    );
+    await _settle(tester);
+    expect(family(), 'sans-serif');
   });
 
   testWidgets('the menus run the app commands', (tester) async {

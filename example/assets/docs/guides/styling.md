@@ -71,7 +71,7 @@ Padding(
 | Step | Used by | `round` (default) | `slightlyRound` | `square` |
 |---|---|---|---|---|
 | `xs` | Check boxes, menus and dropdown lists with their items | 4 | 2 | 2 |
-| `s` | Text fields, navigation items, chips, tooltips | 8 | 8 | 2 |
+| `s` | Text fields, navigation and sidebar items, chips, tooltips, islands | 8 | 8 | 2 |
 | `m` | Cards, popovers, dialogs, sheets | 16 | 8 | 2 |
 | `l` | Large app surfaces (unused by the built-in widgets) | 32 | 8 | 2 |
 | `full` | Buttons, the search field, badges | pill | 8 | 2 |

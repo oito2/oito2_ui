@@ -23,6 +23,7 @@ import '../tokens/geometry.dart';
 import '../tokens/typography.dart';
 import '../window/title_bar_theme.dart';
 import 'color_theme.dart';
+import 'components/bar_controls.dart';
 import 'components/buttons.dart';
 import 'components/component_context.dart';
 import 'components/inputs.dart';
@@ -45,33 +46,39 @@ import 'page_transitions.dart';
 /// [fromSystem] takes it from the settings.
 abstract final class Oito2Theme {
   /// The light oito2 base theme with [accent] as the primary hue, the
-  /// corner radii of [roundness] and the spacing of [density].
+  /// corner radii of [roundness], the spacing of [density] and the text in
+  /// [fontFamily], the bundled Inter by default.
   static ThemeData light({
     Color? accent,
     bool highContrast = false,
     Oito2Platform? platform,
     Oito2Roundness roundness = Oito2Roundness.round,
     Oito2Density density = Oito2Density.standard,
+    String fontFamily = Oito2Typography.fontFamily,
   }) => fromColors(
     Oito2ColorTheme.light(accent: accent, highContrast: highContrast),
     platform: platform,
     roundness: roundness,
     density: density,
+    fontFamily: fontFamily,
   );
 
   /// The dark oito2 base theme with [accent] as the primary hue, the
-  /// corner radii of [roundness] and the spacing of [density].
+  /// corner radii of [roundness], the spacing of [density] and the text in
+  /// [fontFamily], the bundled Inter by default.
   static ThemeData dark({
     Color? accent,
     bool highContrast = false,
     Oito2Platform? platform,
     Oito2Roundness roundness = Oito2Roundness.round,
     Oito2Density density = Oito2Density.standard,
+    String fontFamily = Oito2Typography.fontFamily,
   }) => fromColors(
     Oito2ColorTheme.dark(accent: accent, highContrast: highContrast),
     platform: platform,
     roundness: roundness,
     density: density,
+    fontFamily: fontFamily,
   );
 
   /// The theme that follows the system [settings] for [brightness].
@@ -87,7 +94,8 @@ abstract final class Oito2Theme {
   /// system reports, which only COSMIC does, otherwise
   /// [Oito2Roundness.round]. The spacing follows [density], otherwise the
   /// density the system reports, which only COSMIC does, otherwise
-  /// [Oito2Density.standard].
+  /// [Oito2Density.standard]. The text uses [fontFamily], the bundled
+  /// Inter by default.
   static ThemeData fromSystem(
     Oito2SystemSettings settings, {
     required Brightness brightness,
@@ -95,6 +103,7 @@ abstract final class Oito2Theme {
     bool followSystemAccent = false,
     Oito2Roundness? roundness,
     Oito2Density? density,
+    String fontFamily = Oito2Typography.fontFamily,
   }) {
     final color = followSystemAccent ? settings.accentColor ?? accent : accent;
     final shape = roundness ?? settings.roundness ?? Oito2Roundness.round;
@@ -106,6 +115,7 @@ abstract final class Oito2Theme {
             platform: settings.platform,
             roundness: shape,
             density: spacing,
+            fontFamily: fontFamily,
           )
         : light(
             accent: color,
@@ -113,6 +123,7 @@ abstract final class Oito2Theme {
             platform: settings.platform,
             roundness: shape,
             density: spacing,
+            fontFamily: fontFamily,
           );
   }
 
@@ -125,21 +136,24 @@ abstract final class Oito2Theme {
   /// and title bar extensions derived from them, and the
   /// [Oito2ShapeTheme] of [roundness], which also shapes the components,
   /// and the [Oito2SpacingTheme] of [density], which also spaces them. On
-  /// touch platforms the spacing is always [Oito2Density.standard].
+  /// touch platforms the spacing is always [Oito2Density.standard]. Every
+  /// text style uses [fontFamily], the bundled Inter by default, with the
+  /// [Oito2Typography.fontFamilyFallback] families.
   ///
-  /// Calls with an equal [colors], platform, [roundness] and [density]
-  /// return the same
-  /// [ThemeData] instance while it stays among the 16 most recently used.
+  /// Calls with an equal [colors], platform, [roundness], [density] and
+  /// [fontFamily] return the same [ThemeData] instance while it stays
+  /// among the 16 most recently used.
   static ThemeData fromColors(
     Oito2ColorTheme colors, {
     Oito2Platform? platform,
     Oito2Roundness roundness = Oito2Roundness.round,
     Oito2Density density = Oito2Density.standard,
+    String fontFamily = Oito2Typography.fontFamily,
   }) {
     _registerFontLicense();
     final target = platform ?? Oito2Platform.current();
     final spacing = target.usesTouchInput ? Oito2Density.standard : density;
-    final key = (colors, target, roundness, spacing);
+    final key = (colors, target, roundness, spacing, fontFamily);
     final cached = _cache.remove(key);
     if (cached != null) return _cache[key] = cached;
     if (_cache.length >= 16) _cache.remove(_cache.keys.first);
@@ -148,14 +162,15 @@ abstract final class Oito2Theme {
       target,
       Oito2ShapeTheme.forRoundness(roundness),
       Oito2SpacingTheme.forDensity(spacing),
+      fontFamily,
     );
   }
 
-  /// The 16 most recently used themes, by scheme and platform, in least
+  /// The 16 most recently used themes, by their inputs, in least
   /// to most recently used order, so rebuilding an app with the same
   /// inputs returns the same theme.
   static final Map<
-    (Oito2ColorTheme, Oito2Platform, Oito2Roundness, Oito2Density),
+    (Oito2ColorTheme, Oito2Platform, Oito2Roundness, Oito2Density, String),
     ThemeData
   >
   _cache = {};
@@ -167,10 +182,13 @@ abstract final class Oito2Theme {
     Oito2Platform target,
     Oito2ShapeTheme shape,
     Oito2SpacingTheme spacing,
+    String fontFamily,
   ) {
     final scheme = colors.colorScheme;
-    final textTheme = Oito2Typography.textTheme(colors.brightness)
-        .apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
+    final textTheme = Oito2Typography.textTheme(
+      colors.brightness,
+      family: fontFamily,
+    ).apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
     final c = ComponentThemeContext(
       colors: colors,
       platform: target,
@@ -179,6 +197,20 @@ abstract final class Oito2Theme {
       spacing: spacing,
     );
     final inputDecorationTheme = buildInputDecorationTheme(c);
+    // The controls inside a title bar keep the compact item height on
+    // pointer platforms; on touch platforms they keep the touch height.
+    final barControls = target.usesTouchInput
+        ? null
+        : BarControlsTheme.of(
+            ComponentThemeContext(
+              colors: colors,
+              platform: target,
+              textTheme: textTheme,
+              shape: shape,
+              spacing: spacing,
+              controlHeightOverride: Oito2Sizes.titleBarItemHeight,
+            ),
+          );
     final menuStyle = buildMenuStyle(c);
     final pointerDesktop = !target.usesTouchInput;
 
@@ -191,7 +223,7 @@ abstract final class Oito2Theme {
           ? MaterialTapTargetSize.padded
           : MaterialTapTargetSize.shrinkWrap,
       splashFactory: pointerDesktop ? NoSplash.splashFactory : null,
-      fontFamily: Oito2Typography.fontFamily,
+      fontFamily: fontFamily,
       fontFamilyFallback: Oito2Typography.fontFamilyFallback,
       textTheme: textTheme,
       scaffoldBackgroundColor: colors.background,
@@ -204,6 +236,7 @@ abstract final class Oito2Theme {
       extensions: [
         shape,
         spacing,
+        ?barControls,
         colors.semantic,
         colors.chrome,
         Oito2SyntaxTheme(colors.syntax),

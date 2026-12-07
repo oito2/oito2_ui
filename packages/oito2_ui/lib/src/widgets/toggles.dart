@@ -293,7 +293,7 @@ class _ToggleWidgetState extends State<_Toggle>
 /// and a tap cycles unchecked → checked → mixed. Space and Enter toggle it
 /// while focused, and the focus ring shows in keyboard navigation.
 ///
-/// The box is 20 pixels on pointer platforms, in a 32-pixel target, and
+/// The box is 20 pixels on pointer platforms, in a 40-pixel target, and
 /// 24 pixels on touch platforms, in a 48-pixel target.
 class Oito2Checkbox extends StatelessWidget {
   /// Creates a check box.

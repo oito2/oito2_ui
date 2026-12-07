@@ -17,7 +17,9 @@ import '../theme/extensions/shape_theme.dart';
 
 import 'dart:math' as math;
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/oito2_localizations.dart';
@@ -35,16 +37,21 @@ enum Oito2ChoiceChipBarStyle {
   wrap,
 }
 
-/// A bar of [ChoiceChip]s for picking one or more filters, shaped like the
-/// buttons, with the `full` radius of [Oito2ShapeTheme], unless [shape] is
-/// given.
+/// A bar of choices for picking one or more filters, drawn as connected
+/// segments: each row of choices sits in one outline with the `full`
+/// radius of [Oito2ShapeTheme], with a divider between neighbors, like a
+/// [SegmentedButton].
 ///
-/// A selected chip shows the secondary container fill and, with
-/// [showCheckmark], a check mark before its label.
+/// A selected choice shows the secondary container fill and, with
+/// [showCheckmark], a check mark before its label. The segments are as
+/// tall as the buttons; where the theme pads tap targets, each segment
+/// takes touches across [Oito2Sizes.minTouchTarget] pixels around its
+/// outline.
 ///
-/// In the [Oito2ChoiceChipBarStyle.row] style the chips scroll
+/// In the [Oito2ChoiceChipBarStyle.row] style the segments scroll
 /// horizontally, and arrow buttons and a soft edge shadow appear only on
-/// the sides with hidden chips.
+/// the sides with hidden segments. In the [Oito2ChoiceChipBarStyle.wrap]
+/// style the segments wrap over several rows, each with its own outline.
 class Oito2ChoiceChipBar extends StatefulWidget {
   /// Creates a choice chip bar.
   ///
@@ -61,23 +68,23 @@ class Oito2ChoiceChipBar extends StatefulWidget {
     this.previousLabel,
     this.nextLabel,
     this.showCheckmark = true,
-    this.shape,
   }) : assert(labels.length == isSelected.length);
 
-  /// The chip labels, usually [Text]s.
+  /// The choice labels, usually [Text]s.
   final List<Widget> labels;
 
-  /// Whether each chip is selected, in the order of [labels].
+  /// Whether each choice is selected, in the order of [labels].
   final List<bool> isSelected;
 
-  /// Called with the index of the activated chip; null disables the bar.
+  /// Called with the index of the activated choice; null disables the
+  /// bar.
   final ValueChanged<int>? onSelected;
 
-  /// How chips that don't fit are laid out.
+  /// How choices that don't fit are laid out.
   final Oito2ChoiceChipBarStyle style;
 
-  /// The space between chips, and between rows in the wrap style; the
-  /// `sm` step of [Oito2SpacingTheme] when null.
+  /// The space between rows in the wrap style; the `sm` step of
+  /// [Oito2SpacingTheme] when null.
   final double? spacing;
 
   /// The distance, in logical pixels, one arrow button press scrolls.
@@ -91,20 +98,16 @@ class Oito2ChoiceChipBar extends StatefulWidget {
   /// to [Oito2Localizations.scrollForward].
   final String? nextLabel;
 
-  /// Whether a selected chip shows a check mark; without it only the fill
-  /// marks the selection.
+  /// Whether a selected choice shows a check mark; without it only the
+  /// fill marks the selection.
   final bool showCheckmark;
-
-  /// The outline of the chips; the chip theme outline, as the other chips
-  /// have, when null.
-  final OutlinedBorder? shape;
 
   @override
   State<Oito2ChoiceChipBar> createState() => _Oito2ChoiceChipBarState();
 }
 
-/// Tracks which edges of the [Oito2ChoiceChipBar] row hide chips, to show
-/// the matching arrow buttons.
+/// Tracks which edges of the [Oito2ChoiceChipBar] row hide segments, to
+/// show the matching arrow buttons.
 class _Oito2ChoiceChipBarState extends State<Oito2ChoiceChipBar> {
   final _controller = ScrollController();
   bool _canGoBack = false;
@@ -127,7 +130,7 @@ class _Oito2ChoiceChipBarState extends State<Oito2ChoiceChipBar> {
     super.dispose();
   }
 
-  /// Recomputes whether chips are hidden before or after the visible
+  /// Recomputes whether segments are hidden before or after the visible
   /// part and rebuilds when that changes.
   void _update() {
     if (!_controller.hasClients) return;
@@ -160,29 +163,40 @@ class _Oito2ChoiceChipBarState extends State<Oito2ChoiceChipBar> {
           );
   }
 
-  /// Builds one [ChoiceChip] per label.
-  List<Widget> _chips() => [
-    for (var i = 0; i < widget.labels.length; i++)
-      ChoiceChip(
-        label: widget.labels[i],
-        selected: widget.isSelected[i],
-        showCheckmark: widget.showCheckmark,
-        shape: widget.shape,
-        mouseCursor: WidgetStateMouseCursor.clickable,
-        onSelected: widget.onSelected == null
-            ? null
-            : (_) => widget.onSelected!(i),
-      ),
-  ];
+  /// Builds the connected segments, one per label, wrapping over rows
+  /// when [wrap].
+  Widget _segments(BuildContext context, {required bool wrap}) {
+    final scheme = Theme.of(context).colorScheme;
+    final enabled = widget.onSelected != null;
+    final band = controlHeightOf(context);
+    return _SegmentRows(
+      wrap: wrap,
+      runSpacing: widget.spacing ?? Oito2SpacingTheme.of(context).sm,
+      bandHeight: band,
+      slotHeight: padsTapTargets(context)
+          ? math.max(band, Oito2Sizes.minTouchTarget)
+          : band,
+      radius: Oito2ShapeTheme.of(context).full,
+      outlineColor: enabled
+          ? scheme.outline
+          : scheme.onSurface.withValues(alpha: 0.12),
+      textDirection: Directionality.of(context),
+      children: [
+        for (var i = 0; i < widget.labels.length; i++)
+          _ChipSegment(
+            label: widget.labels[i],
+            selected: widget.isSelected[i],
+            showCheckmark: widget.showCheckmark,
+            onTap: enabled ? () => widget.onSelected!(i) : null,
+          ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     if (widget.style == Oito2ChoiceChipBarStyle.wrap) {
-      return Wrap(
-        spacing: widget.spacing ?? Oito2SpacingTheme.of(context).sm,
-        runSpacing: widget.spacing ?? Oito2SpacingTheme.of(context).sm,
-        children: _chips(),
-      );
+      return _segments(context, wrap: true);
     }
     Widget arrow(bool forward) => IconButton(
       tooltip: forward
@@ -205,10 +219,7 @@ class _Oito2ChoiceChipBarState extends State<Oito2ChoiceChipBar> {
               child: SingleChildScrollView(
                 controller: _controller,
                 scrollDirection: Axis.horizontal,
-                child: Row(
-                  spacing: widget.spacing ?? Oito2SpacingTheme.of(context).sm,
-                  children: _chips(),
-                ),
+                child: _segments(context, wrap: false),
               ),
             ),
           ),
@@ -217,6 +228,392 @@ class _Oito2ChoiceChipBarState extends State<Oito2ChoiceChipBar> {
       ),
     );
   }
+}
+
+/// One segment of an [Oito2ChoiceChipBar]: [label], after a check mark
+/// when [selected] and [showCheckmark], on the secondary container fill
+/// when [selected]. A null [onTap] disables it.
+class _ChipSegment extends StatelessWidget {
+  const _ChipSegment({
+    required this.label,
+    required this.selected,
+    required this.showCheckmark,
+    required this.onTap,
+  });
+
+  final Widget label;
+  final bool selected;
+  final bool showCheckmark;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final enabled = onTap != null;
+    final foreground = !enabled
+        ? scheme.onSurface.withValues(alpha: 0.38)
+        : selected
+        ? scheme.onSecondaryContainer
+        : scheme.onSurface;
+    final spacing = Oito2SpacingTheme.of(context);
+    return Semantics(
+      button: true,
+      selected: selected,
+      enabled: enabled,
+      child: Material(
+        color: selected
+            ? (enabled
+                  ? scheme.secondaryContainer
+                  : scheme.onSurface.withValues(alpha: 0.12))
+            : Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          mouseCursor: WidgetStateMouseCursor.clickable,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: spacing.md),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: spacing.xs,
+              children: [
+                if (selected && showCheckmark)
+                  Icon(
+                    LucideIcons.check,
+                    size: Oito2Sizes.iconSize,
+                    color: foreground,
+                  ),
+                DefaultTextStyle.merge(
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: foreground,
+                  ),
+                  maxLines: 1,
+                  child: label,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Lays [children] out in rows of connected segments: each segment as
+/// tall as [slotHeight] and as wide as it wants, a new row of [runSpacing]
+/// below when [wrap] and the next segment doesn't fit. Each row draws an
+/// outline [bandHeight] tall, centered in the slot, with [radius] corners
+/// in [outlineColor] and a divider between neighbors, and clips its
+/// segments to it.
+class _SegmentRows extends MultiChildRenderObjectWidget {
+  const _SegmentRows({
+    required this.wrap,
+    required this.runSpacing,
+    required this.bandHeight,
+    required this.slotHeight,
+    required this.radius,
+    required this.outlineColor,
+    required this.textDirection,
+    super.children,
+  });
+
+  final bool wrap;
+  final double runSpacing;
+  final double bandHeight;
+  final double slotHeight;
+  final double radius;
+  final Color outlineColor;
+  final TextDirection textDirection;
+
+  @override
+  _RenderSegmentRows createRenderObject(BuildContext context) =>
+      _RenderSegmentRows(
+        wrap: wrap,
+        runSpacing: runSpacing,
+        bandHeight: bandHeight,
+        slotHeight: slotHeight,
+        radius: radius,
+        outlineColor: outlineColor,
+        textDirection: textDirection,
+      );
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderSegmentRows renderObject,
+  ) {
+    renderObject
+      ..wrap = wrap
+      ..runSpacing = runSpacing
+      ..bandHeight = bandHeight
+      ..slotHeight = slotHeight
+      ..radius = radius
+      ..outlineColor = outlineColor
+      ..textDirection = textDirection;
+  }
+}
+
+/// The parent data of a segment: its offset and the row it is on.
+class _SegmentParentData extends ContainerBoxParentData<RenderBox> {
+  int row = 0;
+}
+
+/// The render object of [_SegmentRows].
+class _RenderSegmentRows extends RenderBox
+    with
+        ContainerRenderObjectMixin<RenderBox, _SegmentParentData>,
+        RenderBoxContainerDefaultsMixin<RenderBox, _SegmentParentData> {
+  _RenderSegmentRows({
+    required this._wrap,
+    required this._runSpacing,
+    required this._bandHeight,
+    required this._slotHeight,
+    required this._radius,
+    required this._outlineColor,
+    required this._textDirection,
+  });
+
+  bool get wrap => _wrap;
+  bool _wrap;
+  set wrap(bool value) {
+    if (value == _wrap) return;
+    _wrap = value;
+    markNeedsLayout();
+  }
+
+  double get runSpacing => _runSpacing;
+  double _runSpacing;
+  set runSpacing(double value) {
+    if (value == _runSpacing) return;
+    _runSpacing = value;
+    markNeedsLayout();
+  }
+
+  double get bandHeight => _bandHeight;
+  double _bandHeight;
+  set bandHeight(double value) {
+    if (value == _bandHeight) return;
+    _bandHeight = value;
+    markNeedsPaint();
+  }
+
+  double get slotHeight => _slotHeight;
+  double _slotHeight;
+  set slotHeight(double value) {
+    if (value == _slotHeight) return;
+    _slotHeight = value;
+    markNeedsLayout();
+  }
+
+  double get radius => _radius;
+  double _radius;
+  set radius(double value) {
+    if (value == _radius) return;
+    _radius = value;
+    markNeedsPaint();
+  }
+
+  Color get outlineColor => _outlineColor;
+  Color _outlineColor;
+  set outlineColor(Color value) {
+    if (value == _outlineColor) return;
+    _outlineColor = value;
+    markNeedsPaint();
+  }
+
+  TextDirection get textDirection => _textDirection;
+  TextDirection _textDirection;
+  set textDirection(TextDirection value) {
+    if (value == _textDirection) return;
+    _textDirection = value;
+    markNeedsLayout();
+  }
+
+  /// The segments of each row, in reading order, from the last layout.
+  List<List<RenderBox>> _rows = const [];
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _SegmentParentData) {
+      child.parentData = _SegmentParentData();
+    }
+  }
+
+  /// The constraints of a segment: the slot height and any width up to
+  /// [maxWidth].
+  BoxConstraints _childConstraints(double maxWidth) => BoxConstraints(
+    minHeight: slotHeight,
+    maxHeight: slotHeight,
+    maxWidth: maxWidth,
+  );
+
+  /// Splits the segments into rows that fit [maxWidth], given the width
+  /// of each by [widthOf]. Returns the rows and the widest row's width.
+  (List<List<RenderBox>>, double) _split(
+    double maxWidth,
+    double Function(RenderBox child) widthOf,
+  ) {
+    final rows = <List<RenderBox>>[];
+    var current = <RenderBox>[];
+    var x = 0.0;
+    var widest = 0.0;
+    var child = firstChild;
+    while (child != null) {
+      final width = widthOf(child);
+      if (wrap && current.isNotEmpty && x + width > maxWidth) {
+        rows.add(current);
+        widest = math.max(widest, x);
+        current = [];
+        x = 0;
+      }
+      current.add(child);
+      x += width;
+      child = childAfter(child);
+    }
+    if (current.isNotEmpty) {
+      rows.add(current);
+      widest = math.max(widest, x);
+    }
+    return (rows, widest);
+  }
+
+  /// Returns the size of [rows] that are [widest] wide.
+  Size _sizeOf(List<List<RenderBox>> rows, double widest) => Size(
+    widest,
+    rows.isEmpty
+        ? 0
+        : rows.length * slotHeight + (rows.length - 1) * runSpacing,
+  );
+
+  @override
+  Size computeDryLayout(covariant BoxConstraints constraints) {
+    final maxWidth = wrap ? constraints.maxWidth : double.infinity;
+    final inner = _childConstraints(maxWidth);
+    final (rows, widest) = _split(
+      maxWidth,
+      (child) => child.getDryLayout(inner).width,
+    );
+    return constraints.constrain(_sizeOf(rows, widest));
+  }
+
+  @override
+  double computeMinIntrinsicWidth(double height) {
+    var widest = 0.0;
+    var child = firstChild;
+    while (child != null) {
+      widest = math.max(widest, child.getMinIntrinsicWidth(slotHeight));
+      child = childAfter(child);
+    }
+    return wrap ? widest : computeMaxIntrinsicWidth(height);
+  }
+
+  @override
+  double computeMaxIntrinsicWidth(double height) {
+    var total = 0.0;
+    var child = firstChild;
+    while (child != null) {
+      total += child.getMaxIntrinsicWidth(slotHeight);
+      child = childAfter(child);
+    }
+    return total;
+  }
+
+  @override
+  double computeMinIntrinsicHeight(double width) =>
+      firstChild == null ? 0 : slotHeight;
+
+  @override
+  double computeMaxIntrinsicHeight(double width) =>
+      firstChild == null ? 0 : slotHeight;
+
+  @override
+  void performLayout() {
+    final maxWidth = wrap ? constraints.maxWidth : double.infinity;
+    final inner = _childConstraints(maxWidth);
+    var child = firstChild;
+    while (child != null) {
+      child.layout(inner, parentUsesSize: true);
+      child = childAfter(child);
+    }
+    final (rows, widest) = _split(maxWidth, (child) => child.size.width);
+    size = constraints.constrain(_sizeOf(rows, widest));
+    final rtl = textDirection == TextDirection.rtl;
+    for (final (index, row) in rows.indexed) {
+      final top = index * (slotHeight + runSpacing);
+      var x = 0.0;
+      for (final segment in row) {
+        final data = segment.parentData! as _SegmentParentData;
+        data.row = index;
+        data.offset = Offset(
+          rtl ? size.width - x - segment.size.width : x,
+          top,
+        );
+        x += segment.size.width;
+      }
+    }
+    _rows = rows;
+  }
+
+  /// The outline of [row]: the band across its segments, centered in the
+  /// slot height.
+  RRect _outlineOf(List<RenderBox> row) {
+    var left = double.infinity;
+    var right = double.negativeInfinity;
+    for (final segment in row) {
+      final data = segment.parentData! as _SegmentParentData;
+      left = math.min(left, data.offset.dx);
+      right = math.max(right, data.offset.dx + segment.size.width);
+    }
+    final first = row.first.parentData! as _SegmentParentData;
+    final top = first.offset.dy + (slotHeight - bandHeight) / 2;
+    return RRect.fromLTRBR(
+      left,
+      top,
+      right,
+      top + bandHeight,
+      Radius.circular(math.min(radius, bandHeight / 2)),
+    );
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    final line = Paint()
+      ..color = outlineColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    for (final row in _rows) {
+      final outline = _outlineOf(row);
+      context.pushClipRRect(
+        needsCompositing,
+        offset,
+        outline.outerRect,
+        outline,
+        (context, offset) {
+          for (final segment in row) {
+            final data = segment.parentData! as _SegmentParentData;
+            context.paintChild(segment, offset + data.offset);
+          }
+        },
+      );
+      final canvas = context.canvas;
+      canvas.drawRRect(outline.shift(offset).deflate(0.5), line);
+      // A divider on the reading-order end of every segment but the last.
+      for (final segment in row.take(row.length - 1)) {
+        final data = segment.parentData! as _SegmentParentData;
+        final x = textDirection == TextDirection.rtl
+            ? data.offset.dx
+            : data.offset.dx + segment.size.width;
+        canvas.drawLine(
+          offset + Offset(x, outline.top),
+          offset + Offset(x, outline.bottom),
+          line,
+        );
+      }
+    }
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      defaultHitTestChildren(result, position: position);
 }
 
 /// How an [Oito2PageIndicator] spaces its dots.

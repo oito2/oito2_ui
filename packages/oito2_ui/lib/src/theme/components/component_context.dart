@@ -36,6 +36,7 @@ class ComponentThemeContext {
     required this.textTheme,
     this.shape = Oito2ShapeTheme.round,
     this.spacing = Oito2SpacingTheme.standard,
+    this.controlHeightOverride,
   });
 
   /// The resolved colors.
@@ -52,6 +53,12 @@ class ComponentThemeContext {
 
   /// The inner spacing of the components.
   final Oito2SpacingTheme spacing;
+
+  /// The height of buttons and single-line fields instead of the one of
+  /// the platform, such as the compact height of the items inside a title
+  /// bar; null uses [Oito2Sizes.buttonHeight] or
+  /// [Oito2Sizes.touchButtonHeight].
+  final double? controlHeightOverride;
 
   /// The Material color scheme.
   ColorScheme get scheme => colors.colorScheme;
@@ -78,9 +85,11 @@ class ComponentThemeContext {
       ? scheme.primary
       : indicator;
 
-  /// Height of buttons and single-line fields.
+  /// Height of buttons and single-line fields: [controlHeightOverride]
+  /// when set, otherwise the one of the platform.
   double get controlHeight =>
-      isTouch ? Oito2Sizes.touchButtonHeight : Oito2Sizes.buttonHeight;
+      controlHeightOverride ??
+      (isTouch ? Oito2Sizes.touchButtonHeight : Oito2Sizes.buttonHeight);
 
   /// Size of icons inside controls: [Oito2Sizes.iconSizeLarge] for touch
   /// input, otherwise [Oito2Sizes.iconSize].

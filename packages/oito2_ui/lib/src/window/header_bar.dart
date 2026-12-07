@@ -13,10 +13,12 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../foundation/platform_info.dart';
+import '../foundation/system_settings.dart';
 import '../l10n/oito2_localizations.dart';
 import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
@@ -67,6 +69,8 @@ class Oito2HeaderBarSearch {
 /// With [search], a search button joins the end widgets; while the search
 /// is active the middle shows a search field in place of the title or the
 /// tabs, and Escape on the empty field, or the button again, closes it.
+/// On touch platforms the open search takes the whole bar, after a back
+/// button that closes it.
 /// [searchActive] makes the search controlled, together with
 /// [onSearchActiveChanged]; without it the bar keeps the state itself.
 /// With [menuChildren], a menu button opens the app's main menu at the
@@ -74,6 +78,11 @@ class Oito2HeaderBarSearch {
 ///
 /// The bar is an [Oito2WindowTitleBar], so it moves, maximizes and shows
 /// the window controls as the system does.
+///
+/// On touch platforms, in windows narrower than
+/// [Oito2HeaderBarBottomBar.breakpoint], an [Oito2HeaderBarBottomBar] in
+/// the same [Scaffold] takes the [end] widgets and the search and menu
+/// buttons, and the bar keeps [start] and the title.
 class Oito2HeaderBar extends StatefulWidget implements PreferredSizeWidget {
   /// Creates a header bar.
   ///
@@ -173,17 +182,88 @@ class Oito2HeaderBar extends StatefulWidget implements PreferredSizeWidget {
   State<Oito2HeaderBar> createState() => _Oito2HeaderBarState();
 }
 
+/// Whether [context] is on a touch platform in a window narrower than
+/// [Oito2HeaderBarBottomBar.breakpoint], where the end widgets of a header
+/// bar move to its bottom bar.
+bool _compactTouch(BuildContext context) =>
+    Oito2SystemScope.of(context).platform.usesTouchInput &&
+    MediaQuery.sizeOf(context).width < Oito2HeaderBarBottomBar.breakpoint;
+
+/// Connects the header bar and the bottom bars of one [Scaffold]: the
+/// bottom bars build the end widgets of [header], and the header bar
+/// leaves them out while a bottom bar is attached.
+class _HeaderBarLink extends ChangeNotifier {
+  _Oito2HeaderBarState? header;
+  final Set<State> bottomBars = {};
+  bool _scheduled = false;
+
+  /// Notifies the listeners after the current frame, since the header bar
+  /// and its bottom bars are siblings built in the same pass.
+  void changed() {
+    if (_scheduled) return;
+    _scheduled = true;
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      _scheduled = false;
+      notifyListeners();
+    });
+    SchedulerBinding.instance.ensureVisualUpdate();
+  }
+}
+
+final _links = Expando<_HeaderBarLink>('Oito2HeaderBar link');
+
+/// Returns the link of the closest [Scaffold], or null outside one.
+_HeaderBarLink? _linkOf(BuildContext context) {
+  final scaffold = Scaffold.maybeOf(context);
+  if (scaffold == null) return null;
+  return _links[scaffold] ??= _HeaderBarLink();
+}
+
 class _Oito2HeaderBarState extends State<Oito2HeaderBar> {
   bool _searchActive = false;
   final _searchButton = FocusNode(debugLabel: 'Oito2HeaderBar search');
+  _HeaderBarLink? _link;
 
   bool get _active =>
       widget.search != null && (widget.searchActive ?? _searchActive);
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final link = _linkOf(context);
+    if (link == _link) return;
+    _detach();
+    _link = link?..addListener(_linkChanged);
+    link?.header = this;
+    link?.changed();
+  }
+
+  @override
+  void didUpdateWidget(Oito2HeaderBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _link?.changed();
+  }
+
+  @override
   void dispose() {
+    _detach();
     _searchButton.dispose();
     super.dispose();
+  }
+
+  void _detach() {
+    final link = _link;
+    if (link == null) return;
+    link.removeListener(_linkChanged);
+    if (link.header == this) {
+      link.header = null;
+      link.changed();
+    }
+    _link = null;
+  }
+
+  void _linkChanged() {
+    if (mounted) setState(() {});
   }
 
   /// Opens or closes the search, reporting the request; a closed search
@@ -191,15 +271,47 @@ class _Oito2HeaderBarState extends State<Oito2HeaderBar> {
   void _setSearch(bool active) {
     if (widget.searchActive == null) setState(() => _searchActive = active);
     widget.onSearchActiveChanged?.call(active);
+    _link?.changed();
     if (!active) _searchButton.requestFocus();
+  }
+
+  /// The end widgets, followed by the search and menu buttons.
+  List<Widget> _endWidgets(BuildContext context) {
+    final search = widget.search;
+    final menuChildren = widget.menuChildren;
+    return [
+      ...widget.end,
+      if (search != null)
+        Oito2IconButton(
+          focusNode: _searchButton,
+          tooltip: MaterialLocalizations.of(context).searchFieldLabel,
+          isSelected: _active,
+          icon: const Icon(LucideIcons.search),
+          onPressed: () => _setSearch(!_active),
+        ),
+      if (menuChildren != null)
+        MenuAnchor(
+          menuChildren: menuChildren,
+          builder: (context, controller, _) => Oito2IconButton(
+            tooltip:
+                widget.menuTooltip ?? Oito2Localizations.of(context).mainMenu,
+            isSelected: controller.isOpen,
+            icon: const Icon(LucideIcons.menu),
+            onPressed: () =>
+                controller.isOpen ? controller.close() : controller.open(),
+          ),
+        ),
+    ];
   }
 
   /// The middle of the bar: the search field, the tabs or the title.
   Widget? _middle(BuildContext context) {
     final search = widget.search;
     if (_active && search != null) {
+      final touch = Oito2SystemScope.of(context).platform.usesTouchInput;
       return SizedBox(
-        width: search.fieldWidth,
+        // On touch platforms the field fills the bar.
+        width: touch ? double.infinity : search.fieldWidth,
         child: Oito2SearchField(
           controller: search.controller,
           hintText: search.hintText,
@@ -230,16 +342,22 @@ class _Oito2HeaderBarState extends State<Oito2HeaderBar> {
 
   @override
   Widget build(BuildContext context) {
-    final strings = Oito2Localizations.of(context);
-    final search = widget.search;
-    final menuChildren = widget.menuChildren;
+    final touch = Oito2SystemScope.of(context).platform.usesTouchInput;
     final starts = widget.start.length;
+    // On touch platforms the open search takes the whole bar, after a back
+    // button that closes it.
+    final searchOnly = touch && _active;
+    final link = _link;
+    final endBelow =
+        link != null && link.bottomBars.isNotEmpty && _compactTouch(context);
     return Oito2WindowTitleBar(
       title: _middle(context),
       // Tabs and the search field take clicks; a plain title lets the
       // window move from it.
       interactiveTitle: widget.tabs != null || _active,
-      leading: widget.start.isEmpty
+      leading: searchOnly
+          ? Oito2BackButton(onPressed: () => _setSearch(false))
+          : widget.start.isEmpty
           ? null
           : Row(
               mainAxisSize: MainAxisSize.min,
@@ -249,38 +367,93 @@ class _Oito2HeaderBarState extends State<Oito2HeaderBar> {
       // On touch, the AppBar gives the leading slot a single button's
       // width; several start widgets get a 48 dp target each, the gaps
       // between them and a small inset.
-      leadingWidth: starts > 1
+      leadingWidth: !searchOnly && starts > 1
           ? starts * Oito2Sizes.minTouchTarget +
                 (starts - 1) * Oito2SpacingTheme.of(context).xs +
                 Oito2SpacingTheme.of(context).sm
           : null,
-      actions: [
-        ...widget.end,
-        if (search != null)
-          Oito2IconButton(
-            focusNode: _searchButton,
-            tooltip: MaterialLocalizations.of(context).searchFieldLabel,
-            isSelected: _active,
-            icon: const Icon(LucideIcons.search),
-            onPressed: () => _setSearch(!_active),
-          ),
-        if (menuChildren != null)
-          MenuAnchor(
-            menuChildren: menuChildren,
-            builder: (context, controller, _) => Oito2IconButton(
-              tooltip: widget.menuTooltip ?? strings.mainMenu,
-              isSelected: controller.isOpen,
-              icon: const Icon(LucideIcons.menu),
-              onPressed: () =>
-                  controller.isOpen ? controller.close() : controller.open(),
-            ),
-          ),
-      ],
+      actions: searchOnly || endBelow ? const [] : _endWidgets(context),
       controller: widget.controller,
       platform: widget.platform,
       buttonSides: widget.buttonSides,
       backgroundColor: widget.backgroundColor,
       border: widget.border,
+    );
+  }
+}
+
+/// The bottom bar of an [Oito2HeaderBar] on phones: put it in the
+/// `bottomNavigationBar` of the [Scaffold] whose `appBar` is the header
+/// bar.
+///
+/// On touch platforms, in windows narrower than [breakpoint], it shows
+/// the end widgets of the header bar and its search and menu buttons, so
+/// they sit within reach of the thumb, and the header bar keeps its start
+/// widgets and title. Elsewhere, or without a header bar in the scaffold,
+/// it takes no space and the header bar keeps every widget.
+class Oito2HeaderBarBottomBar extends StatefulWidget {
+  /// Creates the bottom bar of a header bar.
+  const Oito2HeaderBarBottomBar({super.key});
+
+  /// The window width below which the bar shows on touch platforms, in
+  /// logical pixels.
+  static const double breakpoint = 600;
+
+  @override
+  State<Oito2HeaderBarBottomBar> createState() =>
+      _Oito2HeaderBarBottomBarState();
+}
+
+class _Oito2HeaderBarBottomBarState extends State<Oito2HeaderBarBottomBar> {
+  _HeaderBarLink? _link;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final link = _linkOf(context);
+    if (link == _link) return;
+    _detach();
+    _link = link?..addListener(_linkChanged);
+    link?.bottomBars.add(this);
+    link?.changed();
+  }
+
+  @override
+  void dispose() {
+    _detach();
+    super.dispose();
+  }
+
+  void _detach() {
+    final link = _link;
+    if (link == null) return;
+    link.removeListener(_linkChanged);
+    link.bottomBars.remove(this);
+    link.changed();
+    _link = null;
+  }
+
+  void _linkChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final header = _link?.header;
+    if (header == null || !header.mounted || !_compactTouch(context)) {
+      return const SizedBox.shrink();
+    }
+    final widgets = header._endWidgets(context);
+    if (widgets.isEmpty) return const SizedBox.shrink();
+    return BottomAppBar(
+      height: kToolbarHeight,
+      padding: EdgeInsets.symmetric(
+        horizontal: Oito2SpacingTheme.of(context).sm,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: widgets,
+      ),
     );
   }
 }

@@ -21,6 +21,7 @@ import '../foundation/platform_info.dart';
 import '../foundation/system_settings.dart';
 import '../foundation/window_button_layout.dart';
 import '../l10n/oito2_localizations.dart';
+import '../theme/components/bar_controls.dart';
 import '../theme/extensions/spacing_theme.dart';
 import '../tokens/geometry.dart';
 import '../widgets/navigation_page.dart';
@@ -346,12 +347,17 @@ class Oito2TitleBar extends StatelessWidget implements PreferredSizeWidget {
       ),
     );
 
-    final content = IconTheme.merge(
-      data: IconThemeData(color: foreground, size: Oito2Sizes.iconSize),
-      child: AnimatedOpacity(
-        opacity: state.isActive ? 1 : (barTheme.inactiveOpacity ?? 0.7),
-        duration: const Duration(milliseconds: 150),
-        child: toolbar,
+    // On pointer platforms the buttons and fields in the bar keep the
+    // compact title bar item height.
+    final content = Theme(
+      data: BarControlsTheme.apply(theme),
+      child: IconTheme.merge(
+        data: IconThemeData(color: foreground, size: Oito2Sizes.iconSize),
+        child: AnimatedOpacity(
+          opacity: state.isActive ? 1 : (barTheme.inactiveOpacity ?? 0.7),
+          duration: const Duration(milliseconds: 150),
+          child: toolbar,
+        ),
       ),
     );
 

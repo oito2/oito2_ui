@@ -113,7 +113,7 @@ class _CheckboxPageState extends State<CheckboxPage> {
         const DocText(
           'Assistive technologies read the box as checked, unchecked or '
           'mixed, with its `semanticLabel`. The box is 20 pixels in a '
-          '34-pixel target on pointer platforms, and 24 pixels in a '
+          '40-pixel target on pointer platforms, and 24 pixels in a '
           '48-pixel target on touch platforms. The focus ring shows in '
           'keyboard navigation.',
         ),

@@ -49,7 +49,7 @@ class Oito2Tab extends StatelessWidget {
       // adds below it make up the 48-pixel touch target.
       height: touch
           ? Oito2Sizes.minTouchTarget - _indicatorWeight
-          : Oito2Sizes.buttonHeight,
+          : controlHeightOf(context),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
@@ -119,7 +119,7 @@ class Oito2TabBar extends StatelessWidget implements PreferredSizeWidget {
   final bool isScrollable;
 
   /// The tab height that [preferredSize] reserves: the 48-pixel touch
-  /// target by default, which fits every platform. 36 pixels, the
+  /// target by default, which fits every platform. 42 pixels, the
   /// [Oito2Sizes.buttonHeight] and the indicator space, fit pointer
   /// platforms exactly. The tabs size themselves from the theme's tap
   /// target size, not from this value.
@@ -330,7 +330,7 @@ class _Oito2VerticalTabBarState extends State<Oito2VerticalTabBar> {
     final accent = semanticColorsOf(context).primaryText;
     final touch = theme.materialTapTargetSize == MaterialTapTargetSize.padded;
     // On touch platforms each tab reaches the 48-pixel minimum tap target.
-    final height = touch ? Oito2Sizes.minTouchTarget : Oito2Sizes.buttonHeight;
+    final height = touch ? Oito2Sizes.minTouchTarget : controlHeightOf(context);
     const gap = Oito2Spacing.xxs;
     final animation = controller.animation!;
     return Semantics(

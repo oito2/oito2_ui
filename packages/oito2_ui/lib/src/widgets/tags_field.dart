@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import 'dart:math' as math;
+
 import '../theme/extensions/shape_theme.dart';
 
 import 'package:flutter/foundation.dart';
@@ -564,18 +566,25 @@ class _Oito2TagsFieldState extends State<Oito2TagsField>
                           icon: const Icon(LucideIcons.x),
                         )
                       : null,
-                  // Centers one 24-pixel row in the control height, net of the
-                  // visual density adjustment the decorator applies.
+                  // Centers one row in the control height, net of the visual
+                  // density adjustment the decorator applies. Where tap
+                  // targets are padded, the row is as tall as the 48-pixel
+                  // targets of the tags, and the padding never goes below
+                  // zero.
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: Oito2SpacingTheme.of(context).sm,
-                    vertical:
-                        (controlHeightOf(context) -
-                            _rowHeight -
-                            Theme.of(context)
-                                .visualDensity
-                                .baseSizeAdjustment
-                                .dy) /
-                        2,
+                    vertical: math.max(
+                      0,
+                      (controlHeightOf(context) -
+                              (padsTapTargets(context)
+                                  ? Oito2Sizes.minTouchTarget
+                                  : _rowHeight) -
+                              Theme.of(context)
+                                  .visualDensity
+                                  .baseSizeAdjustment
+                                  .dy) /
+                          2,
+                    ),
                   ),
                 ),
                 child: Wrap(

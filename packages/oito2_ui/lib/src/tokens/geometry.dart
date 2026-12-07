@@ -80,8 +80,9 @@ abstract final class Oito2Spacing {
 /// Size tokens for controls and chrome.
 abstract final class Oito2Sizes {
   /// Height of buttons and single-line input fields on pointer platforms:
-  /// 32.
-  static const double buttonHeight = 32;
+  /// 40, the same as on touch platforms. The items inside a title bar keep
+  /// the compact [titleBarItemHeight].
+  static const double buttonHeight = 40;
 
   /// Height of buttons and single-line input fields on touch platforms:
   /// 40, with the tap target padded to [minTouchTarget].
@@ -90,7 +91,8 @@ abstract final class Oito2Sizes {
   /// Height of the window title bar: 40.
   static const double titleBarHeight = 40;
 
-  /// Height of the items placed inside the title bar: 32.
+  /// Height of the buttons, fields and other items placed inside the
+  /// title bar on pointer platforms: 32.
   static const double titleBarItemHeight = 32;
 
   /// Default icon size, for icons inside controls on pointer platforms:

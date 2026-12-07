@@ -8,7 +8,7 @@ The theme reads the platform once, through `Oito2Platform`, and sizes every cont
 
 | | Pointer | Touch |
 |---|---|---|
-| Control height (buttons, fields, list and table rows) | 32 px (`Oito2Sizes.buttonHeight`) | 40 px (`Oito2Sizes.touchButtonHeight`) |
+| Control height (buttons, fields, list and table rows) | 40 px (`Oito2Sizes.buttonHeight`); 32 px inside a title bar (`Oito2Sizes.titleBarItemHeight`) | 40 px (`Oito2Sizes.touchButtonHeight`) |
 | Icon size in controls | 16 px (`Oito2Sizes.iconSize`) | 20 px (`Oito2Sizes.iconSizeLarge`) |
 | Navigation icon size | 20 px (`Oito2Sizes.iconSizeLarge`) | 24 px |
 | Inner spacing | The theme `density` (`Oito2SpacingTheme`) | Always standard |
@@ -51,7 +51,7 @@ The oito2 layout puts the content on islands over a frame. The kit gives the pie
 | Classic text menu | `Oito2MenuBar` | One menu button below 600 px and on touch |
 | Search that opens the command palette | `Oito2CommandSearchButton` (Ctrl+K hint) | A search icon button on touch and below 160 px of room |
 | Sidebar on the frame | `Oito2Sidebar`, 220 px, 56 px when `collapsed` | In a `Drawer` |
-| Content and context panel | `Oito2Island` (`l` radius), apart by the `sm` gap | The content island fills the width |
+| Content and context panel | `Oito2Island` (`s` radius), apart by the `sm` gap | The content island fills the width |
 | Page header inside an island | `Oito2PageHeader` | The same header |
 
 `Oito2ChromeColors.frame` and `island` give the two colors: a gray frame around light islands in a light scheme, and a frame darker than the islands in a dark one. With server-side decorations the bar stays, without the window buttons.

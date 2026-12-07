@@ -47,16 +47,13 @@ CardThemeData buildCardTheme(ComponentThemeContext c) {
 }
 
 /// Returns the theme of dialogs: the chrome dialog tone with the `m`
-/// radius of cards and a thin `outlineVariant` border.
+/// radius of cards, set apart by their shadow alone, with no border.
 DialogThemeData buildDialogTheme(ComponentThemeContext c) {
   return DialogThemeData(
     backgroundColor: c.chrome.dialog,
     surfaceTintColor: _noTint,
     elevation: 6,
-    shape: RoundedRectangleBorder(
-      borderRadius: c.shape.mAll,
-      side: BorderSide(color: c.scheme.outlineVariant),
-    ),
+    shape: RoundedRectangleBorder(borderRadius: c.shape.mAll),
     titleTextStyle: c.textTheme.titleLarge,
     contentTextStyle: c.textTheme.bodyMedium,
     actionsPadding: EdgeInsets.fromLTRB(

@@ -143,7 +143,10 @@ void main() {
       );
       expect(pillOf('Inbox').color, pill);
       expect(pillOf('Today').color, Colors.transparent);
-      expect(pillOf('Inbox').shape, Oito2ShapeTheme.of(context).fullShape());
+      expect(
+        pillOf('Inbox').shape,
+        RoundedRectangleBorder(borderRadius: Oito2ShapeTheme.of(context).sAll),
+      );
 
       await tester.tap(find.text('Today'));
       await tester.pump();
@@ -364,7 +367,7 @@ void main() {
   });
 
   group('Oito2Island and Oito2PageHeader', () {
-    testWidgets('the island takes the island color and the l radius', (
+    testWidgets('the island takes the island color and the s radius', (
       tester,
     ) async {
       await pumpOito2(
@@ -390,7 +393,7 @@ void main() {
       );
       expect(
         (island.shape! as RoundedRectangleBorder).borderRadius,
-        Oito2ShapeTheme.of(context).lAll,
+        Oito2ShapeTheme.of(context).sAll,
       );
       final title = tester
           .widget<RichText>(

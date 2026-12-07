@@ -248,6 +248,26 @@ class _HeaderBarPageState extends State<HeaderBarPage> {
           'elsewhere, such as a Control+F shortcut, pass `searchActive` and '
           'update it in `onSearchActiveChanged`.',
         ),
+        const DocHeading('Phones and tablets', level: 3),
+        const DocText(
+          'On touch platforms the bar is an `AppBar`, 56 pixels high, and '
+          'the open search fills it after a back button that closes it. In '
+          'windows narrower than 600 pixels '
+          '(`Oito2HeaderBarBottomBar.breakpoint`), an '
+          '`Oito2HeaderBarBottomBar` in the `bottomNavigationBar` of the same '
+          '`Scaffold` takes the `end` widgets and the search and menu '
+          'buttons, within reach of the thumb, and the bar keeps `start` and '
+          'the title. Elsewhere the bottom bar takes no space.',
+        ),
+        const DocCode('''Scaffold(
+  appBar: Oito2HeaderBar(
+    title: const Text('Documents'),
+    end: [newFolderButton],
+    search: const Oito2HeaderBarSearch(),
+  ),
+  body: content,
+  bottomNavigationBar: const Oito2HeaderBarBottomBar(),
+)'''),
         const DocHeading('Accessibility'),
         const DocText(
           'The search and menu buttons are labeled by their tooltips, '
@@ -273,6 +293,7 @@ class _HeaderBarPageState extends State<HeaderBarPage> {
         ...apiReferenceWidgets([
           'Oito2HeaderBar',
           'Oito2HeaderBarSearch',
+          'Oito2HeaderBarBottomBar',
           'Oito2WindowTitleBar',
         ]),
       ],

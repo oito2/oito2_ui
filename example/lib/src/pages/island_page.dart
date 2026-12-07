@@ -105,7 +105,7 @@ class IslandPage extends StatelessWidget {
         const DocHeading('Usage'),
         const DocText(
           'In the oito2 frame, the main content and the optional context '
-          'panel are `Oito2Island`s: cards with the `l` radius of the shape '
+          'panel are `Oito2Island`s: cards with the `s` radius of the shape '
           'theme on the frame color, apart from each other and from the '
           'frame edges by a gap, usually the `sm` step of the spacing '
           'theme. `Oito2ChromeColors.frame` and `island` give the two '

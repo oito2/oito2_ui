@@ -25,8 +25,8 @@ import '../../tokens/geometry.dart';
 ///
 /// - [xs]: check boxes and other very small marks, and menus and
 ///   dropdown lists with their items;
-/// - [s]: text fields, navigation items, chips, tooltips and other small
-///   surfaces;
+/// - [s]: text fields, navigation and sidebar items, chips, tooltips,
+///   other small surfaces and the islands of the oito2 layout;
 /// - [m]: cards, popovers, dialogs, sheets and the window of client-side
 ///   decorations;
 /// - [l]: large surfaces of the app, unused by the built-in widgets;

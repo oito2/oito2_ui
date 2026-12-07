@@ -109,8 +109,8 @@ class Oito2SidebarSection {
 ///
 /// Sections may have a small title, collapsible and with a "+" button,
 /// and are otherwise set apart by dividers. Each entry has an icon, a
-/// label and an optional count; the [selected] one is a pill in the accent
-/// color. A click, Enter or Space on an entry calls [onSelected] with its
+/// label and an optional count; the [selected] one is a tint of the
+/// accent color with the `s` radius of the shape theme. A click, Enter or Space on an entry calls [onSelected] with its
 /// [Oito2SidebarItem.id].
 ///
 /// When [collapsed], the sidebar is [collapsedWidth] wide and shows only
@@ -281,7 +281,7 @@ class _Oito2SidebarState extends State<Oito2Sidebar> {
 }
 
 /// Provides the color of the [Oito2Sidebar] to its entries, which keep
-/// their text readable over the selection pill on it.
+/// their text readable over the selection tint on it.
 class _SidebarColor extends InheritedWidget {
   const _SidebarColor({required this.color, required super.child});
 
@@ -390,7 +390,7 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-/// An entry of an [Oito2Sidebar]: a pill with the icon and the label, or
+/// An entry of an [Oito2Sidebar]: a row with the icon and the label, or
 /// only the icon when [compact].
 class _SidebarEntry extends StatelessWidget {
   const _SidebarEntry({
@@ -469,10 +469,10 @@ class _SidebarEntry extends StatelessWidget {
           );
 
     Widget entry = Oito2FocusBorder(
-      borderRadius: shape.fullAll,
+      borderRadius: shape.sAll,
       child: Material(
         color: selected ? pill : Colors.transparent,
-        shape: shape.fullShape(),
+        shape: RoundedRectangleBorder(borderRadius: shape.sAll),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           mouseCursor: WidgetStateMouseCursor.clickable,

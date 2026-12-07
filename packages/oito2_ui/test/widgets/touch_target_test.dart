@@ -106,6 +106,28 @@ void main() {
     });
   });
 
+  testWidgets('a tags field with tags is as tall as their touch targets', (
+    tester,
+  ) async {
+    await pumpOito2(
+      tester,
+      Center(
+        child: SizedBox(
+          width: 360,
+          child: Oito2TagsField(
+            tags: const ['flutter', 'dart'],
+            onChanged: (_) {},
+          ),
+        ),
+      ),
+      theme: _touchTheme,
+    );
+    expect(
+      tester.getSize(find.byType(InputDecorator).first).height,
+      Oito2Sizes.minTouchTarget,
+    );
+  });
+
   group('touch targets reach 48 pixels on touch', () {
     final cases = <String, Widget Function()>{
       'search field and its clear button': () => SizedBox(

@@ -157,7 +157,7 @@ bool padsTapTargets(BuildContext context) =>
     Theme.of(context).materialTapTargetSize == MaterialTapTargetSize.padded;
 
 /// Returns the height of buttons and single-line fields in the closest
-/// theme: 32 pixels on pointer platforms and 40 on touch ones, read from
+/// theme: 40 pixels, or 32 inside a title bar on pointer platforms, read from
 /// the width of the input decoration icon boxes, which match the field
 /// height. Falls back to [Oito2Sizes.buttonHeight] when the theme sets no
 /// icon box size.

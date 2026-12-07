@@ -219,18 +219,18 @@ void main() {
       );
       await _key(tester, LogicalKeyboardKey.tab);
       await _key(tester, LogicalKeyboardKey.pageDown);
-      // The 300-pixel list shows 9 rows of 32 pixels; a page moves 8.
+      // The 300-pixel list shows 7 rows of 40 pixels; a page moves 6.
       await _key(tester, LogicalKeyboardKey.space);
-      expect(controller.selectedValues, ['Row 8']);
+      expect(controller.selectedValues, ['Row 6']);
       await _key(tester, LogicalKeyboardKey.end);
       expect(find.text('Row 9999'), findsOneWidget);
       expect(find.text('Row 0'), findsNothing);
       await _key(tester, LogicalKeyboardKey.space);
       await _key(tester, LogicalKeyboardKey.pageUp, shift: true);
       expect(controller.selectedValues, [
-        for (var i = 9991; i < 10000; i++) 'Row $i',
+        for (var i = 9993; i < 10000; i++) 'Row $i',
       ]);
-      expect(find.text('Row 9991'), findsOneWidget);
+      expect(find.text('Row 9993'), findsOneWidget);
     });
 
     testWidgets('builds only the rows in view of 10,000', (tester) async {
@@ -253,13 +253,13 @@ void main() {
           ),
         ),
       );
-      // 400 pixels of 32-pixel rows.
+      // 400 pixels of 40-pixel rows.
       expect(built.length, lessThanOrEqualTo(13));
       expect(built.first, 'Row 0');
       built.clear();
       await tester.drag(
         find.byType(Oito2VirtualList<String>),
-        const Offset(0, -3200),
+        const Offset(0, -4000),
       );
       await tester.pump();
       expect(built.length, lessThanOrEqualTo(26));
@@ -420,8 +420,8 @@ void main() {
       await tester.pump();
       expect(reached, 0);
       final list = find.byType(Oito2VirtualList<String>);
-      // 50 rows of 32 pixels, 8 of padding, minus the 340-pixel view.
-      await tester.drag(list, const Offset(0, -1300));
+      // 50 rows of 40 pixels, 8 of padding, minus the 340-pixel view.
+      await tester.drag(list, const Offset(0, -1700));
       await tester.pump();
       expect(reached, 1);
       await tester.drag(list, const Offset(0, -20));
@@ -505,7 +505,7 @@ void main() {
 
       await tester.drag(
         find.byType(Oito2VirtualList<String>),
-        const Offset(0, -400),
+        const Offset(0, -500),
       );
       await tester.pump();
       expect(requests, hasLength(2));

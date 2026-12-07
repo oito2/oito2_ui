@@ -206,6 +206,45 @@ void main() {
       expect(find.bySemanticsLabel('More options'), findsOneWidget);
     });
 
+    testWidgets('the parts stay together on touch platforms', (tester) async {
+      await pumpOito2(
+        tester,
+        Center(
+          child: Oito2SplitButton(
+            onPressed: () {},
+            menuChildren: const [],
+            child: const Text('Save'),
+          ),
+        ),
+        theme: Oito2Theme.light(
+          platform: const Oito2Platform(
+            targetPlatform: TargetPlatform.android,
+            isWeb: false,
+          ),
+        ),
+      );
+      // The drawn surface of each part, inside its padded tap target.
+      Rect surface(Finder part) => tester.getRect(
+        find
+            .descendant(
+              of: find
+                  .ancestor(
+                    of: part,
+                    matching: find.byWidgetPredicate(
+                      (w) => w is ButtonStyleButton,
+                    ),
+                  )
+                  .first,
+              matching: find.byType(Material),
+            )
+            .first,
+      );
+      final main = surface(find.text('Save'));
+      final arrow = surface(find.byIcon(LucideIcons.chevron_down));
+      expect(arrow.left - main.right, 1);
+      expect(arrow.width, greaterThanOrEqualTo(Oito2Sizes.minTouchTarget));
+    });
+
     testWidgets('both parts are as tall as a button', (tester) async {
       for (final variant in Oito2SplitButtonVariant.values) {
         await pumpOito2(
@@ -453,43 +492,69 @@ void main() {
         Text(name),
     ];
 
-    testWidgets('chips have the chip theme outline unless shaped; the check '
-        'mark '
-        'is optional', (tester) async {
-      Widget bar({required bool check, OutlinedBorder? shape}) => SizedBox(
+    testWidgets('choices are connected segments; the check mark is optional', (
+      tester,
+    ) async {
+      Widget bar({required bool check}) => SizedBox(
         width: 360,
         child: Oito2ChoiceChipBar(
-          labels: labels,
-          isSelected: [for (var i = 0; i < labels.length; i++) i == 0],
+          labels: labels.take(3).toList(),
+          isSelected: [true, false, false],
           onSelected: (_) {},
           showCheckmark: check,
-          shape: shape,
         ),
       );
       await pumpOito2(tester, bar(check: true));
-      final chip = tester.widget<ChoiceChip>(find.byType(ChoiceChip).first);
-      // Without a shape, the chips take the outline of the chip theme, as
-      // the other chips do.
-      expect(chip.shape, isNull);
-      final context = tester.element(find.byType(ChoiceChip).first);
-      expect(
-        ChipTheme.of(context).shape,
-        RoundedRectangleBorder(
-          borderRadius: Oito2ShapeTheme.of(context).sAll,
-          side: ChipTheme.of(context).shape!.side,
+      expect(find.byIcon(LucideIcons.check), findsOneWidget);
+      final all = tester.getRect(find.text('All'));
+      final audio = tester.getRect(find.text('Audio'));
+      final context = tester.element(find.text('All'));
+      // The selected choice is filled; the segments touch, with no gap.
+      final fill = tester.widget<Material>(
+        find
+            .ancestor(of: find.text('All'), matching: find.byType(Material))
+            .first,
+      );
+      expect(fill.color, Theme.of(context).colorScheme.secondaryContainer);
+      final segments = [
+        for (final label in ['All', 'Audio', 'Development'])
+          tester.getRect(
+            find
+                .ancestor(of: find.text(label), matching: find.byType(InkWell))
+                .first,
+          ),
+      ];
+      expect(segments[1].left, segments[0].right);
+      expect(segments[2].left, segments[1].right);
+      expect(segments[0].height, Oito2Sizes.buttonHeight);
+      expect(all.center.dy, audio.center.dy);
+      await pumpOito2(tester, bar(check: false));
+      expect(find.byIcon(LucideIcons.check), findsNothing);
+    });
+
+    testWidgets('segments reach 48-pixel targets on touch platforms', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await pumpOito2(
+        tester,
+        Center(
+          child: Oito2ChoiceChipBar(
+            style: Oito2ChoiceChipBarStyle.wrap,
+            labels: labels.take(3).toList(),
+            isSelected: [true, false, false],
+            onSelected: (_) {},
+          ),
+        ),
+        theme: Oito2Theme.light(
+          platform: const Oito2Platform(
+            targetPlatform: TargetPlatform.android,
+            isWeb: false,
+          ),
         ),
       );
-      expect(chip.showCheckmark, isTrue);
-      await pumpOito2(tester, bar(check: true, shape: const StadiumBorder()));
-      expect(
-        tester.widget<ChoiceChip>(find.byType(ChoiceChip).first).shape,
-        isA<StadiumBorder>(),
-      );
-      await pumpOito2(tester, bar(check: false));
-      expect(
-        tester.widget<ChoiceChip>(find.byType(ChoiceChip).first).showCheckmark,
-        isFalse,
-      );
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      semantics.dispose();
     });
 
     testWidgets('selects chips and shows arrows only when overflowing', (
@@ -519,7 +584,7 @@ void main() {
       expect(find.byTooltip('Scroll back'), findsOneWidget);
     });
 
-    testWidgets('the wrap style lays all chips out', (tester) async {
+    testWidgets('the wrap style lays all choices out in rows', (tester) async {
       await pumpOito2(
         tester,
         SizedBox(
@@ -532,8 +597,14 @@ void main() {
           ),
         ),
       );
-      expect(find.byType(ChoiceChip), findsNWidgets(labels.length));
-      expect(find.byType(Wrap), findsOneWidget);
+      for (final label in labels) {
+        expect(find.byWidget(label), findsOneWidget);
+      }
+      // The choices wrap over several rows, each segment fully in view.
+      final first = tester.getRect(find.byWidget(labels.first));
+      final last = tester.getRect(find.byWidget(labels.last));
+      expect(last.top, greaterThan(first.bottom));
+      expect(last.right, lessThanOrEqualTo(first.left + 360));
       expect(find.byTooltip('Scroll forward'), findsNothing);
     });
   });

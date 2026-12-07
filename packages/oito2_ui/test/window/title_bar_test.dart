@@ -68,6 +68,42 @@ List<Oito2WindowControlType> _controlTypes(WidgetTester tester) => tester
 
 void main() {
   group('Oito2TitleBar', () {
+    testWidgets('controls in the bar stay compact on pointer platforms', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: Oito2Theme.light(platform: _linux),
+          home: Scaffold(
+            appBar: Oito2TitleBar(
+              leading: IconButton(
+                key: const Key('bar icon'),
+                onPressed: () {},
+                icon: const Icon(Icons.menu),
+              ),
+              actions: [
+                OutlinedButton(
+                  key: const Key('bar button'),
+                  onPressed: () {},
+                  child: const Text('Share'),
+                ),
+              ],
+            ),
+            body: Center(
+              child: OutlinedButton(
+                key: const Key('body button'),
+                onPressed: () {},
+                child: const Text('Save'),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(tester.getSize(find.byKey(const Key('bar icon'))).height, 32);
+      expect(tester.getSize(find.byKey(const Key('bar button'))).height, 32);
+      expect(tester.getSize(find.byKey(const Key('body button'))).height, 40);
+    });
+
     testWidgets('lays out buttons on both sides in layout order', (
       tester,
     ) async {

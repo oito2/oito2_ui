@@ -58,8 +58,9 @@ class _ChoiceChipBarPageState extends State<ChoiceChipBarPage> {
     return DocPage(
       title: 'Choice Chip Bar',
       description:
-          'A bar of chips for picking one or more filters, in a '
-          'scrolling row or wrapped over several rows.',
+          'A bar of chips for picking one or more filters, drawn as '
+          'connected segments in a scrolling row or wrapped over several '
+          'rows.',
       source: 'lib/src/pages/choice_chip_bar_page.dart',
       children: [
         ExamplePanel(
@@ -122,7 +123,8 @@ class _ChoiceChipBarPageState extends State<ChoiceChipBarPage> {
         const DocHeading('Wrap', level: 3),
         const DocText(
           '`Oito2ChoiceChipBarStyle.wrap` lays the chips over as many rows '
-          'as they need, `spacing` apart in both directions.',
+          'as they need, `spacing` apart; each row is its own group of '
+          'connected segments.',
         ),
         ExamplePanel(
           region: 'wrap',
@@ -131,29 +133,6 @@ class _ChoiceChipBarPageState extends State<ChoiceChipBarPage> {
             // #region wrap
             child: Oito2ChoiceChipBar(
               style: Oito2ChoiceChipBarStyle.wrap,
-              labels: [for (final name in _categories) Text(name)],
-              isSelected: [
-                for (var i = 0; i < _categories.length; i++)
-                  _selected.contains(i),
-              ],
-              onSelected: _toggle,
-            ),
-            // #endregion
-          ),
-        ),
-        const DocHeading('Pills', level: 3),
-        const DocText(
-          'The chips take the chip theme\'s rounded corners. `shape` '
-          'replaces them, such as a `StadiumBorder` for pill-shaped chips.',
-        ),
-        ExamplePanel(
-          region: 'pills',
-          child: SizedBox(
-            width: 420,
-            // #region pills
-            child: Oito2ChoiceChipBar(
-              style: Oito2ChoiceChipBarStyle.wrap,
-              shape: const StadiumBorder(),
               labels: [for (final name in _categories) Text(name)],
               isSelected: [
                 for (var i = 0; i < _categories.length; i++)
@@ -252,9 +231,9 @@ class _ChoiceChipBarPageState extends State<ChoiceChipBarPage> {
         ),
         const DocHeading('Accessibility'),
         const DocText(
-          'Each chip is a Material `ChoiceChip`, which assistive '
-          'technologies report as a button with its selected '
-          'state. The scroll arrows of the row style use `previousLabel` '
+          'Each chip is a segment that assistive technologies report as a '
+          'button with its selected state; on touch platforms it takes '
+          'touches across 48 pixels. The scroll arrows of the row style use `previousLabel` '
           'and `nextLabel` as their tooltip and label, by default the '
           'localized "Scroll back" and "Scroll forward".',
         ),

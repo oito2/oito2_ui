@@ -63,33 +63,44 @@ abstract final class Oito2Typography {
     FontFeature.tabularFigures(),
   ];
 
-  /// Returns the oito2 text theme for [brightness].
+  /// Returns the oito2 text theme for [brightness], in [family].
   ///
   /// Starts from the Material 2021 typography (white glyphs for dark,
-  /// black glyphs for light), sets [fontFamily] and [fontFamilyFallback] on
-  /// every style, sets [TextTheme.titleLarge] to [pageTitleSize],
-  /// [TextTheme.titleMedium] to [sectionTitleSize] with a 22-pixel line,
-  /// the body sizes to 16, 14 and 13 (an 18-pixel line for the small one)
-  /// and [TextTheme.labelSmall] to [captionSize] with a 16-pixel line, and
+  /// black glyphs for light), sets [family], the bundled Inter by default,
+  /// and [fontFamilyFallback] on every style, sets [TextTheme.titleLarge]
+  /// to [pageTitleSize], [TextTheme.titleMedium] to [sectionTitleSize]
+  /// with a 22-pixel line, the body sizes to 16, 14 and 13 (an 18-pixel
+  /// line for the small one) with no extra letter spacing and
+  /// [TextTheme.labelSmall] to [captionSize] with a 16-pixel line, and
   /// applies [emphasisWeight] to every headline and title style and to
   /// [TextTheme.labelLarge].
-  static TextTheme textTheme(Brightness brightness) {
+  static TextTheme textTheme(
+    Brightness brightness, {
+    String family = fontFamily,
+  }) {
     final typography = Typography.material2021();
     final base = brightness == Brightness.dark
         ? typography.white
         : typography.black;
     final themed = base.apply(
-      fontFamily: fontFamily,
+      fontFamily: family,
       fontFamilyFallback: fontFamilyFallback,
     );
     TextStyle? emphasized(TextStyle? style) =>
         style?.copyWith(fontWeight: emphasisWeight);
     return themed.copyWith(
-      bodyLarge: themed.bodyLarge?.copyWith(fontSize: bodyLargeSize),
-      bodyMedium: themed.bodyMedium?.copyWith(fontSize: bodyMediumSize),
+      bodyLarge: themed.bodyLarge?.copyWith(
+        fontSize: bodyLargeSize,
+        letterSpacing: 0,
+      ),
+      bodyMedium: themed.bodyMedium?.copyWith(
+        fontSize: bodyMediumSize,
+        letterSpacing: 0,
+      ),
       bodySmall: themed.bodySmall?.copyWith(
         fontSize: bodySmallSize,
         height: 18 / bodySmallSize,
+        letterSpacing: 0,
       ),
       labelSmall: themed.labelSmall?.copyWith(
         fontSize: captionSize,

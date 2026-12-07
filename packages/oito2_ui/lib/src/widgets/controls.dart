@@ -227,10 +227,11 @@ class Oito2SplitButton extends StatelessWidget {
   final String? menuLabel;
 
   /// Returns a style with [radius] corners, the theme button height as
-  /// [minimumHeight], no minimum width and an optional [padding].
+  /// [minimumHeight], [minimumWidth] and an optional [padding].
   ButtonStyle _shape(
     BorderRadius radius,
-    double minimumHeight, {
+    double minimumHeight,
+    double minimumWidth, {
     EdgeInsetsGeometry? padding,
   }) {
     return ButtonStyle(
@@ -240,7 +241,7 @@ class Oito2SplitButton extends StatelessWidget {
       padding: padding == null ? null : WidgetStatePropertyAll(padding),
       // Narrow parts are allowed; the height stays the theme's button
       // height.
-      minimumSize: WidgetStatePropertyAll(Size(0, minimumHeight)),
+      minimumSize: WidgetStatePropertyAll(Size(minimumWidth, minimumHeight)),
     );
   }
 
@@ -274,6 +275,11 @@ class Oito2SplitButton extends StatelessWidget {
             ?.resolve(const {})
             ?.height ??
         0;
+    // Where tap targets are padded, each part is at least as wide as its
+    // target, so the padding doesn't open a gap between the parts.
+    final minimumWidth = padsTapTargets(context)
+        ? Oito2Sizes.minTouchTarget
+        : 0.0;
     final direction = Directionality.of(context);
     final startRadius = direction == TextDirection.ltr
         ? BorderRadius.horizontal(left: radius)
@@ -284,7 +290,11 @@ class Oito2SplitButton extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _button(_shape(startRadius, minimumHeight), onPressed, child),
+        _button(
+          _shape(startRadius, minimumHeight, minimumWidth),
+          onPressed,
+          child,
+        ),
         const SizedBox(width: 1),
         MenuAnchor(
           menuChildren: menuChildren,
@@ -295,6 +305,7 @@ class Oito2SplitButton extends StatelessWidget {
                 _shape(
                   endRadius,
                   minimumHeight,
+                  minimumWidth,
                   padding: EdgeInsets.symmetric(
                     horizontal: Oito2SpacingTheme.of(context).sm,
                   ),

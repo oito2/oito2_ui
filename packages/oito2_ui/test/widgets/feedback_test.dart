@@ -156,7 +156,8 @@ void main() {
       final title = tester.getCenter(find.text('Offline')).dy;
       expect(tester.getCenter(find.text('Changes sync later.')).dy, title);
       expect(tester.getCenter(find.text('Details')).dy, closeTo(title, 1));
-      expect(tester.getSize(find.byType(Oito2Alert)).height, lessThan(48));
+      // One row of 40-pixel buttons, the 4-pixel padding and the border.
+      expect(tester.getSize(find.byType(Oito2Alert)).height, 50);
     });
 
     testWidgets('the kind is read out and urgent kinds are live regions', (

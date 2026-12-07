@@ -20,7 +20,7 @@ import '../theme/extensions/shape_theme.dart';
 import '../theme/extensions/spacing_theme.dart';
 
 /// An island of an oito2 layout: a card of content over the frame, such
-/// as the main content or a context panel, with the `l` radius of the
+/// as the main content or a context panel, with the `s` radius of the
 /// shape theme and the island color of [Oito2ChromeColors].
 ///
 /// Islands sit on the frame color, apart from each other and from the
@@ -48,7 +48,7 @@ class Oito2Island extends StatelessWidget {
           Oito2ChromeColors.maybeOf(context)?.island ??
           Theme.of(context).colorScheme.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: Oito2ShapeTheme.of(context).lAll,
+        borderRadius: Oito2ShapeTheme.of(context).sAll,
       ),
       clipBehavior: Clip.antiAlias,
       child: padding == null ? child : Padding(padding: padding, child: child),

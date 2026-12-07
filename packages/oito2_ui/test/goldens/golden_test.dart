@@ -25,6 +25,9 @@ import 'package:oito2_ui/oito2_ui.dart';
 
 import 'golden_helpers.dart';
 
+/// The size of the components scene at the standard density.
+const _componentsSize = Size(640, 520);
+
 /// Buttons, inputs, toggles, chips, progress, tiles and info boxes.
 class _ComponentsScene extends StatelessWidget {
   const _ComponentsScene();
@@ -1917,6 +1920,7 @@ void main() {
         const _ComponentsScene(),
         name: 'components_${roundness.name}',
         colors: goldenSchemes['light']!,
+        size: _componentsSize,
         roundness: roundness,
       );
     });
@@ -1942,7 +1946,7 @@ void main() {
         name: 'components_${density.name}',
         colors: goldenSchemes['light']!,
         // The spacious density needs more room than the default scene.
-        size: const Size(640, 560),
+        size: const Size(640, 580),
         density: density,
       );
     });
@@ -1965,6 +1969,7 @@ void main() {
         const _ComponentsScene(),
         name: 'components_$name',
         colors: colors,
+        size: _componentsSize,
       );
     });
 
