@@ -95,6 +95,9 @@ abstract final class Oito2Sizes {
   /// title bar on pointer platforms: 32.
   static const double titleBarItemHeight = 32;
 
+  /// Height of the status bar at the bottom of a window: 26.
+  static const double statusBarHeight = 26;
+
   /// Default icon size, for icons inside controls on pointer platforms:
   /// 16.
   static const double iconSize = 16;

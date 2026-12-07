@@ -129,6 +129,7 @@ void main() {
         'touchButtonHeight': Oito2Sizes.touchButtonHeight,
         'titleBarHeight': Oito2Sizes.titleBarHeight,
         'titleBarItemHeight': Oito2Sizes.titleBarItemHeight,
+        'statusBarHeight': Oito2Sizes.statusBarHeight,
         'iconSize': Oito2Sizes.iconSize,
         'iconSizeLarge': Oito2Sizes.iconSizeLarge,
         'progressHeight': Oito2Sizes.progressHeight,

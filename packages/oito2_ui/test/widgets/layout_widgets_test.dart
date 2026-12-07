@@ -39,6 +39,32 @@ Widget _paned({
   page: const SizedBox.expand(key: _pageKey),
 );
 
+/// A [_paned] view on [side] that collapses: it keeps its own collapsed
+/// state, starting from [collapsed], and records each request in
+/// [requests].
+Widget _collapsible({
+  Oito2PaneSide side = Oito2PaneSide.start,
+  bool collapsed = false,
+  List<bool>? requests,
+}) {
+  var isCollapsed = collapsed;
+  return StatefulBuilder(
+    builder: (context, setState) => Oito2PanedView(
+      paneSide: side,
+      initialPaneSize: 300,
+      minPaneSize: 200,
+      minPageSize: 400,
+      collapsed: isCollapsed,
+      onCollapsedChanged: (value) {
+        requests?.add(value);
+        setState(() => isCollapsed = value);
+      },
+      pane: const SizedBox.expand(key: _paneKey),
+      page: const SizedBox.expand(key: _pageKey),
+    ),
+  );
+}
+
 void main() {
   group('Oito2PageController', () {
     test('selects, clears and clamps on length changes', () {
@@ -228,6 +254,179 @@ void main() {
     testWidgets('a fixed pane has no handle', (tester) async {
       await pumpOito2(tester, _paned(resizable: false));
       expect(find.bySemanticsLabel('Resize pane'), findsNothing);
+    });
+
+    testWidgets('a collapsed pane hides and keeps its state', (tester) async {
+      Widget view(bool collapsed) => Oito2PanedView(
+        initialPaneSize: 300,
+        minPaneSize: 200,
+        minPageSize: 400,
+        collapsed: collapsed,
+        pane: const SizedBox.expand(key: _paneKey),
+        page: const SizedBox.expand(key: _pageKey),
+      );
+      await pumpOito2(tester, view(false));
+      final pane = tester.element(find.byKey(_paneKey));
+      await pumpOito2(tester, view(true));
+      await tester.pump(const Duration(milliseconds: 100));
+      final left = tester.getTopLeft(find.byKey(_pageKey)).dx;
+      expect(left, inExclusiveRange(0, 301));
+      await tester.pumpAndSettle();
+      expect(find.byKey(_paneKey), findsNothing);
+      expect(
+        find.byKey(_paneKey, skipOffstage: false).evaluate().single,
+        same(pane),
+      );
+      expect(tester.getTopLeft(find.byKey(_pageKey)).dx, 0);
+      expect(tester.getSize(find.byKey(_pageKey)).width, 1000);
+      // Without onCollapsedChanged the divider can't expand the pane.
+      expect(find.bySemanticsLabel('Resize pane'), findsNothing);
+
+      await pumpOito2(tester, view(false));
+      await tester.pumpAndSettle();
+      expect(tester.getSize(find.byKey(_paneKey)).width, 300);
+    });
+
+    testWidgets('dragging past half the minimum collapses and drags back out', (
+      tester,
+    ) async {
+      final requests = <bool>[];
+      await pumpOito2(tester, _collapsible(requests: requests));
+      final handle = find.bySemanticsLabel('Resize pane');
+      // Down to 120 px: past the minimum, not past half of it.
+      await tester.drag(handle, const Offset(-180, 0));
+      await tester.pumpAndSettle();
+      expect(requests, isEmpty);
+      expect(tester.getSize(find.byKey(_paneKey)).width, 200);
+
+      await tester.drag(handle, const Offset(-150, 0));
+      await tester.pumpAndSettle();
+      expect(requests, [true]);
+      expect(find.byKey(_paneKey), findsNothing);
+      expect(tester.getTopLeft(find.byKey(_pageKey)).dx, 0);
+
+      // From the edge, dragging out past half the minimum expands it.
+      final gesture = await tester.startGesture(tester.getCenter(handle));
+      await gesture.moveBy(const Offset(20, 0));
+      await gesture.moveBy(const Offset(60, 0));
+      await tester.pump();
+      expect(requests, [true]);
+      await gesture.moveBy(const Offset(200, 0));
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(requests, [true, false]);
+      expect(
+        tester.getSize(find.byKey(_paneKey)).width,
+        inInclusiveRange(200, 300),
+      );
+    });
+
+    testWidgets('an end pane collapses toward its edge', (tester) async {
+      final requests = <bool>[];
+      await pumpOito2(
+        tester,
+        _collapsible(side: Oito2PaneSide.end, requests: requests),
+      );
+      await tester.drag(
+        find.bySemanticsLabel('Resize pane'),
+        const Offset(250, 0),
+      );
+      await tester.pumpAndSettle();
+      expect(requests, [true]);
+      expect(tester.getSize(find.byKey(_pageKey)).width, 1000);
+    });
+
+    testWidgets('the keyboard collapses at the minimum and expands', (
+      tester,
+    ) async {
+      final requests = <bool>[];
+      await pumpOito2(tester, _collapsible(requests: requests));
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      for (var i = 0; i < 7; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      }
+      await tester.pumpAndSettle();
+      expect(tester.getSize(find.byKey(_paneKey)).width, 200);
+      expect(requests, isEmpty);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.pumpAndSettle();
+      expect(requests, [true]);
+      expect(find.byKey(_paneKey), findsNothing);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pumpAndSettle();
+      expect(requests, [true, false]);
+      expect(tester.getSize(find.byKey(_paneKey)).width, 200);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pumpAndSettle();
+      expect(requests, [true, false, true, false]);
+    });
+
+    testWidgets('a double click on the divider toggles the pane', (
+      tester,
+    ) async {
+      final requests = <bool>[];
+      await pumpOito2(tester, _collapsible(requests: requests));
+      final handle = find.bySemanticsLabel('Resize pane');
+      await tester.tap(handle);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(handle);
+      await tester.pumpAndSettle();
+      expect(requests, [true]);
+    });
+
+    testWidgets('assistive technologies collapse and expand it', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      final requests = <bool>[];
+      await pumpOito2(
+        tester,
+        _collapsible(collapsed: true, requests: requests),
+      );
+      final handle = find.semantics.byLabel('Resize pane');
+      var node = tester.getSemantics(find.bySemanticsLabel('Resize pane'));
+      expect(node.value, '0');
+      expect(node.increasedValue, '300');
+      tester.semantics.increase(handle);
+      await tester.pumpAndSettle();
+      expect(requests, [false]);
+      expect(tester.getSize(find.byKey(_paneKey)).width, 300);
+      for (var i = 0; i < 7; i++) {
+        tester.semantics.decrease(handle);
+        await tester.pump();
+      }
+      node = tester.getSemantics(find.bySemanticsLabel('Resize pane'));
+      expect(node.value, '200');
+      expect(node.decreasedValue, '0');
+      tester.semantics.decrease(handle);
+      await tester.pumpAndSettle();
+      expect(requests, [false, true]);
+      semantics.dispose();
+    });
+
+    testWidgets('a collapsed pane leaves the page alone in reduced motion', (
+      tester,
+    ) async {
+      Widget view(bool collapsed) => MediaQuery(
+        data: const MediaQueryData(disableAnimations: true),
+        child: Oito2PanedView(
+          initialPaneSize: 300,
+          minPaneSize: 200,
+          minPageSize: 400,
+          collapsed: collapsed,
+          pane: const SizedBox.expand(key: _paneKey),
+          page: const SizedBox.expand(key: _pageKey),
+        ),
+      );
+      await pumpOito2(tester, view(false));
+      await pumpOito2(tester, view(true));
+      await tester.pump();
+      expect(tester.getTopLeft(find.byKey(_pageKey)).dx, 0);
     });
   });
 

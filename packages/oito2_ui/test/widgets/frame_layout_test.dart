@@ -415,4 +415,71 @@ void main() {
       );
     });
   });
+
+  group('Oito2StatusBar', () {
+    Widget bar() => const Align(
+      alignment: Alignment.bottomCenter,
+      child: Oito2StatusBar(
+        start: [
+          Icon(LucideIcons.circle_check),
+          Text('Saved to the documents folder of this computer, a long way'),
+        ],
+        end: [Text('Ln 12, Col 4'), Text('UTF-8')],
+      ),
+    );
+
+    testWidgets('is a thin bar with the items at both ends', (tester) async {
+      await pumpOito2(tester, bar(), size: const Size(400, 300));
+      expect(tester.takeException(), isNull);
+      final rect = tester.getRect(find.byType(Oito2StatusBar));
+      expect(rect.height, Oito2Sizes.statusBarHeight);
+      expect(rect.width, 400);
+      expect(tester.getTopRight(find.text('UTF-8')).dx, lessThan(400));
+      expect(
+        tester.getTopLeft(find.text('UTF-8')).dx,
+        greaterThan(tester.getTopRight(find.text('Ln 12, Col 4')).dx),
+      );
+      // The long start text gives way to the end items.
+      expect(
+        tester.getTopRight(find.textContaining('Saved')).dx,
+        lessThan(tester.getTopLeft(find.text('Ln 12, Col 4')).dx),
+      );
+      final context = tester.element(find.text('UTF-8'));
+      final style = tester
+          .widget<RichText>(
+            find.descendant(
+              of: find.text('UTF-8'),
+              matching: find.byType(RichText),
+            ),
+          )
+          .text
+          .style!;
+      expect(style.fontSize, Oito2Typography.captionSize);
+      expect(style.color, Theme.of(context).colorScheme.onSurfaceVariant);
+      final box = tester.widget<DecoratedBox>(
+        find
+            .descendant(
+              of: find.byType(Oito2StatusBar),
+              matching: find.byType(DecoratedBox),
+            )
+            .first,
+      );
+      final decoration = box.decoration as BoxDecoration;
+      expect(
+        decoration.color,
+        Theme.of(context).extension<Oito2ChromeColors>()!.frame,
+      );
+      expect((decoration.border! as Border).top.width, 1);
+    });
+
+    testWidgets('shows nothing on touch platforms', (tester) async {
+      await pumpOito2(
+        tester,
+        bar(),
+        theme: Oito2Theme.light(platform: _android),
+      );
+      expect(find.text('UTF-8'), findsNothing);
+      expect(tester.getSize(find.byType(Oito2StatusBar)), Size.zero);
+    });
+  });
 }

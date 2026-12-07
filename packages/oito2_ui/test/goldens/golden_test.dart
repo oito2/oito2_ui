@@ -168,7 +168,8 @@ class _AppearanceScene extends StatelessWidget {
 /// The page background, sidebar and mainbar chrome with an open dialog.
 /// The oito2 frame and islands: the full-width frame bar with the sidebar
 /// toggle, the text menu, the command search and the window buttons; the
-/// sidebar on the frame; the content and context islands.
+/// sidebar on the frame; the content and context islands; the status
+/// bar.
 class _FrameScene extends StatelessWidget {
   const _FrameScene();
 
@@ -330,6 +331,10 @@ class _FrameScene extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          const Oito2StatusBar(
+            start: [Text('4 tasks'), Text('Synced')],
+            end: [Text('Work week')],
           ),
         ],
       ),

@@ -20,6 +20,7 @@ import 'pages/account_switcher_page.dart';
 import 'pages/alert_page.dart';
 import 'pages/angle_slider_page.dart';
 import 'pages/animated_icon_page.dart';
+import 'pages/app_skeleton_page.dart';
 import 'pages/appearance_panel_page.dart';
 import 'pages/autocomplete_page.dart';
 import 'pages/avatar_page.dart';
@@ -104,6 +105,7 @@ import 'pages/slider_page.dart';
 import 'pages/sparkline_page.dart';
 import 'pages/split_button_page.dart';
 import 'pages/splitter_page.dart';
+import 'pages/status_bar_page.dart';
 import 'pages/status_page_page.dart';
 import 'pages/status_pill_page.dart';
 import 'pages/steps_page.dart';
@@ -304,6 +306,14 @@ final List<ShowcasePage> showcasePages = [
         ),
       ),
     ),
+  ShowcasePage(
+    title: 'App Skeleton',
+    icon: LucideIcons.layout_template,
+    source: 'app_skeleton_page.dart',
+    id: 'guides-app-skeleton',
+    group: ShowcaseGroup.guides,
+    builder: _page(const AppSkeletonPage()),
+  ),
   ShowcasePage(
     title: 'Oito2AccountSwitcher',
     icon: LucideIcons.users,
@@ -771,6 +781,12 @@ final List<ShowcasePage> showcasePages = [
     icon: LucideIcons.columns_3,
     source: 'splitter_page.dart',
     builder: _page(const SplitterPage()),
+  ),
+  ShowcasePage(
+    title: 'Oito2StatusBar',
+    icon: LucideIcons.panel_bottom,
+    source: 'status_bar_page.dart',
+    builder: _page(const StatusBarPage()),
   ),
   ShowcasePage(
     title: 'Oito2StatusPage',

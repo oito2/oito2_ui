@@ -20,7 +20,7 @@ import '../docs/doc_widgets.dart';
 import '../widgets/showcase_widgets.dart';
 
 /// Documents [Oito2PanedView]: pane sides, stacking, limits, a fixed
-/// divider and size reports.
+/// divider, a collapsible pane and size reports.
 class PanedViewPage extends StatefulWidget {
   /// Creates the paned view page.
   const PanedViewPage({super.key});
@@ -31,6 +31,7 @@ class PanedViewPage extends StatefulWidget {
 
 class _PanedViewPageState extends State<PanedViewPage> {
   double _paneSize = 200;
+  bool _collapsed = false;
 
   @override
   Widget build(BuildContext context) {
@@ -74,8 +75,8 @@ class _PanedViewPageState extends State<PanedViewPage> {
         ),
         const DocCode("import 'package:oito2_ui/oito2_ui.dart';"),
         const DocNote(
-          'For one resizable side pane, use a paned view. For three or more '
-          'panes, nested panes or collapsible panes, use `Oito2Splitter`. '
+          'For one resizable or collapsible side pane, use a paned view. For '
+          'three or more panes or nested panes, use `Oito2Splitter`. '
           '`Oito2MasterDetailPage` builds on a paned view for list and '
           'detail layouts.',
         ),
@@ -174,6 +175,65 @@ class _PanedViewPageState extends State<PanedViewPage> {
                 minPageSize: 160,
                 pane: Center(child: Text('Pane')),
                 page: Center(child: Text('Page')),
+              ),
+              // #endregion
+            ),
+          ),
+        ),
+        const DocHeading('Collapsible pane', level: 3),
+        const DocText(
+          '`collapsed` hides the pane with an animation; the pane keeps its '
+          'state and its size for when it shows again. With '
+          '`onCollapsedChanged`, the divider asks to collapse the pane on a '
+          'double click, Enter or Space, when it is dragged past half of '
+          '`minPaneSize`, or on an arrow key at the minimum size, and to '
+          'expand it again the same ways. The view reports the request and '
+          'the app passes it back, so a button or a shortcut can do the same.',
+        ),
+        ExamplePanel(
+          region: 'collapsible',
+          child: SizedBox(
+            width: 520,
+            height: 240,
+            child: Oito2BorderContainer(
+              // #region collapsible
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Padding(
+                      padding: const EdgeInsets.all(Oito2Spacing.xs),
+                      child: Oito2IconButton(
+                        icon: Icon(
+                          _collapsed
+                              ? LucideIcons.panel_right_open
+                              : LucideIcons.panel_right_close,
+                        ),
+                        tooltip: _collapsed ? 'Show details' : 'Hide details',
+                        onPressed: () =>
+                            setState(() => _collapsed = !_collapsed),
+                      ),
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  Expanded(
+                    child: Oito2PanedView(
+                      paneSide: Oito2PaneSide.end,
+                      initialPaneSize: 180,
+                      minPaneSize: 120,
+                      minPageSize: 160,
+                      collapsed: _collapsed,
+                      onCollapsedChanged: (collapsed) =>
+                          setState(() => _collapsed = collapsed),
+                      pane: Material(
+                        color: mainbar,
+                        child: const Center(child: Text('Details')),
+                      ),
+                      page: const Center(child: Text('Page')),
+                    ),
+                  ),
+                ],
               ),
               // #endregion
             ),

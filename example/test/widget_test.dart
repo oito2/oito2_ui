@@ -555,6 +555,21 @@ void main() {
     expect(find.text('Resume'), findsOneWidget);
   });
 
+  testWidgets('the app skeleton shows the five zones and hides the panel', (
+    tester,
+  ) async {
+    await pumpShowcase(tester, slug: 'guides-app-skeleton');
+    expect(tester.takeException(), isNull);
+    expect(find.text('Synced'), findsOneWidget);
+    expect(find.text('Details'), findsOneWidget);
+    final hide = find.byIcon(LucideIcons.panel_right_close);
+    await tester.ensureVisible(hide);
+    await tester.tap(hide);
+    await tester.pumpAndSettle();
+    expect(find.text('Details'), findsNothing);
+    expect(find.byIcon(LucideIcons.panel_right_open), findsOneWidget);
+  });
+
   testWidgets('the long file shows the highlighting notice, then colors', (
     tester,
   ) async {

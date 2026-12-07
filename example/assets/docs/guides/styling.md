@@ -54,7 +54,7 @@ Sizes are constants, so custom widgets line up with the components. Corner radii
 | `Oito2Spacing` | `xxs` (2), `xs` (4), `sm` (8), `md` (12), `lg` (16), `xl` (24), `xxl` (32): the standard density |
 | `Oito2ShapeTheme.of(context)` | `xs`, `s`, `m`, `l` and `full`, with `xsAll`, `sAll`, `mAll`, `lAll` and `fullAll` |
 | `Oito2Typography` | `pageTitleSize` (22), `sectionTitleSize` (15), `bodyMediumSize` (14), `bodySmallSize` (13), `captionSize` (12), `monoSize` (12), `tabularFigures` |
-| `Oito2Sizes` | `buttonHeight` (32), `touchButtonHeight` (40), `titleBarHeight` (40), `iconSize` (16), `iconSizeLarge` (20) |
+| `Oito2Sizes` | `buttonHeight` (40), `touchButtonHeight` (40), `titleBarHeight` (40), `titleBarItemHeight` (32), `statusBarHeight` (26), `iconSize` (16), `iconSizeLarge` (20) |
 
 ```dart
 Padding(
