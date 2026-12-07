@@ -38,7 +38,7 @@ Then run `flutter pub get`.
 |---|---|
 | `oito2_ui` | The theme, the tokens and every core component |
 | `oito2_ui_window` | The native desktop window: title bar, controls and window scope |
-| `oito2_ui_settings` | Reads the system accent, color scheme, contrast and button layout |
+| `oito2_ui_settings` | Reads the system accent, color scheme, contrast, button layout, and the COSMIC roundness and density |
 | `oito2_ui_syntax` | `Oito2CodeBlock` and the syntax highlighter |
 | `oito2_ui_code_editor` | `Oito2CodeEditor`, the editable code field |
 | `oito2_ui_themes` | The named color presets, such as Dracula and Catppuccin |
@@ -47,7 +47,7 @@ Then run `flutter pub get`.
 
 ## Set up the app
 
-Give `MaterialApp` the oito2 themes and the oito2 localizations. `Oito2Theme.light` and `Oito2Theme.dark` take an optional accent color; the platform, which sets the density and control sizes, is detected.
+Give `MaterialApp` the oito2 themes and the oito2 localizations. `Oito2Theme.light` and `Oito2Theme.dark` take an optional accent color, and also `roundness`, `density` and `fontFamily`; the platform, which sets the control sizes and tap targets, is detected. `Oito2Theme.fromSystem` follows the system settings and `Oito2Theme.fromPreferences` the choices of an `Oito2AppearancePanel`; the Styling guide covers them.
 
 ```dart
 import 'package:flutter/material.dart';

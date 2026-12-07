@@ -42,6 +42,17 @@ class FoundationPage extends StatelessWidget {
       'Trailing window buttons': names(layout.trailing),
       'Color scheme': settings.colorScheme?.name ?? '— (no preference)',
       'High contrast': '${settings.highContrast}',
+      'Roundness': settings.roundness?.name ?? '— (not reported)',
+      'Density': settings.density?.name ?? '— (not reported)',
+      'Automatic decoration': Oito2DecorationMode.auto
+          .resolve(platform: platform, desktop: settings.desktopEnvironment)
+          .name,
+      'Server-side decorated (applied)': switch (Oito2WindowScope.maybeOf(
+        context,
+      )) {
+        null => '— (no window)',
+        final window => '${window.state.value.isServerDecorated}',
+      },
       'Accent color': switch (settings.accentColor) {
         null => '— (none reported)',
         final color =>

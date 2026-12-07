@@ -18,13 +18,13 @@ Material 3 design system for oito2 apps on Linux, Windows, macOS, iOS, Android a
 
 The core package of the [oito2_ui](https://github.com/oito2/oito2_ui) design system for Flutter apps on the desktop, mobile and the web; the other oito2_ui packages build on it.
 
-- **Themes**: `Oito2Theme.light`, `Oito2Theme.dark` and `Oito2Theme.fromColors`, with high-contrast variants, platform density and the bundled Inter font.
-- **Window chrome**: `Oito2WindowTitleBar` and `Oito2HeaderBar` with the window buttons of GNOME, KDE, XFCE, COSMIC, Windows and macOS.
+- **Themes**: `Oito2Theme.light`, `Oito2Theme.dark`, `Oito2Theme.fromColors`, `Oito2Theme.fromSystem` and `Oito2Theme.fromPreferences`, with high-contrast variants, three corner roundness levels (`Oito2Roundness`), three densities (`Oito2Density`) and the bundled Inter font; `Oito2AppearancePanel` lets the user pick them.
+- **Window chrome**: `Oito2WindowTitleBar` and `Oito2HeaderBar` with the window buttons of GNOME, KDE, XFCE, COSMIC, Windows and macOS, client-side or server-side decorations (`Oito2DecorationMode`), and `Oito2StatusBar`.
 - **Collections**: `Oito2ListBox`, `Oito2VirtualList`, `Oito2TreeView` and `Oito2DataTable`, with keyboard navigation, type-ahead, selection and reordering.
 - **Forms**: `Oito2Form` with an error summary, plus fields such as `Oito2PasswordField`, `Oito2PinEntry` and `Oito2SearchField`.
-- **Layout and navigation**: `Oito2NavigationPage`, `Oito2MasterDetailPage`, `Oito2PanedView` and `Oito2Carousel`.
+- **Layout and navigation**: the frame and islands layout (`Oito2Sidebar`, `Oito2MenuBar`, `Oito2Island`, `Oito2PageHeader`), `Oito2NavigationPage`, `Oito2MasterDetailPage`, `Oito2PanedView` with a collapsible pane, and `Oito2Carousel`.
 - **Overlays and feedback**: `Oito2Popover`, `Oito2Sheet`, `Oito2Toaster`, `Oito2Alert` and `Oito2Tour`.
-- **Keyboard**: `Oito2Commands` shortcuts, `showOito2CommandPalette` and a shortcuts help.
+- **Keyboard**: `Oito2Commands` shortcuts, `showOito2CommandPalette` with `Oito2CommandSearchButton`, and a shortcuts help.
 - **Localization**: `Oito2Localizations` in English and Brazilian Portuguese; Lucide icons as `LucideIcons` and freedesktop icon names in `Oito2FreedesktopIcons`.
 
 **Platforms:** Linux, Windows, macOS, iOS, Android and Web; no native plugins.

@@ -37,7 +37,7 @@ Colors that `ColorScheme` has no role for live in theme extensions. Read them fr
 | Extension | Colors |
 |---|---|
 | `Oito2SemanticColors` | `primaryText`, `errorText`, `success`, `warning`, `info`, `link`: text-safe status and accent tones |
-| `Oito2ChromeColors` | `background`, `sidebar`, `mainbar`, `titleBar`, `dialog`: the window surfaces |
+| `Oito2ChromeColors` | `background`, `sidebar`, `mainbar`, `titleBar`, `dialog`: the window surfaces; `frame` and `island`: the colors of the frame and islands layout |
 
 ```dart
 final colors = Theme.of(context).extension<Oito2SemanticColors>()!;
@@ -51,9 +51,9 @@ Sizes are constants, so custom widgets line up with the components. Corner radii
 | Token | Examples |
 |---|---|
 | `Oito2SpacingTheme.of(context)` | `xs`, `sm`, `md`, `lg`, `xl`, `xxl` and `xxxl`, by density |
-| `Oito2Spacing` | `xxs` (2), `xs` (4), `sm` (8), `md` (12), `lg` (16), `xl` (24), `xxl` (32): the standard density |
+| `Oito2Spacing` | `xxs` (2), `xs` (4), `sm` (8), `md` (12), `lg` (16), `page` (20), `xl` (24), `xxl` (32), `xxxl` (48): the standard density |
 | `Oito2ShapeTheme.of(context)` | `xs`, `s`, `m`, `l` and `full`, with `xsAll`, `sAll`, `mAll`, `lAll` and `fullAll` |
-| `Oito2Typography` | `pageTitleSize` (22), `sectionTitleSize` (15), `bodyMediumSize` (14), `bodySmallSize` (13), `captionSize` (12), `monoSize` (12), `tabularFigures` |
+| `Oito2Typography` | `pageTitleSize` (22), `sectionTitleSize` (15), `bodyLargeSize` (16), `bodyMediumSize` (14), `bodySmallSize` (13), `captionSize` (12), `monoSize` (12), `tabularFigures` |
 | `Oito2Sizes` | `buttonHeight` (40), `touchButtonHeight` (40), `titleBarHeight` (40), `titleBarItemHeight` (32), `statusBarHeight` (26), `iconSize` (16), `iconSizeLarge` (20) |
 
 ```dart
@@ -67,7 +67,7 @@ Padding(
 
 ## Roundness
 
-`Oito2Theme.light`, `dark` and `fromColors` take a `roundness`, one of the three levels of the COSMIC desktop; `Oito2Theme.fromSystem` uses the roundness COSMIC reports when the app passes none.
+`Oito2Theme.light`, `dark` and `fromColors` take a `roundness`, one of the three levels of the COSMIC desktop; `Oito2Theme.fromSystem` uses the roundness COSMIC reports when the app passes none, and `Oito2Theme.fromPreferences` the one the user picked, or the system one.
 
 | Step | Used by | `round` (default) | `slightlyRound` | `square` |
 |---|---|---|---|---|
@@ -86,7 +86,7 @@ MaterialApp(
 
 ## Density
 
-`Oito2Theme.light`, `dark` and `fromColors` also take a `density`, one of the three densities of the COSMIC desktop; `Oito2Theme.fromSystem` uses the density COSMIC reports when the app passes none. The density changes the inner spacing of the components, never radii, font sizes or control heights. On touch platforms the spacing stays standard.
+`Oito2Theme.light`, `dark` and `fromColors` also take a `density`, one of the three densities of the COSMIC desktop; `Oito2Theme.fromSystem` uses the density COSMIC reports when the app passes none, and `Oito2Theme.fromPreferences` the one the user picked, or the system one. The density changes the inner spacing of the components, never radii, font sizes or control heights. On touch platforms the spacing stays standard.
 
 | Step | `compact` | `standard` (default) | `spacious` |
 |---|---|---|---|

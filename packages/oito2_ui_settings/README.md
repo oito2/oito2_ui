@@ -1,6 +1,6 @@
 # oito2_ui_settings
 
-System integration for oito2_ui: desktop environment detection, window button layout, accent color and high contrast.
+System integration for oito2_ui: desktop environment detection, window button layout, accent color, high contrast, and the corner roundness and density of COSMIC.
 
 [![CI](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml/badge.svg)](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml)
 [![Flutter](https://img.shields.io/badge/Flutter-%E2%89%A53.47-02569B?logo=flutter)](https://flutter.dev)
@@ -18,7 +18,7 @@ System integration for oito2_ui: desktop environment detection, window button la
 
 oito2_ui_settings is part of the [oito2_ui](https://github.com/oito2/oito2_ui) design system for Flutter apps on the desktop, mobile and the web.
 
-- `Oito2Settings.load` reads the platform, the desktop environment, the window button layout, the accent color, high contrast, the color scheme, reduced motion and the text scale.
+- `Oito2Settings.load` reads the platform, the desktop environment, the window button layout, the accent color, high contrast, the color scheme, reduced motion, the text scale and, on COSMIC, the corner roundness and the interface density.
 - On Linux it reads GSettings, the desktop configuration files (such as those of KDE and COSMIC) and the XDG desktop portal; elsewhere it reads the platform accent color and brightness.
 - `Oito2SystemSettingsScope` provides the settings to `Oito2SystemScope.of` and updates them when the desktop settings change.
 
