@@ -22,6 +22,7 @@ import '../foundation/system_settings.dart';
 import '../tokens/geometry.dart';
 import '../tokens/typography.dart';
 import '../window/title_bar_theme.dart';
+import 'appearance_preferences.dart';
 import 'color_theme.dart';
 import 'components/bar_controls.dart';
 import 'components/buttons.dart';
@@ -125,6 +126,41 @@ abstract final class Oito2Theme {
             density: spacing,
             fontFamily: fontFamily,
           );
+  }
+
+  /// The theme of the user's [preferences] for [brightness], with the
+  /// system [settings] where the preferences follow the system.
+  ///
+  /// The colors use high contrast when the preferences or the system ask
+  /// for it, and the accent of the preferences, or the system accent first
+  /// when they follow it and the system reports one. The corner radii and
+  /// the spacing come from the preferences, otherwise from what the system
+  /// reports, otherwise [Oito2Roundness.round] and [Oito2Density.standard].
+  /// The platform comes from [settings], and the text uses [fontFamily].
+  ///
+  /// The light or dark choice of the preferences is not part of the theme:
+  /// give [Oito2AppearancePreferences.themeMode] to the `MaterialApp`, with
+  /// one theme for each brightness.
+  static ThemeData fromPreferences(
+    Oito2AppearancePreferences preferences,
+    Oito2SystemSettings settings, {
+    required Brightness brightness,
+    String fontFamily = Oito2Typography.fontFamily,
+  }) {
+    final accent =
+        (preferences.followSystemAccent ? settings.accentColor : null) ??
+        preferences.accent.color;
+    final highContrast = preferences.highContrast || settings.highContrast;
+    return fromColors(
+      brightness == Brightness.dark
+          ? Oito2ColorTheme.dark(accent: accent, highContrast: highContrast)
+          : Oito2ColorTheme.light(accent: accent, highContrast: highContrast),
+      platform: settings.platform,
+      roundness:
+          preferences.roundness ?? settings.roundness ?? Oito2Roundness.round,
+      density: preferences.density ?? settings.density ?? Oito2Density.standard,
+      fontFamily: fontFamily,
+    );
   }
 
   /// The theme for already resolved [colors].

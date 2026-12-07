@@ -179,9 +179,9 @@ class _ShowcaseShellState extends State<ShowcaseShell> {
   );
 
   /// Cycles the theme mode: system, light, dark.
-  void _cycleThemeMode() => widget.controller.update(
-    (o) => o.copyWith(
-      themeMode: switch (o.themeMode) {
+  void _cycleThemeMode() => widget.controller.updateAppearance(
+    (a) => a.copyWith(
+      themeMode: switch (a.themeMode) {
         ThemeMode.system => ThemeMode.light,
         ThemeMode.light => ThemeMode.dark,
         ThemeMode.dark => ThemeMode.system,
@@ -235,8 +235,8 @@ class _ShowcaseShellState extends State<ShowcaseShell> {
         label: 'Toggle high contrast',
         group: 'Appearance',
         icon: LucideIcons.contrast,
-        onInvoke: () => widget.controller.update(
-          (o) => o.copyWith(highContrast: !o.highContrast),
+        onInvoke: () => widget.controller.updateAppearance(
+          (a) => a.copyWith(highContrast: !a.highContrast),
         ),
       ),
       Oito2Command(
@@ -577,7 +577,7 @@ class _ThemeModeButton extends StatelessWidget {
 
   Widget _build(BuildContext context, ShowcaseOptions options) {
     if (options.preset != null) return const SizedBox.shrink();
-    final (icon, label, next) = switch (options.themeMode) {
+    final (icon, label, next) = switch (options.appearance.themeMode) {
       ThemeMode.system => (
         LucideIcons.sun_moon,
         'System style',
@@ -589,7 +589,8 @@ class _ThemeModeButton extends StatelessWidget {
     return IconButton(
       tooltip: label,
       icon: Icon(icon),
-      onPressed: () => controller.update((o) => o.copyWith(themeMode: next)),
+      onPressed: () =>
+          controller.updateAppearance((a) => a.copyWith(themeMode: next)),
     );
   }
 }
@@ -609,15 +610,17 @@ class _HighContrastButton extends StatelessWidget {
   Widget _build(BuildContext context, ShowcaseOptions options) {
     return Oito2IconButton(
       tooltip: 'High contrast',
-      isSelected: options.highContrast,
+      isSelected: options.appearance.highContrast,
       icon: const Icon(LucideIcons.contrast),
-      onPressed: () =>
-          controller.update((o) => o.copyWith(highContrast: !o.highContrast)),
+      onPressed: () => controller.updateAppearance(
+        (a) => a.copyWith(highContrast: !a.highContrast),
+      ),
     );
   }
 }
 
-/// Selects the base scheme with an accent color, or a preset.
+/// Selects the oito2 base scheme, whose accent the settings choose, or a
+/// preset.
 class _SchemeMenu extends StatelessWidget {
   const _SchemeMenu({required this.controller});
 
@@ -630,50 +633,23 @@ class _SchemeMenu extends StatelessWidget {
   );
 
   Widget _build(BuildContext context, ShowcaseOptions options) {
-    final system = Oito2SystemScope.of(context).accentColor;
     Widget check(bool selected) => selected
         ? const Icon(LucideIcons.check)
         : const SizedBox.square(dimension: Oito2Sizes.iconSize);
     return MenuAnchor(
       menuChildren: [
-        SubmenuButton(
-          leadingIcon: Icon(
+        MenuItemButton(
+          leadingIcon: check(options.preset == null),
+          trailingIcon: Icon(
             LucideIcons.circle,
-            color: options.accentFor(Oito2SystemScope.of(context)),
+            color: options
+                .copyWith(clearPreset: true)
+                .colorsFor(Brightness.light, Oito2SystemScope.of(context))
+                .colorScheme
+                .primary,
           ),
-          menuChildren: [
-            for (final accent in Oito2AccentColor.values)
-              MenuItemButton(
-                leadingIcon: check(
-                  options.preset == null && options.accent == accent,
-                ),
-                trailingIcon: Icon(LucideIcons.circle, color: accent.color),
-                onPressed: () => controller.update(
-                  (o) => o.copyWith(clearPreset: true, accent: accent),
-                ),
-                child: Text(accent.name),
-              ),
-            const Divider(height: 1),
-            MenuItemButton(
-              closeOnActivate: false,
-              leadingIcon: check(options.followSystemAccent),
-              trailingIcon: Icon(
-                LucideIcons.circle,
-                color: system ?? options.accent.color,
-              ),
-              onPressed: () => controller.update(
-                (o) => o.copyWith(
-                  clearPreset: true,
-                  followSystemAccent: !o.followSystemAccent,
-                ),
-              ),
-              child: Text(
-                system == null
-                    ? 'Follow the system accent (unavailable)'
-                    : 'Follow the system accent',
-              ),
-            ),
-          ],
+          onPressed: () =>
+              controller.update((o) => o.copyWith(clearPreset: true)),
           child: const Text('oito2'),
         ),
         const Divider(height: 1),
@@ -792,9 +768,8 @@ class _SourceDialogState extends State<_SourceDialog> {
   }
 }
 
-/// The showcase settings: layout, direction, language, control size,
-/// corner roundness, spacing and, for a native window that can switch
-/// them, the window decorations.
+/// The showcase settings: the appearance panel of the kit, followed by
+/// the showcase's own layout, direction, language and control size.
 class _SettingsDialog extends StatelessWidget {
   const _SettingsDialog({required this.controller});
 
@@ -802,11 +777,11 @@ class _SettingsDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final size = MediaQuery.sizeOf(context);
     return Dialog(
       clipBehavior: Clip.antiAlias,
       child: SizedBox(
-        width: 460,
+        width: size.width.clamp(0, 640),
         child: ValueListenableBuilder<ShowcaseOptions>(
           valueListenable: controller,
           builder: (context, options, _) => Column(
@@ -818,148 +793,24 @@ class _SettingsDialog extends StatelessWidget {
               Flexible(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(Oito2Spacing.lg),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: Oito2Spacing.sm,
-                    children: [
-                      Oito2SwitchListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: const Text('Compact mode'),
-                        subtitle: const Text('Icons-only sidebar'),
-                        value: options.compactMode,
-                        onChanged: (v) => controller.update(
-                          (o) => o.copyWith(compactMode: v),
-                        ),
+                  child: Oito2AppearancePanel(
+                    value: options.appearance,
+                    onChanged: (appearance) => controller.update(
+                      (o) => o.copyWith(
+                        appearance: appearance,
+                        // Picking an accent returns to the base scheme,
+                        // the one that uses it.
+                        clearPreset:
+                            appearance.accent != o.appearance.accent ||
+                            appearance.followSystemAccent !=
+                                o.appearance.followSystemAccent,
                       ),
-                      Oito2SwitchListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: const Text('Right to left'),
-                        value: options.rtl,
-                        onChanged: (v) =>
-                            controller.update((o) => o.copyWith(rtl: v)),
+                    ),
+                    extraSections: [
+                      _ShowcaseSettings(
+                        options: options,
+                        controller: controller,
                       ),
-                      Text('Language', style: textTheme.titleSmall),
-                      SegmentedButton<String>(
-                        showSelectedIcon: false,
-                        segments: const [
-                          ButtonSegment(value: '', label: Text('System')),
-                          ButtonSegment(value: 'en', label: Text('English')),
-                          ButtonSegment(value: 'pt', label: Text('Português')),
-                        ],
-                        selected: {options.locale?.languageCode ?? ''},
-                        onSelectionChanged: (values) => controller.update(
-                          (o) => switch (values.single) {
-                            'en' => o.copyWith(locale: const Locale('en')),
-                            'pt' => o.copyWith(
-                              locale: const Locale('pt', 'BR'),
-                            ),
-                            _ => o.copyWith(clearLocale: true),
-                          },
-                        ),
-                      ),
-                      const SizedBox(height: Oito2Spacing.sm),
-                      Text('Control size', style: textTheme.titleSmall),
-                      SegmentedButton<ShowcaseDensity>(
-                        showSelectedIcon: false,
-                        segments: const [
-                          ButtonSegment(
-                            value: ShowcaseDensity.auto,
-                            label: Text('Automatic'),
-                          ),
-                          ButtonSegment(
-                            value: ShowcaseDensity.desktop,
-                            label: Text('Desktop'),
-                          ),
-                          ButtonSegment(
-                            value: ShowcaseDensity.touch,
-                            label: Text('Touch'),
-                          ),
-                        ],
-                        selected: {options.density},
-                        onSelectionChanged: (values) => controller.update(
-                          (o) => o.copyWith(density: values.single),
-                        ),
-                      ),
-                      const SizedBox(height: Oito2Spacing.sm),
-                      Text('Roundness', style: textTheme.titleSmall),
-                      SegmentedButton<Oito2Roundness?>(
-                        showSelectedIcon: false,
-                        segments: const [
-                          ButtonSegment(value: null, label: Text('System')),
-                          ButtonSegment(
-                            value: Oito2Roundness.round,
-                            label: Text('Round'),
-                          ),
-                          ButtonSegment(
-                            value: Oito2Roundness.slightlyRound,
-                            label: Text('Slightly round'),
-                          ),
-                          ButtonSegment(
-                            value: Oito2Roundness.square,
-                            label: Text('Square'),
-                          ),
-                        ],
-                        selected: {options.roundness},
-                        onSelectionChanged: (values) => controller.update(
-                          (o) => switch (values.single) {
-                            null => o.copyWith(clearRoundness: true),
-                            final roundness => o.copyWith(roundness: roundness),
-                          },
-                        ),
-                      ),
-                      const SizedBox(height: Oito2Spacing.sm),
-                      Text('Spacing', style: textTheme.titleSmall),
-                      SegmentedButton<Oito2Density?>(
-                        showSelectedIcon: false,
-                        segments: const [
-                          ButtonSegment(value: null, label: Text('System')),
-                          ButtonSegment(
-                            value: Oito2Density.compact,
-                            label: Text('Compact'),
-                          ),
-                          ButtonSegment(
-                            value: Oito2Density.standard,
-                            label: Text('Standard'),
-                          ),
-                          ButtonSegment(
-                            value: Oito2Density.spacious,
-                            label: Text('Spacious'),
-                          ),
-                        ],
-                        selected: {options.spacing},
-                        onSelectionChanged: (values) => controller.update(
-                          (o) => switch (values.single) {
-                            null => o.copyWith(clearSpacing: true),
-                            final spacing => o.copyWith(spacing: spacing),
-                          },
-                        ),
-                      ),
-                      if (Oito2WindowScope.maybeOf(context)
-                          is Oito2WindowDecorator) ...[
-                        const SizedBox(height: Oito2Spacing.sm),
-                        Text('Window decoration', style: textTheme.titleSmall),
-                        SegmentedButton<Oito2DecorationMode>(
-                          showSelectedIcon: false,
-                          segments: const [
-                            ButtonSegment(
-                              value: Oito2DecorationMode.auto,
-                              label: Text('Automatic'),
-                            ),
-                            ButtonSegment(
-                              value: Oito2DecorationMode.clientSide,
-                              label: Text('App'),
-                            ),
-                            ButtonSegment(
-                              value: Oito2DecorationMode.serverSide,
-                              label: Text('System'),
-                            ),
-                          ],
-                          selected: {options.decoration},
-                          onSelectionChanged: (values) => controller.update(
-                            (o) => o.copyWith(decoration: values.single),
-                          ),
-                        ),
-                      ],
                     ],
                   ),
                 ),
@@ -968,6 +819,90 @@ class _SettingsDialog extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The settings of the showcase itself, as an extra section of the
+/// appearance panel.
+class _ShowcaseSettings extends StatelessWidget {
+  const _ShowcaseSettings({required this.options, required this.controller});
+
+  final ShowcaseOptions options;
+  final ShowcaseController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget switchRow(
+      String title,
+      String? subtitle,
+      bool on,
+      ShowcaseOptions Function(ShowcaseOptions options, bool on) change,
+    ) {
+      void toggle() => controller.update((o) => change(o, !on));
+      return Oito2Tile(
+        title: Text(title),
+        subtitle: subtitle == null ? null : Text(subtitle),
+        trailing: Oito2Switch(value: on, onChanged: (_) => toggle()),
+        onTap: toggle,
+      );
+    }
+
+    return Oito2PreferencesGroup(
+      title: const Text('Showcase'),
+      children: [
+        switchRow(
+          'Compact mode',
+          'Icons-only sidebar',
+          options.compactMode,
+          (o, on) => o.copyWith(compactMode: on),
+        ),
+        switchRow(
+          'Right to left',
+          null,
+          options.rtl,
+          (o, on) => o.copyWith(rtl: on),
+        ),
+        Oito2PreferencesRow(
+          title: const Text('Language'),
+          control: SegmentedButton<String>(
+            showSelectedIcon: false,
+            segments: const [
+              ButtonSegment(value: '', label: Text('System')),
+              ButtonSegment(value: 'en', label: Text('English')),
+              ButtonSegment(value: 'pt', label: Text('Português')),
+            ],
+            selected: {options.locale?.languageCode ?? ''},
+            onSelectionChanged: (values) => controller.update(
+              (o) => switch (values.single) {
+                'en' => o.copyWith(locale: const Locale('en')),
+                'pt' => o.copyWith(locale: const Locale('pt', 'BR')),
+                _ => o.copyWith(clearLocale: true),
+              },
+            ),
+          ),
+        ),
+        Oito2PreferencesRow(
+          title: const Text('Control size'),
+          control: SegmentedButton<ShowcaseDensity>(
+            showSelectedIcon: false,
+            segments: const [
+              ButtonSegment(
+                value: ShowcaseDensity.auto,
+                label: Text('Automatic'),
+              ),
+              ButtonSegment(
+                value: ShowcaseDensity.desktop,
+                label: Text('Desktop'),
+              ),
+              ButtonSegment(value: ShowcaseDensity.touch, label: Text('Touch')),
+            ],
+            selected: {options.density},
+            onSelectionChanged: (values) =>
+                controller.update((o) => o.copyWith(density: values.single)),
+          ),
+        ),
+      ],
     );
   }
 }

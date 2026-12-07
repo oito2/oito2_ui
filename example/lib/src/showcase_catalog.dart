@@ -20,6 +20,7 @@ import 'pages/account_switcher_page.dart';
 import 'pages/alert_page.dart';
 import 'pages/angle_slider_page.dart';
 import 'pages/animated_icon_page.dart';
+import 'pages/appearance_panel_page.dart';
 import 'pages/autocomplete_page.dart';
 import 'pages/avatar_page.dart';
 import 'pages/banner_page.dart';
@@ -326,6 +327,12 @@ final List<ShowcasePage> showcasePages = [
     icon: LucideIcons.sparkles,
     source: 'animated_icon_page.dart',
     builder: _page(const AnimatedIconPage()),
+  ),
+  ShowcasePage(
+    title: 'Oito2AppearancePanel',
+    icon: LucideIcons.paintbrush,
+    source: 'appearance_panel_page.dart',
+    builder: _page(const AppearancePanelPage()),
   ),
   ShowcasePage(
     title: 'Oito2Autocomplete',

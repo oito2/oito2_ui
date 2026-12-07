@@ -34,37 +34,21 @@ enum ShowcaseDensity {
 class ShowcaseOptions {
   /// Creates showcase options.
   const ShowcaseOptions({
-    this.themeMode = ThemeMode.system,
+    this.appearance = const Oito2AppearancePreferences(),
     this.preset,
-    this.accent = Oito2AccentColor.fallback,
-    this.followSystemAccent = false,
-    this.highContrast = false,
     this.compactMode = false,
     this.rtl = false,
     this.locale,
     this.density = ShowcaseDensity.auto,
-    this.roundness,
-    this.spacing,
-    this.decoration = Oito2DecorationMode.auto,
   });
 
-  /// Light, dark or system brightness for the base scheme. Presets have a
-  /// fixed brightness and ignore it.
-  final ThemeMode themeMode;
+  /// The appearance the settings panel edits: style, contrast, accent,
+  /// roundness, spacing and window decorations. A preset replaces the
+  /// accent and has its own brightness.
+  final Oito2AppearancePreferences appearance;
 
   /// The selected preset, or null for the oito2 base scheme.
   final Oito2ThemePreset? preset;
-
-  /// The accent color of the base scheme.
-  final Oito2AccentColor accent;
-
-  /// Whether the base scheme follows the system accent color, falling back
-  /// to [accent] when the system reports none.
-  final bool followSystemAccent;
-
-  /// Whether the colors force high contrast, on top of the system
-  /// preference.
-  final bool highContrast;
 
   /// Whether the pages are listed in a navigation rail instead of a
   /// master-detail list.
@@ -78,26 +62,6 @@ class ShowcaseOptions {
 
   /// How the controls are sized.
   final ShowcaseDensity density;
-
-  /// The corner roundness, or null to follow the system, which only COSMIC
-  /// reports, then [Oito2Roundness.round].
-  final Oito2Roundness? roundness;
-
-  /// The roundness the theme uses with [system].
-  Oito2Roundness roundnessFor(Oito2SystemSettings system) =>
-      roundness ?? system.roundness ?? Oito2Roundness.round;
-
-  /// The spacing density, or null to follow the system, which only COSMIC
-  /// reports, then [Oito2Density.standard].
-  final Oito2Density? spacing;
-
-  /// The spacing density the theme uses with [system].
-  Oito2Density spacingFor(Oito2SystemSettings system) =>
-      spacing ?? system.density ?? Oito2Density.standard;
-
-  /// Who draws the window's title bar and borders, applied to a native
-  /// window whose controller is an [Oito2WindowDecorator].
-  final Oito2DecorationMode decoration;
 
   /// The platform the theme is built for: [system], or a desktop or touch
   /// platform when [density] forces one.
@@ -114,101 +78,86 @@ class ShowcaseOptions {
     _ => system,
   };
 
-  /// The accent the base scheme uses with [system]: the system accent
-  /// when [followSystemAccent] is on and the system reports one, otherwise
-  /// [accent].
-  Color accentFor(Oito2SystemSettings system) =>
-      (followSystemAccent ? system.accentColor : null) ?? accent.color;
-
   /// The theme mode the app applies: the preset's brightness when a
-  /// preset is selected, otherwise [themeMode].
+  /// preset is selected, otherwise the one of [appearance].
   ThemeMode get effectiveThemeMode => switch (preset) {
-    null => themeMode,
+    null => appearance.themeMode,
     final preset => preset.isDark ? ThemeMode.dark : ThemeMode.light,
   };
+
+  /// The theme for [brightness] with the [system] settings, on the
+  /// platform [platformFor] gives: the base scheme of [appearance], or the
+  /// preset with the contrast, radii and spacing of [appearance].
+  ThemeData themeFor(Brightness brightness, Oito2SystemSettings system) {
+    final settings = system.copyWith(platform: platformFor(system.platform));
+    final preset = this.preset;
+    if (preset == null) {
+      return Oito2Theme.fromPreferences(
+        appearance,
+        settings,
+        brightness: brightness,
+      );
+    }
+    return Oito2Theme.fromColors(
+      colorsFor(brightness, system),
+      platform: settings.platform,
+      roundness:
+          appearance.roundness ?? system.roundness ?? Oito2Roundness.round,
+      density: appearance.density ?? system.density ?? Oito2Density.standard,
+    );
+  }
 
   /// The resolved colors for [brightness] with the [system] accent and
   /// contrast preferences.
   Oito2ColorTheme colorsFor(Brightness brightness, Oito2SystemSettings system) {
-    final contrast = highContrast || system.highContrast;
+    final contrast = appearance.highContrast || system.highContrast;
     if (preset case final preset?) {
       return Oito2ColorTheme.fromRoles(preset.roles, highContrast: contrast);
     }
-    final color = accentFor(system);
+    final color =
+        (appearance.followSystemAccent ? system.accentColor : null) ??
+        appearance.accent.color;
     return brightness == Brightness.dark
         ? Oito2ColorTheme.dark(accent: color, highContrast: contrast)
         : Oito2ColorTheme.light(accent: color, highContrast: contrast);
   }
 
   /// Returns a copy with the given fields replaced. Pass [clearPreset] to
-  /// return to the base scheme, [clearLocale] to follow the system
-  /// language, [clearRoundness] to follow the system roundness and
-  /// [clearSpacing] to follow the system density.
+  /// return to the base scheme and [clearLocale] to follow the system
+  /// language.
   ShowcaseOptions copyWith({
-    ThemeMode? themeMode,
+    Oito2AppearancePreferences? appearance,
     Oito2ThemePreset? preset,
     bool clearPreset = false,
-    Oito2AccentColor? accent,
-    bool? followSystemAccent,
-    bool? highContrast,
     bool? compactMode,
     bool? rtl,
     Locale? locale,
     bool clearLocale = false,
     ShowcaseDensity? density,
-    Oito2Roundness? roundness,
-    bool clearRoundness = false,
-    Oito2Density? spacing,
-    bool clearSpacing = false,
-    Oito2DecorationMode? decoration,
   }) {
     return ShowcaseOptions(
-      themeMode: themeMode ?? this.themeMode,
+      appearance: appearance ?? this.appearance,
       preset: clearPreset ? null : preset ?? this.preset,
-      accent: accent ?? this.accent,
-      followSystemAccent: followSystemAccent ?? this.followSystemAccent,
-      highContrast: highContrast ?? this.highContrast,
       compactMode: compactMode ?? this.compactMode,
       rtl: rtl ?? this.rtl,
       locale: clearLocale ? null : locale ?? this.locale,
       density: density ?? this.density,
-      roundness: clearRoundness ? null : roundness ?? this.roundness,
-      spacing: clearSpacing ? null : spacing ?? this.spacing,
-      decoration: decoration ?? this.decoration,
     );
   }
 
   @override
   bool operator ==(Object other) =>
       other is ShowcaseOptions &&
-      other.themeMode == themeMode &&
+      other.appearance == appearance &&
       other.preset == preset &&
-      other.accent == accent &&
-      other.followSystemAccent == followSystemAccent &&
-      other.highContrast == highContrast &&
       other.compactMode == compactMode &&
       other.rtl == rtl &&
       other.locale == locale &&
-      other.density == density &&
-      other.roundness == roundness &&
-      other.spacing == spacing &&
-      other.decoration == decoration;
+      other.density == density;
 
   @override
-  int get hashCode => Object.hash(
-    themeMode,
-    preset,
-    accent,
-    followSystemAccent,
-    highContrast,
-    compactMode,
-    rtl,
-    locale,
-    density,
-    roundness,
-    spacing,
-    decoration,
-  );
+  int get hashCode =>
+      Object.hash(appearance, preset, compactMode, rtl, locale, density);
 }
 
 /// Holds the showcase options and notifies listeners when they change.
@@ -219,4 +168,10 @@ class ShowcaseController extends ValueNotifier<ShowcaseOptions> {
   /// Replaces the options with the result of [change].
   void update(ShowcaseOptions Function(ShowcaseOptions options) change) =>
       value = change(value);
+
+  /// Replaces the appearance preferences with the result of [change].
+  void updateAppearance(
+    Oito2AppearancePreferences Function(Oito2AppearancePreferences appearance)
+    change,
+  ) => update((o) => o.copyWith(appearance: change(o.appearance)));
 }

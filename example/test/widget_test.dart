@@ -142,7 +142,7 @@ void main() {
         slug: page.slug,
         size: const Size(1000, 900),
         options: const ShowcaseOptions(
-          themeMode: ThemeMode.dark,
+          appearance: Oito2AppearancePreferences(themeMode: ThemeMode.dark),
           rtl: true,
           locale: Locale('pt', 'BR'),
           compactMode: true,
@@ -230,52 +230,65 @@ void main() {
     );
   });
 
-  test('the accent follows the system only when asked', () {
+  test('the theme follows the appearance, also with a preset', () {
     const linux = Oito2Platform(
       targetPlatform: TargetPlatform.linux,
       isWeb: false,
     );
-    final none = Oito2SystemSettings.fallback(linux);
-    final system = none.copyWith(accentColor: const Color(0xFF123456));
-    const options = ShowcaseOptions(accent: Oito2AccentColor.green);
-    expect(options.accentFor(system), Oito2AccentColor.green.color);
-    final following = options.copyWith(followSystemAccent: true);
-    expect(following.accentFor(system), const Color(0xFF123456));
-    expect(following.accentFor(none), Oito2AccentColor.green.color);
+    final cosmic = Oito2SystemSettings.fallback(linux)
+        .copyWith(roundness: Oito2Roundness.square);
+    const appearance = Oito2AppearancePreferences(
+      accent: Oito2AccentColor.green,
+      density: Oito2Density.compact,
+    );
+    const options = ShowcaseOptions(appearance: appearance);
     expect(
-      const ShowcaseOptions().accentFor(system),
-      Oito2AccentColor.fallback.color,
+      options.themeFor(Brightness.dark, cosmic),
+      same(
+        Oito2Theme.fromPreferences(
+          appearance,
+          cosmic,
+          brightness: Brightness.dark,
+        ),
+      ),
+    );
+    final preset = options.copyWith(preset: Oito2ThemePreset.nordLight);
+    final theme = preset.themeFor(Brightness.light, cosmic);
+    expect(
+      theme.colorScheme,
+      Oito2ColorTheme.fromRoles(Oito2ThemePreset.nordLight.roles).colorScheme,
+    );
+    expect(theme.extension<Oito2ShapeTheme>(), Oito2ShapeTheme.square);
+    expect(
+      theme.extension<Oito2SpacingTheme>(),
+      Oito2SpacingTheme.forDensity(Oito2Density.compact),
     );
   });
 
-  test('the roundness follows the system unless one is picked', () {
-    const linux = Oito2Platform(
-      targetPlatform: TargetPlatform.linux,
-      isWeb: false,
+  testWidgets('an accent picked in the settings returns to the base scheme', (
+    tester,
+  ) async {
+    await pumpShowcase(
+      tester,
+      slug: 'theme',
+      options: const ShowcaseOptions(preset: Oito2ThemePreset.dracula),
     );
-    final none = Oito2SystemSettings.fallback(linux);
-    final cosmic = none.copyWith(roundness: Oito2Roundness.square);
-    const options = ShowcaseOptions();
-    expect(options.roundnessFor(none), Oito2Roundness.round);
-    expect(options.roundnessFor(cosmic), Oito2Roundness.square);
-    final picked = options.copyWith(roundness: Oito2Roundness.slightlyRound);
-    expect(picked.roundnessFor(cosmic), Oito2Roundness.slightlyRound);
-    expect(picked.copyWith(clearRoundness: true), options);
-  });
-
-  test('the spacing follows the system unless one is picked', () {
-    const linux = Oito2Platform(
-      targetPlatform: TargetPlatform.linux,
-      isWeb: false,
+    await tester.tap(find.text('Settings'));
+    await _settle(tester);
+    await tester.tap(find.bySemanticsLabel('Orange'));
+    await _settle(tester);
+    await tester.tap(find.byType(Oito2WindowControl).last);
+    await _settle(tester);
+    final scheme = Theme.of(tester.element(find.byType(Scaffold).first))
+        .colorScheme;
+    final orange = Oito2AccentColor.orange.color;
+    expect(
+      scheme,
+      (scheme.brightness == Brightness.dark
+              ? Oito2ColorTheme.dark(accent: orange)
+              : Oito2ColorTheme.light(accent: orange))
+          .colorScheme,
     );
-    final none = Oito2SystemSettings.fallback(linux);
-    final cosmic = none.copyWith(density: Oito2Density.compact);
-    const options = ShowcaseOptions();
-    expect(options.spacingFor(none), Oito2Density.standard);
-    expect(options.spacingFor(cosmic), Oito2Density.compact);
-    final picked = options.copyWith(spacing: Oito2Density.spacious);
-    expect(picked.spacingFor(cosmic), Oito2Density.spacious);
-    expect(picked.copyWith(clearSpacing: true), options);
   });
 
   testWidgets('the search field filters the page list', (tester) async {
@@ -421,7 +434,7 @@ void main() {
     await tester.tap(find.text('Settings'));
     await _settle(tester);
     // A window that can't switch its decorations offers no choice.
-    expect(find.text('Window decoration'), findsNothing);
+    expect(find.text('Title bar and borders'), findsNothing);
     await tester.tap(find.byType(Oito2WindowControl).last);
     await _settle(tester);
 
@@ -430,7 +443,7 @@ void main() {
     await pumpShowcase(tester, windowController: window);
     await tester.tap(find.text('Settings'));
     await _settle(tester);
-    expect(find.text('Window decoration'), findsOneWidget);
+    expect(find.text('Title bar and borders'), findsOneWidget);
     await tester.tap(
       find.descendant(
         of: find.byType(SegmentedButton<Oito2DecorationMode>),
@@ -658,7 +671,10 @@ void main() {
     (
       'narrow',
       const Size(600, 900),
-      const ShowcaseOptions(themeMode: ThemeMode.dark, compactMode: true),
+      const ShowcaseOptions(
+        appearance: Oito2AppearancePreferences(themeMode: ThemeMode.dark),
+        compactMode: true,
+      ),
     ),
   ]) {
     testWidgets('every Material theme section builds, $name', (tester) async {

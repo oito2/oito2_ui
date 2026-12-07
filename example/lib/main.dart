@@ -103,23 +103,7 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
   late Oito2SystemSettings _system;
 
   @override
-  void initState() {
-    super.initState();
-    _controller.addListener(_applyDecoration);
-  }
-
-  /// Hands the decoration option to the window controller, when it can
-  /// switch the decorations.
-  void _applyDecoration() {
-    if (widget.windowController case final Oito2WindowDecorator window
-        when window.decorationMode != _controller.value.decoration) {
-      unawaited(window.setDecorationMode(_controller.value.decoration));
-    }
-  }
-
-  @override
   void dispose() {
-    _controller.removeListener(_applyDecoration);
     _router.dispose();
     _routeInformation.dispose();
     _location.dispose();
@@ -130,24 +114,18 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
   @override
   Widget build(BuildContext context) {
     final system = _system = Oito2SystemScope.of(context);
-    return Oito2WindowScope(
-      controller: widget.windowController,
-      child: ValueListenableBuilder<ShowcaseOptions>(
-        valueListenable: _controller,
-        builder: (context, options, _) {
-          _options = options;
-          final platform = options.platformFor(system.platform);
-          ThemeData theme(Brightness brightness) => Oito2Theme.fromColors(
-            options.colorsFor(brightness, system),
-            platform: platform,
-            roundness: options.roundnessFor(system),
-            density: options.spacingFor(system),
-          );
-          return MaterialApp.router(
+    return ValueListenableBuilder<ShowcaseOptions>(
+      valueListenable: _controller,
+      builder: (context, options, _) {
+        _options = options;
+        return Oito2WindowScope(
+          controller: widget.windowController,
+          decorationMode: options.appearance.decoration,
+          child: MaterialApp.router(
             title: 'oito2_ui',
             debugShowCheckedModeBanner: false,
-            theme: theme(Brightness.light),
-            darkTheme: theme(Brightness.dark),
+            theme: options.themeFor(Brightness.light, system),
+            darkTheme: options.themeFor(Brightness.dark, system),
             themeMode: options.effectiveThemeMode,
             locale: options.locale,
             localizationsDelegates: const [
@@ -164,9 +142,9 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
                   : Directionality.of(context),
               child: Oito2Toaster(child: child!),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

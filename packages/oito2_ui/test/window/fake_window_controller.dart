@@ -93,3 +93,23 @@ class FakeMenuAnchorWindowController extends FakeWindowController
     menuPositions.add(position);
   }
 }
+
+/// A [FakeWindowController] that also switches its decorations and
+/// records each mode it is asked for.
+class FakeDecoratorWindowController extends FakeWindowController
+    implements Oito2WindowDecorator {
+  /// Creates a fake decorating controller starting in [initial].
+  FakeDecoratorWindowController([super.initial]);
+
+  @override
+  Oito2DecorationMode decorationMode = Oito2DecorationMode.auto;
+
+  /// The modes asked for, in order.
+  final List<Oito2DecorationMode> modes = [];
+
+  @override
+  Future<void> setDecorationMode(Oito2DecorationMode mode) async {
+    modes.add(mode);
+    decorationMode = mode;
+  }
+}

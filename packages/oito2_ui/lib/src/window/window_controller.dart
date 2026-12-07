@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -231,12 +233,18 @@ abstract interface class Oito2WindowResizer {
 /// the app, title bar included, and leave while the window is maximized,
 /// in full-screen mode or decorated by the system
 /// ([Oito2WindowState.isServerDecorated]).
+///
+/// With [decorationMode], when [controller] is an [Oito2WindowDecorator],
+/// the scope switches the window to that mode whenever it differs from
+/// the controller's, such as when the user changes it in an
+/// `Oito2AppearancePanel`.
 class Oito2WindowScope extends StatelessWidget {
   /// Creates a scope that provides [controller] to [child].
   const Oito2WindowScope({
     super.key,
     required this.controller,
     this.resizeEdges = true,
+    this.decorationMode,
     required this.child,
   });
 
@@ -247,6 +255,11 @@ class Oito2WindowScope extends StatelessWidget {
   /// Whether to place resize edges around [child] when [controller] needs
   /// them; false leaves resizing to the app.
   final bool resizeEdges;
+
+  /// The decoration mode to apply to a [controller] that is an
+  /// [Oito2WindowDecorator]; null leaves the decorations to the
+  /// controller.
+  final Oito2DecorationMode? decorationMode;
 
   /// The app.
   final Widget child;
@@ -272,8 +285,64 @@ class Oito2WindowScope extends StatelessWidget {
         child: child,
       );
     }
+    // Always in the tree, so setting or clearing the mode keeps the
+    // state of the app below.
+    content = _DecorationModeApplier(
+      decorator: switch (controller) {
+        final Oito2WindowDecorator decorator => decorator,
+        _ => null,
+      },
+      mode: decorationMode,
+      child: content,
+    );
     return _Oito2WindowScopeData(controller: controller, child: content);
   }
+}
+
+/// Switches [decorator] to [mode] when it is inserted and whenever [mode]
+/// or [decorator] change, unless the decorator already uses [mode] or
+/// either is null.
+class _DecorationModeApplier extends StatefulWidget {
+  const _DecorationModeApplier({
+    required this.decorator,
+    required this.mode,
+    required this.child,
+  });
+
+  final Oito2WindowDecorator? decorator;
+  final Oito2DecorationMode? mode;
+  final Widget child;
+
+  @override
+  State<_DecorationModeApplier> createState() => _DecorationModeApplierState();
+}
+
+class _DecorationModeApplierState extends State<_DecorationModeApplier> {
+  @override
+  void initState() {
+    super.initState();
+    _apply();
+  }
+
+  @override
+  void didUpdateWidget(_DecorationModeApplier oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.mode != widget.mode ||
+        oldWidget.decorator != widget.decorator) {
+      _apply();
+    }
+  }
+
+  void _apply() {
+    final decorator = widget.decorator;
+    final mode = widget.mode;
+    if (decorator != null && mode != null && decorator.decorationMode != mode) {
+      unawaited(decorator.setDecorationMode(mode));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// Provides the controller of an [Oito2WindowScope].

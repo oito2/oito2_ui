@@ -16,6 +16,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import '../tokens/colors.dart';
+
 /// Strings of the oito2_ui widgets that `MaterialLocalizations` doesn't
 /// cover, such as window controls, pane and sheet handles, relative
 /// times, the command palette, form fields, pickers and file uploads.
@@ -250,6 +252,81 @@ abstract class Oito2Localizations {
 
   /// The tooltip of the "+" button of a sidebar section titled [section].
   String addTo(String section);
+
+  /// The title of the group of an appearance panel with the light or dark
+  /// style and the contrast.
+  String get appearanceStyle;
+
+  /// The label of the light or dark style choice of an appearance panel.
+  String get appearanceMode;
+
+  /// The choice of an appearance panel that follows the system setting.
+  String get appearanceSystem;
+
+  /// The light style choice of an appearance panel.
+  String get appearanceLight;
+
+  /// The dark style choice of an appearance panel.
+  String get appearanceDark;
+
+  /// The label of the high contrast switch of an appearance panel.
+  String get appearanceHighContrast;
+
+  /// The title of the accent color group of an appearance panel.
+  String get appearanceAccentColor;
+
+  /// The label of the switch of an appearance panel that uses the system
+  /// accent color.
+  String get appearanceSystemAccent;
+
+  /// The title of the group of an appearance panel with the corners and
+  /// the spacing.
+  String get appearanceShapes;
+
+  /// The label of the corner roundness choice of an appearance panel.
+  String get appearanceCorners;
+
+  /// The round corners choice of an appearance panel.
+  String get appearanceRound;
+
+  /// The slightly round corners choice of an appearance panel.
+  String get appearanceSlightlyRound;
+
+  /// The square corners choice of an appearance panel.
+  String get appearanceSquare;
+
+  /// The label of the spacing choice of an appearance panel.
+  String get appearanceSpacing;
+
+  /// The compact spacing choice of an appearance panel.
+  String get appearanceCompact;
+
+  /// The standard spacing choice of an appearance panel.
+  String get appearanceStandard;
+
+  /// The spacious spacing choice of an appearance panel.
+  String get appearanceSpacious;
+
+  /// The title of the window group of an appearance panel.
+  String get appearanceWindow;
+
+  /// The label of the window decoration choice of an appearance panel.
+  String get appearanceDecoration;
+
+  /// The choice of an appearance panel that picks the window decorations
+  /// for the desktop.
+  String get appearanceAutomatic;
+
+  /// The choice of an appearance panel where the app draws the title bar
+  /// and borders.
+  String get appearanceDecorationApp;
+
+  /// The choice of an appearance panel where the system draws the title
+  /// bar and borders.
+  String get appearanceDecorationSystem;
+
+  /// The name of [accent], such as "Blue".
+  String accentName(Oito2AccentColor accent);
 
   /// The accessibility action that moves a widget up.
   String get moveUp;
@@ -858,6 +935,82 @@ class Oito2LocalizationsEn extends Oito2Localizations {
   String addTo(String section) => 'Add to $section';
 
   @override
+  String get appearanceStyle => 'Style';
+
+  @override
+  String get appearanceMode => 'Appearance';
+
+  @override
+  String get appearanceSystem => 'System';
+
+  @override
+  String get appearanceLight => 'Light';
+
+  @override
+  String get appearanceDark => 'Dark';
+
+  @override
+  String get appearanceHighContrast => 'High contrast';
+
+  @override
+  String get appearanceAccentColor => 'Accent color';
+
+  @override
+  String get appearanceSystemAccent => 'Use the system accent color';
+
+  @override
+  String get appearanceShapes => 'Shapes';
+
+  @override
+  String get appearanceCorners => 'Corners';
+
+  @override
+  String get appearanceRound => 'Round';
+
+  @override
+  String get appearanceSlightlyRound => 'Slightly round';
+
+  @override
+  String get appearanceSquare => 'Square';
+
+  @override
+  String get appearanceSpacing => 'Spacing';
+
+  @override
+  String get appearanceCompact => 'Compact';
+
+  @override
+  String get appearanceStandard => 'Standard';
+
+  @override
+  String get appearanceSpacious => 'Spacious';
+
+  @override
+  String get appearanceWindow => 'Window';
+
+  @override
+  String get appearanceDecoration => 'Title bar and borders';
+
+  @override
+  String get appearanceAutomatic => 'Automatic';
+
+  @override
+  String get appearanceDecorationApp => 'App';
+
+  @override
+  String get appearanceDecorationSystem => 'System';
+
+  @override
+  String accentName(Oito2AccentColor accent) => switch (accent) {
+    Oito2AccentColor.blue => 'Blue',
+    Oito2AccentColor.cyan => 'Cyan',
+    Oito2AccentColor.green => 'Green',
+    Oito2AccentColor.orange => 'Orange',
+    Oito2AccentColor.purple => 'Purple',
+    Oito2AccentColor.pink => 'Pink',
+  };
+
+  @override
   String get moveUp => 'Move up';
 
   @override
@@ -1442,6 +1595,82 @@ class Oito2LocalizationsPtBr extends Oito2Localizations {
 
   @override
   String addTo(String section) => 'Adicionar em $section';
+
+  @override
+  String get appearanceStyle => 'Estilo';
+
+  @override
+  String get appearanceMode => 'Aparência';
+
+  @override
+  String get appearanceSystem => 'Sistema';
+
+  @override
+  String get appearanceLight => 'Claro';
+
+  @override
+  String get appearanceDark => 'Escuro';
+
+  @override
+  String get appearanceHighContrast => 'Alto contraste';
+
+  @override
+  String get appearanceAccentColor => 'Cor de destaque';
+
+  @override
+  String get appearanceSystemAccent => 'Usar a cor de destaque do sistema';
+
+  @override
+  String get appearanceShapes => 'Formas';
+
+  @override
+  String get appearanceCorners => 'Cantos';
+
+  @override
+  String get appearanceRound => 'Arredondados';
+
+  @override
+  String get appearanceSlightlyRound => 'Pouco arredondados';
+
+  @override
+  String get appearanceSquare => 'Retos';
+
+  @override
+  String get appearanceSpacing => 'Espaçamento';
+
+  @override
+  String get appearanceCompact => 'Compacto';
+
+  @override
+  String get appearanceStandard => 'Padrão';
+
+  @override
+  String get appearanceSpacious => 'Amplo';
+
+  @override
+  String get appearanceWindow => 'Janela';
+
+  @override
+  String get appearanceDecoration => 'Barra de título e bordas';
+
+  @override
+  String get appearanceAutomatic => 'Automática';
+
+  @override
+  String get appearanceDecorationApp => 'Do app';
+
+  @override
+  String get appearanceDecorationSystem => 'Do sistema';
+
+  @override
+  String accentName(Oito2AccentColor accent) => switch (accent) {
+    Oito2AccentColor.blue => 'Azul',
+    Oito2AccentColor.cyan => 'Ciano',
+    Oito2AccentColor.green => 'Verde',
+    Oito2AccentColor.orange => 'Laranja',
+    Oito2AccentColor.purple => 'Roxo',
+    Oito2AccentColor.pink => 'Rosa',
+  };
 
   @override
   String get moveUp => 'Mover para cima';

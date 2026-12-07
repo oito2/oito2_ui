@@ -143,6 +143,28 @@ class _ComponentsScene extends StatelessWidget {
   }
 }
 
+/// The appearance panel with a few preferences changed.
+class _AppearanceScene extends StatelessWidget {
+  const _AppearanceScene();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(Oito2Spacing.lg),
+        child: Oito2AppearancePanel(
+          value: const Oito2AppearancePreferences(
+            themeMode: ThemeMode.dark,
+            accent: Oito2AccentColor.green,
+            roundness: Oito2Roundness.round,
+          ),
+          onChanged: (_) {},
+        ),
+      ),
+    );
+  }
+}
+
 /// The page background, sidebar and mainbar chrome with an open dialog.
 /// The oito2 frame and islands: the full-width frame bar with the sidebar
 /// toggle, the text menu, the command search and the window buttons; the
@@ -1970,6 +1992,16 @@ void main() {
         name: 'components_$name',
         colors: colors,
         size: _componentsSize,
+      );
+    });
+
+    testWidgets('appearance panel in $name', (tester) async {
+      await expectGoldenScene(
+        tester,
+        const _AppearanceScene(),
+        name: 'appearance_$name',
+        colors: colors,
+        size: const Size(640, 600),
       );
     });
 

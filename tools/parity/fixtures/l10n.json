@@ -503,6 +503,28 @@
 			"searchOrRunCommand": "Search or run a command",
 			"showSidebar": "Show sidebar",
 			"hideSidebar": "Hide sidebar",
+			"appearanceStyle": "Style",
+			"appearanceMode": "Appearance",
+			"appearanceSystem": "System",
+			"appearanceLight": "Light",
+			"appearanceDark": "Dark",
+			"appearanceHighContrast": "High contrast",
+			"appearanceAccentColor": "Accent color",
+			"appearanceSystemAccent": "Use the system accent color",
+			"appearanceShapes": "Shapes",
+			"appearanceCorners": "Corners",
+			"appearanceRound": "Round",
+			"appearanceSlightlyRound": "Slightly round",
+			"appearanceSquare": "Square",
+			"appearanceSpacing": "Spacing",
+			"appearanceCompact": "Compact",
+			"appearanceStandard": "Standard",
+			"appearanceSpacious": "Spacious",
+			"appearanceWindow": "Window",
+			"appearanceDecoration": "Title bar and borders",
+			"appearanceAutomatic": "Automatic",
+			"appearanceDecorationApp": "App",
+			"appearanceDecorationSystem": "System",
 			"moveUp": "Move up",
 			"moveDown": "Move down",
 			"moveLeft": "Move left",
@@ -609,6 +631,48 @@
 					"Folders"
 				],
 				"result": "Add to Folders"
+			},
+			{
+				"name": "accentName",
+				"args": [
+					"blue"
+				],
+				"result": "Blue"
+			},
+			{
+				"name": "accentName",
+				"args": [
+					"cyan"
+				],
+				"result": "Cyan"
+			},
+			{
+				"name": "accentName",
+				"args": [
+					"green"
+				],
+				"result": "Green"
+			},
+			{
+				"name": "accentName",
+				"args": [
+					"orange"
+				],
+				"result": "Orange"
+			},
+			{
+				"name": "accentName",
+				"args": [
+					"purple"
+				],
+				"result": "Purple"
+			},
+			{
+				"name": "accentName",
+				"args": [
+					"pink"
+				],
+				"result": "Pink"
 			},
 			{
 				"name": "partOf",
@@ -1672,6 +1736,28 @@
 			"searchOrRunCommand": "Buscar ou executar um comando",
 			"showSidebar": "Mostrar barra lateral",
 			"hideSidebar": "Ocultar barra lateral",
+			"appearanceStyle": "Estilo",
+			"appearanceMode": "Aparência",
+			"appearanceSystem": "Sistema",
+			"appearanceLight": "Claro",
+			"appearanceDark": "Escuro",
+			"appearanceHighContrast": "Alto contraste",
+			"appearanceAccentColor": "Cor de destaque",
+			"appearanceSystemAccent": "Usar a cor de destaque do sistema",
+			"appearanceShapes": "Formas",
+			"appearanceCorners": "Cantos",
+			"appearanceRound": "Arredondados",
+			"appearanceSlightlyRound": "Pouco arredondados",
+			"appearanceSquare": "Retos",
+			"appearanceSpacing": "Espaçamento",
+			"appearanceCompact": "Compacto",
+			"appearanceStandard": "Padrão",
+			"appearanceSpacious": "Amplo",
+			"appearanceWindow": "Janela",
+			"appearanceDecoration": "Barra de título e bordas",
+			"appearanceAutomatic": "Automática",
+			"appearanceDecorationApp": "Do app",
+			"appearanceDecorationSystem": "Do sistema",
 			"moveUp": "Mover para cima",
 			"moveDown": "Mover para baixo",
 			"moveLeft": "Mover para a esquerda",
@@ -1778,6 +1864,48 @@
 					"Folders"
 				],
 				"result": "Adicionar em Folders"
+			},
+			{
+				"name": "accentName",
+				"args": [
+					"blue"
+				],
+				"result": "Azul"
+			},
+			{
+				"name": "accentName",
+				"args": [
+					"cyan"
+				],
+				"result": "Ciano"
+			},
+			{
+				"name": "accentName",
+				"args": [
+					"green"
+				],
+				"result": "Verde"
+			},
+			{
+				"name": "accentName",
+				"args": [
+					"orange"
+				],
+				"result": "Laranja"
+			},
+			{
+				"name": "accentName",
+				"args": [
+					"purple"
+				],
+				"result": "Roxo"
+			},
+			{
+				"name": "accentName",
+				"args": [
+					"pink"
+				],
+				"result": "Rosa"
 			},
 			{
 				"name": "partOf",

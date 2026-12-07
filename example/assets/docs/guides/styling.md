@@ -10,6 +10,7 @@ oito2_ui is styled through the Flutter theme. One `ThemeData` built by `Oito2The
 |---|---|
 | `Oito2Theme.light()` / `Oito2Theme.dark()` | The oito2 base scheme, with an optional `accent` and `highContrast` |
 | `Oito2Theme.fromSystem(settings, brightness: ...)` | The system contrast and platform, read by `oito2_ui_settings`; the brand accent, or the system accent with `followSystemAccent: true` |
+| `Oito2Theme.fromPreferences(preferences, settings, brightness: ...)` | The appearance the user picked in an `Oito2AppearancePanel` (`Oito2AppearancePreferences`), with the system settings where the preferences follow the system |
 | `Oito2Theme.fromColors(colors)` | Any `Oito2ColorTheme`, such as a preset or your own roles |
 
 ```dart
