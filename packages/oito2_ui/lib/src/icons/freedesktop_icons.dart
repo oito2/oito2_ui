@@ -343,7 +343,7 @@ enum Oito2FreedesktopIcons {
   /// `preferences-desktop-accessibility`.
   preferencesDesktopAccessibility(
     'preferences-desktop-accessibility',
-    LucideIcons.accessibility,
+    LucideIcons.person_wheelchair_mobility,
   ),
 
   /// `preferences-desktop-font`.

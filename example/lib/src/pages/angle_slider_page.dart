@@ -89,7 +89,7 @@ class _AngleSliderPageState extends State<AngleSliderPage> {
               Transform.rotate(
                 angle: _angle * math.pi / 180,
                 child: Icon(
-                  LucideIcons.navigation_2,
+                  LucideIcons.navigation_vertical,
                   size: 64,
                   color: scheme.primary,
                 ),

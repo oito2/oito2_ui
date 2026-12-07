@@ -244,6 +244,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Requires `flutter_lucide` 1.88.0 or later: version 1.86.0 renamed some icons and 1.87.0 removed others without a new major version, so earlier constraints let `flutter pub upgrade` pick a version the kit doesn't compile with. `Oito2FreedesktopIcons.preferencesDesktopAccessibility` now shows `LucideIcons.person_wheelchair_mobility`, the new name of `accessibility`.
 - **Breaking:** the text theme follows the oito2 type scale: `titleMedium`, the section title, is 15 pixels on a 22-pixel line instead of 16 on 24; `bodySmall`, the small body text, is 13 on 18 instead of 12 on 16 (`Oito2Typography.bodySmallSize` is 13); and `labelSmall`, the caption, is 12 on 16 instead of 11 on 16. Every component that uses these styles follows, such as the title bar title, badges and the helper and error text of fields.
 - **Breaking:** `Oito2TableColumn.alignment` is nullable; when null, the column aligns at the start, or at the end when `numeric`.
 - The page numbers of `Oito2Pagination` and the value of `Oito2NumberEntry` use tabular figures, so they keep their width as they change.

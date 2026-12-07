@@ -634,7 +634,7 @@ final List<ShowcasePage> showcasePages = [
   ),
   ShowcasePage(
     title: 'Oito2PanedView',
-    icon: LucideIcons.square_split_horizontal,
+    icon: LucideIcons.columns_2,
     source: 'paned_view_page.dart',
     builder: _page(const PanedViewPage()),
   ),

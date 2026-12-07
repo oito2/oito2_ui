@@ -49,7 +49,11 @@ class _CarouselPageState extends State<CarouselPage> {
         (scheme.primaryContainer, LucideIcons.palette, 'Themes'),
         (scheme.secondaryContainer, LucideIcons.keyboard, 'Shortcuts'),
         (scheme.tertiaryContainer, LucideIcons.languages, 'Languages'),
-        (scheme.surfaceContainerHighest, LucideIcons.accessibility, 'Access'),
+        (
+          scheme.surfaceContainerHighest,
+          LucideIcons.person_wheelchair_mobility,
+          'Access',
+        ),
       ])
         Container(
           margin: const EdgeInsets.symmetric(horizontal: Oito2Spacing.xs),

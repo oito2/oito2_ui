@@ -8,7 +8,7 @@
 	},
 	"dependencies": {
 		"catppuccin_flutter": "1.0.0",
-		"flutter_lucide": "1.78.0",
+		"flutter_lucide": "1.88.0",
 		"intl": "0.20.3",
 		"material_ui": "1.11.1",
 		"qr": "4.0.1",
