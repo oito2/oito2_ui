@@ -125,6 +125,15 @@ Numbers that sit in columns or change in place use tabular figures, so every dig
 Text('1 024', style: const TextStyle(fontFeatures: Oito2Typography.tabularFigures));
 ```
 
+Body text has no extra letter spacing. Glyphs that Inter lacks, such as those of other scripts, come from the system families of `Oito2Typography.fontFamilyFallback`. To set the text in another font, pass its family to the theme; every text style and component uses it, with the same sizes and fallback families.
+
+```dart
+MaterialApp(
+  theme: Oito2Theme.light(fontFamily: 'Noto Sans'),
+  darkTheme: Oito2Theme.dark(fontFamily: 'Noto Sans'),
+);
+```
+
 ## Component variants
 
 Components offer their variations as parameters instead of separate widgets: a `style` enum, a named constructor or a color.

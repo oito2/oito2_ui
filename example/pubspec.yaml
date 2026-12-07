@@ -36,5 +36,3 @@ flutter:
     - assets/docs/
     - assets/docs/guides/
     - assets/docs/changelog/
-    # Noto Sans, loaded when the font setting selects it.
-    - assets/fonts/noto_sans/

@@ -934,31 +934,6 @@ class _SettingsDialog extends StatelessWidget {
                           },
                         ),
                       ),
-                      const SizedBox(height: Oito2Spacing.sm),
-                      Text('Font', style: textTheme.titleSmall),
-                      SegmentedButton<ShowcaseFont>(
-                        showSelectedIcon: false,
-                        segments: const [
-                          ButtonSegment(
-                            value: ShowcaseFont.inter,
-                            label: Text('Inter'),
-                          ),
-                          ButtonSegment(
-                            value: ShowcaseFont.notoSans,
-                            label: Text('Noto Sans'),
-                          ),
-                          ButtonSegment(
-                            value: ShowcaseFont.system,
-                            label: Text('System'),
-                          ),
-                        ],
-                        selected: {options.font},
-                        onSelectionChanged: (values) async {
-                          final font = values.single;
-                          await font.load();
-                          controller.update((o) => o.copyWith(font: font));
-                        },
-                      ),
                       if (Oito2WindowScope.maybeOf(context)
                           is Oito2WindowDecorator) ...[
                         const SizedBox(height: Oito2Spacing.sm),

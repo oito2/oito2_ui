@@ -345,40 +345,6 @@ void main() {
     expect(find.text('Spacing'), findsOneWidget);
   });
 
-  testWidgets('the font setting switches the text font', (tester) async {
-    await pumpShowcase(tester, size: const Size(1000, 900));
-    await tester.tap(find.text('Settings'));
-    await _settle(tester);
-    final dialog = find
-        .descendant(of: find.byType(Dialog), matching: find.byType(Scrollable))
-        .first;
-    await tester.scrollUntilVisible(
-      find.text('Noto Sans'),
-      100,
-      scrollable: dialog,
-    );
-    String family() =>
-        Theme.of(tester.element(find.text('Font')))
-            .textTheme
-            .bodyMedium!
-            .fontFamily!;
-    expect(family(), Oito2Typography.fontFamily);
-    await tester.runAsync(() async {
-      await tester.tap(find.text('Noto Sans'));
-      await ShowcaseFont.notoSans.load();
-    });
-    await _settle(tester);
-    expect(family(), ShowcaseFont.notoSans.family);
-    await tester.tap(
-      find.descendant(
-        of: find.byType(SegmentedButton<ShowcaseFont>),
-        matching: find.text('System'),
-      ),
-    );
-    await _settle(tester);
-    expect(family(), 'sans-serif');
-  });
-
   testWidgets('the menus run the app commands', (tester) async {
     await pumpShowcase(tester);
     await tester.tap(find.text('View'));

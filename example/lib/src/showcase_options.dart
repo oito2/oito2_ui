@@ -13,8 +13,6 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui/oito2_ui.dart';
 import 'package:oito2_ui_themes/oito2_ui_themes.dart';
@@ -29,49 +27,6 @@ enum ShowcaseDensity {
 
   /// Touch-sized controls, as on phones and tablets.
   touch,
-}
-
-/// The font of the showcase text, to compare the bundled Inter with other
-/// fonts.
-enum ShowcaseFont {
-  /// Inter, the font the kit bundles.
-  inter,
-
-  /// Noto Sans, bundled by the showcase and loaded when selected.
-  notoSans,
-
-  /// The system sans-serif font.
-  system;
-
-  /// The font family name the theme uses.
-  String get family => switch (this) {
-    inter => Oito2Typography.fontFamily,
-    notoSans => _notoSansFamily,
-    system => 'sans-serif',
-  };
-
-  static const _notoSansFamily = 'Showcase Noto Sans';
-  static Future<void>? _notoSans;
-
-  /// Loads the font files when the font needs them; completes at once for
-  /// the others. Noto Sans loads once, and its license joins the license
-  /// page.
-  Future<void> load() {
-    if (this != notoSans) return Future.value();
-    return _notoSans ??= () async {
-      const dir = 'assets/fonts/noto_sans';
-      final loader = FontLoader(_notoSansFamily);
-      for (final name in ['Regular', 'Italic', 'Medium', 'SemiBold', 'Bold']) {
-        loader.addFont(rootBundle.load('$dir/NotoSans-$name.ttf'));
-      }
-      await loader.load();
-      LicenseRegistry.addLicense(() async* {
-        yield LicenseEntryWithLineBreaks(const [
-          'Noto Sans',
-        ], await rootBundle.loadString('$dir/OFL.txt'));
-      });
-    }();
-  }
 }
 
 /// The user-selected appearance and layout of the showcase.
@@ -91,7 +46,6 @@ class ShowcaseOptions {
     this.roundness,
     this.spacing,
     this.decoration = Oito2DecorationMode.auto,
-    this.font = ShowcaseFont.inter,
   });
 
   /// Light, dark or system brightness for the base scheme. Presets have a
@@ -144,9 +98,6 @@ class ShowcaseOptions {
   /// Who draws the window's title bar and borders, applied to a native
   /// window whose controller is an [Oito2WindowDecorator].
   final Oito2DecorationMode decoration;
-
-  /// The font of the text.
-  final ShowcaseFont font;
 
   /// The platform the theme is built for: [system], or a desktop or touch
   /// platform when [density] forces one.
@@ -210,7 +161,6 @@ class ShowcaseOptions {
     Oito2Density? spacing,
     bool clearSpacing = false,
     Oito2DecorationMode? decoration,
-    ShowcaseFont? font,
   }) {
     return ShowcaseOptions(
       themeMode: themeMode ?? this.themeMode,
@@ -225,7 +175,6 @@ class ShowcaseOptions {
       roundness: clearRoundness ? null : roundness ?? this.roundness,
       spacing: clearSpacing ? null : spacing ?? this.spacing,
       decoration: decoration ?? this.decoration,
-      font: font ?? this.font,
     );
   }
 
@@ -243,8 +192,7 @@ class ShowcaseOptions {
       other.density == density &&
       other.roundness == roundness &&
       other.spacing == spacing &&
-      other.decoration == decoration &&
-      other.font == font;
+      other.decoration == decoration;
 
   @override
   int get hashCode => Object.hash(
@@ -260,7 +208,6 @@ class ShowcaseOptions {
     roundness,
     spacing,
     decoration,
-    font,
   );
 }
 
