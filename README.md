@@ -1,6 +1,7 @@
-# oito2_ui
-
-Material 3 design system for Flutter apps on Linux, Windows, macOS, iOS, Android and Web, with desktop-grade density, window chrome that follows the user's desktop and the oito2 visual identity.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/github-header-dark.svg">
+  <img alt="oito2_ui by OITO2 Labs — Material 3 design system for Flutter apps on every platform" src="docs/img/github-header-light.svg" width="100%">
+</picture>
 
 [![CI](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml/badge.svg)](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml)
 [![Flutter](https://img.shields.io/badge/Flutter-%E2%89%A53.47-02569B?logo=flutter)](https://flutter.dev)
@@ -79,7 +80,7 @@ flutter test
 | `tool/generate_docs.dart` | Regenerates the API reference and changelogs shown by the showcase; `--check` fails when they are stale. |
 | `tool/check_web_build.dart` | Checks a web build of the showcase. |
 
-The pub.dev screenshot of each package (`packages/<package>/doc/screenshot.png`) is rendered from the showcase:
+The pub.dev screenshot of each package (`packages/<package>/doc/screenshot.png`) is a showcase page in the oito2 brand frame. This test renders the raw 1280 × 800 page into that file, which is then framed before it is committed:
 
 ```bash
 cd example

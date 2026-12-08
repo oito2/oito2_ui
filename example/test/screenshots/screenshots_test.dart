@@ -13,8 +13,9 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-/// Renders one showcase page per published package and writes it as the
-/// package's pub.dev screenshot, `packages/<package>/doc/screenshot.png`.
+/// Renders one showcase page per published package, 1280 by 800 logical
+/// pixels, into `packages/<package>/doc/screenshot.png`: the raw capture that
+/// becomes the package's pub.dev screenshot once it is framed.
 ///
 /// Skipped unless the `OITO2_SCREENSHOTS` environment variable is `1`:
 ///
