@@ -20,6 +20,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The package declares iOS among its platforms: picking files works there, without drops and saving, as on Android.
 - The inner spacing of `Oito2FileDropZone` and `Oito2FileUpload` follows the density of the theme (`Oito2SpacingTheme`).
 - Files dragged from the desktop can be dropped on `Oito2FileDropZone` and `Oito2FileUpload` on Linux, Windows and macOS, through the `desktop_drop` plugin, as well as on the web; `oito2CanDropFiles` is true on those platforms.
 - `Oito2FileUploadController` refuses dropped folders with the new `Oito2FileRejection.directory` reason, on the desktop and on the web.

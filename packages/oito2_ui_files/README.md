@@ -23,7 +23,7 @@ oito2_ui_files is part of the [oito2_ui](https://github.com/oito2/oito2_ui) desi
 - `Oito2FileDropZone` receives files dragged from the desktop on Linux, Windows and macOS, and from the browser on the web.
 - `Oito2Downloads` saves bytes as a file: a download on the web, the "Save as" dialog on Linux, Windows and macOS; `Oito2DownloadTrigger` is a button that builds the file on demand and saves it.
 
-**Platforms:** Linux, Windows, macOS, Android and Web. Drops from the desktop work on Linux, Windows and macOS (`desktop_drop`) and on the web.
+**Platforms:** Linux, Windows, macOS, Android, iOS and Web. Picking files works on all of them; drops from the desktop work on Linux, Windows and macOS (`desktop_drop`) and on the web, and saving files works on Linux, Windows, macOS and the web.
 
 ## Installation
 
