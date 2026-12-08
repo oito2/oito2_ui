@@ -6,6 +6,8 @@ The 13 named color presets for oito2_ui: Everforest, Rosé Pine, Nord, Dracula/A
 [![Flutter](https://img.shields.io/badge/Flutter-%E2%89%A53.47-02569B?logo=flutter)](https://flutter.dev)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 
+![The Everforest Light theme preset applied to the Material theme page of the oito2_ui showcase.](https://raw.githubusercontent.com/oito2/oito2_ui/main/packages/oito2_ui_themes/doc/screenshot.png)
+
 ## Table of Contents
 
 - [Overview](#overview)

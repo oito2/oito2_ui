@@ -5,6 +5,10 @@ homepage: https://oito2.github.io/oito2_ui/
 repository: https://github.com/oito2/oito2_ui/tree/main/packages/oito2_ui_files
 issue_tracker: https://github.com/oito2/oito2_ui/issues
 
+screenshots:
+  - description: "Oito2FileUpload with its drop zone, accepted types and size limit in the oito2_ui showcase."
+    path: doc/screenshot.png
+
 environment:
   sdk: ^3.13.0
   flutter: ">=3.47.0"

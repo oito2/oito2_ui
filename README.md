@@ -1,0 +1,92 @@
+# oito2_ui
+
+Material 3 design system for Flutter apps on Linux, Windows, macOS, iOS, Android and Web, with desktop-grade density, window chrome that follows the user's desktop and the oito2 visual identity.
+
+[![CI](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml/badge.svg)](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml)
+[![Flutter](https://img.shields.io/badge/Flutter-%E2%89%A53.47-02569B?logo=flutter)](https://flutter.dev)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+
+![The oito2_ui showcase: an app skeleton with the title bar, sidebar, content, context panel and status bar, built only from kit widgets.](packages/oito2_ui/doc/screenshot.png)
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Packages](#packages)
+- [Prerequisites & Quick Installation](#prerequisites--quick-installation)
+- [Development](#development)
+- [Documentation](#documentation)
+- [License](#license)
+
+## Overview
+
+This repository is a Dart workspace with the oito2_ui packages and their showcase app.
+
+- **Components:** buttons, fields, lists, menus, dialogs, title bars, sidebars, status bars and more, styled with the oito2 tokens.
+- **Themes:** light, dark and high-contrast schemes, the system accent color, corner roundness and density, and 13 named color presets.
+- **Desktop integration:** client-side or server-side window decorations by desktop environment, window buttons in the system layout, and the system settings kept in sync while the app runs.
+- **Showcase:** every component, live, with its API reference and guides, at <https://oito2.github.io/oito2_ui/>.
+
+## Packages
+
+| Package | Description |
+|---|---|
+| [`oito2_ui`](packages/oito2_ui) | The design system: theme, tokens, components and localizations. |
+| [`oito2_ui_themes`](packages/oito2_ui_themes) | The 13 named color presets: Everforest, Rosé Pine, Nord, Dracula/Alucard and Catppuccin. |
+| [`oito2_ui_settings`](packages/oito2_ui_settings) | System integration: desktop environment, window button layout, accent color, high contrast, roundness and density. |
+| [`oito2_ui_window`](packages/oito2_ui_window) | Window chrome: client-side decorations and window controls on Linux, Windows and macOS. |
+| [`oito2_ui_syntax`](packages/oito2_ui_syntax) | Syntax highlighting in pure Dart with the oito2 color schemes, and a code block widget. |
+| [`oito2_ui_code_editor`](packages/oito2_ui_code_editor) | A code editor on `re_editor` with the oito2 syntax palette, line numbers and line markers. |
+| [`oito2_ui_extras`](packages/oito2_ui_extras) | Optional components: QR codes, a signature pad, an image cropper and a website-style navigation menu. |
+| [`oito2_ui_files`](packages/oito2_ui_files) | File components on `file_selector`: a file upload with a drop zone, and a download trigger. |
+| [`oito2_ui_test_utils`](packages/oito2_ui_test_utils) | Golden test helpers: the real fonts and a tolerant comparator. |
+
+Each package README has its installation steps and a minimal example.
+
+## Prerequisites & Quick Installation
+
+Requires Flutter 3.47 or later (Dart 3.13 or later); `oito2_ui_window` requires Flutter 3.50 or later (Dart 3.14 or later). The CI builds with Flutter 3.50.1.
+
+The packages aren't published on pub.dev yet: each package README shows how to add it as a git or path dependency.
+
+To run the showcase from a clone:
+
+```bash
+git clone https://github.com/oito2/oito2_ui.git
+cd oito2_ui
+flutter pub get
+cd example
+flutter run -d linux   # or windows, macos, chrome, an Android/iOS device
+```
+
+## Development
+
+Run the tests of each package from its own directory, not from the workspace root:
+
+```bash
+cd packages/oito2_ui
+flutter test
+```
+
+| Folder | Content |
+|---|---|
+| `packages/` | The published packages. |
+| `example/` | The showcase app, published at <https://oito2.github.io/oito2_ui/>. |
+| `tools/parity/` | The design data exported as JSON fixtures for the sibling implementations; see its [README](tools/parity/README.md). |
+| `tool/generate_docs.dart` | Regenerates the API reference and changelogs shown by the showcase; `--check` fails when they are stale. |
+| `tool/check_web_build.dart` | Checks a web build of the showcase. |
+
+The pub.dev screenshot of each package (`packages/<package>/doc/screenshot.png`) is rendered from the showcase:
+
+```bash
+cd example
+OITO2_SCREENSHOTS=1 flutter test test/screenshots
+```
+
+## Documentation
+
+- [Showcase and documentation site](https://oito2.github.io/oito2_ui/): every component, live, with its API reference and guides.
+- [Showcase app README](example/README.md): running and building the showcase.
+
+## License
+
+GPL-3.0 — see [LICENSE](LICENSE).

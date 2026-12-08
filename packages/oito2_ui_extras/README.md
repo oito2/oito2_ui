@@ -6,6 +6,8 @@ Optional oito2_ui components with heavier or niche needs: QR codes, a signature 
 [![Flutter](https://img.shields.io/badge/Flutter-%E2%89%A53.47-02569B?logo=flutter)](https://flutter.dev)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 
+![Oito2QrCode drawing a QR code in the oito2_ui showcase.](https://raw.githubusercontent.com/oito2/oito2_ui/main/packages/oito2_ui_extras/doc/screenshot.png)
+
 ## Table of Contents
 
 - [Overview](#overview)
