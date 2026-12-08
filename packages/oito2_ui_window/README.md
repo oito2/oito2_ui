@@ -39,37 +39,11 @@ Building for Linux needs the GTK 3, X11 and Xi development files, for the native
 sudo apt-get install libgtk-3-dev libx11-dev libxi-dev pkg-config
 ```
 
-The package isn't published on pub.dev yet. Add it as a git dependency:
+Add it to your app:
 
-```yaml
-dependencies:
-  oito2_ui_window:
-    git:
-      url: https://github.com/oito2/oito2_ui.git
-      path: packages/oito2_ui_window
-
-dependency_overrides:
-  oito2_ui:
-    git:
-      url: https://github.com/oito2/oito2_ui.git
-      path: packages/oito2_ui
+```sh
+flutter pub add oito2_ui_window oito2_ui material_ui
 ```
-
-The package `oito2_ui` isn't on pub.dev yet either, and this package asks for it by version, so `dependency_overrides` takes it from the same repository. Add any other oito2_ui package your app uses to `dependencies` the same way.
-
-Or, from a local clone of the repository next to your app:
-
-```yaml
-dependencies:
-  oito2_ui_window:
-    path: ../oito2_ui/packages/oito2_ui_window
-
-dependency_overrides:
-  oito2_ui:
-    path: ../oito2_ui/packages/oito2_ui
-```
-
-Then run `flutter pub get`.
 
 ## Usage
 

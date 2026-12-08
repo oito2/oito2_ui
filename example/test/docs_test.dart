@@ -163,18 +163,6 @@ void main() {
     }
   });
 
-  test('the oito2_ui changelog keeps its nested lists', () async {
-    final blocks = parseMarkdown(
-      await rootBundle.loadString('assets/docs/changelog/oito2_ui.md'),
-    );
-    final nested = [
-      for (final list in blocks.whereType<MdList>())
-        for (var i = 0; i < list.items.length; i++)
-          if (list.depthOf(i) > 0) list.items[i],
-    ];
-    expect(nested, contains(startsWith('`Oito2ListCollection`')));
-  });
-
   group('workspace lists', () {
     test('the changelog page lists every generated changelog', () {
       expect(

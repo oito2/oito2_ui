@@ -30,43 +30,11 @@ oito2_ui_code_editor is part of the [oito2_ui](https://github.com/oito2/oito2_ui
 
 Requires Flutter 3.47 or later (Dart 3.13 or later).
 
-The package isn't published on pub.dev yet. Add it as a git dependency:
+Add it to your app:
 
-```yaml
-dependencies:
-  oito2_ui_code_editor:
-    git:
-      url: https://github.com/oito2/oito2_ui.git
-      path: packages/oito2_ui_code_editor
-
-dependency_overrides:
-  oito2_ui:
-    git:
-      url: https://github.com/oito2/oito2_ui.git
-      path: packages/oito2_ui
-  oito2_ui_syntax:
-    git:
-      url: https://github.com/oito2/oito2_ui.git
-      path: packages/oito2_ui_syntax
+```sh
+flutter pub add oito2_ui_code_editor material_ui
 ```
-
-The packages `oito2_ui` and `oito2_ui_syntax` aren't on pub.dev yet either, and this package asks for them by version, so `dependency_overrides` takes them from the same repository. Add any other oito2_ui package your app uses to `dependencies` the same way.
-
-Or, from a local clone of the repository next to your app:
-
-```yaml
-dependencies:
-  oito2_ui_code_editor:
-    path: ../oito2_ui/packages/oito2_ui_code_editor
-
-dependency_overrides:
-  oito2_ui:
-    path: ../oito2_ui/packages/oito2_ui
-  oito2_ui_syntax:
-    path: ../oito2_ui/packages/oito2_ui_syntax
-```
-
-Then run `flutter pub get`.
 
 ## Usage
 

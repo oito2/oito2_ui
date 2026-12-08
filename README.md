@@ -46,7 +46,11 @@ Each package README has its installation steps and a minimal example.
 
 Requires Flutter 3.47 or later (Dart 3.13 or later); `oito2_ui_window` requires Flutter 3.50 or later (Dart 3.14 or later). The CI builds with Flutter 3.50.1.
 
-The packages aren't published on pub.dev yet: each package README shows how to add it as a git or path dependency.
+Add the packages an app needs from pub.dev, starting with the design system and `material_ui`, the Material library it builds on:
+
+```bash
+flutter pub add oito2_ui material_ui
+```
 
 To run the showcase from a clone:
 

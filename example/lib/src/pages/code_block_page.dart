@@ -51,7 +51,7 @@ name: oito2_ui_example
 environment:
   sdk: ^3.13.0
 dependencies:
-  oito2_ui: ^0.1.0   # the design system
+  oito2_ui: ^0.3.0   # the design system
   enabled: true
   retries: 3''',
   'bash': r'''

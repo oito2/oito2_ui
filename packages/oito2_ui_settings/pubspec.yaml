@@ -1,6 +1,6 @@
 name: oito2_ui_settings
 description: "System integration for oito2_ui: desktop environment detection, window button layout, accent color and high contrast."
-version: 0.1.0
+version: 0.3.0
 homepage: https://oito2.github.io/oito2_ui/
 repository: https://github.com/oito2/oito2_ui/tree/main/packages/oito2_ui_settings
 issue_tracker: https://github.com/oito2/oito2_ui/issues
@@ -28,7 +28,7 @@ dependencies:
     sdk: flutter
   dbus: '>=0.7.10 <0.9.0'
   gsettings: '>=0.2.8 <0.3.0'
-  oito2_ui: ^0.1.0
+  oito2_ui: ^0.3.0
   path: ^1.9.1
   system_theme: ^3.3.0
 

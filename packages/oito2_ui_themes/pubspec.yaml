@@ -1,6 +1,6 @@
 name: oito2_ui_themes
 description: "The 13 named color presets for oito2_ui: Everforest, Rosé Pine, Nord, Dracula/Alucard and Catppuccin, mapped to complete, WCAG-checked oito2 schemes."
-version: 0.1.0
+version: 0.3.0
 homepage: https://oito2.github.io/oito2_ui/
 repository: https://github.com/oito2/oito2_ui/tree/main/packages/oito2_ui_themes
 issue_tracker: https://github.com/oito2/oito2_ui/issues
@@ -19,14 +19,14 @@ dependencies:
   catppuccin_flutter: ^1.0.0
   flutter:
     sdk: flutter
-  material_ui: ^1.11.1
-  oito2_ui: ^0.1.0
+  material_ui: ^1.13.0
+  oito2_ui: ^0.3.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  oito2_ui_test_utils: ^0.1.0
-  oito2_ui_syntax: ^0.1.0
+  oito2_ui_test_utils: ^0.3.0
+  oito2_ui_syntax: ^0.3.0
 
 flutter:
   uses-material-design: true

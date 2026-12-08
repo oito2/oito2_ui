@@ -31,37 +31,11 @@ oito2_ui_extras is part of the [oito2_ui](https://github.com/oito2/oito2_ui) des
 
 Requires Flutter 3.47 or later (Dart 3.13 or later).
 
-The package isn't published on pub.dev yet. Add it as a git dependency:
+Add it to your app:
 
-```yaml
-dependencies:
-  oito2_ui_extras:
-    git:
-      url: https://github.com/oito2/oito2_ui.git
-      path: packages/oito2_ui_extras
-
-dependency_overrides:
-  oito2_ui:
-    git:
-      url: https://github.com/oito2/oito2_ui.git
-      path: packages/oito2_ui
+```sh
+flutter pub add oito2_ui_extras material_ui
 ```
-
-The package `oito2_ui` isn't on pub.dev yet either, and this package asks for it by version, so `dependency_overrides` takes it from the same repository. Add any other oito2_ui package your app uses to `dependencies` the same way.
-
-Or, from a local clone of the repository next to your app:
-
-```yaml
-dependencies:
-  oito2_ui_extras:
-    path: ../oito2_ui/packages/oito2_ui_extras
-
-dependency_overrides:
-  oito2_ui:
-    path: ../oito2_ui/packages/oito2_ui
-```
-
-Then run `flutter pub get`.
 
 ## Usage
 

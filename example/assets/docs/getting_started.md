@@ -11,28 +11,13 @@ oito2_ui is a Material 3 design system for Flutter apps on Linux, Windows, macOS
 
 ## Install
 
-The packages aren't on pub.dev yet; add them from the Git repository. Each optional package also needs `oito2_ui` overridden to the same source, since it asks for the hosted version.
+Add `oito2_ui` and `material_ui`, the Material library it builds on, from pub.dev, and then the optional packages your app needs:
 
-```yaml
-dependencies:
-  oito2_ui:
-    git:
-      url: https://github.com/oito2/oito2_ui.git
-      path: packages/oito2_ui
-  # Optional packages, as you need them:
-  oito2_ui_themes:
-    git:
-      url: https://github.com/oito2/oito2_ui.git
-      path: packages/oito2_ui_themes
-
-dependency_overrides:
-  oito2_ui:
-    git:
-      url: https://github.com/oito2/oito2_ui.git
-      path: packages/oito2_ui
+```sh
+flutter pub add oito2_ui material_ui
+# Optional packages, as you need them:
+flutter pub add oito2_ui_themes
 ```
-
-Then run `flutter pub get`.
 
 | Package | What it adds |
 |---|---|
@@ -50,8 +35,7 @@ Then run `flutter pub get`.
 Give `MaterialApp` the oito2 themes and the oito2 localizations. `Oito2Theme.light` and `Oito2Theme.dark` take an optional accent color, and also `roundness`, `density` and `fontFamily`; the platform, which sets the control sizes and tap targets, is detected. `Oito2Theme.fromSystem` follows the system settings and `Oito2Theme.fromPreferences` the choices of an `Oito2AppearancePanel`; the Styling guide covers them.
 
 ```dart
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui/oito2_ui.dart';
 
 void main() => runApp(const App());

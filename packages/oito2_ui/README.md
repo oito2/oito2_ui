@@ -35,25 +35,11 @@ The core package of the [oito2_ui](https://github.com/oito2/oito2_ui) design sys
 
 Requires Flutter 3.47 or later (Dart 3.13 or later).
 
-The package isn't published on pub.dev yet. Add it as a git dependency:
+Add it to your app:
 
-```yaml
-dependencies:
-  oito2_ui:
-    git:
-      url: https://github.com/oito2/oito2_ui.git
-      path: packages/oito2_ui
+```sh
+flutter pub add oito2_ui material_ui
 ```
-
-Or, from a local clone of the repository next to your app:
-
-```yaml
-dependencies:
-  oito2_ui:
-    path: ../oito2_ui/packages/oito2_ui
-```
-
-Then run `flutter pub get`.
 
 ## Usage
 

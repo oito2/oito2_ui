@@ -25,15 +25,15 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  oito2_ui: ^0.1.0
-  oito2_ui_extras: ^0.1.0
-  oito2_ui_syntax: ^0.1.0
-  oito2_ui_themes: ^0.1.0
+  oito2_ui: ^0.3.0
+  oito2_ui_extras: ^0.3.0
+  oito2_ui_syntax: ^0.3.0
+  oito2_ui_themes: ^0.3.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   # Imported directly by the exporters.
   catppuccin_flutter: ^1.0.0
-  material_ui: ^1.11.1
+  material_ui: ^1.13.0
   re_highlight: ^0.0.3
