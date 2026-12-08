@@ -15,6 +15,7 @@
 - [Packages](#packages)
 - [Prerequisites & Quick Installation](#prerequisites--quick-installation)
 - [Development](#development)
+- [Releasing](#releasing)
 - [Documentation](#documentation)
 - [License](#license)
 
@@ -86,6 +87,19 @@ The pub.dev screenshot of each package (`packages/<package>/doc/screenshot.png`)
 cd example
 OITO2_SCREENSHOTS=1 flutter test test/screenshots
 ```
+
+## Releasing
+
+Each package is published to pub.dev by the `Publish to pub.dev` workflow when its tag is pushed, after a reviewer approves the run in the `pub.dev` environment:
+
+```bash
+git tag oito2_ui_syntax-v0.3.1
+git push origin oito2_ui_syntax-v0.3.1
+```
+
+The tag is `<package>-v<version>`; the workflow checks that the version is the one in the package's `pubspec.yaml` and that its `CHANGELOG.md` has a section for it. Publish the packages in dependency order: `oito2_ui_test_utils`, `oito2_ui`, `oito2_ui_syntax`, then `oito2_ui_themes`, `oito2_ui_settings`, `oito2_ui_window`, `oito2_ui_extras` and `oito2_ui_files`, and `oito2_ui_code_editor` last.
+
+A `vX.Y.Z` tag creates the GitHub release: its notes come from the package CHANGELOG sections of that version, and its assets are the showcase for Linux (`oito2_ui_example-X.Y.Z-linux-x64.tar.gz`, with the desktop entry and icons under `share/`) and `SHA256SUMS`.
 
 ## Documentation
 
