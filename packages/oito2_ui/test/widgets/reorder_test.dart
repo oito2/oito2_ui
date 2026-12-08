@@ -19,7 +19,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui/oito2_ui.dart';
-import 'package:oito2_ui_test_utils/oito2_ui_test_utils.dart';
+
+import '../support/pump.dart';
 
 /// Presses [key] with Alt held, then pumps a frame.
 Future<void> _alt(WidgetTester tester, LogicalKeyboardKey key) async {

@@ -1,12 +1,15 @@
 # oito2_ui_test_utils
 
-Test helpers shared by the oito2_ui packages: a themed pump, the real fonts and a tolerant comparator for golden tests.
+Golden test helpers of the oito2_ui packages: the real fonts and a tolerant comparator that accepts anti-aliasing noise and fails on visual changes.
 
-This package is internal to the [oito2_ui](https://github.com/oito2/oito2_ui) repository. It isn't published (`publish_to: none`) and is meant only for the tests of the workspace packages, which list it under `dev_dependencies`.
+[![CI](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml/badge.svg)](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml)
+[![Flutter](https://img.shields.io/badge/Flutter-%E2%89%A53.47-02569B?logo=flutter)](https://flutter.dev)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Installation](#installation)
 - [Usage](#usage)
 - [Golden comparison](#golden-comparison)
 - [Updating goldens](#updating-goldens)
@@ -14,10 +17,24 @@ This package is internal to the [oito2_ui](https://github.com/oito2/oito2_ui) re
 
 ## Overview
 
-- `pumpOito2` pumps a widget in a `MaterialApp` with an oito2 theme, at a given window size and text direction, inside a `Scaffold` by default.
-- `loadGoldenFonts` loads Inter, the Lucide icons and, when the package under test bundles them, JetBrains Mono and the Material icons, so goldens show real glyphs instead of the test font's boxes.
+oito2_ui_test_utils is part of the [oito2_ui](https://github.com/oito2/oito2_ui) design system. The oito2_ui packages use it in their golden tests, and apps built on oito2_ui can use it in theirs.
+
+- `loadGoldenFonts` loads Inter, the Lucide icons and, when the package under test bundles them, JetBrains Mono and the Material icons, so goldens show real glyphs instead of the test font's boxes. The fonts come from the packages the test depends on, such as `oito2_ui` and `oito2_ui_syntax`.
 - `installGoldenComparator` replaces the golden comparator with `TolerantGoldenComparator`.
 - `runGoldenTests` does both before running the tests: the body of a golden directory's `flutter_test_config.dart`.
+
+**Platforms:** the helpers run in `flutter test` on Linux, Windows and macOS.
+
+## Installation
+
+Add the package to `dev_dependencies`:
+
+```yaml
+dev_dependencies:
+  oito2_ui_test_utils: ^0.1.0
+```
+
+Then run `flutter pub get`.
 
 ## Usage
 
@@ -32,12 +49,12 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) =>
     runGoldenTests(testMain);
 ```
 
-Widget tests pump their widget with the oito2 theme:
+The golden tests in that directory then compare against their goldens with the real fonts and the tolerant comparator:
 
 ```dart
-testWidgets('shows the hint', (tester) async {
-  await pumpOito2(tester, const Oito2SearchField(hintText: 'Find'));
-  expect(find.text('Find'), findsOneWidget);
+testWidgets('the card in the light theme', (tester) async {
+  await tester.pumpWidget(const MyCardPreview());
+  await expectLater(find.byType(MyCardPreview), matchesGoldenFile('card.png'));
 });
 ```
 

@@ -24,7 +24,8 @@ import 'package:oito2_ui/oito2_ui.dart' show LucideIcons;
 import 'package:oito2_ui_files/oito2_ui_files.dart';
 import 'package:oito2_ui_files/src/drop_hit_test.dart';
 import 'package:oito2_ui_files/src/drop_target_io.dart' show dropExistingFiles;
-import 'package:oito2_ui_test_utils/oito2_ui_test_utils.dart';
+
+import 'support/pump.dart';
 
 /// A 1x1 PNG image.
 final _png = base64Decode(

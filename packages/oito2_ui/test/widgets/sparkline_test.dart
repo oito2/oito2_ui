@@ -17,7 +17,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui/oito2_ui.dart';
-import 'package:oito2_ui_test_utils/oito2_ui_test_utils.dart';
+
+import '../support/pump.dart';
 
 /// Returns the semantics label of the only sparkline.
 String _label(WidgetTester tester) => tester

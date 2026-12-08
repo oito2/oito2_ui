@@ -16,9 +16,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui/oito2_ui.dart';
-import 'package:oito2_ui_test_utils/oito2_ui_test_utils.dart';
 
 import '../window/fake_window_controller.dart';
+import '../support/pump.dart';
 
 /// A fake window controller that also keeps close handlers.
 class _ClosingWindow extends FakeWindowController

@@ -21,7 +21,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui/oito2_ui.dart';
 import 'package:oito2_ui/src/widgets/resize_handle.dart';
-import 'package:oito2_ui_test_utils/oito2_ui_test_utils.dart';
+
+import '../support/pump.dart';
 
 /// Presses and releases [key], holding Shift when [shift] is true and
 /// Control when [control] is true, then pumps a frame.

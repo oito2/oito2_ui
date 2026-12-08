@@ -24,4 +24,3 @@ dev_dependencies:
   file_selector_platform_interface: ^2.7.0
   flutter_test:
     sdk: flutter
-  oito2_ui_test_utils: any

@@ -18,7 +18,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui/oito2_ui.dart';
-import 'package:oito2_ui_test_utils/oito2_ui_test_utils.dart';
+
+import '../support/pump.dart';
 
 /// A popover labelled `Panel` anchored to a 200 px wide button that toggles
 /// it, showing [content] or, by default, a button that closes it.

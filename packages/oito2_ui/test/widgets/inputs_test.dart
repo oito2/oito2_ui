@@ -17,7 +17,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui/oito2_ui.dart';
-import 'package:oito2_ui_test_utils/oito2_ui_test_utils.dart';
+
+import '../support/pump.dart';
 
 /// The day the date entry calendars treat as today, so the tests don't
 /// depend on the wall clock.

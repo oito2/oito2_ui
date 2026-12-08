@@ -20,7 +20,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui_extras/oito2_ui_extras.dart';
-import 'package:oito2_ui_test_utils/oito2_ui_test_utils.dart';
+
+import 'support/pump.dart';
 
 /// A [width] by [height] PNG: left half red, right half blue.
 Future<Uint8List> _png(int width, int height) async {

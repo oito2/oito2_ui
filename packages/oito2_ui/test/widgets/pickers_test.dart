@@ -19,7 +19,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oito2_ui/oito2_ui.dart';
 import 'package:oito2_ui/src/widgets/widget_helpers.dart' show controlHeightOf;
-import 'package:oito2_ui_test_utils/oito2_ui_test_utils.dart';
+
+import '../support/pump.dart';
 
 /// Hosts a value and rebuilds [builder] when it changes, so controlled
 /// widgets behave as in an app.

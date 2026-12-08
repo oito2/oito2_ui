@@ -1,6 +1,9 @@
 name: oito2_ui_test_utils
-description: Test helpers shared by the oito2_ui packages; not published.
-publish_to: none
+description: "Golden test helpers of the oito2_ui packages: the real fonts and a tolerant comparator that accepts anti-aliasing noise and fails on visual changes."
+version: 0.1.0
+homepage: https://oito2.github.io/oito2_ui/
+repository: https://github.com/oito2/oito2_ui/tree/main/packages/oito2_ui_test_utils
+issue_tracker: https://github.com/oito2/oito2_ui/issues
 
 environment:
   sdk: ^3.13.0
@@ -13,5 +16,3 @@ dependencies:
     sdk: flutter
   flutter_test:
     sdk: flutter
-  material_ui: ^1.11.1
-  oito2_ui: ^0.1.0

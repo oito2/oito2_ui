@@ -13,8 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-/// Test helpers shared by the oito2_ui packages: a themed pump, the real
-/// fonts and a tolerant comparator for golden tests.
+/// Golden test helpers of the oito2_ui packages: the real fonts and a
+/// tolerant comparator.
 ///
 /// A package's golden directory installs them from its
 /// `flutter_test_config.dart`, which calls [runGoldenTests].
@@ -41,4 +41,3 @@
 library;
 
 export 'src/golden.dart';
-export 'src/pump.dart';
