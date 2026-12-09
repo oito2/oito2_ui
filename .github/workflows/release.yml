@@ -1,17 +1,25 @@
 name: Release
 
 # Creates the GitHub release of a `vX.Y.Z` tag: the notes come from the
-# package CHANGELOGs, and the assets are the showcase app built for Linux,
-# with its desktop entry and icons, and their SHA-256 checksums.
+# package CHANGELOGs, and the assets are the showcase app built for Linux
+# (with its desktop entry and icons) and for Windows, and their SHA-256
+# checksums. Run by hand with an existing tag, it builds the Windows showcase
+# of that tag and adds it to the tag's release.
 on:
   push:
     tags:
       - "v[0-9]+.[0-9]+.[0-9]+"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (vX.Y.Z) to add the Windows showcase to
+        required: true
+        type: string
 
 permissions: {}
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 env:
@@ -21,6 +29,7 @@ env:
 jobs:
   build-linux:
     name: Build the Linux showcase
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -57,18 +66,70 @@ jobs:
             "dist/$name/share/applications/"
           cp -r example/linux/packaging/hicolor "dist/$name/share/icons/"
           tar -C dist -czf "dist/$name.tar.gz" "$name"
-          (cd dist && sha256sum "$name.tar.gz" > SHA256SUMS)
+          (cd dist && sha256sum "$name.tar.gz" > linux.sha256)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: release-assets
+          name: release-assets-linux
           path: |
             dist/*.tar.gz
-            dist/SHA256SUMS
+            dist/linux.sha256
+          if-no-files-found: error
+
+  build-windows:
+    name: Build the Windows showcase
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - name: Check the tag
+        shell: bash
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::'$TAG' is not a vX.Y.Z tag."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Build
+        working-directory: example
+        run: flutter build windows --release
+      # The archive holds the runner folder (the executable, its DLLs and
+      # data/) and the Visual C++ runtime DLLs the executable loads, so it
+      # runs on a Windows without the Visual C++ Redistributable.
+      - name: Package
+        shell: bash
+        run: |
+          name="oito2_ui_example-${TAG#v}-windows-x64"
+          mkdir -p "dist/$name"
+          cp -r example/build/windows/x64/runner/Release/. "dist/$name/"
+          for dll in msvcp140.dll vcruntime140.dll vcruntime140_1.dll; do
+            [[ -f "dist/$name/$dll" ]] || cp "/c/Windows/System32/$dll" "dist/$name/"
+          done
+          (cd dist && 7z a -tzip "$name.zip" "$name" > /dev/null)
+          (cd dist && sha256sum "$name.zip" > windows.sha256)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-assets-windows
+          path: |
+            dist/*.zip
+            dist/windows.sha256
           if-no-files-found: error
 
   release:
     name: Create the release
-    needs: build-linux
+    if: github.event_name == 'push'
+    needs: [build-linux, build-windows]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -80,8 +141,11 @@ jobs:
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: release-assets
+          pattern: release-assets-*
+          merge-multiple: true
           path: dist
+      - name: Write the checksums
+        run: cat dist/linux.sha256 dist/windows.sha256 > dist/SHA256SUMS
       - name: Write the release notes
         env:
           TAG: ${{ github.ref_name }}
@@ -93,7 +157,14 @@ jobs:
             echo
             echo "\`oito2_ui_example-${TAG#v}-linux-x64.tar.gz\` is the showcase app for x86-64 Linux with GTK 3."
             echo "Extract it, run \`oito2_ui_example\` from its folder, and copy \`share/\` into \`~/.local/share\`"
-            echo "for the desktop entry and icons, with the folder on your \`PATH\`. \`SHA256SUMS\` has its checksum."
+            echo "for the desktop entry and icons, with the folder on your \`PATH\`."
+            echo
+            echo "## Showcase for Windows"
+            echo
+            echo "\`oito2_ui_example-${TAG#v}-windows-x64.zip\` is the showcase app for x86-64 Windows 10 and later."
+            echo "Extract it and run \`oito2_ui_example.exe\` from its folder."
+            echo
+            echo "\`SHA256SUMS\` has the checksums of both archives."
           } > release-notes.md
       - name: Create the release
         env:
@@ -101,4 +172,45 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           gh release create "$TAG" --verify-tag --title "$TAG" \
-            --notes-file release-notes.md dist/*.tar.gz dist/SHA256SUMS
+            --notes-file release-notes.md dist/*.tar.gz dist/*.zip dist/SHA256SUMS
+
+  add-windows:
+    name: Add the Windows showcase to the release
+    if: github.event_name == 'workflow_dispatch'
+    needs: build-windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # Uploads assets and edits the release notes.
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-assets-windows
+          path: dist
+      # Keeps the release's other checksums and replaces the Windows one.
+      - name: Write the checksums
+        run: |
+          gh release download "$TAG" --pattern SHA256SUMS --dir old
+          zip="$(cd dist && ls ./*.zip)"
+          grep -v -- "${zip#./}\$" old/SHA256SUMS > dist/SHA256SUMS || true
+          cat dist/windows.sha256 >> dist/SHA256SUMS
+      - name: Write the release notes
+        run: |
+          gh release view "$TAG" --json body --jq .body > release-notes.md
+          if ! grep -q '^## Showcase for Windows' release-notes.md; then
+            {
+              echo
+              echo "## Showcase for Windows"
+              echo
+              echo "\`oito2_ui_example-${TAG#v}-windows-x64.zip\` is the showcase app for x86-64 Windows 10 and later."
+              echo "Extract it and run \`oito2_ui_example.exe\` from its folder. \`SHA256SUMS\` has its checksum."
+            } >> release-notes.md
+          fi
+      - name: Update the release
+        run: |
+          gh release upload "$TAG" dist/*.zip dist/SHA256SUMS --clobber
+          gh release edit "$TAG" --notes-file release-notes.md

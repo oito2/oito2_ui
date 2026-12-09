@@ -99,7 +99,7 @@ git push origin oito2_ui_syntax-v0.3.1
 
 The tag is `<package>-v<version>`; the workflow checks that the version is the one in the package's `pubspec.yaml` and that its `CHANGELOG.md` has a section for it. Publish the packages in dependency order: `oito2_ui_test_utils`, `oito2_ui`, `oito2_ui_syntax`, then `oito2_ui_themes`, `oito2_ui_settings`, `oito2_ui_window`, `oito2_ui_extras` and `oito2_ui_files`, and `oito2_ui_code_editor` last.
 
-A `vX.Y.Z` tag creates the GitHub release: its notes come from the package CHANGELOG sections of that version, and its assets are the showcase for Linux (`oito2_ui_example-X.Y.Z-linux-x64.tar.gz`, with the desktop entry and icons under `share/`) and `SHA256SUMS`.
+A `vX.Y.Z` tag creates the GitHub release: its notes come from the package CHANGELOG sections of that version, and its assets are the showcase for Linux (`oito2_ui_example-X.Y.Z-linux-x64.tar.gz`, with the desktop entry and icons under `share/`), the showcase for Windows (`oito2_ui_example-X.Y.Z-windows-x64.zip`) and `SHA256SUMS`. Running the Release workflow by hand with an existing tag builds the Windows showcase of that tag and adds it to its release.
 
 ## Documentation
 
