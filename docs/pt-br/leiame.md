@@ -24,11 +24,12 @@ O OITO2 UI é um design system para aplicativos de desktop, celular e web. Este 
 O que existe hoje:
 
 - **Tokens de design** (`tokens/`): cores (acentos da marca, paletas neutras, cores de status e cores de sintaxe base para claro e escuro), raios de canto por arredondamento, espaçamento por densidade, tamanhos de componentes, tipografia e movimento, escritos no [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) (DTCG).
-- **Spec de comportamento** (`spec/`) e **vetores de conformidade** (`conformance/`): as regras que todo SDK segue — contraste, esquemas de cor e presets de tema, detecção de desktop e plataforma, botões da janela, formatação, força de senha, códigos QR, regras de gitignore, ícones MIME, papéis de sintaxe e regras de widgets —, cada uma com casos de entrada e saída esperada que o SDK roda como testes. Veja [`spec/README.md`](../../spec/README.md) (em inglês).
-- **Gerador** (`generator/`): a ferramenta de linha de comando `oito2-ui-gen`, em Rust. Ela valida os arquivos de tokens (tipos, unidades, valores de cor, referências) e os vetores de conformidade, e escreve os pacotes de tokens; `--check` falha quando um arquivo gerado está desatualizado.
-- **Pacote de tokens Dart** (`packages/dart/oito2_ui_tokens`): os tokens como constantes em Dart puro (sem Flutter), gerados pelo `oito2-ui-gen`. Ainda não publicado.
+- **Catálogo de textos** (`l10n/`): os textos que os widgets mostram por conta própria, em inglês e português do Brasil, em arquivos ARB com mensagens ICU; e as **listas de palavras da senha** (`data/password/`), usadas na estimativa de força de senha.
+- **Spec de comportamento** (`spec/`) e **vetores de conformidade** (`conformance/`): as regras que todo SDK segue — contraste, esquemas de cor e presets de tema, detecção de desktop e plataforma, botões da janela, formatação, força de senha, códigos QR, regras de gitignore, ícones MIME, papéis de sintaxe, regras de widgets e textos —, cada uma com casos de entrada e saída esperada que o SDK roda como testes. Veja [`spec/README.md`](../../spec/README.md) (em inglês).
+- **Gerador** (`generator/`): a ferramenta de linha de comando `oito2-ui-gen`, em Rust. Ela valida os arquivos de tokens (tipos, unidades, valores de cor, referências), o catálogo de textos, as listas de palavras e os vetores de conformidade, e escreve os pacotes de tokens; `--check` falha quando um arquivo gerado está desatualizado.
+- **Pacote de tokens Dart** (`packages/dart/oito2_ui_tokens`): os tokens, os textos e as listas de palavras em Dart puro (sem Flutter), gerados pelo `oito2-ui-gen`. Ainda não publicado.
 
-Previsto para a spec 0.4: o catálogo de textos (en e pt-BR), o crate Rust `oito2_ui`, o pacote npm `@oito2/ui` e as diretrizes em inglês e português.
+Previsto para a spec 0.4: o crate Rust `oito2_ui`, o pacote npm `@oito2/ui` e as diretrizes em inglês e português.
 
 ## Pré-requisitos e instalação rápida
 

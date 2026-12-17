@@ -21,7 +21,8 @@ use std::process::ExitCode;
 const USAGE: &str = "\
 Usage: oito2-ui-gen [--check] [--root <dir>]
 
-Reads the DTCG token files in <dir>/tokens and writes the generated
+Reads the DTCG token files in <dir>/tokens, the text catalog in
+<dir>/l10n and the word lists in <dir>/data, and writes the generated
 token packages under <dir>/packages. Checks the conformance vectors in
 <dir>/conformance and their links to <dir>/spec.
 
@@ -56,7 +57,7 @@ fn main() -> ExitCode {
         }
     }
 
-    let result = oito2_ui_gen::load(&root).and_then(|set| oito2_ui_gen::outputs(&set));
+    let result = oito2_ui_gen::load_sources(&root).and_then(|s| oito2_ui_gen::outputs(&s));
     let outputs = match result {
         Ok(outputs) => outputs,
         Err(message) => {

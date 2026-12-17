@@ -63,9 +63,10 @@ Copy `conformance/` from a tagged commit of this repository, record the tag next
 | [QR codes](qr.md) | `qr/encode` |
 | [Files](files.md) | `files/mime-icon`, `files/gitignore-trim`, `files/gitignore-match` |
 | [Syntax highlighting](syntax.md) | `syntax/scope-roles` |
+| [Texts](l10n.md) | `l10n/messages`, `l10n/locale-fallback` |
 | [Widget rules](widgets.md) | `widgets/info-severity`, `widgets/alert-stack`, `widgets/sort-cycle`, `widgets/usage-bar`, `widgets/column-widths`, `widgets/breadcrumb`, `widgets/week-schedule-index`, `widgets/week-schedule-day-order`, `widgets/sparkline` |
 
-Not specified yet: touch targets, keyboard shortcuts (physical keys) and layout rules; the text catalog (English and Brazilian Portuguese) and the password word lists will come as data files, which until then are those of the reference implementation.
+Not specified yet: touch targets, keyboard shortcuts (physical keys) and layout rules.
 
 ## Differences from the reference implementation
 

@@ -1,0 +1,4379 @@
+{
+  "suite": "l10n/messages",
+  "spec": "spec/l10n.md#messages",
+  "description": "Every message of the text catalog in each locale, with sample arguments.",
+  "cases": [
+    {
+      "input": {
+        "locale": "en",
+        "message": "minimizeWindow",
+        "args": {}
+      },
+      "expected": "Minimize"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "maximizeWindow",
+        "args": {}
+      },
+      "expected": "Maximize"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "restoreWindow",
+        "args": {}
+      },
+      "expected": "Restore"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "closeWindow",
+        "args": {}
+      },
+      "expected": "Close"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "resizePane",
+        "args": {}
+      },
+      "expected": "Resize pane"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "moreOptions",
+        "args": {}
+      },
+      "expected": "More options"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "scrollBack",
+        "args": {}
+      },
+      "expected": "Scroll back"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "scrollForward",
+        "args": {}
+      },
+      "expected": "Scroll forward"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "justNow",
+        "args": {}
+      },
+      "expected": "now"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "commandPaletteHint",
+        "args": {}
+      },
+      "expected": "Type a command"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "noCommandsFound",
+        "args": {}
+      },
+      "expected": "No commands found"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "pressShortcut",
+        "args": {}
+      },
+      "expected": "Press a shortcut"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "noShortcut",
+        "args": {}
+      },
+      "expected": "No shortcut"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "clearShortcut",
+        "args": {}
+      },
+      "expected": "Clear shortcut"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "keyboardShortcuts",
+        "args": {}
+      },
+      "expected": "Keyboard shortcuts"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "searchShortcutsHint",
+        "args": {}
+      },
+      "expected": "Search shortcuts"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "noShortcutsFound",
+        "args": {}
+      },
+      "expected": "No shortcuts found"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "generalShortcuts",
+        "args": {}
+      },
+      "expected": "General"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "noResults",
+        "args": {}
+      },
+      "expected": "No results"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "noData",
+        "args": {}
+      },
+      "expected": "No data"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "trendRising",
+        "args": {}
+      },
+      "expected": "rising"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "trendSteady",
+        "args": {}
+      },
+      "expected": "steady"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "trendFalling",
+        "args": {}
+      },
+      "expected": "falling"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "close",
+        "args": {}
+      },
+      "expected": "Close"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "dismiss",
+        "args": {}
+      },
+      "expected": "Dismiss"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "notifications",
+        "args": {}
+      },
+      "expected": "Notifications"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "resizeSheet",
+        "args": {}
+      },
+      "expected": "Resize sheet"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "tourBack",
+        "args": {}
+      },
+      "expected": "Back"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "tourNext",
+        "args": {}
+      },
+      "expected": "Next"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "tourDone",
+        "args": {}
+      },
+      "expected": "Done"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "tourSkip",
+        "args": {}
+      },
+      "expected": "Skip tour"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "showPassword",
+        "args": {}
+      },
+      "expected": "Show password"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "hidePassword",
+        "args": {}
+      },
+      "expected": "Hide password"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "capsLockOn",
+        "args": {}
+      },
+      "expected": "Caps Lock is on"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "increase",
+        "args": {}
+      },
+      "expected": "Increase"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "decrease",
+        "args": {}
+      },
+      "expected": "Decrease"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "editText",
+        "args": {}
+      },
+      "expected": "Press Enter to edit"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "hue",
+        "args": {}
+      },
+      "expected": "Hue"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "saturation",
+        "args": {}
+      },
+      "expected": "Saturation"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "brightness",
+        "args": {}
+      },
+      "expected": "Brightness"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "lightness",
+        "args": {}
+      },
+      "expected": "Lightness"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "opacity",
+        "args": {}
+      },
+      "expected": "Opacity"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "red",
+        "args": {}
+      },
+      "expected": "Red"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "green",
+        "args": {}
+      },
+      "expected": "Green"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "blue",
+        "args": {}
+      },
+      "expected": "Blue"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "saturationAndBrightness",
+        "args": {}
+      },
+      "expected": "Saturation and brightness"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekNumberHeading",
+        "args": {}
+      },
+      "expected": "Wk"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "copied",
+        "args": {}
+      },
+      "expected": "Copied"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "copyFailed",
+        "args": {}
+      },
+      "expected": "Couldn't copy"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "moveWithArrowKeys",
+        "args": {}
+      },
+      "expected": "Use the arrow keys to move it"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "mainMenu",
+        "args": {}
+      },
+      "expected": "Main menu"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "searchOrRunCommand",
+        "args": {}
+      },
+      "expected": "Search or run a command"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "showSidebar",
+        "args": {}
+      },
+      "expected": "Show sidebar"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "hideSidebar",
+        "args": {}
+      },
+      "expected": "Hide sidebar"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceStyle",
+        "args": {}
+      },
+      "expected": "Style"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceMode",
+        "args": {}
+      },
+      "expected": "Appearance"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceSystem",
+        "args": {}
+      },
+      "expected": "System"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceLight",
+        "args": {}
+      },
+      "expected": "Light"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceDark",
+        "args": {}
+      },
+      "expected": "Dark"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceHighContrast",
+        "args": {}
+      },
+      "expected": "High contrast"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceAccentColor",
+        "args": {}
+      },
+      "expected": "Accent color"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceSystemAccent",
+        "args": {}
+      },
+      "expected": "Use the system accent color"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceShapes",
+        "args": {}
+      },
+      "expected": "Shapes"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceCorners",
+        "args": {}
+      },
+      "expected": "Corners"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceRound",
+        "args": {}
+      },
+      "expected": "Round"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceSlightlyRound",
+        "args": {}
+      },
+      "expected": "Slightly round"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceSquare",
+        "args": {}
+      },
+      "expected": "Square"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceSpacing",
+        "args": {}
+      },
+      "expected": "Spacing"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceCompact",
+        "args": {}
+      },
+      "expected": "Compact"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceStandard",
+        "args": {}
+      },
+      "expected": "Standard"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceSpacious",
+        "args": {}
+      },
+      "expected": "Spacious"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceWindow",
+        "args": {}
+      },
+      "expected": "Window"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceDecoration",
+        "args": {}
+      },
+      "expected": "Title bar and borders"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceAutomatic",
+        "args": {}
+      },
+      "expected": "Automatic"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceDecorationApp",
+        "args": {}
+      },
+      "expected": "App"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "appearanceDecorationSystem",
+        "args": {}
+      },
+      "expected": "System"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "moveUp",
+        "args": {}
+      },
+      "expected": "Move up"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "moveDown",
+        "args": {}
+      },
+      "expected": "Move down"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "moveLeft",
+        "args": {}
+      },
+      "expected": "Move left"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "moveRight",
+        "args": {}
+      },
+      "expected": "Move right"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "activateItem",
+        "args": {}
+      },
+      "expected": "Open"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "itemsPerPage",
+        "args": {}
+      },
+      "expected": "Items per page"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "stepCompleted",
+        "args": {}
+      },
+      "expected": "Completed"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "stepCurrent",
+        "args": {}
+      },
+      "expected": "Current"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "stepError",
+        "args": {}
+      },
+      "expected": "Needs attention"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "removeTagHint",
+        "args": {}
+      },
+      "expected": "Press Delete to remove"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "hexColor",
+        "args": {}
+      },
+      "expected": "Hex"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "infoInformation",
+        "args": {}
+      },
+      "expected": "Information"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "infoSuccess",
+        "args": {}
+      },
+      "expected": "Success"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "infoWarning",
+        "args": {}
+      },
+      "expected": "Warning"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "infoDanger",
+        "args": {}
+      },
+      "expected": "Error"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "infoImportant",
+        "args": {}
+      },
+      "expected": "Important"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "loading",
+        "args": {}
+      },
+      "expected": "Loading"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "pendingChange",
+        "args": {}
+      },
+      "expected": "Pending change"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "notSorted",
+        "args": {}
+      },
+      "expected": "Not sorted"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "sortedAscending",
+        "args": {}
+      },
+      "expected": "Sorted ascending"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "sortedDescending",
+        "args": {}
+      },
+      "expected": "Sorted descending"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "loadingMore",
+        "args": {}
+      },
+      "expected": "Loading more…"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "loadFailed",
+        "args": {}
+      },
+      "expected": "Couldn't load the items"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "retry",
+        "args": {}
+      },
+      "expected": "Retry"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "noItems",
+        "args": {}
+      },
+      "expected": "No items"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "showFewer",
+        "args": {}
+      },
+      "expected": "Show fewer"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "statusOnline",
+        "args": {}
+      },
+      "expected": "Online"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "statusAway",
+        "args": {}
+      },
+      "expected": "Away"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "statusBusy",
+        "args": {}
+      },
+      "expected": "Busy"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "statusOffline",
+        "args": {}
+      },
+      "expected": "Offline"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "qrCode",
+        "args": {}
+      },
+      "expected": "QR code"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "qrTooLong",
+        "args": {}
+      },
+      "expected": "Too much data for a QR code"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "signature",
+        "args": {}
+      },
+      "expected": "Signature"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "signHere",
+        "args": {}
+      },
+      "expected": "Sign here"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "signed",
+        "args": {}
+      },
+      "expected": "Signed"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "empty",
+        "args": {}
+      },
+      "expected": "Empty"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "undo",
+        "args": {}
+      },
+      "expected": "Undo"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "clear",
+        "args": {}
+      },
+      "expected": "Clear"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "imageCropper",
+        "args": {}
+      },
+      "expected": "Image cropper"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "rotateLeft",
+        "args": {}
+      },
+      "expected": "Rotate left"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "rotateRight",
+        "args": {}
+      },
+      "expected": "Rotate right"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "flipHorizontally",
+        "args": {}
+      },
+      "expected": "Flip horizontally"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "zoomIn",
+        "args": {}
+      },
+      "expected": "Zoom in"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "zoomOut",
+        "args": {}
+      },
+      "expected": "Zoom out"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "reset",
+        "args": {}
+      },
+      "expected": "Reset"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "dropFilesHere",
+        "args": {}
+      },
+      "expected": "Drop files here"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "chooseFiles",
+        "args": {}
+      },
+      "expected": "Choose files"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "chooseFile",
+        "args": {}
+      },
+      "expected": "Choose a file"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "download",
+        "args": {}
+      },
+      "expected": "Download"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "downloadUnavailable",
+        "args": {}
+      },
+      "expected": "Downloads are not available on this device"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "passwordStrength",
+        "args": {}
+      },
+      "expected": "Password strength"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "passwordVeryWeak",
+        "args": {}
+      },
+      "expected": "Very weak"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "passwordWeak",
+        "args": {}
+      },
+      "expected": "Weak"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "passwordFair",
+        "args": {}
+      },
+      "expected": "Fair"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "passwordGood",
+        "args": {}
+      },
+      "expected": "Good"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "passwordStrong",
+        "args": {}
+      },
+      "expected": "Strong"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "passwordAvoidCommon",
+        "args": {}
+      },
+      "expected": "Avoid common passwords"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "passwordAvoidPersonalInfo",
+        "args": {}
+      },
+      "expected": "Avoid your name or email"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "passwordAvoidWords",
+        "args": {}
+      },
+      "expected": "Avoid common words"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "passwordAvoidDates",
+        "args": {}
+      },
+      "expected": "Avoid dates"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "passwordAvoidSequences",
+        "args": {}
+      },
+      "expected": "Avoid sequences"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "passwordAvoidRepeats",
+        "args": {}
+      },
+      "expected": "Avoid repeated characters"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "passwordAddLength",
+        "args": {}
+      },
+      "expected": "Add more characters"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "passwordMixCharacters",
+        "args": {}
+      },
+      "expected": "Mix letters, numbers and symbols"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekSchedule",
+        "args": {}
+      },
+      "expected": "Weekly schedule"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "codeEditor",
+        "args": {}
+      },
+      "expected": "Code editor"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "applyingSyntaxHighlighting",
+        "args": {}
+      },
+      "expected": "Applying syntax highlighting…"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "dropFilesOrFoldersHere",
+        "args": {}
+      },
+      "expected": "Drop files or folders here"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "folderItem",
+        "args": {}
+      },
+      "expected": "Folder"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "accounts",
+        "args": {}
+      },
+      "expected": "Accounts"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "addAccount",
+        "args": {}
+      },
+      "expected": "Add account"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "pathBar",
+        "args": {}
+      },
+      "expected": "Path"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "showPathSegments",
+        "args": {}
+      },
+      "expected": "Show hidden path segments"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "editPath",
+        "args": {}
+      },
+      "expected": "Edit path"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "currentLocation",
+        "args": {}
+      },
+      "expected": "Current location"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "dragToReorder",
+        "args": {}
+      },
+      "expected": "Drag to reorder"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "cantDropHere",
+        "args": {}
+      },
+      "expected": "Can't drop here"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "indentItem",
+        "args": {}
+      },
+      "expected": "Indent"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "outdentItem",
+        "args": {}
+      },
+      "expected": "Outdent"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "moveColumnLeft",
+        "args": {}
+      },
+      "expected": "Move column left"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "moveColumnRight",
+        "args": {}
+      },
+      "expected": "Move column right"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "resetColumns",
+        "args": {}
+      },
+      "expected": "Reset columns"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "fieldRequired",
+        "args": {}
+      },
+      "expected": "This field is required"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "invalidValue",
+        "args": {}
+      },
+      "expected": "Invalid value"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "goToField",
+        "args": {}
+      },
+      "expected": "Go to the field"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "unsavedChangesTitle",
+        "args": {}
+      },
+      "expected": "Discard unsaved changes?"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "unsavedChangesMessage",
+        "args": {}
+      },
+      "expected": "The changes made here will be lost."
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "keepEditing",
+        "args": {}
+      },
+      "expected": "Keep editing"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "discardChanges",
+        "args": {}
+      },
+      "expected": "Discard"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "saveChanges",
+        "args": {}
+      },
+      "expected": "Save"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "pageOf",
+        "args": {
+          "page": 2,
+          "count": 5
+        }
+      },
+      "expected": "Page 2 of 5"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "addTo",
+        "args": {
+          "section": "Folders"
+        }
+      },
+      "expected": "Add to Folders"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "accentName",
+        "args": {
+          "accent": "blue"
+        }
+      },
+      "expected": "Blue"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "accentName",
+        "args": {
+          "accent": "cyan"
+        }
+      },
+      "expected": "Cyan"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "accentName",
+        "args": {
+          "accent": "green"
+        }
+      },
+      "expected": "Green"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "accentName",
+        "args": {
+          "accent": "orange"
+        }
+      },
+      "expected": "Orange"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "accentName",
+        "args": {
+          "accent": "purple"
+        }
+      },
+      "expected": "Purple"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "accentName",
+        "args": {
+          "accent": "pink"
+        }
+      },
+      "expected": "Pink"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "partOf",
+        "args": {
+          "part": 1,
+          "count": 3
+        }
+      },
+      "expected": "Part 1 of 3"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAgo",
+        "args": {
+          "count": 1,
+          "unit": "second"
+        }
+      },
+      "expected": "1 second ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeFromNow",
+        "args": {
+          "count": 1,
+          "unit": "second"
+        }
+      },
+      "expected": "in 1 second"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAgo",
+        "args": {
+          "count": 3,
+          "unit": "second"
+        }
+      },
+      "expected": "3 seconds ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeFromNow",
+        "args": {
+          "count": 3,
+          "unit": "second"
+        }
+      },
+      "expected": "in 3 seconds"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAgo",
+        "args": {
+          "count": 1,
+          "unit": "minute"
+        }
+      },
+      "expected": "1 minute ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeFromNow",
+        "args": {
+          "count": 1,
+          "unit": "minute"
+        }
+      },
+      "expected": "in 1 minute"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAgo",
+        "args": {
+          "count": 3,
+          "unit": "minute"
+        }
+      },
+      "expected": "3 minutes ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeFromNow",
+        "args": {
+          "count": 3,
+          "unit": "minute"
+        }
+      },
+      "expected": "in 3 minutes"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAgo",
+        "args": {
+          "count": 1,
+          "unit": "hour"
+        }
+      },
+      "expected": "1 hour ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeFromNow",
+        "args": {
+          "count": 1,
+          "unit": "hour"
+        }
+      },
+      "expected": "in 1 hour"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAgo",
+        "args": {
+          "count": 3,
+          "unit": "hour"
+        }
+      },
+      "expected": "3 hours ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeFromNow",
+        "args": {
+          "count": 3,
+          "unit": "hour"
+        }
+      },
+      "expected": "in 3 hours"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAgo",
+        "args": {
+          "count": 1,
+          "unit": "day"
+        }
+      },
+      "expected": "1 day ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeFromNow",
+        "args": {
+          "count": 1,
+          "unit": "day"
+        }
+      },
+      "expected": "in 1 day"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAgo",
+        "args": {
+          "count": 3,
+          "unit": "day"
+        }
+      },
+      "expected": "3 days ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeFromNow",
+        "args": {
+          "count": 3,
+          "unit": "day"
+        }
+      },
+      "expected": "in 3 days"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAgo",
+        "args": {
+          "count": 1,
+          "unit": "week"
+        }
+      },
+      "expected": "1 week ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeFromNow",
+        "args": {
+          "count": 1,
+          "unit": "week"
+        }
+      },
+      "expected": "in 1 week"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAgo",
+        "args": {
+          "count": 3,
+          "unit": "week"
+        }
+      },
+      "expected": "3 weeks ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeFromNow",
+        "args": {
+          "count": 3,
+          "unit": "week"
+        }
+      },
+      "expected": "in 3 weeks"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAgo",
+        "args": {
+          "count": 1,
+          "unit": "month"
+        }
+      },
+      "expected": "1 month ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeFromNow",
+        "args": {
+          "count": 1,
+          "unit": "month"
+        }
+      },
+      "expected": "in 1 month"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAgo",
+        "args": {
+          "count": 3,
+          "unit": "month"
+        }
+      },
+      "expected": "3 months ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeFromNow",
+        "args": {
+          "count": 3,
+          "unit": "month"
+        }
+      },
+      "expected": "in 3 months"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAgo",
+        "args": {
+          "count": 1,
+          "unit": "year"
+        }
+      },
+      "expected": "1 year ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeFromNow",
+        "args": {
+          "count": 1,
+          "unit": "year"
+        }
+      },
+      "expected": "in 1 year"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAgo",
+        "args": {
+          "count": 3,
+          "unit": "year"
+        }
+      },
+      "expected": "3 years ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeFromNow",
+        "args": {
+          "count": 3,
+          "unit": "year"
+        }
+      },
+      "expected": "in 3 years"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "resultCount",
+        "args": {
+          "count": 1
+        }
+      },
+      "expected": "1 result"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "resultCount",
+        "args": {
+          "count": 3
+        }
+      },
+      "expected": "3 results"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "resultCount",
+        "args": {
+          "count": 0
+        }
+      },
+      "expected": "0 results"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "tourProgress",
+        "args": {
+          "step": 2,
+          "total": 4
+        }
+      },
+      "expected": "Step 2 of 4"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "codeEntry",
+        "args": {
+          "length": 6
+        }
+      },
+      "expected": "Code of 6 characters"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "ratingValue",
+        "args": {
+          "value": "3.5",
+          "max": 5
+        }
+      },
+      "expected": "3.5 of 5 stars"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "removeItem",
+        "args": {
+          "label": "Tag"
+        }
+      },
+      "expected": "Remove Tag"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekNumber",
+        "args": {
+          "week": 12
+        }
+      },
+      "expected": "Week 12"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "pageNumber",
+        "args": {
+          "page": 3
+        }
+      },
+      "expected": "Page 3"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "stepOf",
+        "args": {
+          "step": 2,
+          "count": 5
+        }
+      },
+      "expected": "Step 2 of 5"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "dateRange",
+        "args": {
+          "start": "1/2",
+          "end": "3/4"
+        }
+      },
+      "expected": "1/2 – 3/4"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "resizeColumn",
+        "args": {
+          "column": "Size"
+        }
+      },
+      "expected": "Resize column Size"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "moreCount",
+        "args": {
+          "count": 4
+        }
+      },
+      "expected": "4 more"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "showMore",
+        "args": {
+          "count": 2
+        }
+      },
+      "expected": "Show 2 more"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "acceptedFileTypes",
+        "args": {
+          "types": "PNG, JPG"
+        }
+      },
+      "expected": "Accepted: PNG, JPG"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "maxFileSizeHint",
+        "args": {
+          "size": "2 MB"
+        }
+      },
+      "expected": "Up to 2 MB each"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "fileTypeNotAccepted",
+        "args": {
+          "name": "a.txt"
+        }
+      },
+      "expected": "a.txt: this file type is not accepted"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "fileTooLarge",
+        "args": {
+          "name": "a.png",
+          "size": "2 MB"
+        }
+      },
+      "expected": "a.png: larger than 2 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "tooManyFiles",
+        "args": {
+          "name": "a.png",
+          "max": 1
+        }
+      },
+      "expected": "a.png: only 1 file can be added"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "tooManyFiles",
+        "args": {
+          "name": "a.png",
+          "max": 3
+        }
+      },
+      "expected": "a.png: only 3 files can be added"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "folderNotAccepted",
+        "args": {
+          "name": "docs"
+        }
+      },
+      "expected": "docs: folders are not accepted"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "fileUnreadable",
+        "args": {
+          "name": "a.png"
+        }
+      },
+      "expected": "a.png: the file could not be read"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "scheduleSlot",
+        "args": {
+          "day": "Monday",
+          "start": "14:00",
+          "end": "15:00",
+          "value": "Limited"
+        }
+      },
+      "expected": "Monday 14:00–15:00, Limited"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "usageOf",
+        "args": {
+          "used": "1.2 GB",
+          "total": "15 GB"
+        }
+      },
+      "expected": "1.2 GB of 15 GB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "sparklineValue",
+        "args": {
+          "value": "5"
+        }
+      },
+      "expected": "Value 5"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "sparklineSummary",
+        "args": {
+          "min": "3",
+          "max": "12",
+          "last": "8",
+          "trend": "rising"
+        }
+      },
+      "expected": "Minimum 3, maximum 12, last 8, rising"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "lineMessage",
+        "args": {
+          "line": 3,
+          "kind": "Error",
+          "message": "Unexpected token"
+        }
+      },
+      "expected": "Line 3, Error: Unexpected token"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "switchAccount",
+        "args": {
+          "current": "Ana"
+        }
+      },
+      "expected": "Switch account, current: Ana"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "shortcutEntry",
+        "args": {
+          "label": "Open settings",
+          "shortcuts": [
+            "Ctrl+,"
+          ]
+        }
+      },
+      "expected": "Open settings, shortcut Ctrl+,"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "shortcutEntry",
+        "args": {
+          "label": "Keyboard shortcuts",
+          "shortcuts": [
+            "F1",
+            "Ctrl+Shift+/"
+          ]
+        }
+      },
+      "expected": "Keyboard shortcuts, shortcuts F1 or Ctrl+Shift+/"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "pendingCount",
+        "args": {
+          "count": 1
+        }
+      },
+      "expected": "1 pending"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "pendingCount",
+        "args": {
+          "count": 3
+        }
+      },
+      "expected": "3 pending"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "dragItemCount",
+        "args": {
+          "count": 1
+        }
+      },
+      "expected": "1 item"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "dragItemCount",
+        "args": {
+          "count": 3
+        }
+      },
+      "expected": "3 items"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "movedToPosition",
+        "args": {
+          "item": "Docs",
+          "position": 2,
+          "count": 5
+        }
+      },
+      "expected": "Moved Docs to position 2 of 5"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "movedColumn",
+        "args": {
+          "column": "Size",
+          "position": 2,
+          "count": 4
+        }
+      },
+      "expected": "Moved column Size to position 2 of 4"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "formErrorSummary",
+        "args": {
+          "count": 1
+        }
+      },
+      "expected": "Fix 1 error to continue"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "formErrorSummary",
+        "args": {
+          "count": 3
+        }
+      },
+      "expected": "Fix 3 errors to continue"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "formErrorCount",
+        "args": {
+          "count": 1
+        }
+      },
+      "expected": "1 error in the form"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "formErrorCount",
+        "args": {
+          "count": 3
+        }
+      },
+      "expected": "3 errors in the form"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "movedInto",
+        "args": {
+          "item": "Docs",
+          "parent": "Projects",
+          "position": 3
+        }
+      },
+      "expected": "Moved Docs into Projects, position 3"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "movedToTopLevel",
+        "args": {
+          "item": "Docs",
+          "position": 1
+        }
+      },
+      "expected": "Moved Docs to the top level, position 1"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "shortcutListSeparator",
+        "args": {}
+      },
+      "expected": " or "
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "minimizeWindow",
+        "args": {}
+      },
+      "expected": "Minimizar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "maximizeWindow",
+        "args": {}
+      },
+      "expected": "Maximizar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "restoreWindow",
+        "args": {}
+      },
+      "expected": "Restaurar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "closeWindow",
+        "args": {}
+      },
+      "expected": "Fechar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "resizePane",
+        "args": {}
+      },
+      "expected": "Redimensionar painel"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "moreOptions",
+        "args": {}
+      },
+      "expected": "Mais opções"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "scrollBack",
+        "args": {}
+      },
+      "expected": "Rolar para trás"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "scrollForward",
+        "args": {}
+      },
+      "expected": "Rolar para frente"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "justNow",
+        "args": {}
+      },
+      "expected": "agora"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "commandPaletteHint",
+        "args": {}
+      },
+      "expected": "Digite um comando"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "noCommandsFound",
+        "args": {}
+      },
+      "expected": "Nenhum comando encontrado"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "pressShortcut",
+        "args": {}
+      },
+      "expected": "Pressione um atalho"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "noShortcut",
+        "args": {}
+      },
+      "expected": "Sem atalho"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "clearShortcut",
+        "args": {}
+      },
+      "expected": "Limpar atalho"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "keyboardShortcuts",
+        "args": {}
+      },
+      "expected": "Atalhos de teclado"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "searchShortcutsHint",
+        "args": {}
+      },
+      "expected": "Buscar atalhos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "noShortcutsFound",
+        "args": {}
+      },
+      "expected": "Nenhum atalho encontrado"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "generalShortcuts",
+        "args": {}
+      },
+      "expected": "Geral"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "noResults",
+        "args": {}
+      },
+      "expected": "Nenhum resultado"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "noData",
+        "args": {}
+      },
+      "expected": "Sem dados"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "trendRising",
+        "args": {}
+      },
+      "expected": "em alta"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "trendSteady",
+        "args": {}
+      },
+      "expected": "estável"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "trendFalling",
+        "args": {}
+      },
+      "expected": "em queda"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "close",
+        "args": {}
+      },
+      "expected": "Fechar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "dismiss",
+        "args": {}
+      },
+      "expected": "Dispensar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "notifications",
+        "args": {}
+      },
+      "expected": "Notificações"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "resizeSheet",
+        "args": {}
+      },
+      "expected": "Redimensionar painel"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "tourBack",
+        "args": {}
+      },
+      "expected": "Voltar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "tourNext",
+        "args": {}
+      },
+      "expected": "Próximo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "tourDone",
+        "args": {}
+      },
+      "expected": "Concluir"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "tourSkip",
+        "args": {}
+      },
+      "expected": "Pular tour"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "showPassword",
+        "args": {}
+      },
+      "expected": "Mostrar senha"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "hidePassword",
+        "args": {}
+      },
+      "expected": "Ocultar senha"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "capsLockOn",
+        "args": {}
+      },
+      "expected": "Caps Lock está ativado"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "increase",
+        "args": {}
+      },
+      "expected": "Aumentar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "decrease",
+        "args": {}
+      },
+      "expected": "Diminuir"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "editText",
+        "args": {}
+      },
+      "expected": "Pressione Enter para editar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "hue",
+        "args": {}
+      },
+      "expected": "Matiz"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "saturation",
+        "args": {}
+      },
+      "expected": "Saturação"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "brightness",
+        "args": {}
+      },
+      "expected": "Brilho"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "lightness",
+        "args": {}
+      },
+      "expected": "Luminosidade"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "opacity",
+        "args": {}
+      },
+      "expected": "Opacidade"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "red",
+        "args": {}
+      },
+      "expected": "Vermelho"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "green",
+        "args": {}
+      },
+      "expected": "Verde"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "blue",
+        "args": {}
+      },
+      "expected": "Azul"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "saturationAndBrightness",
+        "args": {}
+      },
+      "expected": "Saturação e brilho"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekNumberHeading",
+        "args": {}
+      },
+      "expected": "Sem"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "copied",
+        "args": {}
+      },
+      "expected": "Copiado"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "copyFailed",
+        "args": {}
+      },
+      "expected": "Não foi possível copiar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "moveWithArrowKeys",
+        "args": {}
+      },
+      "expected": "Use as setas do teclado para mover"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "mainMenu",
+        "args": {}
+      },
+      "expected": "Menu principal"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "searchOrRunCommand",
+        "args": {}
+      },
+      "expected": "Buscar ou executar um comando"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "showSidebar",
+        "args": {}
+      },
+      "expected": "Mostrar barra lateral"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "hideSidebar",
+        "args": {}
+      },
+      "expected": "Ocultar barra lateral"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceStyle",
+        "args": {}
+      },
+      "expected": "Estilo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceMode",
+        "args": {}
+      },
+      "expected": "Aparência"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceSystem",
+        "args": {}
+      },
+      "expected": "Sistema"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceLight",
+        "args": {}
+      },
+      "expected": "Claro"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceDark",
+        "args": {}
+      },
+      "expected": "Escuro"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceHighContrast",
+        "args": {}
+      },
+      "expected": "Alto contraste"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceAccentColor",
+        "args": {}
+      },
+      "expected": "Cor de destaque"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceSystemAccent",
+        "args": {}
+      },
+      "expected": "Usar a cor de destaque do sistema"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceShapes",
+        "args": {}
+      },
+      "expected": "Formas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceCorners",
+        "args": {}
+      },
+      "expected": "Cantos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceRound",
+        "args": {}
+      },
+      "expected": "Arredondados"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceSlightlyRound",
+        "args": {}
+      },
+      "expected": "Pouco arredondados"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceSquare",
+        "args": {}
+      },
+      "expected": "Retos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceSpacing",
+        "args": {}
+      },
+      "expected": "Espaçamento"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceCompact",
+        "args": {}
+      },
+      "expected": "Compacto"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceStandard",
+        "args": {}
+      },
+      "expected": "Padrão"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceSpacious",
+        "args": {}
+      },
+      "expected": "Amplo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceWindow",
+        "args": {}
+      },
+      "expected": "Janela"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceDecoration",
+        "args": {}
+      },
+      "expected": "Barra de título e bordas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceAutomatic",
+        "args": {}
+      },
+      "expected": "Automática"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceDecorationApp",
+        "args": {}
+      },
+      "expected": "Do app"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "appearanceDecorationSystem",
+        "args": {}
+      },
+      "expected": "Do sistema"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "moveUp",
+        "args": {}
+      },
+      "expected": "Mover para cima"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "moveDown",
+        "args": {}
+      },
+      "expected": "Mover para baixo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "moveLeft",
+        "args": {}
+      },
+      "expected": "Mover para a esquerda"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "moveRight",
+        "args": {}
+      },
+      "expected": "Mover para a direita"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "activateItem",
+        "args": {}
+      },
+      "expected": "Abrir"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "itemsPerPage",
+        "args": {}
+      },
+      "expected": "Itens por página"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "stepCompleted",
+        "args": {}
+      },
+      "expected": "Concluído"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "stepCurrent",
+        "args": {}
+      },
+      "expected": "Atual"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "stepError",
+        "args": {}
+      },
+      "expected": "Requer atenção"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "removeTagHint",
+        "args": {}
+      },
+      "expected": "Pressione Delete para remover"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "hexColor",
+        "args": {}
+      },
+      "expected": "Hex"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "infoInformation",
+        "args": {}
+      },
+      "expected": "Informação"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "infoSuccess",
+        "args": {}
+      },
+      "expected": "Sucesso"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "infoWarning",
+        "args": {}
+      },
+      "expected": "Aviso"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "infoDanger",
+        "args": {}
+      },
+      "expected": "Erro"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "infoImportant",
+        "args": {}
+      },
+      "expected": "Importante"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "loading",
+        "args": {}
+      },
+      "expected": "Carregando"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "pendingChange",
+        "args": {}
+      },
+      "expected": "Alteração pendente"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "notSorted",
+        "args": {}
+      },
+      "expected": "Sem ordenação"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "sortedAscending",
+        "args": {}
+      },
+      "expected": "Ordem crescente"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "sortedDescending",
+        "args": {}
+      },
+      "expected": "Ordem decrescente"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "loadingMore",
+        "args": {}
+      },
+      "expected": "Carregando mais…"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "loadFailed",
+        "args": {}
+      },
+      "expected": "Não foi possível carregar os itens"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "retry",
+        "args": {}
+      },
+      "expected": "Tentar de novo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "noItems",
+        "args": {}
+      },
+      "expected": "Nenhum item"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "showFewer",
+        "args": {}
+      },
+      "expected": "Mostrar menos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "statusOnline",
+        "args": {}
+      },
+      "expected": "Online"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "statusAway",
+        "args": {}
+      },
+      "expected": "Ausente"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "statusBusy",
+        "args": {}
+      },
+      "expected": "Indisponível"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "statusOffline",
+        "args": {}
+      },
+      "expected": "Offline"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "qrCode",
+        "args": {}
+      },
+      "expected": "Código QR"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "qrTooLong",
+        "args": {}
+      },
+      "expected": "Dados demais para um código QR"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "signature",
+        "args": {}
+      },
+      "expected": "Assinatura"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "signHere",
+        "args": {}
+      },
+      "expected": "Assine aqui"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "signed",
+        "args": {}
+      },
+      "expected": "Assinado"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "empty",
+        "args": {}
+      },
+      "expected": "Vazio"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "undo",
+        "args": {}
+      },
+      "expected": "Desfazer"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "clear",
+        "args": {}
+      },
+      "expected": "Limpar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "imageCropper",
+        "args": {}
+      },
+      "expected": "Recorte de imagem"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "rotateLeft",
+        "args": {}
+      },
+      "expected": "Girar à esquerda"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "rotateRight",
+        "args": {}
+      },
+      "expected": "Girar à direita"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "flipHorizontally",
+        "args": {}
+      },
+      "expected": "Espelhar horizontalmente"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "zoomIn",
+        "args": {}
+      },
+      "expected": "Ampliar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "zoomOut",
+        "args": {}
+      },
+      "expected": "Reduzir"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "reset",
+        "args": {}
+      },
+      "expected": "Redefinir"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "dropFilesHere",
+        "args": {}
+      },
+      "expected": "Solte os arquivos aqui"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "chooseFiles",
+        "args": {}
+      },
+      "expected": "Escolher arquivos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "chooseFile",
+        "args": {}
+      },
+      "expected": "Escolher um arquivo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "download",
+        "args": {}
+      },
+      "expected": "Baixar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "downloadUnavailable",
+        "args": {}
+      },
+      "expected": "Downloads não estão disponíveis neste dispositivo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "passwordStrength",
+        "args": {}
+      },
+      "expected": "Força da senha"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "passwordVeryWeak",
+        "args": {}
+      },
+      "expected": "Muito fraca"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "passwordWeak",
+        "args": {}
+      },
+      "expected": "Fraca"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "passwordFair",
+        "args": {}
+      },
+      "expected": "Razoável"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "passwordGood",
+        "args": {}
+      },
+      "expected": "Boa"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "passwordStrong",
+        "args": {}
+      },
+      "expected": "Forte"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "passwordAvoidCommon",
+        "args": {}
+      },
+      "expected": "Evite senhas comuns"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "passwordAvoidPersonalInfo",
+        "args": {}
+      },
+      "expected": "Evite seu nome ou e-mail"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "passwordAvoidWords",
+        "args": {}
+      },
+      "expected": "Evite palavras comuns"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "passwordAvoidDates",
+        "args": {}
+      },
+      "expected": "Evite datas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "passwordAvoidSequences",
+        "args": {}
+      },
+      "expected": "Evite sequências"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "passwordAvoidRepeats",
+        "args": {}
+      },
+      "expected": "Evite caracteres repetidos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "passwordAddLength",
+        "args": {}
+      },
+      "expected": "Use mais caracteres"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "passwordMixCharacters",
+        "args": {}
+      },
+      "expected": "Misture letras, números e símbolos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekSchedule",
+        "args": {}
+      },
+      "expected": "Agenda semanal"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "codeEditor",
+        "args": {}
+      },
+      "expected": "Editor de código"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "applyingSyntaxHighlighting",
+        "args": {}
+      },
+      "expected": "Aplicando o destaque de sintaxe…"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "dropFilesOrFoldersHere",
+        "args": {}
+      },
+      "expected": "Solte arquivos ou pastas aqui"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "folderItem",
+        "args": {}
+      },
+      "expected": "Pasta"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "accounts",
+        "args": {}
+      },
+      "expected": "Contas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "addAccount",
+        "args": {}
+      },
+      "expected": "Adicionar conta"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "pathBar",
+        "args": {}
+      },
+      "expected": "Caminho"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "showPathSegments",
+        "args": {}
+      },
+      "expected": "Mostrar partes ocultas do caminho"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "editPath",
+        "args": {}
+      },
+      "expected": "Editar caminho"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "currentLocation",
+        "args": {}
+      },
+      "expected": "Local atual"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "dragToReorder",
+        "args": {}
+      },
+      "expected": "Arraste para reordenar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "cantDropHere",
+        "args": {}
+      },
+      "expected": "Não é possível soltar aqui"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "indentItem",
+        "args": {}
+      },
+      "expected": "Aumentar recuo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "outdentItem",
+        "args": {}
+      },
+      "expected": "Diminuir recuo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "moveColumnLeft",
+        "args": {}
+      },
+      "expected": "Mover coluna para a esquerda"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "moveColumnRight",
+        "args": {}
+      },
+      "expected": "Mover coluna para a direita"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "resetColumns",
+        "args": {}
+      },
+      "expected": "Redefinir colunas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "fieldRequired",
+        "args": {}
+      },
+      "expected": "Este campo é obrigatório"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "invalidValue",
+        "args": {}
+      },
+      "expected": "Valor inválido"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "goToField",
+        "args": {}
+      },
+      "expected": "Ir para o campo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "unsavedChangesTitle",
+        "args": {}
+      },
+      "expected": "Descartar as alterações não salvas?"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "unsavedChangesMessage",
+        "args": {}
+      },
+      "expected": "As alterações feitas aqui serão perdidas."
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "keepEditing",
+        "args": {}
+      },
+      "expected": "Continuar editando"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "discardChanges",
+        "args": {}
+      },
+      "expected": "Descartar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "saveChanges",
+        "args": {}
+      },
+      "expected": "Salvar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "pageOf",
+        "args": {
+          "page": 2,
+          "count": 5
+        }
+      },
+      "expected": "Página 2 de 5"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "addTo",
+        "args": {
+          "section": "Folders"
+        }
+      },
+      "expected": "Adicionar em Folders"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "accentName",
+        "args": {
+          "accent": "blue"
+        }
+      },
+      "expected": "Azul"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "accentName",
+        "args": {
+          "accent": "cyan"
+        }
+      },
+      "expected": "Ciano"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "accentName",
+        "args": {
+          "accent": "green"
+        }
+      },
+      "expected": "Verde"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "accentName",
+        "args": {
+          "accent": "orange"
+        }
+      },
+      "expected": "Laranja"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "accentName",
+        "args": {
+          "accent": "purple"
+        }
+      },
+      "expected": "Roxo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "accentName",
+        "args": {
+          "accent": "pink"
+        }
+      },
+      "expected": "Rosa"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "partOf",
+        "args": {
+          "part": 1,
+          "count": 3
+        }
+      },
+      "expected": "Parte 1 de 3"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAgo",
+        "args": {
+          "count": 1,
+          "unit": "second"
+        }
+      },
+      "expected": "há 1 segundo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeFromNow",
+        "args": {
+          "count": 1,
+          "unit": "second"
+        }
+      },
+      "expected": "em 1 segundo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAgo",
+        "args": {
+          "count": 3,
+          "unit": "second"
+        }
+      },
+      "expected": "há 3 segundos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeFromNow",
+        "args": {
+          "count": 3,
+          "unit": "second"
+        }
+      },
+      "expected": "em 3 segundos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAgo",
+        "args": {
+          "count": 1,
+          "unit": "minute"
+        }
+      },
+      "expected": "há 1 minuto"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeFromNow",
+        "args": {
+          "count": 1,
+          "unit": "minute"
+        }
+      },
+      "expected": "em 1 minuto"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAgo",
+        "args": {
+          "count": 3,
+          "unit": "minute"
+        }
+      },
+      "expected": "há 3 minutos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeFromNow",
+        "args": {
+          "count": 3,
+          "unit": "minute"
+        }
+      },
+      "expected": "em 3 minutos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAgo",
+        "args": {
+          "count": 1,
+          "unit": "hour"
+        }
+      },
+      "expected": "há 1 hora"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeFromNow",
+        "args": {
+          "count": 1,
+          "unit": "hour"
+        }
+      },
+      "expected": "em 1 hora"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAgo",
+        "args": {
+          "count": 3,
+          "unit": "hour"
+        }
+      },
+      "expected": "há 3 horas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeFromNow",
+        "args": {
+          "count": 3,
+          "unit": "hour"
+        }
+      },
+      "expected": "em 3 horas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAgo",
+        "args": {
+          "count": 1,
+          "unit": "day"
+        }
+      },
+      "expected": "há 1 dia"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeFromNow",
+        "args": {
+          "count": 1,
+          "unit": "day"
+        }
+      },
+      "expected": "em 1 dia"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAgo",
+        "args": {
+          "count": 3,
+          "unit": "day"
+        }
+      },
+      "expected": "há 3 dias"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeFromNow",
+        "args": {
+          "count": 3,
+          "unit": "day"
+        }
+      },
+      "expected": "em 3 dias"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAgo",
+        "args": {
+          "count": 1,
+          "unit": "week"
+        }
+      },
+      "expected": "há 1 semana"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeFromNow",
+        "args": {
+          "count": 1,
+          "unit": "week"
+        }
+      },
+      "expected": "em 1 semana"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAgo",
+        "args": {
+          "count": 3,
+          "unit": "week"
+        }
+      },
+      "expected": "há 3 semanas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeFromNow",
+        "args": {
+          "count": 3,
+          "unit": "week"
+        }
+      },
+      "expected": "em 3 semanas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAgo",
+        "args": {
+          "count": 1,
+          "unit": "month"
+        }
+      },
+      "expected": "há 1 mês"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeFromNow",
+        "args": {
+          "count": 1,
+          "unit": "month"
+        }
+      },
+      "expected": "em 1 mês"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAgo",
+        "args": {
+          "count": 3,
+          "unit": "month"
+        }
+      },
+      "expected": "há 3 meses"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeFromNow",
+        "args": {
+          "count": 3,
+          "unit": "month"
+        }
+      },
+      "expected": "em 3 meses"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAgo",
+        "args": {
+          "count": 1,
+          "unit": "year"
+        }
+      },
+      "expected": "há 1 ano"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeFromNow",
+        "args": {
+          "count": 1,
+          "unit": "year"
+        }
+      },
+      "expected": "em 1 ano"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAgo",
+        "args": {
+          "count": 3,
+          "unit": "year"
+        }
+      },
+      "expected": "há 3 anos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeFromNow",
+        "args": {
+          "count": 3,
+          "unit": "year"
+        }
+      },
+      "expected": "em 3 anos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "resultCount",
+        "args": {
+          "count": 1
+        }
+      },
+      "expected": "1 resultado"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "resultCount",
+        "args": {
+          "count": 3
+        }
+      },
+      "expected": "3 resultados"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "resultCount",
+        "args": {
+          "count": 0
+        }
+      },
+      "expected": "0 resultados"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "tourProgress",
+        "args": {
+          "step": 2,
+          "total": 4
+        }
+      },
+      "expected": "Passo 2 de 4"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "codeEntry",
+        "args": {
+          "length": 6
+        }
+      },
+      "expected": "Código de 6 caracteres"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "ratingValue",
+        "args": {
+          "value": "3.5",
+          "max": 5
+        }
+      },
+      "expected": "3.5 de 5 estrelas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "removeItem",
+        "args": {
+          "label": "Tag"
+        }
+      },
+      "expected": "Remover Tag"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekNumber",
+        "args": {
+          "week": 12
+        }
+      },
+      "expected": "Semana 12"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "pageNumber",
+        "args": {
+          "page": 3
+        }
+      },
+      "expected": "Página 3"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "stepOf",
+        "args": {
+          "step": 2,
+          "count": 5
+        }
+      },
+      "expected": "Passo 2 de 5"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "dateRange",
+        "args": {
+          "start": "1/2",
+          "end": "3/4"
+        }
+      },
+      "expected": "1/2 – 3/4"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "resizeColumn",
+        "args": {
+          "column": "Size"
+        }
+      },
+      "expected": "Redimensionar coluna Size"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "moreCount",
+        "args": {
+          "count": 4
+        }
+      },
+      "expected": "Mais 4"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "showMore",
+        "args": {
+          "count": 2
+        }
+      },
+      "expected": "Mostrar mais 2"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "acceptedFileTypes",
+        "args": {
+          "types": "PNG, JPG"
+        }
+      },
+      "expected": "Aceitos: PNG, JPG"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "maxFileSizeHint",
+        "args": {
+          "size": "2 MB"
+        }
+      },
+      "expected": "Até 2 MB cada"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "fileTypeNotAccepted",
+        "args": {
+          "name": "a.txt"
+        }
+      },
+      "expected": "a.txt: este tipo de arquivo não é aceito"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "fileTooLarge",
+        "args": {
+          "name": "a.png",
+          "size": "2 MB"
+        }
+      },
+      "expected": "a.png: maior que 2 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "tooManyFiles",
+        "args": {
+          "name": "a.png",
+          "max": 1
+        }
+      },
+      "expected": "a.png: só é possível adicionar 1 arquivo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "tooManyFiles",
+        "args": {
+          "name": "a.png",
+          "max": 3
+        }
+      },
+      "expected": "a.png: só é possível adicionar 3 arquivos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "folderNotAccepted",
+        "args": {
+          "name": "docs"
+        }
+      },
+      "expected": "docs: pastas não são aceitas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "fileUnreadable",
+        "args": {
+          "name": "a.png"
+        }
+      },
+      "expected": "a.png: não foi possível ler o arquivo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "scheduleSlot",
+        "args": {
+          "day": "Monday",
+          "start": "14:00",
+          "end": "15:00",
+          "value": "Limited"
+        }
+      },
+      "expected": "Monday 14:00–15:00, Limited"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "usageOf",
+        "args": {
+          "used": "1.2 GB",
+          "total": "15 GB"
+        }
+      },
+      "expected": "1.2 GB de 15 GB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "sparklineValue",
+        "args": {
+          "value": "5"
+        }
+      },
+      "expected": "Valor 5"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "sparklineSummary",
+        "args": {
+          "min": "3",
+          "max": "12",
+          "last": "8",
+          "trend": "rising"
+        }
+      },
+      "expected": "Mínimo 3, máximo 12, último valor 8, rising"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "lineMessage",
+        "args": {
+          "line": 3,
+          "kind": "Error",
+          "message": "Unexpected token"
+        }
+      },
+      "expected": "Linha 3, Error: Unexpected token"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "switchAccount",
+        "args": {
+          "current": "Ana"
+        }
+      },
+      "expected": "Trocar de conta, atual: Ana"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "shortcutEntry",
+        "args": {
+          "label": "Open settings",
+          "shortcuts": [
+            "Ctrl+,"
+          ]
+        }
+      },
+      "expected": "Open settings, atalho Ctrl+,"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "shortcutEntry",
+        "args": {
+          "label": "Keyboard shortcuts",
+          "shortcuts": [
+            "F1",
+            "Ctrl+Shift+/"
+          ]
+        }
+      },
+      "expected": "Keyboard shortcuts, atalhos F1 ou Ctrl+Shift+/"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "pendingCount",
+        "args": {
+          "count": 1
+        }
+      },
+      "expected": "1 pendente"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "pendingCount",
+        "args": {
+          "count": 3
+        }
+      },
+      "expected": "3 pendentes"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "dragItemCount",
+        "args": {
+          "count": 1
+        }
+      },
+      "expected": "1 item"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "dragItemCount",
+        "args": {
+          "count": 3
+        }
+      },
+      "expected": "3 itens"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "movedToPosition",
+        "args": {
+          "item": "Docs",
+          "position": 2,
+          "count": 5
+        }
+      },
+      "expected": "Item \"Docs\" movido para a posição 2 de 5"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "movedColumn",
+        "args": {
+          "column": "Size",
+          "position": 2,
+          "count": 4
+        }
+      },
+      "expected": "Coluna \"Size\" movida para a posição 2 de 4"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "formErrorSummary",
+        "args": {
+          "count": 1
+        }
+      },
+      "expected": "Corrija 1 erro para continuar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "formErrorSummary",
+        "args": {
+          "count": 3
+        }
+      },
+      "expected": "Corrija 3 erros para continuar"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "formErrorCount",
+        "args": {
+          "count": 1
+        }
+      },
+      "expected": "1 erro no formulário"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "formErrorCount",
+        "args": {
+          "count": 3
+        }
+      },
+      "expected": "3 erros no formulário"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "movedInto",
+        "args": {
+          "item": "Docs",
+          "parent": "Projects",
+          "position": 3
+        }
+      },
+      "expected": "Item \"Docs\" movido para Projects, posição 3"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "movedToTopLevel",
+        "args": {
+          "item": "Docs",
+          "position": 1
+        }
+      },
+      "expected": "Item \"Docs\" movido para o nível superior, posição 1"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "shortcutListSeparator",
+        "args": {}
+      },
+      "expected": " ou "
+    }
+  ]
+}

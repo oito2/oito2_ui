@@ -50,6 +50,8 @@
     "widgets/breadcrumb",
     "widgets/week-schedule-index",
     "widgets/week-schedule-day-order",
-    "widgets/sparkline"
+    "widgets/sparkline",
+    "l10n/messages",
+    "l10n/locale-fallback"
   ]
 }

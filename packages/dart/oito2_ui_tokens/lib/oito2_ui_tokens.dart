@@ -15,11 +15,16 @@
 
 /// Design tokens of OITO2 UI as pure Dart constants: colors as `0xAARRGGBB`
 /// integers, dimensions in logical pixels, durations, easing curves and
-/// text styles.
+/// text styles; the texts of the widgets in English and Brazilian
+/// Portuguese; and the word lists of the password strength estimate.
 ///
-/// The constants are generated from the design system's DTCG source files;
-/// each class holds one top-level token group.
+/// The constants are generated from the design system's DTCG source files,
+/// each class holding one top-level token group; the texts from its text
+/// catalog ([Oito2Strings]); the lists from its data files
+/// ([Oito2PasswordLists]).
 library;
 
+export 'src/l10n.g.dart';
+export 'src/password_lists.g.dart';
 export 'src/tokens.g.dart';
 export 'src/types.dart';

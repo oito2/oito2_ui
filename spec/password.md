@@ -27,7 +27,7 @@ Definitions:
 3. The **kind** of a character, decided by the first UTF-16 code unit of the character as written: lowercase (`a` to `z`), uppercase (`A` to `Z`), digit (`0` to `9`), ASCII symbol (U+0020 to U+007E, space included, other than letters and digits) or other (anything else: accented letters, non-Latin scripts, emoji, control characters). Each kind has a size: lowercase 26, uppercase 26, digit 10, ASCII symbol 33, other 100.
 4. The **alphabet** is the sum of the sizes of the kinds present in the password; `perChar` is log2(alphabet).
 5. The **plain string** is the lowercase forms joined in order, where each lowercase form that is not exactly one UTF-16 code unit is replaced by U+FFFD; it has one code unit per character, so its offsets are character positions.
-6. The **word lists** are the common-password list (508 lowercase entries) and the common-word list (1341 lowercase English and Portuguese words of four or more letters, without accents). SDKs MUST use exactly these two lists. They are held in the reference implementation as the space-separated constants `_commonText` and `_wordsText` of the file named at the end of this section.
+6. The **word lists** are the common-password list (508 lowercase entries) and the common-word list (1341 lowercase English and Portuguese words of four or more letters, without accents). SDKs MUST use exactly these two lists: [`data/password/common-passwords.txt`](../data/password/common-passwords.txt) and [`data/password/common-words.txt`](../data/password/common-words.txt), one entry per line. The token packages carry them (in Dart, `Oito2PasswordLists`).
 
 Readings:
 

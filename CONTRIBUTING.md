@@ -69,6 +69,16 @@ What the generator accepts:
 
 Every token has a `$type`, on itself or on a group above it. A value may be a reference to another token of the same type (`"{color.status.light.info}"`). Token and group names become Dart identifiers, so they use letters and digits and start with a letter. Each top-level group becomes one Dart class (`color` → `Oito2ColorTokens`), and the rest of the path becomes the constant name in lower camel case (`color.accent.blue` → `Oito2ColorTokens.accentBlue`).
 
+## Changing a text
+
+The texts live in [`l10n/`](l10n/): `en.arb` is the template, with each message's description and placeholders, and `pt-BR.arb` holds the translations (format in [`spec/l10n.md`](spec/l10n.md)). To add or change a text:
+
+1. Edit the message in both files; a new message also needs its `@name` entry in `en.arb`, with a `description` and its `placeholders`.
+2. Add or update its cases in `conformance/l10n/messages.json`, one per locale at least.
+3. Regenerate the packages from the repository root with `cargo run --manifest-path generator/Cargo.toml`, then run the checks above.
+
+The password word lists in [`data/password/`](data/password/) follow the same flow: one entry per line, sorted; the generator rejects repeated, unsorted or invalid entries.
+
 ## Changing a rule
 
 The behavior rules live in [`spec/`](spec/), and their conformance vectors in [`conformance/`](conformance/) (format in [`spec/README.md`](spec/README.md)). A rule change updates both in the same pull request: the text of the rule and the cases that show it. Every suite is listed in `conformance/index.json`; `oito2-ui-gen --check` validates the suites and their links to the spec. A changed expected value is a behavior change for every SDK: say so in the pull request and in `CHANGELOG.md`.

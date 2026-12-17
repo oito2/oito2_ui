@@ -61,8 +61,8 @@ fn every_source_file_survives_a_round_trip() {
 #[test]
 fn committed_outputs_are_up_to_date() {
     let root = repo_root();
-    let set = oito2_ui_gen::load(&root).unwrap();
-    let outputs = oito2_ui_gen::outputs(&set).unwrap();
+    let sources = oito2_ui_gen::load_sources(&root).unwrap();
+    let outputs = oito2_ui_gen::outputs(&sources).unwrap();
     assert!(
         oito2_ui_gen::stale(&root, &outputs).is_empty(),
         "run oito2-ui-gen to regenerate the outputs"

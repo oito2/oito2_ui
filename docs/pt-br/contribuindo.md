@@ -69,6 +69,16 @@ O que o gerador aceita:
 
 Todo token tem um `$type`, nele mesmo ou em um grupo acima dele. Um valor pode ser uma referência a outro token do mesmo tipo (`"{color.status.light.info}"`). Nomes de tokens e grupos viram identificadores Dart, então usam letras e dígitos e começam com uma letra. Cada grupo de primeiro nível vira uma classe Dart (`color` → `Oito2ColorTokens`), e o resto do caminho vira o nome da constante em lower camel case (`color.accent.blue` → `Oito2ColorTokens.accentBlue`).
 
+## Como alterar um texto
+
+Os textos ficam em [`l10n/`](../../l10n/): `en.arb` é o modelo, com a descrição e os parâmetros (placeholders) de cada mensagem, e `pt-BR.arb` tem as traduções (formato em [`spec/l10n.md`](../../spec/l10n.md)). Para incluir ou alterar um texto:
+
+1. Edite a mensagem nos dois arquivos; uma mensagem nova também precisa da entrada `@nome` em `en.arb`, com `description` e seus `placeholders`.
+2. Inclua ou atualize os casos dela em `conformance/l10n/messages.json`, ao menos um por idioma.
+3. Regenere os pacotes a partir da raiz do repositório com `cargo run --manifest-path generator/Cargo.toml` e depois rode as verificações acima.
+
+As listas de palavras da senha em [`data/password/`](../../data/password/) seguem o mesmo fluxo: uma entrada por linha, em ordem; o gerador recusa entradas repetidas, fora de ordem ou inválidas.
+
 ## Como alterar uma regra
 
 As regras de comportamento ficam em [`spec/`](../../spec/), e seus vetores de conformidade em [`conformance/`](../../conformance/) (formato em [`spec/README.md`](../../spec/README.md)). Uma mudança de regra atualiza os dois no mesmo pull request: o texto da regra e os casos que a mostram. Toda suíte está listada em `conformance/index.json`; o `oito2-ui-gen --check` valida as suítes e os links delas para a spec. Mudar um valor esperado muda o comportamento de todos os SDKs: diga isso no pull request e no `CHANGELOG.md`.

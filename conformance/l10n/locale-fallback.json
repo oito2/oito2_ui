@@ -1,0 +1,79 @@
+{
+  "suite": "l10n/locale-fallback",
+  "spec": "spec/l10n.md#locale-fallback",
+  "description": "The catalog locale chosen for a requested locale tag.",
+  "cases": [
+    {
+      "input": {
+        "locale": "en"
+      },
+      "expected": "en"
+    },
+    {
+      "input": {
+        "locale": "pt-BR"
+      },
+      "expected": "pt-BR"
+    },
+    {
+      "input": {
+        "locale": "pt_BR"
+      },
+      "expected": "pt-BR"
+    },
+    {
+      "input": {
+        "locale": "PT-br"
+      },
+      "expected": "pt-BR"
+    },
+    {
+      "input": {
+        "locale": "pt"
+      },
+      "expected": "pt-BR"
+    },
+    {
+      "input": {
+        "locale": "pt-PT"
+      },
+      "expected": "pt-BR"
+    },
+    {
+      "input": {
+        "locale": "pt-AO"
+      },
+      "expected": "pt-BR"
+    },
+    {
+      "input": {
+        "locale": "en-US"
+      },
+      "expected": "en"
+    },
+    {
+      "input": {
+        "locale": "en_GB"
+      },
+      "expected": "en"
+    },
+    {
+      "input": {
+        "locale": "es"
+      },
+      "expected": "en"
+    },
+    {
+      "input": {
+        "locale": "xx"
+      },
+      "expected": "en"
+    },
+    {
+      "input": {
+        "locale": ""
+      },
+      "expected": "en"
+    }
+  ]
+}

@@ -14,22 +14,31 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 //! `oito2-ui-gen` reads the OITO2 UI design tokens, written in the DTCG
-//! format under `tokens/`, and generates the token packages from them.
+//! format under `tokens/`, the text catalog under `l10n/` and the word
+//! lists under `data/`, and generates the token packages from them.
 
+pub mod arb;
 pub mod conformance;
 pub mod dart;
+pub mod dart_l10n;
 pub mod dtcg;
+pub mod words;
 
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use arb::Catalog;
 use dtcg::{TokenFile, TokenSet};
+use words::WordLists;
 
 /// Folder of the DTCG source files, relative to the repository root.
 pub const TOKENS_DIR: &str = "tokens";
 
 /// Folder of the Dart package, relative to the repository root.
 pub const DART_PACKAGE_DIR: &str = "packages/dart/oito2_ui_tokens";
+
+/// Folder of the text catalog, relative to the repository root.
+pub const L10N_DIR: &str = "l10n";
 
 /// Extension of the DTCG source files.
 const EXTENSION: &str = ".tokens.json";
@@ -62,10 +71,62 @@ pub fn load(root: &Path) -> Result<TokenSet, String> {
     TokenSet::new(files).map_err(|e| e.to_string())
 }
 
+/// Everything the generator reads.
+#[derive(Debug, Clone)]
+pub struct Sources {
+    /// The design tokens.
+    pub tokens: TokenSet,
+    /// The text catalog.
+    pub catalog: Catalog,
+    /// The word lists of the password strength estimate.
+    pub words: WordLists,
+}
+
+/// Reads every `*.arb` file of `root/l10n`, in name order, into one checked
+/// catalog.
+pub fn load_catalog(root: &Path) -> Result<Catalog, String> {
+    let dir = root.join(L10N_DIR);
+    let entries = fs::read_dir(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    let mut paths: Vec<PathBuf> = entries
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.extension().is_some_and(|e| e == "arb"))
+        .collect();
+    paths.sort();
+    let mut files = Vec::new();
+    for path in paths {
+        let text = fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let name = path
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        files.push((name, text));
+    }
+    Catalog::parse(&files).map_err(|e| format!("{L10N_DIR}/{e}"))
+}
+
+/// Reads the word lists of `root/data/password`.
+pub fn load_words(root: &Path) -> Result<WordLists, String> {
+    let read = |file: &str| {
+        let path = root.join(words::DIR).join(file);
+        fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))
+    };
+    WordLists::parse(&read(words::COMMON_PASSWORDS)?, &read(words::COMMON_WORDS)?)
+}
+
+/// Reads the tokens, the text catalog and the word lists under `root`.
+pub fn load_sources(root: &Path) -> Result<Sources, String> {
+    Ok(Sources {
+        tokens: load(root)?,
+        catalog: load_catalog(root)?,
+        words: load_words(root)?,
+    })
+}
+
 /// Returns every generated file, as (path relative to the repository
 /// root, content).
-pub fn outputs(set: &TokenSet) -> Result<Vec<(PathBuf, String)>, String> {
-    let dart = dart::generate(set).map_err(|e| e.to_string())?;
+pub fn outputs(sources: &Sources) -> Result<Vec<(PathBuf, String)>, String> {
+    let mut dart = dart::generate(&sources.tokens).map_err(|e| e.to_string())?;
+    dart.extend(dart_l10n::generate(&sources.catalog, &sources.words)?);
     Ok(dart
         .into_iter()
         .map(|(path, content)| (Path::new(DART_PACKAGE_DIR).join(path), content))

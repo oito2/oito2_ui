@@ -10,3 +10,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - The OITO2 UI design tokens as pure Dart constants, one class per group: `Oito2ColorTokens`, `Oito2RadiusTokens`, `Oito2SpacingTokens`, `Oito2DensityTokens`, `Oito2SizeTokens`, `Oito2TypographyTokens` and `Oito2MotionTokens`, with the `Oito2CubicBezier` and `Oito2TextStyleToken` value types.
+- The texts of the widgets in English and Brazilian Portuguese: `Oito2Strings`, with `Oito2StringsEn`, `Oito2StringsPtBr`, `Oito2Strings.forLocale` and the `Oito2TimeUnit` and `Oito2AccentColor` enums.
+- The word lists of the password strength estimate: `Oito2PasswordLists`.
