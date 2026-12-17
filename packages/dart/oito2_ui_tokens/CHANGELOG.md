@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-17
+
 ### Added
 
 - The OITO2 UI design tokens as pure Dart constants, one class per group: `Oito2ColorTokens`, `Oito2RadiusTokens`, `Oito2SpacingTokens`, `Oito2DensityTokens`, `Oito2SizeTokens`, `Oito2TypographyTokens` and `Oito2MotionTokens`, with the `Oito2CubicBezier` and `Oito2TextStyleToken` value types.

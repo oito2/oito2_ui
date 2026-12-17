@@ -28,10 +28,10 @@ O que existe hoje:
 - **Catálogo de textos** (`l10n/`): os textos que os widgets mostram por conta própria, em inglês e português do Brasil, em arquivos ARB com mensagens ICU; e as **listas de palavras da senha** (`data/password/`), usadas na estimativa de força de senha.
 - **Spec de comportamento** (`spec/`) e **vetores de conformidade** (`conformance/`): as regras que todo SDK segue — contraste, esquemas de cor e presets de tema, detecção de desktop e plataforma, botões da janela, formatação, força de senha, códigos QR, regras de gitignore, ícones MIME, papéis de sintaxe, regras de widgets e textos —, cada uma com casos de entrada e saída esperada que o SDK roda como testes. Veja [`spec/README.md`](../../spec/README.md) (em inglês).
 - **Gerador** (`generator/`): a ferramenta de linha de comando `oito2-ui-gen`, em Rust. Ela valida os arquivos de tokens (tipos, unidades, valores de cor, referências), o catálogo de textos, as listas de palavras e os vetores de conformidade, e escreve os pacotes de tokens; `--check` falha quando um arquivo gerado está desatualizado.
-- **Pacotes de tokens**, gerados pelo `oito2-ui-gen`, cada um com os tokens, os textos e as listas de palavras (ainda não publicados):
-  - `oito2_ui_tokens` para o pub.dev (`packages/dart/oito2_ui_tokens`): Dart puro, sem Flutter;
-  - `oito2_ui` para o crates.io (`packages/rust/oito2_ui`): constantes Rust, sem dependências;
-  - `@oito2/ui` para o npm (`packages/npm/ui`): propriedades customizadas CSS e um módulo ES com declarações TypeScript, sem etapa de build.
+- **Pacotes de tokens**, gerados pelo `oito2-ui-gen`, cada um com os tokens, os textos e as listas de palavras:
+  - [`oito2_ui_tokens`](https://pub.dev/packages/oito2_ui_tokens) no pub.dev (`packages/dart/oito2_ui_tokens`): Dart puro, sem Flutter;
+  - [`oito2_ui`](https://crates.io/crates/oito2_ui) no crates.io (`packages/rust/oito2_ui`): constantes Rust, sem dependências;
+  - [`@oito2/ui`](https://www.npmjs.com/package/@oito2/ui) no npm (`packages/npm/ui`): propriedades customizadas CSS e um módulo ES com declarações TypeScript, sem etapa de build.
 
 Previsto para a spec 0.4: as diretrizes em inglês e português.
 

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-17
+
 ### Added
 
 - The OITO2 UI design tokens as CSS custom properties (`tokens.css`) and as an ES module with TypeScript declarations: `color`, `radius`, `spacing`, `density`, `size`, `typography` and `motion`.

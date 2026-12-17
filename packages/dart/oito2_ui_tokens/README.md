@@ -26,6 +26,10 @@ Dimensions are logical pixels.
 
 ## Usage
 
+```bash
+dart pub add oito2_ui_tokens
+```
+
 ```dart
 import 'package:oito2_ui_tokens/oito2_ui_tokens.dart';
 

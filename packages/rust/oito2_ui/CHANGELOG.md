@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-17
+
 ### Added
 
 - The OITO2 UI design tokens as Rust constants, one module per group under `tokens` (`color`, `radius`, `spacing`, `density`, `size`, `typography`, `motion`), with the `Color`, `CubicBezier` and `TextStyle` value types.
