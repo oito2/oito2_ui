@@ -23,11 +23,12 @@ O OITO2 UI é um design system para aplicativos de desktop, celular e web. Este 
 
 O que existe hoje:
 
-- **Tokens de design** (`tokens/`): cores (acentos da marca, paletas neutras e cores de status para claro e escuro), raios de canto por arredondamento, espaçamento por densidade, tamanhos de componentes, tipografia e movimento, escritos no [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) (DTCG).
-- **Gerador** (`generator/`): a ferramenta de linha de comando `oito2-ui-gen`, em Rust. Ela valida os arquivos de tokens (tipos, unidades, valores de cor, referências) e escreve os pacotes de tokens; `--check` falha quando um arquivo gerado está desatualizado.
+- **Tokens de design** (`tokens/`): cores (acentos da marca, paletas neutras, cores de status e cores de sintaxe base para claro e escuro), raios de canto por arredondamento, espaçamento por densidade, tamanhos de componentes, tipografia e movimento, escritos no [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) (DTCG).
+- **Spec de comportamento** (`spec/`) e **vetores de conformidade** (`conformance/`): as regras que todo SDK segue — contraste, esquemas de cor e presets de tema, detecção de desktop e plataforma, botões da janela, formatação, força de senha, códigos QR, regras de gitignore, ícones MIME, papéis de sintaxe e regras de widgets —, cada uma com casos de entrada e saída esperada que o SDK roda como testes. Veja [`spec/README.md`](../../spec/README.md) (em inglês).
+- **Gerador** (`generator/`): a ferramenta de linha de comando `oito2-ui-gen`, em Rust. Ela valida os arquivos de tokens (tipos, unidades, valores de cor, referências) e os vetores de conformidade, e escreve os pacotes de tokens; `--check` falha quando um arquivo gerado está desatualizado.
 - **Pacote de tokens Dart** (`packages/dart/oito2_ui_tokens`): os tokens como constantes em Dart puro (sem Flutter), gerados pelo `oito2-ui-gen`. Ainda não publicado.
 
-Previsto para a spec 0.4: o catálogo de textos (en e pt-BR), a spec de comportamento, os vetores de conformidade, o crate Rust `oito2_ui`, o pacote npm `@oito2/ui` e as diretrizes em inglês e português.
+Previsto para a spec 0.4: o catálogo de textos (en e pt-BR), o crate Rust `oito2_ui`, o pacote npm `@oito2/ui` e as diretrizes em inglês e português.
 
 ## Pré-requisitos e instalação rápida
 
@@ -56,7 +57,8 @@ dart test
 
 ## Documentação
 
-- [Como contribuir](contribuindo.md): ambiente de desenvolvimento, verificações e como alterar um token.
+- [Spec de comportamento](../../spec/README.md) (em inglês): as regras e o formato dos vetores de conformidade.
+- [Como contribuir](contribuindo.md): ambiente de desenvolvimento, verificações e como alterar um token ou uma regra.
 - [Código de Conduta](codigo-de-conduta.md)
 - [Changelog](../../CHANGELOG.md) (em inglês)
 - [Pacote de tokens Dart](../../packages/dart/oito2_ui_tokens/README.md) (em inglês)

@@ -1,0 +1,546 @@
+{
+  "suite": "widgets/breadcrumb",
+  "spec": "spec/widgets.md#breadcrumb-collapse",
+  "description": "Which breadcrumb segments stay visible, which collapse into the overflow menu, and whether the last one is truncated.",
+  "constants": {
+    "separatorWidth": 20.0,
+    "buttonWidth": 28.0,
+    "editGap": 4.0,
+    "minTouchTarget": 48.0
+  },
+  "cases": [
+    {
+      "input": {
+        "widths": [],
+        "maxWidth": 100.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [],
+        "collapsed": [],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          80.0
+        ],
+        "maxWidth": 200.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          0
+        ],
+        "collapsed": [],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          300.0
+        ],
+        "maxWidth": 200.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          0
+        ],
+        "collapsed": [],
+        "lastTruncated": true
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "maxWidth": 340.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          0,
+          1,
+          2
+        ],
+        "collapsed": [],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "maxWidth": 339.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          0,
+          2
+        ],
+        "collapsed": [
+          1
+        ],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "maxWidth": 268.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          0,
+          2
+        ],
+        "collapsed": [
+          1
+        ],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "maxWidth": 148.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          2
+        ],
+        "collapsed": [
+          0,
+          1
+        ],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "maxWidth": 120.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          2
+        ],
+        "collapsed": [
+          0,
+          1
+        ],
+        "lastTruncated": true
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "maxWidth": 460.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "collapsed": [],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "maxWidth": 388.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          0,
+          2,
+          3
+        ],
+        "collapsed": [
+          1
+        ],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "maxWidth": 387.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          0,
+          3
+        ],
+        "collapsed": [
+          1,
+          2
+        ],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "maxWidth": 268.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          0,
+          3
+        ],
+        "collapsed": [
+          1,
+          2
+        ],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "maxWidth": 267.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          3
+        ],
+        "collapsed": [
+          0,
+          1,
+          2
+        ],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          60.0,
+          80.0,
+          120.0,
+          90.0,
+          70.0,
+          150.0
+        ],
+        "maxWidth": 500.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          0,
+          3,
+          4,
+          5
+        ],
+        "collapsed": [
+          1,
+          2
+        ],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          60.0,
+          80.0,
+          120.0,
+          90.0,
+          70.0,
+          150.0
+        ],
+        "maxWidth": 400.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          0,
+          4,
+          5
+        ],
+        "collapsed": [
+          1,
+          2,
+          3
+        ],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          60.0,
+          80.0,
+          120.0,
+          90.0,
+          70.0,
+          150.0
+        ],
+        "maxWidth": 300.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          0,
+          5
+        ],
+        "collapsed": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          60.0,
+          80.0,
+          120.0,
+          90.0,
+          70.0,
+          150.0
+        ],
+        "maxWidth": 100.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          5
+        ],
+        "collapsed": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lastTruncated": true
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          10.0,
+          10.0,
+          100.0
+        ],
+        "maxWidth": 196.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 32.0
+      },
+      "expected": {
+        "visible": [
+          0,
+          1,
+          2
+        ],
+        "collapsed": [],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          10.0,
+          10.0,
+          100.0
+        ],
+        "maxWidth": 196.0,
+        "buttonWidth": 48.0,
+        "minSegmentWidth": 48.0,
+        "editWidth": 52.0
+      },
+      "expected": {
+        "visible": [
+          2
+        ],
+        "collapsed": [
+          0,
+          1
+        ],
+        "lastTruncated": true
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          10.0,
+          10.0,
+          100.0
+        ],
+        "maxWidth": 300.0,
+        "buttonWidth": 48.0,
+        "minSegmentWidth": 48.0,
+        "editWidth": 52.0
+      },
+      "expected": {
+        "visible": [
+          0,
+          1,
+          2
+        ],
+        "collapsed": [],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          100.0,
+          100.0
+        ],
+        "maxWidth": 220.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          0,
+          1
+        ],
+        "collapsed": [],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          100.0,
+          100.0
+        ],
+        "maxWidth": 219.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          1
+        ],
+        "collapsed": [
+          0
+        ],
+        "lastTruncated": false
+      }
+    },
+    {
+      "input": {
+        "widths": [
+          100.0,
+          100.0
+        ],
+        "maxWidth": 20.0,
+        "buttonWidth": 28.0,
+        "minSegmentWidth": 0.0,
+        "editWidth": 0.0
+      },
+      "expected": {
+        "visible": [
+          1
+        ],
+        "collapsed": [
+          0
+        ],
+        "lastTruncated": true
+      }
+    }
+  ]
+}

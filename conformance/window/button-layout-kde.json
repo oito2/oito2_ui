@@ -1,0 +1,74 @@
+{
+  "suite": "window/button-layout-kde",
+  "spec": "spec/window.md#kde-button-layout",
+  "description": "Window buttons from the KDE (KWin) ButtonsOnLeft and ButtonsOnRight settings.",
+  "cases": [
+    {
+      "input": {
+        "buttonsOnLeft": "MS",
+        "buttonsOnRight": "HIAX"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      }
+    },
+    {
+      "input": {
+        "buttonsOnLeft": "XIA",
+        "buttonsOnRight": ""
+      },
+      "expected": {
+        "leading": [
+          "close",
+          "minimize",
+          "maximize"
+        ],
+        "trailing": []
+      }
+    },
+    {
+      "input": {
+        "buttonsOnLeft": "",
+        "buttonsOnRight": ""
+      },
+      "expected": {
+        "leading": [],
+        "trailing": []
+      }
+    },
+    {
+      "input": {
+        "buttonsOnLeft": "XX",
+        "buttonsOnRight": "XIA"
+      },
+      "expected": {
+        "leading": [
+          "close"
+        ],
+        "trailing": [
+          "minimize",
+          "maximize"
+        ]
+      }
+    },
+    {
+      "input": {
+        "buttonsOnLeft": "M",
+        "buttonsOnRight": "IAXFB"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      }
+    }
+  ]
+}

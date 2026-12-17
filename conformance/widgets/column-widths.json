@@ -1,0 +1,419 @@
+{
+  "suite": "widgets/column-widths",
+  "spec": "spec/widgets.md#table-column-widths",
+  "description": "Widths of table columns from fixed and flexible specs, the available width and user overrides.",
+  "tolerance": 1e-09,
+  "cases": [
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "flex": 1.0,
+              "min": 0.0
+            }
+          }
+        ],
+        "available": 300.0,
+        "overrides": {}
+      },
+      "expected": [
+        300.0
+      ]
+    },
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "flex": 1.0,
+              "min": 0.0
+            }
+          },
+          {
+            "id": "b",
+            "width": {
+              "flex": 1.0,
+              "min": 0.0
+            }
+          },
+          {
+            "id": "c",
+            "width": {
+              "flex": 1.0,
+              "min": 0.0
+            }
+          }
+        ],
+        "available": 100.0,
+        "overrides": {}
+      },
+      "expected": [
+        33.333333333333336,
+        33.333333333333336,
+        33.333333333333336
+      ]
+    },
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "flex": 1.0,
+              "min": 0.0
+            }
+          },
+          {
+            "id": "b",
+            "width": {
+              "flex": 2.0,
+              "min": 0.0
+            }
+          }
+        ],
+        "available": 300.0,
+        "overrides": {}
+      },
+      "expected": [
+        100.0,
+        200.0
+      ]
+    },
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "fixed": 100.0
+            }
+          },
+          {
+            "id": "b",
+            "width": {
+              "flex": 1.0,
+              "min": 0.0
+            }
+          }
+        ],
+        "available": 300.0,
+        "overrides": {}
+      },
+      "expected": [
+        100.0,
+        200.0
+      ]
+    },
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "fixed": 100.0
+            }
+          },
+          {
+            "id": "b",
+            "width": {
+              "fixed": 50.0
+            }
+          }
+        ],
+        "available": 300.0,
+        "overrides": {}
+      },
+      "expected": [
+        100.0,
+        50.0
+      ]
+    },
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "fixed": 100.0
+            }
+          },
+          {
+            "id": "b",
+            "width": {
+              "flex": 1.0,
+              "min": 80.0
+            }
+          },
+          {
+            "id": "c",
+            "width": {
+              "flex": 3.0,
+              "min": 0.0
+            }
+          }
+        ],
+        "available": 300.0,
+        "overrides": {}
+      },
+      "expected": [
+        100.0,
+        80.0,
+        150.0
+      ]
+    },
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "fixed": 100.0
+            }
+          },
+          {
+            "id": "b",
+            "width": {
+              "flex": 1.0,
+              "min": 80.0
+            }
+          },
+          {
+            "id": "c",
+            "width": {
+              "flex": 3.0,
+              "min": 0.0
+            }
+          }
+        ],
+        "available": 180.0,
+        "overrides": {}
+      },
+      "expected": [
+        100.0,
+        80.0,
+        60.0
+      ]
+    },
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "fixed": 200.0
+            }
+          },
+          {
+            "id": "b",
+            "width": {
+              "flex": 1.0,
+              "min": 60.0
+            }
+          }
+        ],
+        "available": 150.0,
+        "overrides": {}
+      },
+      "expected": [
+        200.0,
+        60.0
+      ]
+    },
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "fixed": 200.0
+            }
+          },
+          {
+            "id": "b",
+            "width": {
+              "fixed": 200.0
+            }
+          }
+        ],
+        "available": 300.0,
+        "overrides": {}
+      },
+      "expected": [
+        200.0,
+        200.0
+      ]
+    },
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "flex": 1.0,
+              "min": 0.0
+            }
+          },
+          {
+            "id": "b",
+            "width": {
+              "flex": 1.0,
+              "min": 0.0
+            }
+          }
+        ],
+        "available": 0.0,
+        "overrides": {}
+      },
+      "expected": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "fixed": 100.0
+            }
+          },
+          {
+            "id": "b",
+            "width": {
+              "flex": 1.0,
+              "min": 0.0
+            }
+          }
+        ],
+        "available": 300.0,
+        "overrides": {
+          "a": 160.0
+        }
+      },
+      "expected": [
+        160.0,
+        140.0
+      ]
+    },
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "flex": 1.0,
+              "min": 0.0
+            }
+          },
+          {
+            "id": "b",
+            "width": {
+              "flex": 1.0,
+              "min": 0.0
+            }
+          }
+        ],
+        "available": 300.0,
+        "overrides": {
+          "a": 120.0
+        }
+      },
+      "expected": [
+        120.0,
+        180.0
+      ]
+    },
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "flex": 2.0,
+              "min": 40.0
+            }
+          },
+          {
+            "id": "b",
+            "width": {
+              "flex": 1.0,
+              "min": 0.0
+            }
+          }
+        ],
+        "available": 300.0,
+        "overrides": {
+          "b": 250.0
+        }
+      },
+      "expected": [
+        50.0,
+        250.0
+      ]
+    },
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "fixed": 100.0
+            }
+          },
+          {
+            "id": "b",
+            "width": {
+              "flex": 1.0,
+              "min": 0.0
+            }
+          }
+        ],
+        "available": 300.0,
+        "overrides": {
+          "zzz": 50.0
+        }
+      },
+      "expected": [
+        100.0,
+        200.0
+      ]
+    },
+    {
+      "input": {
+        "columns": [
+          {
+            "id": "a",
+            "width": {
+              "fixed": 100.0
+            }
+          },
+          {
+            "id": "b",
+            "width": {
+              "flex": 1.5,
+              "min": 0.0
+            }
+          },
+          {
+            "id": "c",
+            "width": {
+              "flex": 0.5,
+              "min": 30.0
+            }
+          }
+        ],
+        "available": 420.5,
+        "overrides": {}
+      },
+      "expected": [
+        100.0,
+        240.375,
+        80.125
+      ]
+    }
+  ]
+}

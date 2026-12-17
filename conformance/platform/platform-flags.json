@@ -1,0 +1,211 @@
+{
+  "suite": "platform/platform-flags",
+  "spec": "spec/platform.md#platform-flags",
+  "description": "Platform flags derived from the operating system and whether the app runs on the web.",
+  "cases": [
+    {
+      "input": {
+        "os": "android",
+        "isWeb": false
+      },
+      "expected": {
+        "isDesktopNative": false,
+        "isTouch": true,
+        "isWebTouch": false,
+        "usesTouchInput": true,
+        "isLinux": false,
+        "isWindows": false,
+        "isMacOS": false,
+        "isAndroid": true,
+        "isIOS": false
+      }
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": true
+      },
+      "expected": {
+        "isDesktopNative": false,
+        "isTouch": false,
+        "isWebTouch": true,
+        "usesTouchInput": true,
+        "isLinux": false,
+        "isWindows": false,
+        "isMacOS": false,
+        "isAndroid": true,
+        "isIOS": false
+      }
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": false
+      },
+      "expected": {
+        "isDesktopNative": false,
+        "isTouch": true,
+        "isWebTouch": false,
+        "usesTouchInput": true,
+        "isLinux": false,
+        "isWindows": false,
+        "isMacOS": false,
+        "isAndroid": false,
+        "isIOS": false
+      }
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": true
+      },
+      "expected": {
+        "isDesktopNative": false,
+        "isTouch": false,
+        "isWebTouch": true,
+        "usesTouchInput": true,
+        "isLinux": false,
+        "isWindows": false,
+        "isMacOS": false,
+        "isAndroid": false,
+        "isIOS": false
+      }
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": false
+      },
+      "expected": {
+        "isDesktopNative": false,
+        "isTouch": true,
+        "isWebTouch": false,
+        "usesTouchInput": true,
+        "isLinux": false,
+        "isWindows": false,
+        "isMacOS": false,
+        "isAndroid": false,
+        "isIOS": true
+      }
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": true
+      },
+      "expected": {
+        "isDesktopNative": false,
+        "isTouch": false,
+        "isWebTouch": true,
+        "usesTouchInput": true,
+        "isLinux": false,
+        "isWindows": false,
+        "isMacOS": false,
+        "isAndroid": false,
+        "isIOS": true
+      }
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": false
+      },
+      "expected": {
+        "isDesktopNative": true,
+        "isTouch": false,
+        "isWebTouch": false,
+        "usesTouchInput": false,
+        "isLinux": true,
+        "isWindows": false,
+        "isMacOS": false,
+        "isAndroid": false,
+        "isIOS": false
+      }
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": true
+      },
+      "expected": {
+        "isDesktopNative": false,
+        "isTouch": false,
+        "isWebTouch": false,
+        "usesTouchInput": false,
+        "isLinux": true,
+        "isWindows": false,
+        "isMacOS": false,
+        "isAndroid": false,
+        "isIOS": false
+      }
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": false
+      },
+      "expected": {
+        "isDesktopNative": true,
+        "isTouch": false,
+        "isWebTouch": false,
+        "usesTouchInput": false,
+        "isLinux": false,
+        "isWindows": false,
+        "isMacOS": true,
+        "isAndroid": false,
+        "isIOS": false
+      }
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": true
+      },
+      "expected": {
+        "isDesktopNative": false,
+        "isTouch": false,
+        "isWebTouch": false,
+        "usesTouchInput": false,
+        "isLinux": false,
+        "isWindows": false,
+        "isMacOS": true,
+        "isAndroid": false,
+        "isIOS": false
+      }
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": false
+      },
+      "expected": {
+        "isDesktopNative": true,
+        "isTouch": false,
+        "isWebTouch": false,
+        "usesTouchInput": false,
+        "isLinux": false,
+        "isWindows": true,
+        "isMacOS": false,
+        "isAndroid": false,
+        "isIOS": false
+      }
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": true
+      },
+      "expected": {
+        "isDesktopNative": false,
+        "isTouch": false,
+        "isWebTouch": false,
+        "usesTouchInput": false,
+        "isLinux": false,
+        "isWindows": true,
+        "isMacOS": false,
+        "isAndroid": false,
+        "isIOS": false
+      }
+    }
+  ]
+}

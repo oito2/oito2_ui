@@ -1,0 +1,532 @@
+{
+  "suite": "format/relative-time",
+  "spec": "spec/format.md#relative-times",
+  "description": "A time relative to now, from an offset in seconds. Locale xx stands for an unsupported locale.",
+  "cases": [
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": 0
+      },
+      "expected": "now"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -10
+      },
+      "expected": "now"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": 44
+      },
+      "expected": "now"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -45
+      },
+      "expected": "1 minute ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -60
+      },
+      "expected": "1 minute ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -89
+      },
+      "expected": "1 minute ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -90
+      },
+      "expected": "2 minutes ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -180
+      },
+      "expected": "3 minutes ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": 2699
+      },
+      "expected": "in 45 minutes"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -2700
+      },
+      "expected": "1 hour ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": 7200
+      },
+      "expected": "in 2 hours"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -79199
+      },
+      "expected": "22 hours ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -79200
+      },
+      "expected": "1 day ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -259200
+      },
+      "expected": "3 days ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -561600
+      },
+      "expected": "1 week ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -518400
+      },
+      "expected": "6 days ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -1209600
+      },
+      "expected": "2 weeks ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -2591999
+      },
+      "expected": "4 weeks ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -2592000
+      },
+      "expected": "1 month ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": 2678400
+      },
+      "expected": "in 1 month"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -5184000
+      },
+      "expected": "2 months ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -7776000
+      },
+      "expected": "3 months ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -31535999
+      },
+      "expected": "12 months ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": -31536000
+      },
+      "expected": "1 year ago"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "offsetSeconds": 69120000
+      },
+      "expected": "in 2 years"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": 0
+      },
+      "expected": "agora"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -10
+      },
+      "expected": "agora"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": 44
+      },
+      "expected": "agora"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -45
+      },
+      "expected": "há 1 minuto"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -60
+      },
+      "expected": "há 1 minuto"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -89
+      },
+      "expected": "há 1 minuto"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -90
+      },
+      "expected": "há 2 minutos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -180
+      },
+      "expected": "há 3 minutos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": 2699
+      },
+      "expected": "em 45 minutos"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -2700
+      },
+      "expected": "há 1 hora"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": 7200
+      },
+      "expected": "em 2 horas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -79199
+      },
+      "expected": "há 22 horas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -79200
+      },
+      "expected": "há 1 dia"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -259200
+      },
+      "expected": "há 3 dias"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -561600
+      },
+      "expected": "há 1 semana"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -518400
+      },
+      "expected": "há 6 dias"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -1209600
+      },
+      "expected": "há 2 semanas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -2591999
+      },
+      "expected": "há 4 semanas"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -2592000
+      },
+      "expected": "há 1 mês"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": 2678400
+      },
+      "expected": "em 1 mês"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -5184000
+      },
+      "expected": "há 2 meses"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -7776000
+      },
+      "expected": "há 3 meses"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -31535999
+      },
+      "expected": "há 12 meses"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": -31536000
+      },
+      "expected": "há 1 ano"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "offsetSeconds": 69120000
+      },
+      "expected": "em 2 anos"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": 0
+      },
+      "expected": "now"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -10
+      },
+      "expected": "now"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": 44
+      },
+      "expected": "now"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -45
+      },
+      "expected": "1 minute ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -60
+      },
+      "expected": "1 minute ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -89
+      },
+      "expected": "1 minute ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -90
+      },
+      "expected": "2 minutes ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -180
+      },
+      "expected": "3 minutes ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": 2699
+      },
+      "expected": "in 45 minutes"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -2700
+      },
+      "expected": "1 hour ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": 7200
+      },
+      "expected": "in 2 hours"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -79199
+      },
+      "expected": "22 hours ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -79200
+      },
+      "expected": "1 day ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -259200
+      },
+      "expected": "3 days ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -561600
+      },
+      "expected": "1 week ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -518400
+      },
+      "expected": "6 days ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -1209600
+      },
+      "expected": "2 weeks ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -2591999
+      },
+      "expected": "4 weeks ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -2592000
+      },
+      "expected": "1 month ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": 2678400
+      },
+      "expected": "in 1 month"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -5184000
+      },
+      "expected": "2 months ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -7776000
+      },
+      "expected": "3 months ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -31535999
+      },
+      "expected": "12 months ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": -31536000
+      },
+      "expected": "1 year ago"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "offsetSeconds": 69120000
+      },
+      "expected": "in 2 years"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "spec": "0.4.0",
+  "source": {
+    "repository": "oito2/oito2_ui_flutter",
+    "commit": "2569f0fe3747db755bb51fad46c59b98884186a7",
+    "flutter": "3.50.1",
+    "packages": {
+      "oito2_ui": "0.3.1",
+      "oito2_ui_themes": "0.3.1",
+      "oito2_ui_syntax": "0.3.1",
+      "oito2_ui_extras": "0.3.1"
+    },
+    "dependencies": {
+      "catppuccin_flutter": "1.0.0",
+      "flutter_lucide": "1.88.0",
+      "intl": "0.20.3",
+      "material_ui": "1.13.0",
+      "qr": "4.0.1",
+      "re_highlight": "0.0.3"
+    }
+  },
+  "suites": [
+    "color/contrast-ratio",
+    "color/foreground-for",
+    "color/contrast-ensure",
+    "platform/desktop-environment",
+    "platform/platform-flags",
+    "platform/system-settings-fallback",
+    "window/button-layout-gnome",
+    "window/button-layout-kde",
+    "window/button-layout-xfwm",
+    "window/button-layout-default",
+    "window/control-style",
+    "schemes/base",
+    "schemes/presets",
+    "syntax/scope-roles",
+    "format/bytes",
+    "format/compact-number",
+    "format/relative-time",
+    "password/strength",
+    "qr/encode",
+    "files/mime-icon",
+    "files/gitignore-trim",
+    "files/gitignore-match",
+    "widgets/info-severity",
+    "widgets/alert-stack",
+    "widgets/sort-cycle",
+    "widgets/usage-bar",
+    "widgets/column-widths",
+    "widgets/breadcrumb",
+    "widgets/week-schedule-index",
+    "widgets/week-schedule-day-order",
+    "widgets/sparkline"
+  ]
+}

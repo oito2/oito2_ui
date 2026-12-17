@@ -1,0 +1,123 @@
+{
+  "suite": "window/button-layout-gnome",
+  "spec": "spec/window.md#gnome-button-layout",
+  "description": "Window buttons from the GNOME button-layout setting.",
+  "cases": [
+    {
+      "input": {
+        "value": "appmenu:minimize,maximize,close"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      }
+    },
+    {
+      "input": {
+        "value": "close,minimize,maximize:"
+      },
+      "expected": {
+        "leading": [
+          "close",
+          "minimize",
+          "maximize"
+        ],
+        "trailing": []
+      }
+    },
+    {
+      "input": {
+        "value": "icon, close:spacer,close,menu"
+      },
+      "expected": {
+        "leading": [
+          "close"
+        ],
+        "trailing": []
+      }
+    },
+    {
+      "input": {
+        "value": "appmenu:close"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": [
+          "close"
+        ]
+      }
+    },
+    {
+      "input": {
+        "value": "close"
+      },
+      "expected": {
+        "leading": [
+          "close"
+        ],
+        "trailing": []
+      }
+    },
+    {
+      "input": {
+        "value": ""
+      },
+      "expected": {
+        "leading": [],
+        "trailing": []
+      }
+    },
+    {
+      "input": {
+        "value": ":"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": []
+      }
+    },
+    {
+      "input": {
+        "value": "minimize:maximize:close"
+      },
+      "expected": {
+        "leading": [
+          "minimize"
+        ],
+        "trailing": [
+          "maximize"
+        ]
+      }
+    },
+    {
+      "input": {
+        "value": "close,close,close:minimize"
+      },
+      "expected": {
+        "leading": [
+          "close"
+        ],
+        "trailing": [
+          "minimize"
+        ]
+      }
+    },
+    {
+      "input": {
+        "value": "menu:minimize,maximize,close,spacer"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      }
+    }
+  ]
+}

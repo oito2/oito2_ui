@@ -1,0 +1,703 @@
+{
+  "suite": "files/mime-icon",
+  "spec": "spec/files.md#mime-type-icons",
+  "description": "Freedesktop icon name for a MIME type.",
+  "cases": [
+    {
+      "input": {
+        "mimeType": ""
+      },
+      "expected": "application-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "nonsense"
+      },
+      "expected": "application-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/octet-stream"
+      },
+      "expected": "application-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "chemical/x-pdb"
+      },
+      "expected": "application-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "model/gltf+json"
+      },
+      "expected": "application-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "x-unknown/thing"
+      },
+      "expected": "application-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "Text/HTML; charset=utf-8"
+      },
+      "expected": "text-html"
+    },
+    {
+      "input": {
+        "mimeType": "APPLICATION/PDF"
+      },
+      "expected": "x-office-document"
+    },
+    {
+      "input": {
+        "mimeType": "text/plain;charset=UTF-8"
+      },
+      "expected": "text-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": " image/png "
+      },
+      "expected": "image-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "inode/directory"
+      },
+      "expected": "folder"
+    },
+    {
+      "input": {
+        "mimeType": "inode/mount-point"
+      },
+      "expected": "folder"
+    },
+    {
+      "input": {
+        "mimeType": "inode/symlink"
+      },
+      "expected": "application-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "text/html"
+      },
+      "expected": "text-html"
+    },
+    {
+      "input": {
+        "mimeType": "application/xhtml+xml"
+      },
+      "expected": "text-html"
+    },
+    {
+      "input": {
+        "mimeType": "application/pdf"
+      },
+      "expected": "x-office-document"
+    },
+    {
+      "input": {
+        "mimeType": "application/rtf"
+      },
+      "expected": "x-office-document"
+    },
+    {
+      "input": {
+        "mimeType": "text/rtf"
+      },
+      "expected": "x-office-document"
+    },
+    {
+      "input": {
+        "mimeType": "application/epub+zip"
+      },
+      "expected": "x-office-document"
+    },
+    {
+      "input": {
+        "mimeType": "application/msword"
+      },
+      "expected": "x-office-document"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.ms-word.document.macroenabled.12"
+      },
+      "expected": "x-office-document"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      },
+      "expected": "x-office-document"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.template"
+      },
+      "expected": "x-office-document-template"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.oasis.opendocument.text"
+      },
+      "expected": "x-office-document"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.oasis.opendocument.text-template"
+      },
+      "expected": "x-office-document-template"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.sun.xml.writer"
+      },
+      "expected": "x-office-document"
+    },
+    {
+      "input": {
+        "mimeType": "text/csv"
+      },
+      "expected": "x-office-spreadsheet"
+    },
+    {
+      "input": {
+        "mimeType": "text/tab-separated-values"
+      },
+      "expected": "x-office-spreadsheet"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.ms-excel"
+      },
+      "expected": "x-office-spreadsheet"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      },
+      "expected": "x-office-spreadsheet"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.template"
+      },
+      "expected": "x-office-spreadsheet-template"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.oasis.opendocument.spreadsheet"
+      },
+      "expected": "x-office-spreadsheet"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.oasis.opendocument.spreadsheet-template"
+      },
+      "expected": "x-office-spreadsheet-template"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.sun.xml.calc"
+      },
+      "expected": "x-office-spreadsheet"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.ms-powerpoint"
+      },
+      "expected": "x-office-presentation"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+      },
+      "expected": "x-office-presentation"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.template"
+      },
+      "expected": "x-office-presentation-template"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.oasis.opendocument.presentation"
+      },
+      "expected": "x-office-presentation"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.oasis.opendocument.presentation-template"
+      },
+      "expected": "x-office-presentation-template"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.sun.xml.impress"
+      },
+      "expected": "x-office-presentation"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.oasis.opendocument.graphics"
+      },
+      "expected": "x-office-drawing"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.oasis.opendocument.graphics-template"
+      },
+      "expected": "x-office-drawing-template"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.visio"
+      },
+      "expected": "x-office-drawing"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.sun.xml.draw"
+      },
+      "expected": "x-office-drawing"
+    },
+    {
+      "input": {
+        "mimeType": "image/vnd.dxf"
+      },
+      "expected": "x-office-drawing"
+    },
+    {
+      "input": {
+        "mimeType": "text/calendar"
+      },
+      "expected": "x-office-calendar"
+    },
+    {
+      "input": {
+        "mimeType": "application/ics"
+      },
+      "expected": "x-office-calendar"
+    },
+    {
+      "input": {
+        "mimeType": "text/vcard"
+      },
+      "expected": "x-office-address-book"
+    },
+    {
+      "input": {
+        "mimeType": "text/x-vcard"
+      },
+      "expected": "x-office-address-book"
+    },
+    {
+      "input": {
+        "mimeType": "text/directory"
+      },
+      "expected": "x-office-address-book"
+    },
+    {
+      "input": {
+        "mimeType": "application/json"
+      },
+      "expected": "text-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/ld+json"
+      },
+      "expected": "text-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/geo+json"
+      },
+      "expected": "text-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/xml"
+      },
+      "expected": "text-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/atom+xml"
+      },
+      "expected": "text-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "text/xml"
+      },
+      "expected": "text-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/yaml"
+      },
+      "expected": "text-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/toml"
+      },
+      "expected": "text-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/sql"
+      },
+      "expected": "text-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "text/markdown"
+      },
+      "expected": "text-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "text/x-csrc"
+      },
+      "expected": "text-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "text/plain"
+      },
+      "expected": "text-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "text/x-template"
+      },
+      "expected": "text-x-generic-template"
+    },
+    {
+      "input": {
+        "mimeType": "text/x-python"
+      },
+      "expected": "text-x-script"
+    },
+    {
+      "input": {
+        "mimeType": "text/x-python3"
+      },
+      "expected": "text-x-script"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-shellscript"
+      },
+      "expected": "text-x-script"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-sh"
+      },
+      "expected": "text-x-script"
+    },
+    {
+      "input": {
+        "mimeType": "text/javascript"
+      },
+      "expected": "text-x-script"
+    },
+    {
+      "input": {
+        "mimeType": "application/javascript"
+      },
+      "expected": "text-x-script"
+    },
+    {
+      "input": {
+        "mimeType": "application/ecmascript"
+      },
+      "expected": "text-x-script"
+    },
+    {
+      "input": {
+        "mimeType": "text/x-perl"
+      },
+      "expected": "text-x-script"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-php"
+      },
+      "expected": "text-x-script"
+    },
+    {
+      "input": {
+        "mimeType": "text/x-lua"
+      },
+      "expected": "text-x-script"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-ruby"
+      },
+      "expected": "text-x-script"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-powershell"
+      },
+      "expected": "text-x-script"
+    },
+    {
+      "input": {
+        "mimeType": "text/x-r"
+      },
+      "expected": "text-x-script"
+    },
+    {
+      "input": {
+        "mimeType": "application/zip"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-zip-compressed"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/gzip"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-gzip"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-tar"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-compressed-tar"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-xz-compressed-tar"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-7z-compressed"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.rar"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-rar"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/zstd"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/java-archive"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.debian.binary-package"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-rpm"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.android.package-archive"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.flatpak"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.snap"
+      },
+      "expected": "package-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-executable"
+      },
+      "expected": "application-x-executable"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-elf"
+      },
+      "expected": "application-x-executable"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-pie-executable"
+      },
+      "expected": "application-x-executable"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-sharedlib"
+      },
+      "expected": "application-x-executable"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-msdownload"
+      },
+      "expected": "application-x-executable"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-msi"
+      },
+      "expected": "application-x-executable"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-mach-binary"
+      },
+      "expected": "application-x-executable"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.microsoft.portable-executable"
+      },
+      "expected": "application-x-executable"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.appimage"
+      },
+      "expected": "application-x-executable"
+    },
+    {
+      "input": {
+        "mimeType": "font/ttf"
+      },
+      "expected": "font-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "font/woff2"
+      },
+      "expected": "font-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/x-font-ttf"
+      },
+      "expected": "font-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/font-woff"
+      },
+      "expected": "font-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "application/vnd.ms-fontobject"
+      },
+      "expected": "font-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "image/png"
+      },
+      "expected": "image-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "image/svg+xml"
+      },
+      "expected": "image-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "image/x-icon"
+      },
+      "expected": "image-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "audio/ogg"
+      },
+      "expected": "audio-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "audio/mpeg"
+      },
+      "expected": "audio-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "video/mp4"
+      },
+      "expected": "video-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "video/x-matroska"
+      },
+      "expected": "video-x-generic"
+    },
+    {
+      "input": {
+        "mimeType": "text/x-shellscript"
+      },
+      "expected": "text-x-script"
+    },
+    {
+      "input": {
+        "mimeType": "audio/x-template"
+      },
+      "expected": "audio-x-generic"
+    }
+  ]
+}

@@ -22,7 +22,8 @@ const USAGE: &str = "\
 Usage: oito2-ui-gen [--check] [--root <dir>]
 
 Reads the DTCG token files in <dir>/tokens and writes the generated
-token packages under <dir>/packages.
+token packages under <dir>/packages. Checks the conformance vectors in
+<dir>/conformance and their links to <dir>/spec.
 
 Options:
   --check       Write nothing; exit with status 1 when a generated file
@@ -63,6 +64,16 @@ fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
+    match oito2_ui_gen::conformance::check(&root) {
+        Ok(summary) => println!(
+            "conformance: spec {}, {} suites, {} cases",
+            summary.spec, summary.suites, summary.cases
+        ),
+        Err(message) => {
+            eprintln!("error: {message}");
+            return ExitCode::FAILURE;
+        }
+    }
 
     if check {
         let stale = oito2_ui_gen::stale(&root, &outputs);

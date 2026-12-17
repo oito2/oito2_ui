@@ -1,0 +1,217 @@
+{
+  "suite": "format/compact-number",
+  "spec": "spec/format.md#compact-numbers",
+  "description": "Numbers in compact form (thousands, millions…). Locale xx stands for an unsupported locale.",
+  "cases": [
+    {
+      "input": {
+        "locale": "en",
+        "value": 0
+      },
+      "expected": "0"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 7
+      },
+      "expected": "7"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 999
+      },
+      "expected": "999"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1000
+      },
+      "expected": "1K"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1234
+      },
+      "expected": "1.23K"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 12345
+      },
+      "expected": "12.3K"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 999999
+      },
+      "expected": "1M"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1500000
+      },
+      "expected": "1.5M"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": -4321
+      },
+      "expected": "-4.32K"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 2.5
+      },
+      "expected": "2.5"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 0
+      },
+      "expected": "0"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 7
+      },
+      "expected": "7"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 999
+      },
+      "expected": "999"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1000
+      },
+      "expected": "1 mil"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1234
+      },
+      "expected": "1,23 mil"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 12345
+      },
+      "expected": "12,3 mil"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 999999
+      },
+      "expected": "1 mi"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1500000
+      },
+      "expected": "1,5 mi"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": -4321
+      },
+      "expected": "-4,32 mil"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 2.5
+      },
+      "expected": "2,5"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "value": 0
+      },
+      "expected": "0"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "value": 7
+      },
+      "expected": "7"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "value": 999
+      },
+      "expected": "999"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "value": 1000
+      },
+      "expected": "1K"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "value": 1234
+      },
+      "expected": "1.23K"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "value": 12345
+      },
+      "expected": "12.3K"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "value": 999999
+      },
+      "expected": "1M"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "value": 1500000
+      },
+      "expected": "1.5M"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "value": -4321
+      },
+      "expected": "-4.32K"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "value": 2.5
+      },
+      "expected": "2.5"
+    }
+  ]
+}

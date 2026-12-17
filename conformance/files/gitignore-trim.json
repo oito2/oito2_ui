@@ -1,0 +1,67 @@
+{
+  "suite": "files/gitignore-trim",
+  "spec": "spec/files.md#trailing-spaces",
+  "description": "Trailing spaces removed from a gitignore line, escaped spaces kept.",
+  "cases": [
+    {
+      "input": {
+        "line": ""
+      },
+      "expected": ""
+    },
+    {
+      "input": {
+        "line": "plain"
+      },
+      "expected": "plain"
+    },
+    {
+      "input": {
+        "line": "spaces   "
+      },
+      "expected": "spaces"
+    },
+    {
+      "input": {
+        "line": "escaped\\ "
+      },
+      "expected": "escaped\\ "
+    },
+    {
+      "input": {
+        "line": "escaped\\  "
+      },
+      "expected": "escaped\\ "
+    },
+    {
+      "input": {
+        "line": "double\\\\ "
+      },
+      "expected": "double\\\\"
+    },
+    {
+      "input": {
+        "line": "triple\\\\\\ "
+      },
+      "expected": "triple\\\\\\ "
+    },
+    {
+      "input": {
+        "line": "tab\t"
+      },
+      "expected": "tab\t"
+    },
+    {
+      "input": {
+        "line": "crlf \r"
+      },
+      "expected": "crlf"
+    },
+    {
+      "input": {
+        "line": "   "
+      },
+      "expected": ""
+    }
+  ]
+}

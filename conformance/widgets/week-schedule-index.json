@@ -1,0 +1,87 @@
+{
+  "suite": "widgets/week-schedule-index",
+  "spec": "spec/widgets.md#week-schedule-index",
+  "description": "Index of a slot in a week schedule from its day and slot.",
+  "cases": [
+    {
+      "input": {
+        "day": 0,
+        "slot": 0,
+        "slotsPerDay": 24
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "day": 0,
+        "slot": 23,
+        "slotsPerDay": 24
+      },
+      "expected": 23
+    },
+    {
+      "input": {
+        "day": 1,
+        "slot": 0,
+        "slotsPerDay": 24
+      },
+      "expected": 24
+    },
+    {
+      "input": {
+        "day": 6,
+        "slot": 23,
+        "slotsPerDay": 24
+      },
+      "expected": 167
+    },
+    {
+      "input": {
+        "day": 3,
+        "slot": 12,
+        "slotsPerDay": 24
+      },
+      "expected": 84
+    },
+    {
+      "input": {
+        "day": 0,
+        "slot": 47,
+        "slotsPerDay": 48
+      },
+      "expected": 47
+    },
+    {
+      "input": {
+        "day": 6,
+        "slot": 47,
+        "slotsPerDay": 48
+      },
+      "expected": 335
+    },
+    {
+      "input": {
+        "day": 2,
+        "slot": 5,
+        "slotsPerDay": 48
+      },
+      "expected": 101
+    },
+    {
+      "input": {
+        "day": 4,
+        "slot": 0,
+        "slotsPerDay": 1
+      },
+      "expected": 4
+    },
+    {
+      "input": {
+        "day": 6,
+        "slot": 0,
+        "slotsPerDay": 1
+      },
+      "expected": 6
+    }
+  ]
+}

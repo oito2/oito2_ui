@@ -69,6 +69,10 @@ What the generator accepts:
 
 Every token has a `$type`, on itself or on a group above it. A value may be a reference to another token of the same type (`"{color.status.light.info}"`). Token and group names become Dart identifiers, so they use letters and digits and start with a letter. Each top-level group becomes one Dart class (`color` → `Oito2ColorTokens`), and the rest of the path becomes the constant name in lower camel case (`color.accent.blue` → `Oito2ColorTokens.accentBlue`).
 
+## Changing a rule
+
+The behavior rules live in [`spec/`](spec/), and their conformance vectors in [`conformance/`](conformance/) (format in [`spec/README.md`](spec/README.md)). A rule change updates both in the same pull request: the text of the rule and the cases that show it. Every suite is listed in `conformance/index.json`; `oito2-ui-gen --check` validates the suites and their links to the spec. A changed expected value is a behavior change for every SDK: say so in the pull request and in `CHANGELOG.md`.
+
 ## Source files
 
 Every hand-written Rust and Dart file starts with the GPL-3.0 notice used in the existing files ("Copyright (C) 2026  OITO2"). Generated files carry a "generated, do not edit" line instead.

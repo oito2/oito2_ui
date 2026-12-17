@@ -8,7 +8,7 @@ The constants are generated from the design system's DTCG source files by `oito2
 
 | Class | Tokens | Dart type |
 |---|---|---|
-| `Oito2ColorTokens` | brand accents; neutral and status colors for light and dark | `int` (`0xAARRGGBB`) |
+| `Oito2ColorTokens` | brand accents; neutral, status and base syntax colors for light and dark | `int` (`0xAARRGGBB`) |
 | `Oito2RadiusTokens` | corner radii for the `round`, `slightlyRound` and `square` profiles | `double` |
 | `Oito2SpacingTokens` | the fixed spacing scale | `double` |
 | `Oito2DensityTokens` | spacing for the `compact`, `standard` and `spacious` densities | `double` |

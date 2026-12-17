@@ -16,6 +16,7 @@
 //! `oito2-ui-gen` reads the OITO2 UI design tokens, written in the DTCG
 //! format under `tokens/`, and generates the token packages from them.
 
+pub mod conformance;
 pub mod dart;
 pub mod dtcg;
 

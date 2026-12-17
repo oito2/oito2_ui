@@ -1,0 +1,1159 @@
+{
+  "suite": "window/control-style",
+  "spec": "spec/window.md#window-control-style",
+  "description": "Window control style for an operating system, web flag and desktop environment.",
+  "cases": [
+    {
+      "input": {
+        "os": "android",
+        "isWeb": false,
+        "desktopEnvironment": null
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": false,
+        "desktopEnvironment": "gnome"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": false,
+        "desktopEnvironment": "kde"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": false,
+        "desktopEnvironment": "xfce"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": false,
+        "desktopEnvironment": "budgie"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": false,
+        "desktopEnvironment": "cosmic"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": false,
+        "desktopEnvironment": "cinnamon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": false,
+        "desktopEnvironment": "mate"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": false,
+        "desktopEnvironment": "lxqt"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": false,
+        "desktopEnvironment": "pantheon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": false,
+        "desktopEnvironment": "unity"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": false,
+        "desktopEnvironment": "unknown"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": true,
+        "desktopEnvironment": null
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": true,
+        "desktopEnvironment": "gnome"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": true,
+        "desktopEnvironment": "kde"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": true,
+        "desktopEnvironment": "xfce"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": true,
+        "desktopEnvironment": "budgie"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": true,
+        "desktopEnvironment": "cosmic"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": true,
+        "desktopEnvironment": "cinnamon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": true,
+        "desktopEnvironment": "mate"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": true,
+        "desktopEnvironment": "lxqt"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": true,
+        "desktopEnvironment": "pantheon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": true,
+        "desktopEnvironment": "unity"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "android",
+        "isWeb": true,
+        "desktopEnvironment": "unknown"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": false,
+        "desktopEnvironment": null
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": false,
+        "desktopEnvironment": "gnome"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": false,
+        "desktopEnvironment": "kde"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": false,
+        "desktopEnvironment": "xfce"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": false,
+        "desktopEnvironment": "budgie"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": false,
+        "desktopEnvironment": "cosmic"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": false,
+        "desktopEnvironment": "cinnamon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": false,
+        "desktopEnvironment": "mate"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": false,
+        "desktopEnvironment": "lxqt"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": false,
+        "desktopEnvironment": "pantheon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": false,
+        "desktopEnvironment": "unity"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": false,
+        "desktopEnvironment": "unknown"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": true,
+        "desktopEnvironment": null
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": true,
+        "desktopEnvironment": "gnome"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": true,
+        "desktopEnvironment": "kde"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": true,
+        "desktopEnvironment": "xfce"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": true,
+        "desktopEnvironment": "budgie"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": true,
+        "desktopEnvironment": "cosmic"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": true,
+        "desktopEnvironment": "cinnamon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": true,
+        "desktopEnvironment": "mate"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": true,
+        "desktopEnvironment": "lxqt"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": true,
+        "desktopEnvironment": "pantheon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": true,
+        "desktopEnvironment": "unity"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "fuchsia",
+        "isWeb": true,
+        "desktopEnvironment": "unknown"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": false,
+        "desktopEnvironment": null
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": false,
+        "desktopEnvironment": "gnome"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": false,
+        "desktopEnvironment": "kde"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": false,
+        "desktopEnvironment": "xfce"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": false,
+        "desktopEnvironment": "budgie"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": false,
+        "desktopEnvironment": "cosmic"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": false,
+        "desktopEnvironment": "cinnamon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": false,
+        "desktopEnvironment": "mate"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": false,
+        "desktopEnvironment": "lxqt"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": false,
+        "desktopEnvironment": "pantheon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": false,
+        "desktopEnvironment": "unity"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": false,
+        "desktopEnvironment": "unknown"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": true,
+        "desktopEnvironment": null
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": true,
+        "desktopEnvironment": "gnome"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": true,
+        "desktopEnvironment": "kde"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": true,
+        "desktopEnvironment": "xfce"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": true,
+        "desktopEnvironment": "budgie"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": true,
+        "desktopEnvironment": "cosmic"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": true,
+        "desktopEnvironment": "cinnamon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": true,
+        "desktopEnvironment": "mate"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": true,
+        "desktopEnvironment": "lxqt"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": true,
+        "desktopEnvironment": "pantheon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": true,
+        "desktopEnvironment": "unity"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "ios",
+        "isWeb": true,
+        "desktopEnvironment": "unknown"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "desktopEnvironment": null
+      },
+      "expected": "gnome"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "desktopEnvironment": "gnome"
+      },
+      "expected": "gnome"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "desktopEnvironment": "kde"
+      },
+      "expected": "breeze"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "desktopEnvironment": "xfce"
+      },
+      "expected": "xfwm"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "desktopEnvironment": "budgie"
+      },
+      "expected": "gnome"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "desktopEnvironment": "cosmic"
+      },
+      "expected": "cosmic"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "desktopEnvironment": "cinnamon"
+      },
+      "expected": "gnome"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "desktopEnvironment": "mate"
+      },
+      "expected": "gnome"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "desktopEnvironment": "lxqt"
+      },
+      "expected": "gnome"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "desktopEnvironment": "pantheon"
+      },
+      "expected": "gnome"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "desktopEnvironment": "unity"
+      },
+      "expected": "gnome"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "desktopEnvironment": "unknown"
+      },
+      "expected": "gnome"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": true,
+        "desktopEnvironment": null
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": true,
+        "desktopEnvironment": "gnome"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": true,
+        "desktopEnvironment": "kde"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": true,
+        "desktopEnvironment": "xfce"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": true,
+        "desktopEnvironment": "budgie"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": true,
+        "desktopEnvironment": "cosmic"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": true,
+        "desktopEnvironment": "cinnamon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": true,
+        "desktopEnvironment": "mate"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": true,
+        "desktopEnvironment": "lxqt"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": true,
+        "desktopEnvironment": "pantheon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": true,
+        "desktopEnvironment": "unity"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "linux",
+        "isWeb": true,
+        "desktopEnvironment": "unknown"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": false,
+        "desktopEnvironment": null
+      },
+      "expected": "macos"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": false,
+        "desktopEnvironment": "gnome"
+      },
+      "expected": "macos"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": false,
+        "desktopEnvironment": "kde"
+      },
+      "expected": "macos"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": false,
+        "desktopEnvironment": "xfce"
+      },
+      "expected": "macos"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": false,
+        "desktopEnvironment": "budgie"
+      },
+      "expected": "macos"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": false,
+        "desktopEnvironment": "cosmic"
+      },
+      "expected": "macos"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": false,
+        "desktopEnvironment": "cinnamon"
+      },
+      "expected": "macos"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": false,
+        "desktopEnvironment": "mate"
+      },
+      "expected": "macos"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": false,
+        "desktopEnvironment": "lxqt"
+      },
+      "expected": "macos"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": false,
+        "desktopEnvironment": "pantheon"
+      },
+      "expected": "macos"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": false,
+        "desktopEnvironment": "unity"
+      },
+      "expected": "macos"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": false,
+        "desktopEnvironment": "unknown"
+      },
+      "expected": "macos"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": true,
+        "desktopEnvironment": null
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": true,
+        "desktopEnvironment": "gnome"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": true,
+        "desktopEnvironment": "kde"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": true,
+        "desktopEnvironment": "xfce"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": true,
+        "desktopEnvironment": "budgie"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": true,
+        "desktopEnvironment": "cosmic"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": true,
+        "desktopEnvironment": "cinnamon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": true,
+        "desktopEnvironment": "mate"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": true,
+        "desktopEnvironment": "lxqt"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": true,
+        "desktopEnvironment": "pantheon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": true,
+        "desktopEnvironment": "unity"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "macos",
+        "isWeb": true,
+        "desktopEnvironment": "unknown"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "desktopEnvironment": null
+      },
+      "expected": "windows"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "desktopEnvironment": "gnome"
+      },
+      "expected": "windows"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "desktopEnvironment": "kde"
+      },
+      "expected": "windows"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "desktopEnvironment": "xfce"
+      },
+      "expected": "windows"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "desktopEnvironment": "budgie"
+      },
+      "expected": "windows"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "desktopEnvironment": "cosmic"
+      },
+      "expected": "windows"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "desktopEnvironment": "cinnamon"
+      },
+      "expected": "windows"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "desktopEnvironment": "mate"
+      },
+      "expected": "windows"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "desktopEnvironment": "lxqt"
+      },
+      "expected": "windows"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "desktopEnvironment": "pantheon"
+      },
+      "expected": "windows"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "desktopEnvironment": "unity"
+      },
+      "expected": "windows"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "desktopEnvironment": "unknown"
+      },
+      "expected": "windows"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": true,
+        "desktopEnvironment": null
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": true,
+        "desktopEnvironment": "gnome"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": true,
+        "desktopEnvironment": "kde"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": true,
+        "desktopEnvironment": "xfce"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": true,
+        "desktopEnvironment": "budgie"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": true,
+        "desktopEnvironment": "cosmic"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": true,
+        "desktopEnvironment": "cinnamon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": true,
+        "desktopEnvironment": "mate"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": true,
+        "desktopEnvironment": "lxqt"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": true,
+        "desktopEnvironment": "pantheon"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": true,
+        "desktopEnvironment": "unity"
+      },
+      "expected": "none"
+    },
+    {
+      "input": {
+        "os": "windows",
+        "isWeb": true,
+        "desktopEnvironment": "unknown"
+      },
+      "expected": "none"
+    }
+  ]
+}

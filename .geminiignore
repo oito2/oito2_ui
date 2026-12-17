@@ -28,7 +28,6 @@ auth.json
 
 # AI tool configuration directories
 .claude/
-.gemini/
 
 # Go (Test binaries and profiling output)
 *.test

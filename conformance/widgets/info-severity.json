@@ -1,0 +1,37 @@
+{
+  "suite": "widgets/info-severity",
+  "spec": "spec/widgets.md#information-severity",
+  "description": "Severity of each information type.",
+  "cases": [
+    {
+      "input": {
+        "type": "information"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "type": "success"
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "type": "warning"
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "type": "danger"
+      },
+      "expected": 4
+    },
+    {
+      "input": {
+        "type": "important"
+      },
+      "expected": 2
+    }
+  ]
+}

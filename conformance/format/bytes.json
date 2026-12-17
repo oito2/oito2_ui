@@ -1,0 +1,3085 @@
+{
+  "suite": "format/bytes",
+  "spec": "spec/format.md#byte-sizes",
+  "description": "Byte sizes in SI or binary units with a number of fraction digits. Locale xx stands for an unsupported locale.",
+  "cases": [
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 0,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1023,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1024,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1536,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "2 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999949,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999950,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999999,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1000000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 2500000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "3 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1048575,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1048576,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1073741824,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 GB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": -2000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "-2 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 123456789012,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "123 GB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1999999999999999,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "2 PB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 5000000000000000000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "5,000 PB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 0,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1023,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1024,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1536,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1.5 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999949,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "999.9 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999950,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999999,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1000000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 2500000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "2.5 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1048575,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1048576,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1073741824,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1.1 GB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": -2000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "-2 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 123456789012,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "123.5 GB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1999999999999999,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "2 PB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 5000000000000000000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "5,000 PB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 0,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1023,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1.02 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1024,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1.02 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1536,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1.54 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999949,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "999.95 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999950,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "999.95 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999999,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1000000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 2500000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "2.5 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1048575,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1.05 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1048576,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1.05 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1073741824,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1.07 GB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": -2000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "-2 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 123456789012,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "123.46 GB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1999999999999999,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "2 PB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 5000000000000000000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "5,000 PB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 0,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1,000 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1023,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1,023 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1024,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1536,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "2 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999949,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "977 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999950,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "977 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999999,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "977 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1000000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "977 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 2500000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "2 MiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1048575,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1048576,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1073741824,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 GiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": -2000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "-2 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 123456789012,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "115 GiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1999999999999999,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "2 PiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 5000000000000000000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "4,441 PiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 0,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1,000 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1023,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1,023 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1024,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1536,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1.5 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999949,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "976.5 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999950,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "976.5 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999999,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "976.6 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1000000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "976.6 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 2500000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "2.4 MiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1048575,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1048576,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1073741824,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 GiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": -2000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "-2 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 123456789012,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "115 GiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1999999999999999,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1.8 PiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 5000000000000000000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "4,440.9 PiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 0,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1,000 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1023,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1,023 B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1024,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1536,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1.5 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999949,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "976.51 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999950,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "976.51 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 999999,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "976.56 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1000000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "976.56 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 2500000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "2.38 MiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1048575,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1048576,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1073741824,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 GiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": -2000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "-1.95 KiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 123456789012,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "114.98 GiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1999999999999999,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1.78 PiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 5000000000000000000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "4,440.89 PiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 0,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1023,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1024,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1536,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "2 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999949,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999950,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999999,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1000000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 2500000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "3 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1048575,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1048576,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1073741824,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 GB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": -2000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "-2 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 123456789012,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "123 GB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1999999999999999,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "2 PB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 5000000000000000000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "5.000 PB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 0,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1023,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1024,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1536,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1,5 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999949,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "999,9 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999950,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999999,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1000000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 2500000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "2,5 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1048575,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1048576,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1073741824,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1,1 GB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": -2000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "-2 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 123456789012,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "123,5 GB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1999999999999999,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "2 PB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 5000000000000000000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "5.000 PB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 0,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1023,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1,02 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1024,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1,02 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1536,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1,54 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999949,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "999,95 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999950,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "999,95 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999999,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1000000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 2500000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "2,5 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1048575,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1,05 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1048576,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1,05 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1073741824,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1,07 GB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": -2000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "-2 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 123456789012,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "123,46 GB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1999999999999999,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "2 PB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 5000000000000000000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "5.000 PB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 0,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1.000 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1023,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1.023 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1024,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1536,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "2 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999949,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "977 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999950,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "977 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999999,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "977 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1000000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "977 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 2500000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "2 MiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1048575,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1048576,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1073741824,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 GiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": -2000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "-2 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 123456789012,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "115 GiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1999999999999999,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "2 PiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 5000000000000000000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "4.441 PiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 0,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1.000 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1023,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1.023 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1024,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1536,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1,5 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999949,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "976,5 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999950,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "976,5 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999999,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "976,6 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1000000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "976,6 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 2500000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "2,4 MiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1048575,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1048576,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1073741824,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 GiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": -2000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "-2 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 123456789012,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "115 GiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1999999999999999,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1,8 PiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 5000000000000000000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "4.440,9 PiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 0,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1.000 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1023,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1.023 B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1024,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1536,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1,5 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999949,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "976,51 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999950,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "976,51 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 999999,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "976,56 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1000000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "976,56 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 2500000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "2,38 MiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1048575,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1048576,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1073741824,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 GiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": -2000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "-1,95 KiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 123456789012,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "114,98 GiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1999999999999999,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1,78 PiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 5000000000000000000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "4.440,89 PiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 0,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1023,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1024,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1536,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "2 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999949,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999950,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999999,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1000000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 2500000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "3 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1048575,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1048576,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1073741824,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "1 GB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": -2000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "-2 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 123456789012,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "123 GB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1999999999999999,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "2 PB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 5000000000000000000,
+        "units": "si",
+        "fractionDigits": 0
+      },
+      "expected": "5,000 PB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 0,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1023,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1024,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1536,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1.5 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999949,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "999.9 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999950,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999999,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1000000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 2500000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "2.5 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1048575,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1048576,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1073741824,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1.1 GB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": -2000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "-2 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 123456789012,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "123.5 GB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1999999999999999,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "2 PB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 5000000000000000000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "5,000 PB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 0,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1023,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1.02 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1024,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1.02 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1536,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1.54 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999949,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "999.95 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999950,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "999.95 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999999,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1000000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 2500000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "2.5 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1048575,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1.05 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1048576,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1.05 MB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1073741824,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1.07 GB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": -2000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "-2 kB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 123456789012,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "123.46 GB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1999999999999999,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "2 PB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 5000000000000000000,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "5,000 PB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 0,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1,000 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1023,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1,023 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1024,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1536,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "2 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999949,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "977 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999950,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "977 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999999,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "977 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1000000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "977 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 2500000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "2 MiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1048575,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1048576,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1073741824,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "1 GiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": -2000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "-2 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 123456789012,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "115 GiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1999999999999999,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "2 PiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 5000000000000000000,
+        "units": "iec",
+        "fractionDigits": 0
+      },
+      "expected": "4,441 PiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 0,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1,000 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1023,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1,023 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1024,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1536,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1.5 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999949,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "976.5 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999950,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "976.5 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999999,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "976.6 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1000000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "976.6 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 2500000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "2.4 MiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1048575,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1048576,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1073741824,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1 GiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": -2000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "-2 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 123456789012,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "115 GiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1999999999999999,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "1.8 PiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 5000000000000000000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "4,440.9 PiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 0,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "0 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "999 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1,000 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1023,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1,023 B"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1024,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1536,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1.5 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999949,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "976.51 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999950,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "976.51 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 999999,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "976.56 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1000000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "976.56 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 2500000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "2.38 MiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1048575,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1048576,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 MiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1073741824,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1 GiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": -2000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "-1.95 KiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 123456789012,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "114.98 GiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 1999999999999999,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "1.78 PiB"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "bytes": 5000000000000000000,
+        "units": "iec",
+        "fractionDigits": 2
+      },
+      "expected": "4,440.89 PiB"
+    }
+  ]
+}

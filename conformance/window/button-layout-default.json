@@ -1,0 +1,94 @@
+{
+  "suite": "window/button-layout-default",
+  "spec": "spec/window.md#default-button-layouts",
+  "description": "Default window buttons of each window control style.",
+  "cases": [
+    {
+      "input": {
+        "style": "gnome"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      }
+    },
+    {
+      "input": {
+        "style": "breeze"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      }
+    },
+    {
+      "input": {
+        "style": "xfwm"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      }
+    },
+    {
+      "input": {
+        "style": "cosmic"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      }
+    },
+    {
+      "input": {
+        "style": "windows"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      }
+    },
+    {
+      "input": {
+        "style": "macos"
+      },
+      "expected": {
+        "leading": [
+          "close",
+          "minimize",
+          "maximize"
+        ],
+        "trailing": []
+      }
+    },
+    {
+      "input": {
+        "style": "none"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": []
+      }
+    }
+  ]
+}

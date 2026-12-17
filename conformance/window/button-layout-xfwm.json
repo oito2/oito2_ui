@@ -1,0 +1,88 @@
+{
+  "suite": "window/button-layout-xfwm",
+  "spec": "spec/window.md#xfwm-button-layout",
+  "description": "Window buttons from the Xfwm button_layout setting.",
+  "cases": [
+    {
+      "input": {
+        "value": "O|HMC"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      }
+    },
+    {
+      "input": {
+        "value": "CHMS|T"
+      },
+      "expected": {
+        "leading": [
+          "close",
+          "minimize",
+          "maximize"
+        ],
+        "trailing": []
+      }
+    },
+    {
+      "input": {
+        "value": "O|SHMC"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      }
+    },
+    {
+      "input": {
+        "value": "|"
+      },
+      "expected": {
+        "leading": [],
+        "trailing": []
+      }
+    },
+    {
+      "input": {
+        "value": ""
+      },
+      "expected": {
+        "leading": [],
+        "trailing": []
+      }
+    },
+    {
+      "input": {
+        "value": "HMC"
+      },
+      "expected": {
+        "leading": [
+          "minimize",
+          "maximize",
+          "close"
+        ],
+        "trailing": []
+      }
+    },
+    {
+      "input": {
+        "value": "C|C"
+      },
+      "expected": {
+        "leading": [
+          "close"
+        ],
+        "trailing": []
+      }
+    }
+  ]
+}

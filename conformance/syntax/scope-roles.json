@@ -1,0 +1,309 @@
+{
+  "suite": "syntax/scope-roles",
+  "spec": "spec/syntax.md#scope-roles",
+  "description": "Palette role of each highlighting scope.",
+  "constants": {
+    "languages": [
+      "bash",
+      "c",
+      "cpp",
+      "csharp",
+      "css",
+      "dart",
+      "diff",
+      "dockerfile",
+      "gitignore",
+      "go",
+      "html",
+      "ini",
+      "java",
+      "javascript",
+      "json",
+      "kotlin",
+      "markdown",
+      "php",
+      "plaintext",
+      "python",
+      "rust",
+      "scss",
+      "shell",
+      "sql",
+      "swift",
+      "typescript",
+      "xml",
+      "yaml"
+    ]
+  },
+  "cases": [
+    {
+      "input": {
+        "scope": "comment"
+      },
+      "expected": "comment"
+    },
+    {
+      "input": {
+        "scope": "quote"
+      },
+      "expected": "comment"
+    },
+    {
+      "input": {
+        "scope": "keyword"
+      },
+      "expected": "keyword"
+    },
+    {
+      "input": {
+        "scope": "doctag"
+      },
+      "expected": "keyword"
+    },
+    {
+      "input": {
+        "scope": "template-tag"
+      },
+      "expected": "keyword"
+    },
+    {
+      "input": {
+        "scope": "bullet"
+      },
+      "expected": "keyword"
+    },
+    {
+      "input": {
+        "scope": "string"
+      },
+      "expected": "string"
+    },
+    {
+      "input": {
+        "scope": "regexp"
+      },
+      "expected": "string"
+    },
+    {
+      "input": {
+        "scope": "regex"
+      },
+      "expected": "string"
+    },
+    {
+      "input": {
+        "scope": "character"
+      },
+      "expected": "string"
+    },
+    {
+      "input": {
+        "scope": "code"
+      },
+      "expected": "string"
+    },
+    {
+      "input": {
+        "scope": "addition"
+      },
+      "expected": "string"
+    },
+    {
+      "input": {
+        "scope": "number"
+      },
+      "expected": "number"
+    },
+    {
+      "input": {
+        "scope": "title"
+      },
+      "expected": "function"
+    },
+    {
+      "input": {
+        "scope": "title.function"
+      },
+      "expected": "function"
+    },
+    {
+      "input": {
+        "scope": "title.function.invoke"
+      },
+      "expected": "function"
+    },
+    {
+      "input": {
+        "scope": "function"
+      },
+      "expected": "function"
+    },
+    {
+      "input": {
+        "scope": "function.dispatch"
+      },
+      "expected": "function"
+    },
+    {
+      "input": {
+        "scope": "type"
+      },
+      "expected": "type"
+    },
+    {
+      "input": {
+        "scope": "built_in"
+      },
+      "expected": "type"
+    },
+    {
+      "input": {
+        "scope": "title.class"
+      },
+      "expected": "type"
+    },
+    {
+      "input": {
+        "scope": "title.class.inherited"
+      },
+      "expected": "type"
+    },
+    {
+      "input": {
+        "scope": "tag"
+      },
+      "expected": "tag"
+    },
+    {
+      "input": {
+        "scope": "name"
+      },
+      "expected": "tag"
+    },
+    {
+      "input": {
+        "scope": "selector-tag"
+      },
+      "expected": "tag"
+    },
+    {
+      "input": {
+        "scope": "section"
+      },
+      "expected": "tag"
+    },
+    {
+      "input": {
+        "scope": "attr"
+      },
+      "expected": "attribute"
+    },
+    {
+      "input": {
+        "scope": "attribute"
+      },
+      "expected": "attribute"
+    },
+    {
+      "input": {
+        "scope": "property"
+      },
+      "expected": "attribute"
+    },
+    {
+      "input": {
+        "scope": "meta"
+      },
+      "expected": "attribute"
+    },
+    {
+      "input": {
+        "scope": "selector-attr"
+      },
+      "expected": "attribute"
+    },
+    {
+      "input": {
+        "scope": "selector-class"
+      },
+      "expected": "attribute"
+    },
+    {
+      "input": {
+        "scope": "selector-id"
+      },
+      "expected": "attribute"
+    },
+    {
+      "input": {
+        "scope": "selector-pseudo"
+      },
+      "expected": "attribute"
+    },
+    {
+      "input": {
+        "scope": "template-variable"
+      },
+      "expected": "attribute"
+    },
+    {
+      "input": {
+        "scope": "variable"
+      },
+      "expected": "attribute"
+    },
+    {
+      "input": {
+        "scope": "literal"
+      },
+      "expected": "constant"
+    },
+    {
+      "input": {
+        "scope": "symbol"
+      },
+      "expected": "constant"
+    },
+    {
+      "input": {
+        "scope": "char.escape"
+      },
+      "expected": "constant"
+    },
+    {
+      "input": {
+        "scope": "variable.constant"
+      },
+      "expected": "constant"
+    },
+    {
+      "input": {
+        "scope": "variable.language"
+      },
+      "expected": "constant"
+    },
+    {
+      "input": {
+        "scope": "link"
+      },
+      "expected": "constant"
+    },
+    {
+      "input": {
+        "scope": "label"
+      },
+      "expected": "constant"
+    },
+    {
+      "input": {
+        "scope": "deletion"
+      },
+      "expected": "invalid"
+    },
+    {
+      "input": {
+        "scope": "delete"
+      },
+      "expected": "invalid"
+    }
+  ]
+}

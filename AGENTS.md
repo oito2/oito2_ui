@@ -95,9 +95,24 @@ Ask only when there is genuine ambiguity or more than one reasonable solution; w
 
 ## Git Operations
 
-- **Allowed without asking:** read-only commands (`status`, `diff`, `log`, `show`).
-- **Never run:** `add`, `rm`, `commit`, `branch`, `tag`, `stash`, `push`, `reset`, `rebase`, `clean`, `branch -D`, force operations, or anything else that writes to the repository, a remote or a hosting service (e.g. `gh` commands that create or modify).
+Publishing and the local history belong to the user: the agent reads repositories and follows what the user publishes, but never changes the history, the index or the branches, and never sends anything to a remote or a hosting service.
+
+- **Allowed without asking:**
+  - Read-only Git commands (`status`, `diff`, `log`, `show`, `blame`, `grep`, `ls-files`, `ls-remote`, `rev-parse`, `remote -v`, `branch` and `tag` to list), in this repository and in any other used as a reference.
+  - `git fetch`, to compare the local repository with its remote: it updates only the remote-tracking references, never the working tree or the local branches.
+  - `git clone` of a reference repository into the project notes folder or a temporary folder.
+  - Read-only `gh` commands, to follow pushes, workflow runs and releases: `gh run list|view|watch`, `gh release list|view|download`, `gh pr list|view|checks|diff`, `gh issue list|view`, `gh repo view`, `gh workflow list|view`, `gh attestation verify`, and `gh api` GET requests.
+- **Never run:** `add`, `rm`, `mv`, `commit`, `stash`, `checkout`, `switch`, `restore`, `merge`, `pull`, `rebase`, `cherry-pick`, `revert`, `reset`, `clean`, `branch`/`tag` to create or delete, `push` in any form (`--tags` included), force operations, or anything else that writes to the repository, a remote or a hosting service — `gh` commands that create, edit, delete, merge, comment, upload, run, re-run or cancel (`gh release create`, `gh pr merge`, `gh workflow run`, `gh api` with another method, fields or a body).
 - When a task needs any of these, prepare the changes and give the user the exact commands to run in their own terminal.
+- Perci writes these limits into the settings of the agents that support them. Never work around a blocked or prompted command (`git -C`, `bash -c`, another path to `git`, a script or another tool).
+
+---
+
+## Agent Configuration
+
+- The agent may adjust its own configuration when a task needs it — the project's (e.g. `.claude/settings.local.json`, `.gemini/settings.json`, `.codex/`, `opencode.json`) and the user's (`~/.claude/`, `~/.gemini/`, `~/.codex/`, `~/.config/opencode/`) — **only after the user approves**: say which file, what changes and why, then apply it.
+- Never loosen the Git limits above, the read rules or a sandbox through configuration unless the user explicitly asks for that change.
+- Perci rewrites its own entries on every apply: keep the agent's own settings beside them, not in place of them.
 
 ---
 
@@ -148,20 +163,5 @@ This project's notes live outside the repository, in `/srv/workspace/MyProjects/
 - `references/` — downloaded or predefined reference material.
 
 Never copy files from this folder into the repository, and never commit them.
-
-<!-- Perci: notes group -->
-### Notes group
-
-This project belongs to the notes group **oito2ui**, in `/srv/workspace/MyProjects/DevNotes/oito2-labs/oito2ui`, shared with other projects; the folder above is this project's own folder inside it. Read and write anywhere in the group folder.
-
-Before starting a task, analyse the group folder (its `INDEX.md`, the other projects' folders and the shared subfolders) to understand the whole project the group covers, not only this repository.
-
-Subfolders of the group hold the notes of work shared by its projects (for example, a plugin or a module), each with the same `notes/`, `plans/` and `references/` folders:
-
-- Before working on such a subject, read `/srv/workspace/MyProjects/DevNotes/oito2-labs/oito2ui/INDEX.md` and use the subfolder it names for it.
-- When it names none, find out which existing subfolder applies or which new one to create. When in doubt, ask the user.
-- Record each decision in `INDEX.md`: the subfolder, what it holds and which projects use it.
-- Never change the `PROJECT.md` of another project of the group.
-<!-- Perci: end of notes group -->
 
 <!-- Perci: generated for claude, gemini, antigravity -->

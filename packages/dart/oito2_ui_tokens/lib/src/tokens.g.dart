@@ -125,6 +125,72 @@ abstract final class Oito2ColorTokens {
 
   /// Links; the same color as info. Same as `color.status.dark.info`: #2BA0FF.
   static const int statusDarkLink = statusDarkInfo;
+
+  /// Plain code text. Value: #202020.
+  static const int syntaxLightForeground = 0xFF202020;
+
+  /// Comments. Value: #77767B.
+  static const int syntaxLightComment = 0xFF77767B;
+
+  /// Keywords. Value: #9141AC.
+  static const int syntaxLightKeyword = 0xFF9141AC;
+
+  /// String literals. Value: #26A269.
+  static const int syntaxLightString = 0xFF26A269;
+
+  /// Number literals. Value: #C64600.
+  static const int syntaxLightNumber = 0xFFC64600;
+
+  /// Function names. Value: #1C71D8.
+  static const int syntaxLightFunction = 0xFF1C71D8;
+
+  /// Type names. Value: #2190A4.
+  static const int syntaxLightType = 0xFF2190A4;
+
+  /// Markup tags. Value: #C01C28.
+  static const int syntaxLightTag = 0xFFC01C28;
+
+  /// Markup attributes. Value: #986A44.
+  static const int syntaxLightAttribute = 0xFF986A44;
+
+  /// Constants. Value: #D56199.
+  static const int syntaxLightConstant = 0xFFD56199;
+
+  /// Invalid code. Value: #E01B24.
+  static const int syntaxLightInvalid = 0xFFE01B24;
+
+  /// Plain code text. Value: #F7F7F7.
+  static const int syntaxDarkForeground = 0xFFF7F7F7;
+
+  /// Comments. Value: #9A9996.
+  static const int syntaxDarkComment = 0xFF9A9996;
+
+  /// Keywords. Value: #DC8ADD.
+  static const int syntaxDarkKeyword = 0xFFDC8ADD;
+
+  /// String literals. Value: #8FF0A4.
+  static const int syntaxDarkString = 0xFF8FF0A4;
+
+  /// Number literals. Value: #FFA348.
+  static const int syntaxDarkNumber = 0xFFFFA348;
+
+  /// Function names. Value: #99C1F1.
+  static const int syntaxDarkFunction = 0xFF99C1F1;
+
+  /// Type names. Value: #93DDC2.
+  static const int syntaxDarkType = 0xFF93DDC2;
+
+  /// Markup tags. Value: #F66151.
+  static const int syntaxDarkTag = 0xFFF66151;
+
+  /// Markup attributes. Value: #F9F06B.
+  static const int syntaxDarkAttribute = 0xFFF9F06B;
+
+  /// Constants. Value: #F49AC1.
+  static const int syntaxDarkConstant = 0xFFF49AC1;
+
+  /// Invalid code. Value: #FF7B63.
+  static const int syntaxDarkInvalid = 0xFFFF7B63;
 }
 
 /// Corner radii per roundness profile (the COSMIC Roundness scale).

@@ -69,6 +69,10 @@ O que o gerador aceita:
 
 Todo token tem um `$type`, nele mesmo ou em um grupo acima dele. Um valor pode ser uma referência a outro token do mesmo tipo (`"{color.status.light.info}"`). Nomes de tokens e grupos viram identificadores Dart, então usam letras e dígitos e começam com uma letra. Cada grupo de primeiro nível vira uma classe Dart (`color` → `Oito2ColorTokens`), e o resto do caminho vira o nome da constante em lower camel case (`color.accent.blue` → `Oito2ColorTokens.accentBlue`).
 
+## Como alterar uma regra
+
+As regras de comportamento ficam em [`spec/`](../../spec/), e seus vetores de conformidade em [`conformance/`](../../conformance/) (formato em [`spec/README.md`](../../spec/README.md)). Uma mudança de regra atualiza os dois no mesmo pull request: o texto da regra e os casos que a mostram. Toda suíte está listada em `conformance/index.json`; o `oito2-ui-gen --check` valida as suítes e os links delas para a spec. Mudar um valor esperado muda o comportamento de todos os SDKs: diga isso no pull request e no `CHANGELOG.md`.
+
 ## Arquivos-fonte
 
 Todo arquivo Rust e Dart escrito à mão começa com o aviso da GPL-3.0 usado nos arquivos existentes ("Copyright (C) 2026  OITO2"). Arquivos gerados trazem uma linha "generated, do not edit" no lugar.

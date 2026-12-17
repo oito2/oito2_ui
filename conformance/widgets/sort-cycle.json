@@ -1,0 +1,66 @@
+{
+  "suite": "widgets/sort-cycle",
+  "spec": "spec/widgets.md#table-sort-cycle",
+  "description": "Next sort of a data table when a column header is activated.",
+  "cases": [
+    {
+      "input": {
+        "current": null,
+        "activated": "name"
+      },
+      "expected": {
+        "column": "name",
+        "direction": "ascending"
+      }
+    },
+    {
+      "input": {
+        "current": {
+          "column": "name",
+          "direction": "ascending"
+        },
+        "activated": "name"
+      },
+      "expected": {
+        "column": "name",
+        "direction": "descending"
+      }
+    },
+    {
+      "input": {
+        "current": {
+          "column": "name",
+          "direction": "descending"
+        },
+        "activated": "name"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "current": {
+          "column": "size",
+          "direction": "ascending"
+        },
+        "activated": "name"
+      },
+      "expected": {
+        "column": "name",
+        "direction": "ascending"
+      }
+    },
+    {
+      "input": {
+        "current": {
+          "column": "size",
+          "direction": "descending"
+        },
+        "activated": "name"
+      },
+      "expected": {
+        "column": "name",
+        "direction": "ascending"
+      }
+    }
+  ]
+}
