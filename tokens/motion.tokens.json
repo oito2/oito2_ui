@@ -1,0 +1,49 @@
+{
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "$description": "Animation durations.",
+      "fast": {
+        "$value": {
+          "value": 100,
+          "unit": "ms"
+        },
+        "$description": "Small state changes, such as hover and press."
+      },
+      "normal": {
+        "$value": {
+          "value": 160,
+          "unit": "ms"
+        },
+        "$description": "Default transitions."
+      },
+      "slow": {
+        "$value": {
+          "value": 240,
+          "unit": "ms"
+        },
+        "$description": "Larger movements, such as panels and sheets."
+      },
+      "emphasis": {
+        "$value": {
+          "value": 360,
+          "unit": "ms"
+        },
+        "$description": "Emphasized transitions."
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "$description": "Animation curves.",
+      "standard": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "$description": "Standard easing curve."
+      }
+    }
+  }
+}

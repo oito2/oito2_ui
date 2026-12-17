@@ -1,0 +1,30 @@
+version: 2
+updates:
+  # Bumps the SHA-pinned GitHub Actions (and their "# vX" comments).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Only versions released at least 14 days ago; security updates are not delayed.
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: ci
+  # Crates of the generator.
+  - package-ecosystem: cargo
+    directory: /generator
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: deps
+  # Dev dependencies of the Dart token package.
+  - package-ecosystem: pub
+    directory: /packages/dart/oito2_ui_tokens
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: deps

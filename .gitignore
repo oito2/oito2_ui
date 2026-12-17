@@ -1,0 +1,22 @@
+# Local, personal and agent files (machine-specific)
+/.dev/
+/.claude/
+/.codex/
+/.gemini/
+/.sync82.json
+*.local.json
+
+# Rust build output (generator/Cargo.lock is committed)
+/generator/target/
+
+# Dart: tool caches, docs output; packages commit no lock file
+.dart_tool/
+/packages/dart/*/pubspec.lock
+/packages/dart/*/doc/api/
+/packages/dart/*/build/
+
+# IDEs and OS files
+.vscode/
+.idea/
+.zed/
+.DS_Store

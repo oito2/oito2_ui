@@ -1,0 +1,391 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "$description": "Corner radii per roundness profile (the COSMIC Roundness scale).",
+    "round": {
+      "xs": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "s": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "m": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "l": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "full": {
+        "$value": {
+          "value": 9999,
+          "unit": "px"
+        }
+      }
+    },
+    "slightlyRound": {
+      "xs": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "s": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "m": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "l": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "full": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      }
+    },
+    "square": {
+      "xs": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "s": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "m": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "l": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "full": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "$description": "Fixed spacing scale on a 4 px grid (2 px for xxs); page is the page margin.",
+    "xxs": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "xs": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "page": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "xxl": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "xxxl": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    }
+  },
+  "density": {
+    "$type": "dimension",
+    "$description": "Spacing per density profile (the COSMIC Density scale); standard equals the fixed scale.",
+    "compact": {
+      "xs": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "xxl": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "xxxl": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      }
+    },
+    "standard": {
+      "xs": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "xxl": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "xxxl": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      }
+    },
+    "spacious": {
+      "xs": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "xxl": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "xxxl": {
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "$description": "Component sizes.",
+    "buttonHeight": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Height of buttons and single-line controls on pointer platforms."
+    },
+    "touchButtonHeight": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Height of buttons and single-line controls on touch platforms."
+    },
+    "titleBarHeight": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Height of the window title bar."
+    },
+    "titleBarItemHeight": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Height of controls inside the title bar on pointer platforms."
+    },
+    "statusBarHeight": {
+      "$value": {
+        "value": 26,
+        "unit": "px"
+      },
+      "$description": "Height of the status bar."
+    },
+    "iconSize": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Default icon size."
+    },
+    "iconSizeLarge": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Large icon size."
+    },
+    "progressHeight": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "Thickness of linear progress indicators."
+    },
+    "focusBorderWidth": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Width of the focus ring."
+    },
+    "windowControlSize": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Size of the window control buttons (close, maximize, minimize)."
+    },
+    "windowsWindowControlWidth": {
+      "$value": {
+        "value": 46,
+        "unit": "px"
+      },
+      "$description": "Width of the window control buttons on Windows."
+    },
+    "minPointerTarget": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Minimum target size on pointer platforms."
+    },
+    "minTouchTarget": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Minimum target size on touch platforms."
+    }
+  }
+}

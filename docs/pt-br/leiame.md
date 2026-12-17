@@ -1,0 +1,67 @@
+# OITO2 UI
+
+O design system OITO2 UI: tokens de design no formato DTCG e o gerador que os transforma em pacotes de tokens para os SDKs do OITO2 UI.
+
+[![CI](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml/badge.svg)](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml)
+[![Código: GPL-3.0](https://img.shields.io/badge/c%C3%B3digo-GPL--3.0-blue.svg)](../../LICENSE)
+[![Docs: CC BY-SA 4.0](https://img.shields.io/badge/docs-CC%20BY--SA%204.0-lightgrey.svg)](../LICENSE)
+[![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](../../generator/Cargo.toml)
+[![Dart 3.13+](https://img.shields.io/badge/dart-3.13%2B-0175C2.svg)](../../packages/dart/oito2_ui_tokens/pubspec.yaml)
+
+🌐 **Idioma:** [English](../../README.md) · Português
+
+## Sumário
+
+- [Visão geral](#visão-geral)
+- [Pré-requisitos e instalação rápida](#pré-requisitos-e-instalação-rápida)
+- [Documentação](#documentação)
+- [Licença](#licença)
+
+## Visão geral
+
+O OITO2 UI é um design system para aplicativos de desktop, celular e web. Este repositório guarda o produto; cada SDK o implementa para uma tecnologia: [Flutter](https://github.com/oito2/oito2_ui_flutter), Rust com [Iced](https://github.com/oito2/oito2_ui_iced) (sobre o [oito2_ui_platform](https://github.com/oito2/oito2_ui_platform)) e [Svelte](https://github.com/oito2/oito2_ui_svelte).
+
+O que existe hoje:
+
+- **Tokens de design** (`tokens/`): cores (acentos da marca, paletas neutras e cores de status para claro e escuro), raios de canto por arredondamento, espaçamento por densidade, tamanhos de componentes, tipografia e movimento, escritos no [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) (DTCG).
+- **Gerador** (`generator/`): a ferramenta de linha de comando `oito2-ui-gen`, em Rust. Ela valida os arquivos de tokens (tipos, unidades, valores de cor, referências) e escreve os pacotes de tokens; `--check` falha quando um arquivo gerado está desatualizado.
+- **Pacote de tokens Dart** (`packages/dart/oito2_ui_tokens`): os tokens como constantes em Dart puro (sem Flutter), gerados pelo `oito2-ui-gen`. Ainda não publicado.
+
+Previsto para a spec 0.4: o catálogo de textos (en e pt-BR), a spec de comportamento, os vetores de conformidade, o crate Rust `oito2_ui`, o pacote npm `@oito2/ui` e as diretrizes em inglês e português.
+
+## Pré-requisitos e instalação rápida
+
+Requisitos:
+
+- [Rust](https://rustup.rs/) pelo rustup: o gerador fixa o Rust 1.100.1 em `generator/rust-toolchain.toml`, e o rustup o instala no primeiro uso.
+- [Dart SDK](https://dart.dev/get-dart) 3.13 ou mais recente, para o pacote de tokens Dart.
+
+Clone o repositório, gere os pacotes a partir dos tokens e rode as verificações:
+
+```bash
+git clone https://github.com/oito2/oito2_ui
+cd oito2_ui
+
+# Escreve os arquivos gerados (ou os confere com --check)
+cargo run --manifest-path generator/Cargo.toml
+
+# Testes do gerador
+cargo test --manifest-path generator/Cargo.toml
+
+# Pacote de tokens Dart
+cd packages/dart/oito2_ui_tokens
+dart pub get
+dart test
+```
+
+## Documentação
+
+- [Como contribuir](contribuindo.md): ambiente de desenvolvimento, verificações e como alterar um token.
+- [Código de Conduta](codigo-de-conduta.md)
+- [Changelog](../../CHANGELOG.md) (em inglês)
+- [Pacote de tokens Dart](../../packages/dart/oito2_ui_tokens/README.md) (em inglês)
+
+## Licença
+
+Código (gerador e pacotes de tokens): GPL-3.0 — veja [LICENSE](../../LICENSE).
+Diretrizes em `docs/`: CC BY-SA 4.0 — veja [docs/LICENSE](../LICENSE).

@@ -1,0 +1,19 @@
+name: oito2_ui_tokens
+description: >-
+  Design tokens of OITO2 UI (colors, dimensions, typography and motion) as
+  pure Dart constants, generated from the design system's DTCG source.
+version: 0.4.0
+homepage: https://github.com/oito2/oito2_ui
+repository: https://github.com/oito2/oito2_ui/tree/main/packages/dart/oito2_ui_tokens
+issue_tracker: https://github.com/oito2/oito2_ui/issues
+topics:
+  - design-system
+  - design-tokens
+  - theme
+
+environment:
+  sdk: ^3.13.0
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.33.0

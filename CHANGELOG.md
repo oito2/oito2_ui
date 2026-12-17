@@ -1,0 +1,14 @@
+# Changelog
+
+All notable changes to OITO2 UI (the design system: tokens, generator and token packages) are documented in this file. Each package also keeps its own changelog.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Design tokens in the DTCG format (Design Tokens Format Module 2025.10) under `tokens/`: brand accents, neutral and status colors for light and dark, corner radii per roundness, spacing per density, component sizes, typography and motion. The values are the ones the Flutter SDK 0.3 ships; motion is new.
+- `oito2-ui-gen`, the token generator (Rust): validates the token files and writes the Dart token package; `--check` reports out-of-date generated files.
+- `oito2_ui_tokens`, the tokens as pure Dart constants (not published yet).
