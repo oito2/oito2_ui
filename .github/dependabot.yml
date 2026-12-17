@@ -19,6 +19,15 @@ updates:
       default-days: 14
     commit-message:
       prefix: deps
+  # Dev dependencies of the Rust crate.
+  - package-ecosystem: cargo
+    directory: /packages/rust/oito2_ui
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: deps
   # Dev dependencies of the Dart token package.
   - package-ecosystem: pub
     directory: /packages/dart/oito2_ui_tokens

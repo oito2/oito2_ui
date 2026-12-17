@@ -16,6 +16,7 @@ Requirements:
 
 - [rustup](https://rustup.rs/); the generator pins its Rust version in [`generator/rust-toolchain.toml`](generator/rust-toolchain.toml), and rustup installs it on first use.
 - [Dart SDK](https://dart.dev/get-dart) 3.13 or later.
+- [Node.js](https://nodejs.org/) 24 (version in [`packages/npm/ui/.nvmrc`](packages/npm/ui/.nvmrc)).
 
 ```bash
 git clone https://github.com/oito2/oito2_ui
@@ -39,6 +40,19 @@ dart pub get
 dart format --output=none --set-exit-if-changed .
 dart analyze --fatal-infos
 dart test
+cd ../../..
+
+# Rust crate
+cd packages/rust/oito2_ui
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+cd ../../..
+
+# npm package
+cd packages/npm/ui
+node --test
+npm pack --dry-run
 ```
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs them on every push and pull request against `main`.
@@ -67,7 +81,7 @@ What the generator accepts:
 | `number` | any number |
 | `typography` | `fontFamily` (a single name), `fontSize`, `fontWeight`, `letterSpacing`, `lineHeight` (a multiple of the font size) |
 
-Every token has a `$type`, on itself or on a group above it. A value may be a reference to another token of the same type (`"{color.status.light.info}"`). Token and group names become Dart identifiers, so they use letters and digits and start with a letter. Each top-level group becomes one Dart class (`color` → `Oito2ColorTokens`), and the rest of the path becomes the constant name in lower camel case (`color.accent.blue` → `Oito2ColorTokens.accentBlue`).
+Every token has a `$type`, on itself or on a group above it. A value may be a reference to another token of the same type (`"{color.status.light.info}"`). Token and group names become identifiers, so they use letters and digits and start with a letter. Each top-level group becomes one Dart class, one Rust module and one JavaScript object, and the rest of the path becomes the constant name: `color.accent.blue` is `Oito2ColorTokens.accentBlue` in Dart, `tokens::color::ACCENT_BLUE` in Rust, `color.accentBlue` in JavaScript and `--oito2-color-accent-blue` in CSS.
 
 ## Changing a text
 
@@ -105,7 +119,22 @@ Add an entry under `[Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) for every us
 
 ## Releases
 
-Nothing has been published yet. The packages will be published from GitHub Actions on a tag push, through OIDC (no registry tokens in the repository); release tags are protected by a ruleset that lets only repository admins create, move or delete them.
+The three token packages share the spec version: one annotated tag `vX.Y.Z` publishes them all. Only repository admins can create release tags (a ruleset protects `refs/tags/v*`).
+
+To release:
+
+1. Make sure the spec version in `conformance/index.json` and the versions in `packages/dart/oito2_ui_tokens/pubspec.yaml`, `packages/rust/oito2_ui/Cargo.toml` and `packages/npm/ui/package.json` are all `X.Y.Z`.
+2. Move the `[Unreleased]` entries of [`CHANGELOG.md`](CHANGELOG.md) and of the three package changelogs to a `## [X.Y.Z] - YYYY-MM-DD` section, and merge that change to `main`.
+3. Tag the merge commit and push the tag:
+
+   ```bash
+   git tag -a vX.Y.Z -m "OITO2 UI X.Y.Z"
+   git push origin vX.Y.Z
+   ```
+
+[`.github/workflows/release.yml`](.github/workflows/release.yml) then checks the tag against the versions and changelogs ([`.github/scripts/release-check.sh`](.github/scripts/release-check.sh)) and that the generated files are up to date, publishes each package that its registry does not hold yet through OIDC (no registry tokens in the repository), each job in its own environment (`pub.dev`, `crates.io`, `npm`), and creates the GitHub release with the notes of the root changelog section.
+
+The first version of each package is published by hand, because no registry accepts OIDC for a package that does not exist yet: run `dart pub publish` in `packages/dart/oito2_ui_tokens`, `cargo publish` in `packages/rust/oito2_ui` and `npm publish --access public` in `packages/npm/ui`, then set up the trusted publisher of each package (repository `oito2/oito2_ui`, workflow `release.yml`, the environment of its job; on pub.dev, the tag pattern `v{{version}}`). The tag of that version still creates the GitHub release; the workflow skips the packages already published.
 
 ## Reporting bugs and security issues
 

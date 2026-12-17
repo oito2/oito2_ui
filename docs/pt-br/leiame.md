@@ -7,6 +7,7 @@ O design system OITO2 UI: tokens de design no formato DTCG e o gerador que os tr
 [![Docs: CC BY-SA 4.0](https://img.shields.io/badge/docs-CC%20BY--SA%204.0-lightgrey.svg)](../LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](../../generator/Cargo.toml)
 [![Dart 3.13+](https://img.shields.io/badge/dart-3.13%2B-0175C2.svg)](../../packages/dart/oito2_ui_tokens/pubspec.yaml)
+[![Node 24](https://img.shields.io/badge/node-24-5FA04E.svg)](../../packages/npm/ui/.nvmrc)
 
 🌐 **Idioma:** [English](../../README.md) · Português
 
@@ -27,9 +28,12 @@ O que existe hoje:
 - **Catálogo de textos** (`l10n/`): os textos que os widgets mostram por conta própria, em inglês e português do Brasil, em arquivos ARB com mensagens ICU; e as **listas de palavras da senha** (`data/password/`), usadas na estimativa de força de senha.
 - **Spec de comportamento** (`spec/`) e **vetores de conformidade** (`conformance/`): as regras que todo SDK segue — contraste, esquemas de cor e presets de tema, detecção de desktop e plataforma, botões da janela, formatação, força de senha, códigos QR, regras de gitignore, ícones MIME, papéis de sintaxe, regras de widgets e textos —, cada uma com casos de entrada e saída esperada que o SDK roda como testes. Veja [`spec/README.md`](../../spec/README.md) (em inglês).
 - **Gerador** (`generator/`): a ferramenta de linha de comando `oito2-ui-gen`, em Rust. Ela valida os arquivos de tokens (tipos, unidades, valores de cor, referências), o catálogo de textos, as listas de palavras e os vetores de conformidade, e escreve os pacotes de tokens; `--check` falha quando um arquivo gerado está desatualizado.
-- **Pacote de tokens Dart** (`packages/dart/oito2_ui_tokens`): os tokens, os textos e as listas de palavras em Dart puro (sem Flutter), gerados pelo `oito2-ui-gen`. Ainda não publicado.
+- **Pacotes de tokens**, gerados pelo `oito2-ui-gen`, cada um com os tokens, os textos e as listas de palavras (ainda não publicados):
+  - `oito2_ui_tokens` para o pub.dev (`packages/dart/oito2_ui_tokens`): Dart puro, sem Flutter;
+  - `oito2_ui` para o crates.io (`packages/rust/oito2_ui`): constantes Rust, sem dependências;
+  - `@oito2/ui` para o npm (`packages/npm/ui`): propriedades customizadas CSS e um módulo ES com declarações TypeScript, sem etapa de build.
 
-Previsto para a spec 0.4: o crate Rust `oito2_ui`, o pacote npm `@oito2/ui` e as diretrizes em inglês e português.
+Previsto para a spec 0.4: as diretrizes em inglês e português.
 
 ## Pré-requisitos e instalação rápida
 
@@ -37,6 +41,7 @@ Requisitos:
 
 - [Rust](https://rustup.rs/) pelo rustup: o gerador fixa o Rust 1.100.1 em `generator/rust-toolchain.toml`, e o rustup o instala no primeiro uso.
 - [Dart SDK](https://dart.dev/get-dart) 3.13 ou mais recente, para o pacote de tokens Dart.
+- [Node.js](https://nodejs.org/) 24, para o pacote npm (versão em `packages/npm/ui/.nvmrc`).
 
 Clone o repositório, gere os pacotes a partir dos tokens e rode as verificações:
 
@@ -51,9 +56,11 @@ cargo run --manifest-path generator/Cargo.toml
 cargo test --manifest-path generator/Cargo.toml
 
 # Pacote de tokens Dart
-cd packages/dart/oito2_ui_tokens
-dart pub get
-dart test
+(cd packages/dart/oito2_ui_tokens && dart pub get && dart test)
+
+# Crate Rust e pacote npm
+(cd packages/rust/oito2_ui && cargo test)
+(cd packages/npm/ui && node --test)
 ```
 
 ## Documentação
@@ -62,7 +69,7 @@ dart test
 - [Como contribuir](contribuindo.md): ambiente de desenvolvimento, verificações e como alterar um token ou uma regra.
 - [Código de Conduta](codigo-de-conduta.md)
 - [Changelog](../../CHANGELOG.md) (em inglês)
-- [Pacote de tokens Dart](../../packages/dart/oito2_ui_tokens/README.md) (em inglês)
+- Pacotes de tokens (em inglês): [Dart](../../packages/dart/oito2_ui_tokens/README.md), [Rust](../../packages/rust/oito2_ui/README.md), [npm](../../packages/npm/ui/README.md)
 
 ## Licença
 

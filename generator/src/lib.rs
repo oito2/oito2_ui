@@ -22,6 +22,9 @@ pub mod conformance;
 pub mod dart;
 pub mod dart_l10n;
 pub mod dtcg;
+pub mod model;
+pub mod npm;
+pub mod rust;
 pub mod words;
 
 use std::fs;
@@ -36,6 +39,12 @@ pub const TOKENS_DIR: &str = "tokens";
 
 /// Folder of the Dart package, relative to the repository root.
 pub const DART_PACKAGE_DIR: &str = "packages/dart/oito2_ui_tokens";
+
+/// Folder of the Rust crate, relative to the repository root.
+pub const RUST_PACKAGE_DIR: &str = "packages/rust/oito2_ui";
+
+/// Folder of the npm package, relative to the repository root.
+pub const NPM_PACKAGE_DIR: &str = "packages/npm/ui";
 
 /// Folder of the text catalog, relative to the repository root.
 pub const L10N_DIR: &str = "l10n";
@@ -127,10 +136,22 @@ pub fn load_sources(root: &Path) -> Result<Sources, String> {
 pub fn outputs(sources: &Sources) -> Result<Vec<(PathBuf, String)>, String> {
     let mut dart = dart::generate(&sources.tokens).map_err(|e| e.to_string())?;
     dart.extend(dart_l10n::generate(&sources.catalog, &sources.words)?);
-    Ok(dart
-        .into_iter()
-        .map(|(path, content)| (Path::new(DART_PACKAGE_DIR).join(path), content))
-        .collect())
+    let groups = model::groups(&sources.tokens).map_err(|e| e.to_string())?;
+    let rust = rust::generate(&groups, &sources.catalog, &sources.words)?;
+    let npm = npm::generate(&groups, &sources.catalog, &sources.words)?;
+    let mut out = Vec::new();
+    for (dir, files) in [
+        (DART_PACKAGE_DIR, dart),
+        (RUST_PACKAGE_DIR, rust),
+        (NPM_PACKAGE_DIR, npm),
+    ] {
+        out.extend(
+            files
+                .into_iter()
+                .map(|(path, content)| (Path::new(dir).join(path), content)),
+        );
+    }
+    Ok(out)
 }
 
 /// Returns the generated files under `root` whose content differs from

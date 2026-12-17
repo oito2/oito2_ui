@@ -1,0 +1,15 @@
+[package]
+name = "oito2_ui"
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.85"
+description = "OITO2 UI design tokens, widget texts (en, pt-BR) and password word lists as Rust constants."
+license = "GPL-3.0-or-later"
+repository = "https://github.com/oito2/oito2_ui"
+readme = "README.md"
+keywords = ["design-system", "design-tokens", "ui", "i18n"]
+categories = ["gui", "internationalization"]
+include = ["/src", "/examples", "/README.md", "/CHANGELOG.md", "/LICENSE"]
+
+[dev-dependencies]
+serde_json = "1.0.154"

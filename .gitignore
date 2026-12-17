@@ -6,8 +6,13 @@
 /.sync82.json
 *.local.json
 
-# Rust build output (generator/Cargo.lock is committed)
+# Rust build output (the Cargo.lock files are committed)
 /generator/target/
+/packages/rust/*/target/
+
+# npm: dependencies and packed tarballs
+node_modules/
+/packages/npm/*/*.tgz
 
 # Dart: tool caches, docs output; packages commit no lock file
 .dart_tool/

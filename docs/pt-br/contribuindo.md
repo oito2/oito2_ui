@@ -16,6 +16,7 @@ Requisitos:
 
 - [rustup](https://rustup.rs/); o gerador fixa sua versão do Rust em [`generator/rust-toolchain.toml`](../../generator/rust-toolchain.toml), e o rustup a instala no primeiro uso.
 - [Dart SDK](https://dart.dev/get-dart) 3.13 ou mais recente.
+- [Node.js](https://nodejs.org/) 24 (versão em [`packages/npm/ui/.nvmrc`](../../packages/npm/ui/.nvmrc)).
 
 ```bash
 git clone https://github.com/oito2/oito2_ui
@@ -39,6 +40,19 @@ dart pub get
 dart format --output=none --set-exit-if-changed .
 dart analyze --fatal-infos
 dart test
+cd ../../..
+
+# Crate Rust
+cd packages/rust/oito2_ui
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+cd ../../..
+
+# Pacote npm
+cd packages/npm/ui
+node --test
+npm pack --dry-run
 ```
 
 O [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) as executa a cada push e pull request para `main`.
@@ -67,7 +81,7 @@ O que o gerador aceita:
 | `number` | qualquer número |
 | `typography` | `fontFamily` (um único nome), `fontSize`, `fontWeight`, `letterSpacing`, `lineHeight` (um múltiplo do tamanho da fonte) |
 
-Todo token tem um `$type`, nele mesmo ou em um grupo acima dele. Um valor pode ser uma referência a outro token do mesmo tipo (`"{color.status.light.info}"`). Nomes de tokens e grupos viram identificadores Dart, então usam letras e dígitos e começam com uma letra. Cada grupo de primeiro nível vira uma classe Dart (`color` → `Oito2ColorTokens`), e o resto do caminho vira o nome da constante em lower camel case (`color.accent.blue` → `Oito2ColorTokens.accentBlue`).
+Todo token tem um `$type`, nele mesmo ou em um grupo acima dele. Um valor pode ser uma referência a outro token do mesmo tipo (`"{color.status.light.info}"`). Nomes de tokens e grupos viram identificadores, então usam letras e dígitos e começam com uma letra. Cada grupo de primeiro nível vira uma classe Dart, um módulo Rust e um objeto JavaScript, e o resto do caminho vira o nome da constante: `color.accent.blue` é `Oito2ColorTokens.accentBlue` em Dart, `tokens::color::ACCENT_BLUE` em Rust, `color.accentBlue` em JavaScript e `--oito2-color-accent-blue` em CSS.
 
 ## Como alterar um texto
 
@@ -105,7 +119,22 @@ Adicione uma entrada em `[Unreleased]` no [`CHANGELOG.md`](../../CHANGELOG.md) p
 
 ## Versões
 
-Nada foi publicado ainda. Os pacotes serão publicados pelo GitHub Actions ao enviar uma tag, por OIDC (sem tokens de registro no repositório); as tags de versão são protegidas por um ruleset que só deixa administradores do repositório criá-las, movê-las ou apagá-las.
+Os três pacotes de tokens compartilham a versão da spec: uma tag anotada `vX.Y.Z` publica todos. Só administradores do repositório podem criar tags de versão (um ruleset protege `refs/tags/v*`).
+
+Para publicar uma versão:
+
+1. Confira se a versão da spec em `conformance/index.json` e as versões em `packages/dart/oito2_ui_tokens/pubspec.yaml`, `packages/rust/oito2_ui/Cargo.toml` e `packages/npm/ui/package.json` são todas `X.Y.Z`.
+2. Mova as entradas de `[Unreleased]` do [`CHANGELOG.md`](../../CHANGELOG.md) e dos changelogs dos três pacotes para uma seção `## [X.Y.Z] - AAAA-MM-DD`, e faça o merge dessa mudança em `main`.
+3. Crie a tag no commit de merge e envie a tag:
+
+   ```bash
+   git tag -a vX.Y.Z -m "OITO2 UI X.Y.Z"
+   git push origin vX.Y.Z
+   ```
+
+O [`.github/workflows/release.yml`](../../.github/workflows/release.yml) então confere a tag com as versões e os changelogs ([`.github/scripts/release-check.sh`](../../.github/scripts/release-check.sh)) e se os arquivos gerados estão atualizados, publica por OIDC (sem tokens de registro no repositório) cada pacote que seu registro ainda não tem, cada job no seu ambiente (`pub.dev`, `crates.io`, `npm`), e cria a release no GitHub com as notas da seção do changelog da raiz.
+
+A primeira versão de cada pacote é publicada à mão, porque nenhum registro aceita OIDC para um pacote que ainda não existe: rode `dart pub publish` em `packages/dart/oito2_ui_tokens`, `cargo publish` em `packages/rust/oito2_ui` e `npm publish --access public` em `packages/npm/ui`, e depois configure o publicador confiável de cada pacote (repositório `oito2/oito2_ui`, workflow `release.yml`, o ambiente do seu job; no pub.dev, o padrão de tag `v{{version}}`). A tag dessa versão ainda cria a release no GitHub; o workflow pula os pacotes já publicados.
 
 ## Bugs e problemas de segurança
 

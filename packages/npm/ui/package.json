@@ -1,0 +1,49 @@
+{
+  "name": "@oito2/ui",
+  "version": "0.4.0",
+  "description": "OITO2 UI design tokens as CSS custom properties and an ES module, with the widget texts (en, pt-BR) and the password word lists.",
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "css-variables",
+    "i18n"
+  ],
+  "homepage": "https://github.com/oito2/oito2_ui/tree/main/packages/npm/ui#readme",
+  "bugs": "https://github.com/oito2/oito2_ui/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oito2/oito2_ui.git",
+    "directory": "packages/npm/ui"
+  },
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./tokens.css": "./tokens.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "tokens.css",
+    "tokens.js",
+    "tokens.d.ts",
+    "l10n.js",
+    "l10n.d.ts",
+    "password-lists.js",
+    "password-lists.d.ts",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

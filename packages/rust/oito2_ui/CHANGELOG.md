@@ -1,0 +1,14 @@
+# Changelog
+
+All notable changes to `oito2_ui` are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- The OITO2 UI design tokens as Rust constants, one module per group under `tokens` (`color`, `radius`, `spacing`, `density`, `size`, `typography`, `motion`), with the `Color`, `CubicBezier` and `TextStyle` value types.
+- The texts of the widgets in English and Brazilian Portuguese: `Strings`, `Locale` and the `TimeUnit` and `AccentColor` enums.
+- The word lists of the password strength estimate: `password_lists::COMMON_PASSWORDS` and `COMMON_WORDS`.
