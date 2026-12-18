@@ -1,0 +1,230 @@
+{
+  "suite": "layout/tap-target",
+  "spec": "spec/layout.md#tap-target",
+  "description": "Size of the area that responds to a tap or a click on a control of a given size.",
+  "constants": {
+    "minTouchTarget": 48.0
+  },
+  "cases": [
+    {
+      "input": {
+        "width": 16.0,
+        "height": 16.0,
+        "usesTouchInput": false
+      },
+      "expected": {
+        "width": 16.0,
+        "height": 16.0
+      }
+    },
+    {
+      "input": {
+        "width": 16.0,
+        "height": 16.0,
+        "usesTouchInput": true
+      },
+      "expected": {
+        "width": 48.0,
+        "height": 48.0
+      }
+    },
+    {
+      "input": {
+        "width": 20.0,
+        "height": 20.0,
+        "usesTouchInput": false
+      },
+      "expected": {
+        "width": 20.0,
+        "height": 20.0
+      }
+    },
+    {
+      "input": {
+        "width": 20.0,
+        "height": 20.0,
+        "usesTouchInput": true
+      },
+      "expected": {
+        "width": 48.0,
+        "height": 48.0
+      }
+    },
+    {
+      "input": {
+        "width": 24.0,
+        "height": 24.0,
+        "usesTouchInput": false
+      },
+      "expected": {
+        "width": 24.0,
+        "height": 24.0
+      }
+    },
+    {
+      "input": {
+        "width": 24.0,
+        "height": 24.0,
+        "usesTouchInput": true
+      },
+      "expected": {
+        "width": 48.0,
+        "height": 48.0
+      }
+    },
+    {
+      "input": {
+        "width": 32.0,
+        "height": 32.0,
+        "usesTouchInput": false
+      },
+      "expected": {
+        "width": 32.0,
+        "height": 32.0
+      }
+    },
+    {
+      "input": {
+        "width": 32.0,
+        "height": 32.0,
+        "usesTouchInput": true
+      },
+      "expected": {
+        "width": 48.0,
+        "height": 48.0
+      }
+    },
+    {
+      "input": {
+        "width": 40.0,
+        "height": 40.0,
+        "usesTouchInput": false
+      },
+      "expected": {
+        "width": 40.0,
+        "height": 40.0
+      }
+    },
+    {
+      "input": {
+        "width": 40.0,
+        "height": 40.0,
+        "usesTouchInput": true
+      },
+      "expected": {
+        "width": 48.0,
+        "height": 48.0
+      }
+    },
+    {
+      "input": {
+        "width": 48.0,
+        "height": 48.0,
+        "usesTouchInput": false
+      },
+      "expected": {
+        "width": 48.0,
+        "height": 48.0
+      }
+    },
+    {
+      "input": {
+        "width": 48.0,
+        "height": 48.0,
+        "usesTouchInput": true
+      },
+      "expected": {
+        "width": 48.0,
+        "height": 48.0
+      }
+    },
+    {
+      "input": {
+        "width": 56.0,
+        "height": 56.0,
+        "usesTouchInput": false
+      },
+      "expected": {
+        "width": 56.0,
+        "height": 56.0
+      }
+    },
+    {
+      "input": {
+        "width": 56.0,
+        "height": 56.0,
+        "usesTouchInput": true
+      },
+      "expected": {
+        "width": 56.0,
+        "height": 56.0
+      }
+    },
+    {
+      "input": {
+        "width": 64.0,
+        "height": 40.0,
+        "usesTouchInput": false
+      },
+      "expected": {
+        "width": 64.0,
+        "height": 40.0
+      }
+    },
+    {
+      "input": {
+        "width": 64.0,
+        "height": 40.0,
+        "usesTouchInput": true
+      },
+      "expected": {
+        "width": 64.0,
+        "height": 48.0
+      }
+    },
+    {
+      "input": {
+        "width": 20.0,
+        "height": 60.0,
+        "usesTouchInput": false
+      },
+      "expected": {
+        "width": 20.0,
+        "height": 60.0
+      }
+    },
+    {
+      "input": {
+        "width": 20.0,
+        "height": 60.0,
+        "usesTouchInput": true
+      },
+      "expected": {
+        "width": 48.0,
+        "height": 60.0
+      }
+    },
+    {
+      "input": {
+        "width": 120.0,
+        "height": 32.0,
+        "usesTouchInput": false
+      },
+      "expected": {
+        "width": 120.0,
+        "height": 32.0
+      }
+    },
+    {
+      "input": {
+        "width": 120.0,
+        "height": 32.0,
+        "usesTouchInput": true
+      },
+      "expected": {
+        "width": 120.0,
+        "height": 48.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,2440 @@
+{
+  "suite": "layout/navigation-style",
+  "spec": "spec/layout.md#navigation-style",
+  "description": "Navigation shown for a set of destinations at a width, with pointer or touch input.",
+  "constants": {
+    "compactBreakpoint": 600.0
+  },
+  "cases": [
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 1
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 1
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 1
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 1
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 1
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 1
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 1
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 1
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 1
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 2
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 2
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 2
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 2
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 2
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 2
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 2
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 2
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 2
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 3
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 3
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 3
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 3
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 3
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 3
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 3
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 3
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 3
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": false,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 1
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 1
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 1
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 1
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 1
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 1
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 1
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 1
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 1
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "compact"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 1,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 2
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 2
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 2
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 2
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 2
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 2
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 2
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 2
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 2
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 2,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 3
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 3
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 3
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 3
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 3
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 3
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 3
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 3
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 3
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "style": "labelledExtended"
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 360.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 599.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 600.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 719.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "bottomBar"
+    },
+    {
+      "input": {
+        "width": 720.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 840.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1199.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelled"
+    },
+    {
+      "input": {
+        "width": 1200.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    },
+    {
+      "input": {
+        "width": 1600.0,
+        "usesTouchInput": true,
+        "destinations": 3,
+        "compactBreakpoint": 720.0,
+        "extendedBreakpoint": 1200.0
+      },
+      "expected": "labelledExtended"
+    }
+  ]
+}

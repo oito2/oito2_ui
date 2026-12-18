@@ -1,0 +1,199 @@
+{
+  "suite": "shortcuts/event-key",
+  "spec": "spec/shortcuts.md#keys-from-key-events",
+  "description": "Key a chord reads from a key event: its key value, its physical key code and whether Shift is held.",
+  "cases": [
+    {
+      "input": {
+        "key": "?",
+        "code": "Slash",
+        "shift": true
+      },
+      "expected": "/"
+    },
+    {
+      "input": {
+        "key": "?",
+        "code": "IntlRo",
+        "shift": true
+      },
+      "expected": "/"
+    },
+    {
+      "input": {
+        "key": "?",
+        "code": "Minus",
+        "shift": true
+      },
+      "expected": "?"
+    },
+    {
+      "input": {
+        "key": "?",
+        "code": "Slash",
+        "shift": false
+      },
+      "expected": "?"
+    },
+    {
+      "input": {
+        "key": "<",
+        "code": "Comma",
+        "shift": true
+      },
+      "expected": ","
+    },
+    {
+      "input": {
+        "key": "<",
+        "code": "IntlBackslash",
+        "shift": true
+      },
+      "expected": "<"
+    },
+    {
+      "input": {
+        "key": ">",
+        "code": "Period",
+        "shift": true
+      },
+      "expected": "."
+    },
+    {
+      "input": {
+        "key": ":",
+        "code": "Semicolon",
+        "shift": true
+      },
+      "expected": ";"
+    },
+    {
+      "input": {
+        "key": ":",
+        "code": "Period",
+        "shift": true
+      },
+      "expected": ":"
+    },
+    {
+      "input": {
+        "key": "_",
+        "code": "Minus",
+        "shift": true
+      },
+      "expected": "-"
+    },
+    {
+      "input": {
+        "key": "+",
+        "code": "Equal",
+        "shift": true
+      },
+      "expected": "="
+    },
+    {
+      "input": {
+        "key": "+",
+        "code": "NumpadAdd",
+        "shift": false
+      },
+      "expected": "+"
+    },
+    {
+      "input": {
+        "key": "{",
+        "code": "BracketLeft",
+        "shift": true
+      },
+      "expected": "["
+    },
+    {
+      "input": {
+        "key": "}",
+        "code": "BracketRight",
+        "shift": true
+      },
+      "expected": "]"
+    },
+    {
+      "input": {
+        "key": "/",
+        "code": "Slash",
+        "shift": false
+      },
+      "expected": "/"
+    },
+    {
+      "input": {
+        "key": "/",
+        "code": "Slash",
+        "shift": true
+      },
+      "expected": "/"
+    },
+    {
+      "input": {
+        "key": "NumpadEnter",
+        "code": "NumpadEnter",
+        "shift": false
+      },
+      "expected": "Enter"
+    },
+    {
+      "input": {
+        "key": "NumpadEnter",
+        "code": "NumpadEnter",
+        "shift": true
+      },
+      "expected": "Enter"
+    },
+    {
+      "input": {
+        "key": "Enter",
+        "code": "Enter",
+        "shift": false
+      },
+      "expected": "Enter"
+    },
+    {
+      "input": {
+        "key": "K",
+        "code": "KeyK",
+        "shift": false
+      },
+      "expected": "K"
+    },
+    {
+      "input": {
+        "key": "K",
+        "code": "KeyK",
+        "shift": true
+      },
+      "expected": "K"
+    },
+    {
+      "input": {
+        "key": "Z",
+        "code": "KeyY",
+        "shift": false
+      },
+      "expected": "Z"
+    },
+    {
+      "input": {
+        "key": "A",
+        "code": "KeyQ",
+        "shift": false
+      },
+      "expected": "A"
+    },
+    {
+      "input": {
+        "key": "!",
+        "code": "Digit1",
+        "shift": true
+      },
+      "expected": "!"
+    }
+  ]
+}

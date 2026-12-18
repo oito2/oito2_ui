@@ -1,0 +1,1129 @@
+{
+  "suite": "shortcuts/match",
+  "spec": "spec/shortcuts.md#shortcut-matching",
+  "description": "Whether one shortcut matches another, or begins with it, on an operating system.",
+  "cases": [
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Ctrl+K",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Ctrl+K",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Ctrl+K",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Ctrl+K",
+        "os": "android"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Ctrl+K",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Ctrl+K",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Meta+K",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Meta+K",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Meta+K",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Meta+K",
+        "os": "android"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Meta+K",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Meta+K",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Mod+K",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Mod+K",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Mod+K",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Mod+K",
+        "os": "android"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Mod+K",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K",
+        "other": "Mod+K",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Ctrl+K",
+        "other": "Meta+K",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Ctrl+K",
+        "other": "Meta+K",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Ctrl+K",
+        "other": "Meta+K",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Ctrl+K",
+        "other": "Meta+K",
+        "os": "android"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Ctrl+K",
+        "other": "Meta+K",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Ctrl+K",
+        "other": "Meta+K",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Ctrl+K",
+        "other": "Ctrl+K",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Ctrl+K",
+        "other": "Ctrl+K",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Ctrl+K",
+        "other": "Ctrl+K",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Ctrl+K",
+        "other": "Ctrl+K",
+        "os": "android"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Ctrl+K",
+        "other": "Ctrl+K",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Ctrl+K",
+        "other": "Ctrl+K",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Meta+K",
+        "other": "Meta+K",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Meta+K",
+        "other": "Meta+K",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Meta+K",
+        "other": "Meta+K",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Meta+K",
+        "other": "Meta+K",
+        "os": "android"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Meta+K",
+        "other": "Meta+K",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Meta+K",
+        "other": "Meta+K",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Shift+K",
+        "other": "Ctrl+Shift+K",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Shift+K",
+        "other": "Ctrl+Shift+K",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Shift+K",
+        "other": "Ctrl+Shift+K",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Shift+K",
+        "other": "Ctrl+Shift+K",
+        "os": "android"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Shift+K",
+        "other": "Ctrl+Shift+K",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Shift+K",
+        "other": "Ctrl+Shift+K",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Shift+K",
+        "other": "Mod+K",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Shift+K",
+        "other": "Mod+K",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Shift+K",
+        "other": "Mod+K",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Shift+K",
+        "other": "Mod+K",
+        "os": "android"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Shift+K",
+        "other": "Mod+K",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+Shift+K",
+        "other": "Mod+K",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "G",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "G",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "G",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "G",
+        "os": "android"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "G",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "G",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "G H",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "G H",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "G H",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "G H",
+        "os": "android"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "G H",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "G H",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G",
+        "other": "G H",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G",
+        "other": "G H",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G",
+        "other": "G H",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G",
+        "other": "G H",
+        "os": "android"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G",
+        "other": "G H",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G",
+        "other": "G H",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "H",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "H",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "H",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "H",
+        "os": "android"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "H",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "G H",
+        "other": "H",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K Mod+S",
+        "other": "Ctrl+K",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K Mod+S",
+        "other": "Ctrl+K",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K Mod+S",
+        "other": "Ctrl+K",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K Mod+S",
+        "other": "Ctrl+K",
+        "os": "android"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K Mod+S",
+        "other": "Ctrl+K",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K Mod+S",
+        "other": "Ctrl+K",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K Mod+S",
+        "other": "Meta+K Meta+S",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K Mod+S",
+        "other": "Meta+K Meta+S",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K Mod+S",
+        "other": "Meta+K Meta+S",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K Mod+S",
+        "other": "Meta+K Meta+S",
+        "os": "android"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K Mod+S",
+        "other": "Meta+K Meta+S",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Mod+K Mod+S",
+        "other": "Meta+K Meta+S",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Alt+Enter",
+        "other": "Option+Enter",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Alt+Enter",
+        "other": "Option+Enter",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Alt+Enter",
+        "other": "Option+Enter",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Alt+Enter",
+        "other": "Option+Enter",
+        "os": "android"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Alt+Enter",
+        "other": "Option+Enter",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Alt+Enter",
+        "other": "Option+Enter",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Shift+/",
+        "other": "Shift+/",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Shift+/",
+        "other": "Shift+/",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Shift+/",
+        "other": "Shift+/",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Shift+/",
+        "other": "Shift+/",
+        "os": "android"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Shift+/",
+        "other": "Shift+/",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "Shift+/",
+        "other": "Shift+/",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": true,
+        "startsWith": true
+      }
+    },
+    {
+      "input": {
+        "shortcut": "K",
+        "other": "Shift+K",
+        "os": "linux"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "K",
+        "other": "Shift+K",
+        "os": "windows"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "K",
+        "other": "Shift+K",
+        "os": "macos"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "K",
+        "other": "Shift+K",
+        "os": "android"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "K",
+        "other": "Shift+K",
+        "os": "ios"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    },
+    {
+      "input": {
+        "shortcut": "K",
+        "other": "Shift+K",
+        "os": "fuchsia"
+      },
+      "expected": {
+        "matches": false,
+        "startsWith": false
+      }
+    }
+  ]
+}

@@ -31,7 +31,7 @@ The names of the Tauri plugins will be fixed with the Svelte SDK. Packages that 
 
 ## Version numbers
 
-- The **specification has its own version**, in [`conformance/index.json`](../../conformance/index.json). The current one is 0.4.
+- The **specification has its own version**, in [`conformance/index.json`](../../conformance/index.json). The current one is 0.5.
 - The **token packages** (`oito2_ui_tokens`, `oito2_ui` crate, `@oito2/ui`) always carry the specification version: 0.4.x holds the tokens, texts and lists of spec 0.4. One tag of this repository publishes the three.
 - **Until 1.0.0, an SDK's minor version is the minor version of the specification it implements**: Flutter 0.4.x, Iced 0.4.x and Svelte 0.4.x implement spec 0.4. Each SDK moves its patch version on its own, for its own fixes.
 - **1.0.0 is a joint release**: the specification and the SDKs reach it together, when every SDK implements the whole specification.

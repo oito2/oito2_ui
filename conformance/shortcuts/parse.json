@@ -1,0 +1,883 @@
+{
+  "suite": "shortcuts/parse",
+  "spec": "spec/shortcuts.md#shortcut-syntax",
+  "description": "Chords of a shortcut written as text, or the error for an unknown key or modifier name.",
+  "cases": [
+    {
+      "input": {
+        "text": "K"
+      },
+      "expected": [
+        {
+          "key": "K",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "k"
+      },
+      "expected": [
+        {
+          "key": "K",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Mod+K"
+      },
+      "expected": [
+        {
+          "key": "K",
+          "primary": true,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "mod+k"
+      },
+      "expected": [
+        {
+          "key": "K",
+          "primary": true,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Primary+K"
+      },
+      "expected": [
+        {
+          "key": "K",
+          "primary": true,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Ctrl+Shift+P"
+      },
+      "expected": [
+        {
+          "key": "P",
+          "primary": false,
+          "control": true,
+          "shift": true,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Control+P"
+      },
+      "expected": [
+        {
+          "key": "P",
+          "primary": false,
+          "control": true,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Alt+Enter"
+      },
+      "expected": [
+        {
+          "key": "Enter",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": true,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Option+Return"
+      },
+      "expected": [
+        {
+          "key": "Enter",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": true,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Meta+Space"
+      },
+      "expected": [
+        {
+          "key": "Space",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": true
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Cmd+Q"
+      },
+      "expected": [
+        {
+          "key": "Q",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": true
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Command+Q"
+      },
+      "expected": [
+        {
+          "key": "Q",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": true
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Super+L"
+      },
+      "expected": [
+        {
+          "key": "L",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": true
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Shift+/"
+      },
+      "expected": [
+        {
+          "key": "/",
+          "primary": false,
+          "control": false,
+          "shift": true,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Mod+,"
+      },
+      "expected": [
+        {
+          "key": ",",
+          "primary": true,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Mod+."
+      },
+      "expected": [
+        {
+          "key": ".",
+          "primary": true,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Mod+;"
+      },
+      "expected": [
+        {
+          "key": ";",
+          "primary": true,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Mod+-"
+      },
+      "expected": [
+        {
+          "key": "-",
+          "primary": true,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Mod+="
+      },
+      "expected": [
+        {
+          "key": "=",
+          "primary": true,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Mod+["
+      },
+      "expected": [
+        {
+          "key": "[",
+          "primary": true,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Mod+]"
+      },
+      "expected": [
+        {
+          "key": "]",
+          "primary": true,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "F1"
+      },
+      "expected": [
+        {
+          "key": "F1",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "f12"
+      },
+      "expected": [
+        {
+          "key": "F12",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Shift+F10"
+      },
+      "expected": [
+        {
+          "key": "F10",
+          "primary": false,
+          "control": false,
+          "shift": true,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Esc"
+      },
+      "expected": [
+        {
+          "key": "Esc",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Escape"
+      },
+      "expected": [
+        {
+          "key": "Esc",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Tab"
+      },
+      "expected": [
+        {
+          "key": "Tab",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Shift+Tab"
+      },
+      "expected": [
+        {
+          "key": "Tab",
+          "primary": false,
+          "control": false,
+          "shift": true,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Backspace"
+      },
+      "expected": [
+        {
+          "key": "Backspace",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Delete"
+      },
+      "expected": [
+        {
+          "key": "Delete",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Up"
+      },
+      "expected": [
+        {
+          "key": "Up",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "down"
+      },
+      "expected": [
+        {
+          "key": "Down",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Left"
+      },
+      "expected": [
+        {
+          "key": "Left",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Right"
+      },
+      "expected": [
+        {
+          "key": "Right",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Home"
+      },
+      "expected": [
+        {
+          "key": "Home",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "End"
+      },
+      "expected": [
+        {
+          "key": "End",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "PageUp"
+      },
+      "expected": [
+        {
+          "key": "PageUp",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "pagedown"
+      },
+      "expected": [
+        {
+          "key": "PageDown",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "0"
+      },
+      "expected": [
+        {
+          "key": "0",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Mod+9"
+      },
+      "expected": [
+        {
+          "key": "9",
+          "primary": true,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "G H"
+      },
+      "expected": [
+        {
+          "key": "G",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        },
+        {
+          "key": "H",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "G  H"
+      },
+      "expected": [
+        {
+          "key": "G",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        },
+        {
+          "key": "H",
+          "primary": false,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": " Mod+K "
+      },
+      "expected": [
+        {
+          "key": "K",
+          "primary": true,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Ctrl+Ctrl+K"
+      },
+      "expected": [
+        {
+          "key": "K",
+          "primary": false,
+          "control": true,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Mod+Ctrl+K"
+      },
+      "expected": [
+        {
+          "key": "K",
+          "primary": true,
+          "control": true,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Mod+Shift+Alt+Meta+K"
+      },
+      "expected": [
+        {
+          "key": "K",
+          "primary": true,
+          "control": false,
+          "shift": true,
+          "alt": true,
+          "meta": true
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Mod+K Mod+S"
+      },
+      "expected": [
+        {
+          "key": "K",
+          "primary": true,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        },
+        {
+          "key": "S",
+          "primary": true,
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "F13"
+      },
+      "expected": {
+        "error": "unknownKey",
+        "name": "F13"
+      }
+    },
+    {
+      "input": {
+        "text": "F0"
+      },
+      "expected": {
+        "error": "unknownKey",
+        "name": "F0"
+      }
+    },
+    {
+      "input": {
+        "text": "Hyper+K"
+      },
+      "expected": {
+        "error": "unknownModifier",
+        "name": "hyper"
+      }
+    },
+    {
+      "input": {
+        "text": "Ctrl+"
+      },
+      "expected": {
+        "error": "unknownKey",
+        "name": ""
+      }
+    },
+    {
+      "input": {
+        "text": ""
+      },
+      "expected": {
+        "error": "unknownKey",
+        "name": ""
+      }
+    },
+    {
+      "input": {
+        "text": "Enterr"
+      },
+      "expected": {
+        "error": "unknownKey",
+        "name": "Enterr"
+      }
+    },
+    {
+      "input": {
+        "text": "Mod+?"
+      },
+      "expected": {
+        "error": "unknownKey",
+        "name": "?"
+      }
+    },
+    {
+      "input": {
+        "text": "Ctrl+Plus"
+      },
+      "expected": {
+        "error": "unknownKey",
+        "name": "Plus"
+      }
+    },
+    {
+      "input": {
+        "text": "Shift+Mod+Z"
+      },
+      "expected": [
+        {
+          "key": "Z",
+          "primary": true,
+          "control": false,
+          "shift": true,
+          "alt": false,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Mod+Alt+Shift+Up"
+      },
+      "expected": [
+        {
+          "key": "Up",
+          "primary": true,
+          "control": false,
+          "shift": true,
+          "alt": true,
+          "meta": false
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "Hyper+K Foo"
+      },
+      "expected": {
+        "error": "unknownModifier",
+        "name": "hyper"
+      }
+    },
+    {
+      "input": {
+        "text": "Foo Hyper+K"
+      },
+      "expected": {
+        "error": "unknownKey",
+        "name": "Foo"
+      }
+    },
+    {
+      "input": {
+        "text": "Hyper+Foo"
+      },
+      "expected": {
+        "error": "unknownKey",
+        "name": "Foo"
+      }
+    },
+    {
+      "input": {
+        "text": "Ctrl+K Hyper+Foo"
+      },
+      "expected": {
+        "error": "unknownKey",
+        "name": "Foo"
+      }
+    },
+    {
+      "input": {
+        "text": "Hyper+Ctrl+Fn+K"
+      },
+      "expected": {
+        "error": "unknownModifier",
+        "name": "hyper"
+      }
+    }
+  ]
+}

@@ -1,0 +1,907 @@
+{
+  "suite": "layout/pane-size",
+  "spec": "spec/layout.md#pane-size",
+  "description": "Size of a resizable pane from the requested size, its limits and the available space.",
+  "cases": [
+    {
+      "input": {
+        "available": 300.0,
+        "size": 100.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 100.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 100.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 100.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 180.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 180.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 180.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 180.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 280.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 280.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 280.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 280.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 500.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 500.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 500.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 500.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 1000.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 1000.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 1000.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 300.0,
+        "size": 1000.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 100.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 100.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 100.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 100.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 180.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 180.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 180.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 180.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 280.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 280.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 280.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 280.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 500.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 500.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 300.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 500.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 500.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 300.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 1000.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 1000.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 300.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 1000.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 500.0,
+        "size": 1000.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 300.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 100.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 100.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 100.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 100.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 180.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 180.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 180.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 180.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 280.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 280.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 280.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 280.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 500.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 500.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 400.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 500.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 500.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 400.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 1000.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 1000.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 400.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 1000.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 600.0,
+        "size": 1000.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 400.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 100.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 100.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 100.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 100.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 180.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 180.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 180.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 180.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 280.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 280.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 280.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 280.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 500.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 480.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 500.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 500.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 500.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 480.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 500.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 500.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 1000.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 480.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 1000.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 600.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 1000.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 480.0
+    },
+    {
+      "input": {
+        "available": 800.0,
+        "size": 1000.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 600.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 100.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 100.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 100.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 100.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 120.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 180.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 180.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 180.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 180.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 180.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 280.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 280.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 280.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 280.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 280.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 500.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 500.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 500.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 500.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 500.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 500.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 500.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 500.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 1000.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 320.0
+      },
+      "expected": 880.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 1000.0,
+        "minPaneSize": 180.0,
+        "minPageSize": 200.0
+      },
+      "expected": 1000.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 1000.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 320.0
+      },
+      "expected": 880.0
+    },
+    {
+      "input": {
+        "available": 1200.0,
+        "size": 1000.0,
+        "minPaneSize": 120.0,
+        "minPageSize": 200.0
+      },
+      "expected": 1000.0
+    }
+  ]
+}

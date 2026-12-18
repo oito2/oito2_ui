@@ -13,7 +13,7 @@ Status:
 | ✓ | Available in the SDK's current release (Flutter 0.3.1); the package is named when it is not the main one |
 | — | Planned: the SDK implements it on its way to OITO2 UI 1.0 |
 
-The Iced and Svelte SDKs are being rebuilt on this product; their components arrive with their 0.4 releases.
+The Iced and Svelte SDKs are being rebuilt on this product; their components arrive with their 0.5 releases.
 
 
 ## Actions
@@ -127,6 +127,7 @@ The Iced and Svelte SDKs are being rebuilt on this product; their components arr
 |---|---|---|---|---|---|
 | Alert | An inline message about a page or task, tinted by its type | [Alert stack](../../spec/widgets.md#alert-stack) | ✓ | — | — |
 | Info box | A message box tinted by its type | [Information severity](../../spec/widgets.md#information-severity) | ✓ | — | — |
+| Badge | A small label tinted by its type, for a status or a count of new items ([when to use](feedback.md#badges)) |  | ✓ | — | — |
 | Status pill | A compact label for the state of an item |  | ✓ | — | — |
 | Status page | A centered message for an empty or failed page |  | ✓ | — | — |
 | Progress indicator | Linear or circular progress |  | ✓ | — | — |

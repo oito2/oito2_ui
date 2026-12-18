@@ -19,10 +19,13 @@ As diretrizes dizem o que fazer e por quê. Os valores exatos são os [design to
 | [Elevação e movimento](elevation-and-motion.md) | Camadas tonais, sombras, durações e curvas de easing |
 | [Ícones](icons.md) | Conjunto de ícones, tamanhos e ícones de arquivo |
 | **Padrões** | |
+| [Fluxo do usuário](user-workflow.md) | Primeira execução, restauração do estado, desfazer, salvar, fechar, trabalho em segundo plano |
 | [Layout](layout.md) | O layout moldura e ilhas, painéis, decorações da janela |
 | [Adaptação](adaptation.md) | Ponteiro e toque, larguras de janela, integração com o desktop |
-| [Acessibilidade](accessibility.md) | Contraste, teclado, foco, tecnologias assistivas, movimento |
-| [Conteúdo](content.md) | Como escrever textos de interface, formatos, idiomas |
+| [Acessibilidade](accessibility.md) | Contraste, teclado e atalhos padrão, foco, tecnologias assistivas, movimento |
+| [Feedback e diálogos](feedback.md) | Toasts, alertas, diálogos, notificações, selos e progresso |
+| [Escolha de controles](controls.md) | Qual controle para qual escolha, rótulos, desativado ou oculto |
+| [Conteúdo](content.md) | Como escrever textos de interface, formatos, tipografia, truncamento, títulos, nomes de apps |
 | [Componentes](components.md) | O catálogo de componentes, com seu status em cada SDK |
 | **Referência** | |
 | [Nomes e versões](names-and-versions.md) | Nomes de pacotes, números de versão e a política de estabilidade |

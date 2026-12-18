@@ -1,5 +1,5 @@
 {
-  "spec": "0.4.0",
+  "spec": "0.5.0",
   "source": {
     "repository": "oito2/oito2_ui_flutter",
     "commit": "2569f0fe3747db755bb51fad46c59b98884186a7",
@@ -52,6 +52,14 @@
     "widgets/week-schedule-day-order",
     "widgets/sparkline",
     "l10n/messages",
-    "l10n/locale-fallback"
+    "l10n/locale-fallback",
+    "layout/tap-target",
+    "layout/navigation-style",
+    "layout/master-detail",
+    "layout/pane-size",
+    "shortcuts/parse",
+    "shortcuts/match",
+    "shortcuts/label",
+    "shortcuts/event-key"
   ]
 }

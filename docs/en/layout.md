@@ -35,7 +35,7 @@ Tags and states inside islands are soft colored pills. Toasts float over the con
 
 ## Panes
 
-- **Master and detail:** a list next to the page of the selected item. The list pane starts at 280 px, never gets narrower than 180 px, and always leaves at least 320 px for the page. Below 620 px of available width the list fills the area and opening an item pushes its page.
+- **Master and detail:** a list next to the page of the selected item. The list pane starts at 280 px, never gets narrower than 180 px, and always leaves at least 320 px for the page. Below 620 px of available width the list fills the area and opening an item pushes its page. The exact rules are [Master-detail](../../spec/layout.md#master-detail) and [Pane size](../../spec/layout.md#pane-size).
 - **Split panes:** two or more panes with a draggable 1 px divider. A focused divider moves with the arrow keys (16 px a step); Enter, Space or a double click collapses and restores a collapsible pane. A collapsed pane keeps its state and size.
 - **Tables:** columns are fixed or flexible with a minimum width. When the columns don't fit, the table scrolls sideways instead of squeezing the cells. A resizable column is never narrower than 32 px.
 

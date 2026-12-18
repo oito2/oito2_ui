@@ -1,0 +1,101 @@
+{
+  "suite": "layout/master-detail",
+  "spec": "spec/layout.md#master-detail",
+  "description": "Whether a master-detail page shows the master beside the detail at a width.",
+  "constants": {
+    "breakpoint": 620.0
+  },
+  "cases": [
+    {
+      "input": {
+        "width": 400.0
+      },
+      "expected": "narrow"
+    },
+    {
+      "input": {
+        "width": 619.0
+      },
+      "expected": "narrow"
+    },
+    {
+      "input": {
+        "width": 620.0
+      },
+      "expected": "wide"
+    },
+    {
+      "input": {
+        "width": 621.0
+      },
+      "expected": "wide"
+    },
+    {
+      "input": {
+        "width": 799.0
+      },
+      "expected": "wide"
+    },
+    {
+      "input": {
+        "width": 800.0
+      },
+      "expected": "wide"
+    },
+    {
+      "input": {
+        "width": 1000.0
+      },
+      "expected": "wide"
+    },
+    {
+      "input": {
+        "width": 400.0,
+        "breakpoint": 800.0
+      },
+      "expected": "narrow"
+    },
+    {
+      "input": {
+        "width": 619.0,
+        "breakpoint": 800.0
+      },
+      "expected": "narrow"
+    },
+    {
+      "input": {
+        "width": 620.0,
+        "breakpoint": 800.0
+      },
+      "expected": "narrow"
+    },
+    {
+      "input": {
+        "width": 621.0,
+        "breakpoint": 800.0
+      },
+      "expected": "narrow"
+    },
+    {
+      "input": {
+        "width": 799.0,
+        "breakpoint": 800.0
+      },
+      "expected": "narrow"
+    },
+    {
+      "input": {
+        "width": 800.0,
+        "breakpoint": 800.0
+      },
+      "expected": "wide"
+    },
+    {
+      "input": {
+        "width": 1000.0,
+        "breakpoint": 800.0
+      },
+      "expected": "wide"
+    }
+  ]
+}

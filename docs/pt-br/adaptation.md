@@ -14,12 +14,12 @@ A entrada primária vem da plataforma: toque no Android e no iOS (nativo ou em u
 | Ícones em controles | 16 px | 20 px |
 | Ícones de navegação | 20 px | 24 px |
 | Espaçamento interno | A densidade que o usuário ou o sistema escolhe | Sempre padrão |
-| Alvo | O próprio controle, com pelo menos 24 px | Pelo menos 48 × 48 px ao redor do controle |
+| Alvo | O próprio controle, com pelo menos 24 px | Pelo menos 48 × 48 px ao redor do controle ([Tap target](../../spec/layout.md#tap-target)) |
 | Hover | Estados de hover e hover cards | Sem hover; os hover cards abrem com um toque longo |
 
 ## Larguras
 
-Cada componente mede a própria largura, então também se adapta dentro de um painel dividido ou de um diálogo.
+Cada componente mede a própria largura, então também se adapta dentro de um painel dividido ou de um diálogo. A navegação segue a regra [Navigation style](../../spec/layout.md#navigation-style).
 
 | Largura disponível | Navegação (ponteiro) | Navegação (toque) |
 |---|---|---|

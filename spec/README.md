@@ -64,9 +64,9 @@ Copy `conformance/` from a tagged commit of this repository, record the tag next
 | [Files](files.md) | `files/mime-icon`, `files/gitignore-trim`, `files/gitignore-match` |
 | [Syntax highlighting](syntax.md) | `syntax/scope-roles` |
 | [Texts](l10n.md) | `l10n/messages`, `l10n/locale-fallback` |
+| [Layout](layout.md) | `layout/tap-target`, `layout/navigation-style`, `layout/master-detail`, `layout/pane-size` |
+| [Keyboard shortcuts](shortcuts.md) | `shortcuts/parse`, `shortcuts/match`, `shortcuts/label`, `shortcuts/event-key` |
 | [Widget rules](widgets.md) | `widgets/info-severity`, `widgets/alert-stack`, `widgets/sort-cycle`, `widgets/usage-bar`, `widgets/column-widths`, `widgets/breadcrumb`, `widgets/week-schedule-index`, `widgets/week-schedule-day-order`, `widgets/sparkline` |
-
-Not specified yet: touch targets, keyboard shortcuts (physical keys) and layout rules.
 
 ## Differences from the reference implementation
 

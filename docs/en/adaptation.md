@@ -14,12 +14,12 @@ The primary input comes from the platform: touch on Android and iOS (natively or
 | Icons in controls | 16 px | 20 px |
 | Navigation icons | 20 px | 24 px |
 | Inner spacing | The density the user or system picks | Always standard |
-| Target | The control itself, at least 24 px | At least 48 × 48 px around the control |
+| Target | The control itself, at least 24 px | At least 48 × 48 px around the control ([Tap target](../../spec/layout.md#tap-target)) |
 | Hover | Hover states and hover cards | No hover; hover cards open on a long press |
 
 ## Widths
 
-Each component measures its own width, so it also adapts inside a split pane or a dialog.
+Each component measures its own width, so it also adapts inside a split pane or a dialog. The navigation follows the [Navigation style](../../spec/layout.md#navigation-style) rule.
 
 | Available width | Navigation (pointer) | Navigation (touch) |
 |---|---|---|

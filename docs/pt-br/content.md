@@ -21,7 +21,7 @@ O texto da interface nos apps OITO2 é curto, direto e calmo. Os componentes tra
 | Dicas e placeholders | Um fragmento, sem ponto final | "Buscar ou executar um comando" |
 | Mensagens e erros | Uma frase, com ponto final quando tem mais de uma oração | "Este campo é obrigatório" |
 | Confirmações | A ação como botão, a consequência no texto | Texto: "Os 3 arquivos serão excluídos permanentemente." Botão: "Excluir" |
-| Reticências | Só em um item que pede mais informações antes de agir | "Renomear…" |
+| Reticências | Só em um item que pede mais informações antes de agir (veja [Caracteres tipográficos](#caracteres-tipográficos)) | "Renomear…" |
 
 - Use a mesma palavra para a mesma coisa em todo lugar (o catálogo define as palavras dos componentes).
 - Escreva números como algarismos, com as unidades e os formatos abaixo.
@@ -43,6 +43,46 @@ Números, tamanhos e horários são formatados pelos SDKs com regras especificad
 - Um rótulo que o app passa a um componente sempre prevalece sobre o texto do catálogo.
 - Escreva os textos para que possam crescer: o português costuma ser de 20 a 30 % mais longo que o inglês, então não dimensione os controles pelo texto em português nem pelo em inglês; deixe-os se ajustar ao texto.
 - Plurais e escolhas fazem parte da mensagem (ICU), nunca montados juntando pedaços: "1 erro no formulário", "3 erros no formulário".
+
+## Caracteres tipográficos
+
+Use os caracteres de verdade, não seus substitutos de teclado:
+
+| Caractere | Uso | Não |
+|---|---|---|
+| … (reticências, U+2026) | Um comando que precisa de mais informações antes de agir, como "Abrir…", "Exportar…", "Renomear…"; texto cortado | `...` |
+| “ ” e ‘ ’ (aspas curvas) | Citar nomes e palavras em mensagens; ’ como apóstrofo | `"` e `'` |
+| – (travessão curto, U+2013) | Intervalos, sem espaços: "2020–2026", "páginas 3–8" | `-` |
+| — (travessão longo, U+2014) | Uma quebra em uma frase e entre as partes do título de uma janela | `--` |
+| × (U+00D7) | Dimensões e multiplicação: "1280 × 800" | `x` |
+| − (sinal de menos, U+2212) | Números negativos em tabelas e gráficos | `-` |
+
+- As reticências não vão em um comando que age de imediato, em um item de submenu nem em um placeholder.
+- Em português valem as mesmas regras, com as convenções brasileiras para as aspas (“ ”) e a vírgula decimal dos [formatos](#formatos).
+
+## Truncamento
+
+- O texto que não cabe é cortado com reticências, e o texto completo fica disponível em uma tooltip ou ao receber o foco.
+- Corte nomes de arquivo e caminhos **no meio**, para que a ponta que os distingue continue visível: "Relatório anual…final.pdf". Corte os outros textos no fim.
+- Rótulos, botões e itens de menu NÃO DEVEM ser truncados no tamanho padrão e em nenhum dos dois idiomas; o truncamento é para o conteúdo que o app não controla, como nomes e títulos.
+
+## Títulos de janela
+
+- Uma janela que mostra um documento ou item tem como título o nome dele: "Relatório anual.pdf". Uma janela do app inteiro tem como título o nome do app.
+- Quando o título tem mais de uma parte, separe-as com um travessão longo entre espaços, a mais específica primeiro: "Relatório anual.pdf — Editor".
+- Nunca mostre o fabricante, a versão ou um caminho no título. Diálogos não têm título de janela; o título deles fica no conteúdo.
+- Defina o título mesmo quando a janela desenha a própria barra de título: o sistema o usa no alternador de tarefas e para as tecnologias assistivas.
+
+## Nome e descrição do app
+
+O nome e a descrição aparecem em menus de apps, lançadores e lojas. Escreva-os de modo que se completem: o nome diz qual é o app, o nome genérico diz que tipo de app ele é, e a descrição diz o que ele ajuda a fazer.
+
+| Campo | Regra | Exemplo |
+|---|---|---|
+| Nome | Só o nome do app, sem palavra descritiva | "Lumen", não "Lumen Editor de fotos" |
+| Nome genérico | Que tipo de app é, só a primeira letra maiúscula, sem "app" nem "programa" | "Editor de fotos" |
+| Descrição | O que ele ajuda a fazer: começa com um verbo, só a primeira letra maiúscula, sem ponto final, com menos de uns 60 caracteres | "Edite e organize suas fotos" |
+| Palavras-chave | Palavras isoladas que as pessoas buscam, em cada idioma que o app suporta | "foto; imagem; fotografia" |
 
 ## Como alterar o catálogo
 

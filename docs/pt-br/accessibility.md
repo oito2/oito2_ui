@@ -22,7 +22,42 @@ Tudo o que funciona com um ponteiro DEVE funcionar com o teclado.
 - Enter ou Space ativa; Escape fecha um menu, popover, diálogo, sheet ou hover card e devolve o foco ao lugar onde estava.
 - O menu de contexto abre com Shift+F10 ou com a tecla de menu, além do clique secundário ou do toque longo.
 - Ctrl+K abre a paleta de comandos no [layout moldura e ilhas](layout.md#moldura-e-ilhas); um app DEVERIA listar nela seus atalhos.
-- Os atalhos usam o modificador principal da plataforma: Cmd no macOS e no iOS, Ctrl nos demais. Atalhos com símbolos, como Ctrl+?, DEVERIAM funcionar nas disposições de teclado comuns.
+- Os atalhos usam o modificador principal da plataforma: Cmd no macOS e no iOS, Ctrl nos demais. Como um atalho é escrito, reconhecido e exibido está nas [regras de atalhos](../../spec/shortcuts.md).
+- Enquanto um campo de texto tem o foco, os atalhos de uma tecla só não executam, para que digitar nunca os acione.
+
+## Atalhos padrão
+
+Os SDKs fornecem estes atalhos; um app NÃO DEVE dar a eles outro significado. `Mod` é Cmd no macOS e no iOS e Ctrl nos demais.
+
+| Atalho | Ação |
+|---|---|
+| Tab, Shift+Tab | Próximo e anterior controle |
+| Enter, Space | Ativar o controle em foco |
+| Esc | Fechar o menu, popover, diálogo ou sheet; cancelar uma edição |
+| Shift+F10, tecla de menu | Abrir o menu de contexto |
+| F2 | Renomear o item selecionado, onde os itens podem ser renomeados |
+| Mod+K | Abrir a paleta de comandos |
+| F1, Mod+Shift+/ | Mostrar os atalhos de teclado (Mod+? em teclados inglês dos EUA e ABNT2) |
+
+Quando um app tem estas ações, DEVERIA usar estes atalhos:
+
+| Atalho | Ação |
+|---|---|
+| Mod+Z, Mod+Shift+Z | Desfazer, refazer |
+| Mod+X, Mod+C, Mod+V | Recortar, copiar, colar |
+| Mod+A | Selecionar tudo |
+| Mod+F | Buscar na visão atual |
+| Mod+N, Mod+O, Mod+S | Novo, abrir, salvar |
+| Mod+P | Imprimir |
+| Mod+W | Fechar a aba, ou a janela quando não há abas |
+| Mod+Q | Sair (não no Windows, onde Alt+F4 fecha a janela) |
+| Mod+, | Configurações |
+| Mod+=, Mod+-, Mod+0 | Aumentar o zoom, diminuir o zoom, tamanho real |
+| Alt+Left, Alt+Right | Voltar e avançar (Mod+[ e Mod+] no macOS) |
+| Delete | Excluir a seleção (para a lixeira, com [Desfazer](user-workflow.md#desfazer-em-vez-de-perguntar)) |
+
+- Todo atalho é listado na paleta de comandos e na ajuda de atalhos, ao lado do seu comando.
+- Atalhos de uma tecla e sequências, como `G H`, são para apps usados principalmente com o teclado; nunca substituem um atalho com modificador.
 
 ## Foco
 

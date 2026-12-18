@@ -13,7 +13,7 @@ Status:
 | ✓ | Disponível na versão atual do SDK (Flutter 0.3.1); o pacote é indicado quando não é o principal |
 | — | Planejado: o SDK o implementa a caminho do OITO2 UI 1.0 |
 
-Os SDKs Iced e Svelte estão sendo reconstruídos sobre este produto; seus componentes chegam com as versões 0.4 deles.
+Os SDKs Iced e Svelte estão sendo reconstruídos sobre este produto; seus componentes chegam com as versões 0.5 deles.
 
 
 ## Ações
@@ -127,6 +127,7 @@ Os SDKs Iced e Svelte estão sendo reconstruídos sobre este produto; seus compo
 |---|---|---|---|---|---|
 | Alerta (Alert) | Uma mensagem em linha sobre uma página ou tarefa, com o tom do seu tipo | [Pilha de alertas](../../spec/widgets.md#alert-stack) | ✓ | — | — |
 | Caixa de informação (Info box) | Uma caixa de mensagem com o tom do seu tipo | [Severidade da informação](../../spec/widgets.md#information-severity) | ✓ | — | — |
+| Selo (Badge) | Um pequeno rótulo tingido pelo seu tipo, para um estado ou uma contagem de itens novos ([quando usar](feedback.md#selos)) |  | ✓ | — | — |
 | Pílula de status (Status pill) | Um rótulo compacto para o estado de um item |  | ✓ | — | — |
 | Página de status (Status page) | Uma mensagem centralizada para uma página vazia ou com falha |  | ✓ | — | — |
 | Indicador de progresso (Progress indicator) | Progresso linear ou circular |  | ✓ | — | — |

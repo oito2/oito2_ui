@@ -19,10 +19,13 @@ The guidelines say what to do and why. The exact values are the [design tokens](
 | [Elevation and motion](elevation-and-motion.md) | Tonal layers, shadows, durations and easing |
 | [Icons](icons.md) | Icon set, sizes and file icons |
 | **Patterns** | |
+| [User workflow](user-workflow.md) | First launch, restoring state, undo, saving, closing, background work |
 | [Layout](layout.md) | The frame and islands layout, panes, window decorations |
 | [Adaptation](adaptation.md) | Pointer and touch, window widths, desktop integration |
-| [Accessibility](accessibility.md) | Contrast, keyboard, focus, assistive technologies, motion |
-| [Content](content.md) | Writing interface text, formats, languages |
+| [Accessibility](accessibility.md) | Contrast, keyboard and default shortcuts, focus, assistive technologies, motion |
+| [Feedback and dialogs](feedback.md) | Toasts, alerts, dialogs, notifications, badges and progress |
+| [Choosing controls](controls.md) | Which control for which choice, labels, disabled or hidden |
+| [Content](content.md) | Writing interface text, formats, typography, truncation, titles, app names |
 | [Components](components.md) | The component catalog, with its status in each SDK |
 | **Reference** | |
 | [Names and versions](names-and-versions.md) | Package names, version numbers and the stability policy |
