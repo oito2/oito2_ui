@@ -2,7 +2,8 @@
 
 import 'types.dart';
 
-/// The `color` tokens of OITO2 UI.
+/// Colors: the brand accents, and the neutral, status and base syntax colors
+/// for light and dark schemes.
 abstract final class Oito2ColorTokens {
   /// Blue, the brand action color and the default accent. Value: #008CFF.
   static const int accentBlue = 0xFF008CFF;
@@ -195,146 +196,153 @@ abstract final class Oito2ColorTokens {
 
 /// Corner radii per roundness profile (the COSMIC Roundness scale).
 abstract final class Oito2RadiusTokens {
-  /// The `radius.round.xs` token. Value: 4 px.
+  /// Check boxes, and menus and dropdown lists with their items. Value: 4 px.
   static const double roundXs = 4.0;
 
-  /// The `radius.round.s` token. Value: 8 px.
+  /// Text fields, navigation and sidebar items, chips, tooltips and islands.
+  /// Value: 8 px.
   static const double roundS = 8.0;
 
-  /// The `radius.round.m` token. Value: 16 px.
+  /// Cards, popovers, dialogs and sheets. Value: 16 px.
   static const double roundM = 16.0;
 
-  /// The `radius.round.l` token. Value: 32 px.
+  /// Large app surfaces. Value: 32 px.
   static const double roundL = 32.0;
 
-  /// The `radius.round.full` token. Value: 9999 px.
+  /// Buttons, the search field and badges: a pill at the round level. Value:
+  /// 9999 px.
   static const double roundFull = 9999.0;
 
-  /// The `radius.slightlyRound.xs` token. Value: 2 px.
+  /// Check boxes, and menus and dropdown lists with their items. Value: 2 px.
   static const double slightlyRoundXs = 2.0;
 
-  /// The `radius.slightlyRound.s` token. Value: 8 px.
+  /// Text fields, navigation and sidebar items, chips, tooltips and islands.
+  /// Value: 8 px.
   static const double slightlyRoundS = 8.0;
 
-  /// The `radius.slightlyRound.m` token. Value: 8 px.
+  /// Cards, popovers, dialogs and sheets. Value: 8 px.
   static const double slightlyRoundM = 8.0;
 
-  /// The `radius.slightlyRound.l` token. Value: 8 px.
+  /// Large app surfaces. Value: 8 px.
   static const double slightlyRoundL = 8.0;
 
-  /// The `radius.slightlyRound.full` token. Value: 8 px.
+  /// Buttons, the search field and badges: a pill at the round level. Value: 8
+  /// px.
   static const double slightlyRoundFull = 8.0;
 
-  /// The `radius.square.xs` token. Value: 2 px.
+  /// Check boxes, and menus and dropdown lists with their items. Value: 2 px.
   static const double squareXs = 2.0;
 
-  /// The `radius.square.s` token. Value: 2 px.
+  /// Text fields, navigation and sidebar items, chips, tooltips and islands.
+  /// Value: 2 px.
   static const double squareS = 2.0;
 
-  /// The `radius.square.m` token. Value: 2 px.
+  /// Cards, popovers, dialogs and sheets. Value: 2 px.
   static const double squareM = 2.0;
 
-  /// The `radius.square.l` token. Value: 2 px.
+  /// Large app surfaces. Value: 2 px.
   static const double squareL = 2.0;
 
-  /// The `radius.square.full` token. Value: 2 px.
+  /// Buttons, the search field and badges: a pill at the round level. Value: 2
+  /// px.
   static const double squareFull = 2.0;
 }
 
 /// Fixed spacing scale on a 4 px grid (2 px for xxs); page is the page margin.
 abstract final class Oito2SpacingTokens {
-  /// The `spacing.xxs` token. Value: 2 px.
+  /// The smallest fixed spacing. Value: 2 px.
   static const double xxs = 2.0;
 
-  /// The `spacing.xs` token. Value: 4 px.
+  /// Extra-small fixed spacing. Value: 4 px.
   static const double xs = 4.0;
 
-  /// The `spacing.sm` token. Value: 8 px.
+  /// Small fixed spacing. Value: 8 px.
   static const double sm = 8.0;
 
-  /// The `spacing.md` token. Value: 12 px.
+  /// Medium fixed spacing. Value: 12 px.
   static const double md = 12.0;
 
-  /// The `spacing.lg` token. Value: 16 px.
+  /// Large fixed spacing. Value: 16 px.
   static const double lg = 16.0;
 
-  /// The `spacing.page` token. Value: 20 px.
+  /// The default padding around page content. Value: 20 px.
   static const double page = 20.0;
 
-  /// The `spacing.xl` token. Value: 24 px.
+  /// Extra-large fixed spacing. Value: 24 px.
   static const double xl = 24.0;
 
-  /// The `spacing.xxl` token. Value: 32 px.
+  /// Extra-extra-large fixed spacing. Value: 32 px.
   static const double xxl = 32.0;
 
-  /// The `spacing.xxxl` token. Value: 48 px.
+  /// The largest fixed spacing. Value: 48 px.
   static const double xxxl = 48.0;
 }
 
 /// Spacing per density profile (the COSMIC Density scale); standard equals the
 /// fixed scale.
 abstract final class Oito2DensityTokens {
-  /// The `density.compact.xs` token. Value: 4 px.
+  /// Extra-small spacing at the compact density. Value: 4 px.
   static const double compactXs = 4.0;
 
-  /// The `density.compact.sm` token. Value: 4 px.
+  /// Small spacing at the compact density. Value: 4 px.
   static const double compactSm = 4.0;
 
-  /// The `density.compact.md` token. Value: 8 px.
+  /// Medium spacing at the compact density. Value: 8 px.
   static const double compactMd = 8.0;
 
-  /// The `density.compact.lg` token. Value: 8 px.
+  /// Large spacing at the compact density. Value: 8 px.
   static const double compactLg = 8.0;
 
-  /// The `density.compact.xl` token. Value: 16 px.
+  /// Extra-large spacing at the compact density. Value: 16 px.
   static const double compactXl = 16.0;
 
-  /// The `density.compact.xxl` token. Value: 24 px.
+  /// Extra-extra-large spacing at the compact density. Value: 24 px.
   static const double compactXxl = 24.0;
 
-  /// The `density.compact.xxxl` token. Value: 32 px.
+  /// The largest spacing at the compact density. Value: 32 px.
   static const double compactXxxl = 32.0;
 
-  /// The `density.standard.xs` token. Value: 4 px.
+  /// Extra-small spacing at the standard (the default) density. Value: 4 px.
   static const double standardXs = 4.0;
 
-  /// The `density.standard.sm` token. Value: 8 px.
+  /// Small spacing at the standard (the default) density. Value: 8 px.
   static const double standardSm = 8.0;
 
-  /// The `density.standard.md` token. Value: 12 px.
+  /// Medium spacing at the standard (the default) density. Value: 12 px.
   static const double standardMd = 12.0;
 
-  /// The `density.standard.lg` token. Value: 16 px.
+  /// Large spacing at the standard (the default) density. Value: 16 px.
   static const double standardLg = 16.0;
 
-  /// The `density.standard.xl` token. Value: 24 px.
+  /// Extra-large spacing at the standard (the default) density. Value: 24 px.
   static const double standardXl = 24.0;
 
-  /// The `density.standard.xxl` token. Value: 32 px.
+  /// Extra-extra-large spacing at the standard (the default) density. Value: 32
+  /// px.
   static const double standardXxl = 32.0;
 
-  /// The `density.standard.xxxl` token. Value: 48 px.
+  /// The largest spacing at the standard (the default) density. Value: 48 px.
   static const double standardXxxl = 48.0;
 
-  /// The `density.spacious.xs` token. Value: 8 px.
+  /// Extra-small spacing at the spacious density. Value: 8 px.
   static const double spaciousXs = 8.0;
 
-  /// The `density.spacious.sm` token. Value: 12 px.
+  /// Small spacing at the spacious density. Value: 12 px.
   static const double spaciousSm = 12.0;
 
-  /// The `density.spacious.md` token. Value: 16 px.
+  /// Medium spacing at the spacious density. Value: 16 px.
   static const double spaciousMd = 16.0;
 
-  /// The `density.spacious.lg` token. Value: 24 px.
+  /// Large spacing at the spacious density. Value: 24 px.
   static const double spaciousLg = 24.0;
 
-  /// The `density.spacious.xl` token. Value: 32 px.
+  /// Extra-large spacing at the spacious density. Value: 32 px.
   static const double spaciousXl = 32.0;
 
-  /// The `density.spacious.xxl` token. Value: 48 px.
+  /// Extra-extra-large spacing at the spacious density. Value: 48 px.
   static const double spaciousXxl = 48.0;
 
-  /// The `density.spacious.xxxl` token. Value: 64 px.
+  /// The largest spacing at the spacious density. Value: 64 px.
   static const double spaciousXxxl = 64.0;
 }
 
@@ -384,7 +392,8 @@ abstract final class Oito2SizeTokens {
   static const double minTouchTarget = 48.0;
 }
 
-/// The `motion` tokens of OITO2 UI.
+/// Animation durations and easing; every animation is skipped when the system
+/// asks for reduced motion.
 abstract final class Oito2MotionTokens {
   /// Small state changes, such as hover and press. Value: 100 ms.
   static const Duration durationFast = Duration(milliseconds: 100);
@@ -407,7 +416,7 @@ abstract final class Oito2MotionTokens {
   );
 }
 
-/// The `typography` tokens of OITO2 UI.
+/// Font families, sizes and weights, and the text style scale.
 abstract final class Oito2TypographyTokens {
   /// Interface font, bundled by the SDKs. Value: Inter.
   static const String fontFamilyUi = 'Inter';
@@ -450,7 +459,7 @@ abstract final class Oito2TypographyTokens {
   /// Weight of headlines, titles and labelLarge. Value: 600.
   static const int fontWeightEmphasis = 600;
 
-  /// The `typography.scale.displayLarge` token.
+  /// The largest display text.
   static const Oito2TextStyleToken scaleDisplayLarge = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 57.0,
@@ -459,7 +468,7 @@ abstract final class Oito2TypographyTokens {
     lineHeight: 1.12,
   );
 
-  /// The `typography.scale.displayMedium` token.
+  /// Medium display text.
   static const Oito2TextStyleToken scaleDisplayMedium = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 45.0,
@@ -468,7 +477,7 @@ abstract final class Oito2TypographyTokens {
     lineHeight: 1.16,
   );
 
-  /// The `typography.scale.displaySmall` token.
+  /// Small display text.
   static const Oito2TextStyleToken scaleDisplaySmall = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 36.0,
@@ -477,7 +486,7 @@ abstract final class Oito2TypographyTokens {
     lineHeight: 1.22,
   );
 
-  /// The `typography.scale.headlineLarge` token.
+  /// The largest headline.
   static const Oito2TextStyleToken scaleHeadlineLarge = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 32.0,
@@ -486,7 +495,7 @@ abstract final class Oito2TypographyTokens {
     lineHeight: 1.25,
   );
 
-  /// The `typography.scale.headlineMedium` token.
+  /// Medium headline.
   static const Oito2TextStyleToken scaleHeadlineMedium = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 28.0,
@@ -495,7 +504,7 @@ abstract final class Oito2TypographyTokens {
     lineHeight: 1.29,
   );
 
-  /// The `typography.scale.headlineSmall` token.
+  /// Small headline.
   static const Oito2TextStyleToken scaleHeadlineSmall = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 24.0,
@@ -504,7 +513,7 @@ abstract final class Oito2TypographyTokens {
     lineHeight: 1.33,
   );
 
-  /// The `typography.scale.titleLarge` token.
+  /// Page title.
   static const Oito2TextStyleToken scaleTitleLarge = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 22.0,
@@ -513,7 +522,7 @@ abstract final class Oito2TypographyTokens {
     lineHeight: 1.27,
   );
 
-  /// The `typography.scale.titleMedium` token.
+  /// Section title.
   static const Oito2TextStyleToken scaleTitleMedium = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 15.0,
@@ -522,7 +531,7 @@ abstract final class Oito2TypographyTokens {
     lineHeight: 1.4666666666666666,
   );
 
-  /// The `typography.scale.titleSmall` token.
+  /// Small title.
   static const Oito2TextStyleToken scaleTitleSmall = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 14.0,
@@ -531,7 +540,7 @@ abstract final class Oito2TypographyTokens {
     lineHeight: 1.43,
   );
 
-  /// The `typography.scale.bodyLarge` token.
+  /// Large body text, for reading-focused content.
   static const Oito2TextStyleToken scaleBodyLarge = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 16.0,
@@ -540,7 +549,7 @@ abstract final class Oito2TypographyTokens {
     lineHeight: 1.5,
   );
 
-  /// The `typography.scale.bodyMedium` token.
+  /// Body text, the default for the interface.
   static const Oito2TextStyleToken scaleBodyMedium = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 14.0,
@@ -549,7 +558,7 @@ abstract final class Oito2TypographyTokens {
     lineHeight: 1.43,
   );
 
-  /// The `typography.scale.bodySmall` token.
+  /// Small body text, such as secondary lines.
   static const Oito2TextStyleToken scaleBodySmall = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 13.0,
@@ -558,7 +567,7 @@ abstract final class Oito2TypographyTokens {
     lineHeight: 1.3846153846153846,
   );
 
-  /// The `typography.scale.labelLarge` token.
+  /// Labels of buttons and fields.
   static const Oito2TextStyleToken scaleLabelLarge = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 14.0,
@@ -567,7 +576,7 @@ abstract final class Oito2TypographyTokens {
     lineHeight: 1.43,
   );
 
-  /// The `typography.scale.labelMedium` token.
+  /// Medium labels.
   static const Oito2TextStyleToken scaleLabelMedium = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 12.0,
@@ -576,7 +585,7 @@ abstract final class Oito2TypographyTokens {
     lineHeight: 1.33,
   );
 
-  /// The `typography.scale.labelSmall` token.
+  /// Caption, the smallest text.
   static const Oito2TextStyleToken scaleLabelSmall = Oito2TextStyleToken(
     fontFamily: 'Inter',
     fontSize: 12.0,

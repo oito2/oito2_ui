@@ -1,0 +1,52 @@
+# Spacing and sizes
+
+🌐 **Language:** English · [Português](../pt-br/spacing.md)
+
+Values: [`spacing`, `density` and `size` tokens](tokens.md#spacing).
+
+## Grid
+
+Everything sits on a **4 px grid**: spacing, sizes and positions are multiples of 4, with 2 px as the only finer step (hairline gaps, the focus ring).
+
+## Spacing and density
+
+There are two kinds of spacing:
+
+| Kind | Tokens | Use |
+|---|---|---|
+| **Density spacing** | `density.<density>.xs` … `xxxl` | The inner spacing of components and layouts: paddings, gaps between items. It follows the density |
+| **Fixed spacing** | `spacing.xxs` … `xxxl`, `spacing.page` | Spacing that must not change with the density, such as the gap between an icon and its label. `spacing.page` (20 px) is the default padding around page content |
+
+The user picks one of three densities, from the COSMIC desktop:
+
+| Step | Compact | Standard (default) | Spacious |
+|---|---|---|---|
+| `xs` | 4 | 4 | 8 |
+| `sm` | 4 | 8 | 12 |
+| `md` | 8 | 12 | 16 |
+| `lg` | 8 | 16 | 24 |
+| `xl` | 16 | 24 | 32 |
+| `xxl` | 24 | 32 | 48 |
+| `xxxl` | 32 | 48 | 64 |
+
+- The density changes **only spacing**: never radii, font sizes or control heights.
+- The default is **standard**; on COSMIC the density follows the system, and on touch platforms it is always standard.
+- A component padding given explicitly by the app stays fixed; otherwise it follows the density.
+
+## Sizes
+
+| Size | Token | Value |
+|---|---|---|
+| Control height: buttons, single-line fields, list and table rows | `size.buttonHeight`, `size.touchButtonHeight` | 40 px, with pointer and with touch |
+| Items inside a title bar (pointer) | `size.titleBarItemHeight` | 32 px |
+| Title bar | `size.titleBarHeight` | 40 px |
+| Status bar | `size.statusBarHeight` | 26 px |
+| Icon in a control | `size.iconSize`, `size.iconSizeLarge` | 16 px with pointer, 20 px with touch |
+| Linear progress bar | `size.progressHeight` | 6 px |
+| Focus ring | `size.focusBorderWidth` | 2 px |
+| Window buttons | `size.windowControlSize`, `size.windowsWindowControlWidth` | 24 px; 46 px wide on Windows |
+| Minimum target | `size.minPointerTarget`, `size.minTouchTarget` | 24 px with pointer, 48 × 48 px with touch |
+
+- Every single-line field has the control height, including the tags field.
+- A field's label sits **above the field, outside its border**, in the `labelLarge` style with a 4 px gap; it never floats on the border.
+- Rows of lists, trees and tables take the control height unless a component needs more, so a list keeps the rhythm of the buttons around it.

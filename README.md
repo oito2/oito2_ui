@@ -24,6 +24,7 @@ OITO2 UI is a design system for desktop, mobile and web applications. This repos
 
 What is here today:
 
+- **Guidelines** (`docs/en/`, with a Portuguese mirror in `docs/pt-br/`): principles, foundations (color, typography, shape, spacing, elevation and motion, icons), layout, adaptation, accessibility, content, the component catalog with its status in each SDK, names and versions with the stability policy, and the token reference generated from the tokens. Start at [`docs/en/README.md`](docs/en/README.md).
 - **Design tokens** (`tokens/`): colors (brand accents, neutral palettes, status colors and base syntax colors for light and dark), corner radii per roundness, spacing per density, component sizes, typography and motion, written in the [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) (DTCG).
 - **Text catalog** (`l10n/`): the texts the widgets show by themselves, in English and Brazilian Portuguese, as ARB files with ICU messages; and the **password word lists** (`data/password/`) of the password strength estimate.
 - **Behavior specification** (`spec/`) and **conformance vectors** (`conformance/`): the rules every SDK follows — contrast, color schemes and theme presets, desktop and platform detection, window buttons, formatting, password strength, QR codes, gitignore matching, MIME icons, syntax roles, widget rules and texts — each with input and expected-output cases that an SDK runs as tests. See [`spec/README.md`](spec/README.md).
@@ -32,8 +33,6 @@ What is here today:
   - [`oito2_ui_tokens`](https://pub.dev/packages/oito2_ui_tokens) on pub.dev (`packages/dart/oito2_ui_tokens`): pure Dart, no Flutter;
   - [`oito2_ui`](https://crates.io/crates/oito2_ui) on crates.io (`packages/rust/oito2_ui`): Rust constants, no dependencies;
   - [`@oito2/ui`](https://www.npmjs.com/package/@oito2/ui) on npm (`packages/npm/ui`): CSS custom properties and an ES module with TypeScript declarations, no build step.
-
-Planned for the 0.4 spec: the guidelines in English and Portuguese.
 
 ## Prerequisites & Quick Installation
 
@@ -65,6 +64,7 @@ cargo test --manifest-path generator/Cargo.toml
 
 ## Documentation
 
+- [Guidelines](docs/en/README.md): how an OITO2 app looks, behaves and speaks; [token reference](docs/en/tokens.md); [names and versions](docs/en/names-and-versions.md).
 - [Behavior specification](spec/README.md): the rules and the conformance vector format.
 - [Contributing](CONTRIBUTING.md): development setup, checks, and how to change a token or a rule.
 - [Code of Conduct](CODE_OF_CONDUCT.md)

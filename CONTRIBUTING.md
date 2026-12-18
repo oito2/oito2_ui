@@ -109,6 +109,8 @@ Write a concise summary line explaining why the change was made; the diff alread
 
 Root documents (README, CONTRIBUTING, CODE_OF_CONDUCT) are in English at the root, with Portuguese mirrors in [`docs/pt-br/`](docs/pt-br/) (`leiame.md`, `contribuindo.md`, `codigo-de-conduta.md`); update both languages in the same pull request.
 
+The guidelines are in [`docs/en/`](docs/en/), with a Portuguese mirror of each page under the same file name in [`docs/pt-br/`](docs/pt-br/); update both in the same pull request. They state rules and name the tokens; they don't repeat token values. The token reference, [`docs/en/tokens.md`](docs/en/tokens.md), is generated from the token descriptions by `oito2-ui-gen` (English only): change a token's `$description` and regenerate it, never edit it by hand. The guidelines are licensed under CC BY-SA 4.0 ([`docs/LICENSE`](docs/LICENSE)).
+
 Add an entry under `[Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) for every user-facing change, and in the package's own `CHANGELOG.md` when a package changes. The changelogs follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and are kept in English only.
 
 ## Pull requests

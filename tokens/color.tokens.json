@@ -1,6 +1,7 @@
 {
   "color": {
     "$type": "color",
+    "$description": "Colors: the brand accents, and the neutral, status and base syntax colors for light and dark schemes.",
     "accent": {
       "$description": "Named accents of the base scheme, taken from the oito2 brand colors.",
       "blue": {

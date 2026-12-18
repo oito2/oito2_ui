@@ -2,7 +2,8 @@
 
 //! The design tokens of OITO2 UI, one module per token group.
 
-/// The `color` tokens of OITO2 UI.
+/// Colors: the brand accents, and the neutral, status and base syntax colors for light and dark
+/// schemes.
 pub mod color {
     use crate::Color;
 
@@ -195,145 +196,145 @@ pub mod color {
 
 /// Corner radii per roundness profile (the COSMIC Roundness scale).
 pub mod radius {
-    /// The `radius.round.xs` token. Value: 4 px.
+    /// Check boxes, and menus and dropdown lists with their items. Value: 4 px.
     pub const ROUND_XS: f64 = 4.0;
 
-    /// The `radius.round.s` token. Value: 8 px.
+    /// Text fields, navigation and sidebar items, chips, tooltips and islands. Value: 8 px.
     pub const ROUND_S: f64 = 8.0;
 
-    /// The `radius.round.m` token. Value: 16 px.
+    /// Cards, popovers, dialogs and sheets. Value: 16 px.
     pub const ROUND_M: f64 = 16.0;
 
-    /// The `radius.round.l` token. Value: 32 px.
+    /// Large app surfaces. Value: 32 px.
     pub const ROUND_L: f64 = 32.0;
 
-    /// The `radius.round.full` token. Value: 9999 px.
+    /// Buttons, the search field and badges: a pill at the round level. Value: 9999 px.
     pub const ROUND_FULL: f64 = 9999.0;
 
-    /// The `radius.slightlyRound.xs` token. Value: 2 px.
+    /// Check boxes, and menus and dropdown lists with their items. Value: 2 px.
     pub const SLIGHTLY_ROUND_XS: f64 = 2.0;
 
-    /// The `radius.slightlyRound.s` token. Value: 8 px.
+    /// Text fields, navigation and sidebar items, chips, tooltips and islands. Value: 8 px.
     pub const SLIGHTLY_ROUND_S: f64 = 8.0;
 
-    /// The `radius.slightlyRound.m` token. Value: 8 px.
+    /// Cards, popovers, dialogs and sheets. Value: 8 px.
     pub const SLIGHTLY_ROUND_M: f64 = 8.0;
 
-    /// The `radius.slightlyRound.l` token. Value: 8 px.
+    /// Large app surfaces. Value: 8 px.
     pub const SLIGHTLY_ROUND_L: f64 = 8.0;
 
-    /// The `radius.slightlyRound.full` token. Value: 8 px.
+    /// Buttons, the search field and badges: a pill at the round level. Value: 8 px.
     pub const SLIGHTLY_ROUND_FULL: f64 = 8.0;
 
-    /// The `radius.square.xs` token. Value: 2 px.
+    /// Check boxes, and menus and dropdown lists with their items. Value: 2 px.
     pub const SQUARE_XS: f64 = 2.0;
 
-    /// The `radius.square.s` token. Value: 2 px.
+    /// Text fields, navigation and sidebar items, chips, tooltips and islands. Value: 2 px.
     pub const SQUARE_S: f64 = 2.0;
 
-    /// The `radius.square.m` token. Value: 2 px.
+    /// Cards, popovers, dialogs and sheets. Value: 2 px.
     pub const SQUARE_M: f64 = 2.0;
 
-    /// The `radius.square.l` token. Value: 2 px.
+    /// Large app surfaces. Value: 2 px.
     pub const SQUARE_L: f64 = 2.0;
 
-    /// The `radius.square.full` token. Value: 2 px.
+    /// Buttons, the search field and badges: a pill at the round level. Value: 2 px.
     pub const SQUARE_FULL: f64 = 2.0;
 }
 
 /// Fixed spacing scale on a 4 px grid (2 px for xxs); page is the page margin.
 pub mod spacing {
-    /// The `spacing.xxs` token. Value: 2 px.
+    /// The smallest fixed spacing. Value: 2 px.
     pub const XXS: f64 = 2.0;
 
-    /// The `spacing.xs` token. Value: 4 px.
+    /// Extra-small fixed spacing. Value: 4 px.
     pub const XS: f64 = 4.0;
 
-    /// The `spacing.sm` token. Value: 8 px.
+    /// Small fixed spacing. Value: 8 px.
     pub const SM: f64 = 8.0;
 
-    /// The `spacing.md` token. Value: 12 px.
+    /// Medium fixed spacing. Value: 12 px.
     pub const MD: f64 = 12.0;
 
-    /// The `spacing.lg` token. Value: 16 px.
+    /// Large fixed spacing. Value: 16 px.
     pub const LG: f64 = 16.0;
 
-    /// The `spacing.page` token. Value: 20 px.
+    /// The default padding around page content. Value: 20 px.
     pub const PAGE: f64 = 20.0;
 
-    /// The `spacing.xl` token. Value: 24 px.
+    /// Extra-large fixed spacing. Value: 24 px.
     pub const XL: f64 = 24.0;
 
-    /// The `spacing.xxl` token. Value: 32 px.
+    /// Extra-extra-large fixed spacing. Value: 32 px.
     pub const XXL: f64 = 32.0;
 
-    /// The `spacing.xxxl` token. Value: 48 px.
+    /// The largest fixed spacing. Value: 48 px.
     pub const XXXL: f64 = 48.0;
 }
 
 /// Spacing per density profile (the COSMIC Density scale); standard equals the fixed scale.
 pub mod density {
-    /// The `density.compact.xs` token. Value: 4 px.
+    /// Extra-small spacing at the compact density. Value: 4 px.
     pub const COMPACT_XS: f64 = 4.0;
 
-    /// The `density.compact.sm` token. Value: 4 px.
+    /// Small spacing at the compact density. Value: 4 px.
     pub const COMPACT_SM: f64 = 4.0;
 
-    /// The `density.compact.md` token. Value: 8 px.
+    /// Medium spacing at the compact density. Value: 8 px.
     pub const COMPACT_MD: f64 = 8.0;
 
-    /// The `density.compact.lg` token. Value: 8 px.
+    /// Large spacing at the compact density. Value: 8 px.
     pub const COMPACT_LG: f64 = 8.0;
 
-    /// The `density.compact.xl` token. Value: 16 px.
+    /// Extra-large spacing at the compact density. Value: 16 px.
     pub const COMPACT_XL: f64 = 16.0;
 
-    /// The `density.compact.xxl` token. Value: 24 px.
+    /// Extra-extra-large spacing at the compact density. Value: 24 px.
     pub const COMPACT_XXL: f64 = 24.0;
 
-    /// The `density.compact.xxxl` token. Value: 32 px.
+    /// The largest spacing at the compact density. Value: 32 px.
     pub const COMPACT_XXXL: f64 = 32.0;
 
-    /// The `density.standard.xs` token. Value: 4 px.
+    /// Extra-small spacing at the standard (the default) density. Value: 4 px.
     pub const STANDARD_XS: f64 = 4.0;
 
-    /// The `density.standard.sm` token. Value: 8 px.
+    /// Small spacing at the standard (the default) density. Value: 8 px.
     pub const STANDARD_SM: f64 = 8.0;
 
-    /// The `density.standard.md` token. Value: 12 px.
+    /// Medium spacing at the standard (the default) density. Value: 12 px.
     pub const STANDARD_MD: f64 = 12.0;
 
-    /// The `density.standard.lg` token. Value: 16 px.
+    /// Large spacing at the standard (the default) density. Value: 16 px.
     pub const STANDARD_LG: f64 = 16.0;
 
-    /// The `density.standard.xl` token. Value: 24 px.
+    /// Extra-large spacing at the standard (the default) density. Value: 24 px.
     pub const STANDARD_XL: f64 = 24.0;
 
-    /// The `density.standard.xxl` token. Value: 32 px.
+    /// Extra-extra-large spacing at the standard (the default) density. Value: 32 px.
     pub const STANDARD_XXL: f64 = 32.0;
 
-    /// The `density.standard.xxxl` token. Value: 48 px.
+    /// The largest spacing at the standard (the default) density. Value: 48 px.
     pub const STANDARD_XXXL: f64 = 48.0;
 
-    /// The `density.spacious.xs` token. Value: 8 px.
+    /// Extra-small spacing at the spacious density. Value: 8 px.
     pub const SPACIOUS_XS: f64 = 8.0;
 
-    /// The `density.spacious.sm` token. Value: 12 px.
+    /// Small spacing at the spacious density. Value: 12 px.
     pub const SPACIOUS_SM: f64 = 12.0;
 
-    /// The `density.spacious.md` token. Value: 16 px.
+    /// Medium spacing at the spacious density. Value: 16 px.
     pub const SPACIOUS_MD: f64 = 16.0;
 
-    /// The `density.spacious.lg` token. Value: 24 px.
+    /// Large spacing at the spacious density. Value: 24 px.
     pub const SPACIOUS_LG: f64 = 24.0;
 
-    /// The `density.spacious.xl` token. Value: 32 px.
+    /// Extra-large spacing at the spacious density. Value: 32 px.
     pub const SPACIOUS_XL: f64 = 32.0;
 
-    /// The `density.spacious.xxl` token. Value: 48 px.
+    /// Extra-extra-large spacing at the spacious density. Value: 48 px.
     pub const SPACIOUS_XXL: f64 = 48.0;
 
-    /// The `density.spacious.xxxl` token. Value: 64 px.
+    /// The largest spacing at the spacious density. Value: 64 px.
     pub const SPACIOUS_XXXL: f64 = 64.0;
 }
 
@@ -379,7 +380,8 @@ pub mod size {
     pub const MIN_TOUCH_TARGET: f64 = 48.0;
 }
 
-/// The `motion` tokens of OITO2 UI.
+/// Animation durations and easing; every animation is skipped when the system asks for reduced
+/// motion.
 pub mod motion {
     use crate::CubicBezier;
     use core::time::Duration;
@@ -400,7 +402,7 @@ pub mod motion {
     pub const EASING_STANDARD: CubicBezier = CubicBezier::new(0.2, 0.0, 0.0, 1.0);
 }
 
-/// The `typography` tokens of OITO2 UI.
+/// Font families, sizes and weights, and the text style scale.
 pub mod typography {
     use crate::TextStyle;
 
@@ -445,7 +447,7 @@ pub mod typography {
     /// Weight of headlines, titles and labelLarge. Value: 600.
     pub const FONT_WEIGHT_EMPHASIS: u16 = 600;
 
-    /// The `typography.scale.displayLarge` token.
+    /// The largest display text.
     pub const SCALE_DISPLAY_LARGE: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 57.0,
@@ -454,7 +456,7 @@ pub mod typography {
         line_height: 1.12,
     };
 
-    /// The `typography.scale.displayMedium` token.
+    /// Medium display text.
     pub const SCALE_DISPLAY_MEDIUM: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 45.0,
@@ -463,7 +465,7 @@ pub mod typography {
         line_height: 1.16,
     };
 
-    /// The `typography.scale.displaySmall` token.
+    /// Small display text.
     pub const SCALE_DISPLAY_SMALL: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 36.0,
@@ -472,7 +474,7 @@ pub mod typography {
         line_height: 1.22,
     };
 
-    /// The `typography.scale.headlineLarge` token.
+    /// The largest headline.
     pub const SCALE_HEADLINE_LARGE: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 32.0,
@@ -481,7 +483,7 @@ pub mod typography {
         line_height: 1.25,
     };
 
-    /// The `typography.scale.headlineMedium` token.
+    /// Medium headline.
     pub const SCALE_HEADLINE_MEDIUM: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 28.0,
@@ -490,7 +492,7 @@ pub mod typography {
         line_height: 1.29,
     };
 
-    /// The `typography.scale.headlineSmall` token.
+    /// Small headline.
     pub const SCALE_HEADLINE_SMALL: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 24.0,
@@ -499,7 +501,7 @@ pub mod typography {
         line_height: 1.33,
     };
 
-    /// The `typography.scale.titleLarge` token.
+    /// Page title.
     pub const SCALE_TITLE_LARGE: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 22.0,
@@ -508,7 +510,7 @@ pub mod typography {
         line_height: 1.27,
     };
 
-    /// The `typography.scale.titleMedium` token.
+    /// Section title.
     pub const SCALE_TITLE_MEDIUM: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 15.0,
@@ -517,7 +519,7 @@ pub mod typography {
         line_height: 1.4666666666666666,
     };
 
-    /// The `typography.scale.titleSmall` token.
+    /// Small title.
     pub const SCALE_TITLE_SMALL: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 14.0,
@@ -526,7 +528,7 @@ pub mod typography {
         line_height: 1.43,
     };
 
-    /// The `typography.scale.bodyLarge` token.
+    /// Large body text, for reading-focused content.
     pub const SCALE_BODY_LARGE: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 16.0,
@@ -535,7 +537,7 @@ pub mod typography {
         line_height: 1.5,
     };
 
-    /// The `typography.scale.bodyMedium` token.
+    /// Body text, the default for the interface.
     pub const SCALE_BODY_MEDIUM: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 14.0,
@@ -544,7 +546,7 @@ pub mod typography {
         line_height: 1.43,
     };
 
-    /// The `typography.scale.bodySmall` token.
+    /// Small body text, such as secondary lines.
     pub const SCALE_BODY_SMALL: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 13.0,
@@ -553,7 +555,7 @@ pub mod typography {
         line_height: 1.3846153846153846,
     };
 
-    /// The `typography.scale.labelLarge` token.
+    /// Labels of buttons and fields.
     pub const SCALE_LABEL_LARGE: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 14.0,
@@ -562,7 +564,7 @@ pub mod typography {
         line_height: 1.43,
     };
 
-    /// The `typography.scale.labelMedium` token.
+    /// Medium labels.
     pub const SCALE_LABEL_MEDIUM: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 12.0,
@@ -571,7 +573,7 @@ pub mod typography {
         line_height: 1.33,
     };
 
-    /// The `typography.scale.labelSmall` token.
+    /// Caption, the smallest text.
     pub const SCALE_LABEL_SMALL: TextStyle = TextStyle {
         font_family: "Inter",
         font_size: 12.0,

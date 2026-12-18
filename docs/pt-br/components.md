@@ -1,0 +1,162 @@
+# Componentes
+
+🌐 **Idioma:** [English](../en/components.md) · Português
+
+Os componentes do OITO2 UI, por família, com seu status em cada SDK. Um componente segue os [fundamentos](README.md#conteúdo) e as regras de [acessibilidade](accessibility.md) em todo SDK; onde seu comportamento pode ser medido, a coluna **Regras** leva à sua especificação e aos seus vetores de conformidade.
+
+Os controles padrão que todo toolkit tem (botões, campos de texto, diálogos, menus, chips, tooltips) não estão listados: os SDKs estilizam os controles do próprio toolkit com o tema OITO2, então eles seguem os mesmos fundamentos.
+
+Status:
+
+| Marca | Significado |
+|---|---|
+| ✓ | Disponível na versão atual do SDK (Flutter 0.3.1); o pacote é indicado quando não é o principal |
+| — | Planejado: o SDK o implementa a caminho do OITO2 UI 1.0 |
+
+Os SDKs Iced e Svelte estão sendo reconstruídos sobre este produto; seus componentes chegam com as versões 0.4 deles.
+
+
+## Ações
+
+| Componente | Finalidade | Regras | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Botão de ícone (Icon button) | Um botão quadrado só com um ícone, na altura de controle |  | ✓ | — | — |
+| Botão de opção (Option button) | Um botão pequeno com contorno para opções secundárias, como os botões ao lado de uma lista |  | ✓ | — | — |
+| Botão dividido (Split button) | Uma ação principal com um menu anexado de ações relacionadas |  | ✓ | — | — |
+| Botão ocupado (Busy button) | Mostra um estado de ocupado em qualquer botão sem mudar seu tamanho |  | ✓ | — | — |
+| Botão de copiar (Copy button) | Copia um texto para a área de transferência |  | ✓ | — | — |
+| Grupo de alternância (Toggle group) | Uma fileira unida de botões que ligam e desligam, como a formatação de texto |  | ✓ | — | — |
+| Paleta de comandos (Command palette) | Busca e executa os comandos do app, com seus atalhos |  | ✓ | — | — |
+| Botão de busca de comandos (Command search button) | O campo que imita um campo de busca e abre a paleta de comandos |  | ✓ | — | — |
+| Gatilho de download (Download trigger) | Salva um arquivo montado sob demanda |  | ✓ `oito2_ui_files` | — | — |
+
+## Seleção e entrada
+
+| Componente | Finalidade | Regras | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Caixa de seleção, botão de seleção (Checkbox, check button) | Uma caixa de seleção, sozinha ou com um rótulo clicável |  | ✓ | — | — |
+| Botão de opção única, botão de rádio (Radio, radio button) | Um botão de opção única, sozinho ou com um rótulo clicável |  | ✓ | — | — |
+| Interruptor, botão interruptor (Switch, switch button) | Um interruptor, sozinho ou com um rótulo clicável |  | ✓ | — | — |
+| Botão de alternância (Toggle button) | Uma linha compacta com um controle de alternância, um título e um subtítulo |  | ✓ | — | — |
+| Grupo de segmentos (Segment group) | Escolhas mutuamente exclusivas com um marcador deslizante |  | ✓ | — | — |
+| Barra de chips de escolha (Choice chip bar) | Filtros escolhidos em segmentos em pílula conectados |  | ✓ | — | — |
+| Controle deslizante, controle deslizante de ângulo (Slider, angle slider) | Um valor em uma trilha; um ângulo em um mostrador |  | ✓ | — | — |
+| Avaliação (Rating) | Uma fileira de estrelas |  | ✓ | — | — |
+| Disco de cor, seletor de cor (Color disk, color picker) | Uma amostra selecionável; um seletor de cor completo |  | ✓ | — | — |
+| Calendário (Calendar) | Uma grade de mês que escolhe uma data ou um intervalo |  | ✓ | — | — |
+| Entrada de data e hora (Date and time entry) | Um campo de data e um de hora que resultam em um único valor |  | ✓ | — | — |
+| Entrada numérica (Number entry) | Um campo numérico com botões de diminuir e aumentar |  | ✓ | — | — |
+| Entrada de PIN (PIN entry) | Um código em células de um caractere |  | ✓ | — | — |
+| Entrada segmentada (Segmented entry) | Campos curtos unidos por um delimitador, como um endereço IP |  | ✓ | — | — |
+| Campo de senha (Password field) | Mostra ou oculta o texto e avisa sobre o Caps Lock; com a estimativa de [força da senha](../../spec/password.md) |  | ✓ | — | — |
+| Campo de busca (Search field) | Um campo com um ícone de busca e um botão de limpar |  | ✓ | — | — |
+| Campo de tags (Tags field) | Tags como chips com uma entrada de texto depois delas |  | ✓ | — | — |
+| Preenchimento automático (Autocomplete) | Um campo que sugere itens enquanto o usuário digita |  | ✓ | — | — |
+| Botão de menu suspenso (Popup menu button) | Um botão com aparência de campo que abre um menu de escolhas |  | ✓ | — | — |
+| Rótulo editável (Editable label) | Um rótulo que vira um campo para renomeá-lo no lugar |  | ✓ | — | — |
+| Formulário (Form) | Agrupa campos, valida-os e reporta os erros |  | ✓ | — | — |
+| Envio de arquivos (File upload) | Uma área de soltar e a lista de arquivos aceitos e recusados |  | ✓ `oito2_ui_files` | — | — |
+| Quadro de assinatura (Signature pad) | Uma área para assinar com ponteiro, dedo ou caneta |  | ✓ `oito2_ui_extras` | — | — |
+| Recortador de imagem (Image cropper) | Amplia, move, gira e recorta uma imagem |  | ✓ `oito2_ui_extras` | — | — |
+
+## Navegação
+
+| Componente | Finalidade | Regras | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Página de navegação (Navigation page) | Navegação de nível superior que se adapta à largura e à entrada |  | ✓ | — | — |
+| Rail de navegação (Navigation rail) | Uma barra vertical de destinos: compacta, com rótulos ou estendida |  | ✓ | — | — |
+| Barra lateral (Sidebar) | A barra lateral do layout moldura e ilhas, com seções |  | ✓ | — | — |
+| Seletor de conta (Account switcher) | A conta atual com um menu para trocar para outra |  | ✓ | — | — |
+| Barra de menus (Menu bar) | O menu de texto clássico de um app |  | ✓ | — | — |
+| Menu de contexto (Context menu) | Um menu aberto por clique secundário, toque longo, Shift+F10 ou a tecla de menu |  | ✓ | — | — |
+| Barra de abas, abas verticais (Tab bar, vertical tabs) | Abas com um marcador arredondado; abas ao lado do seu conteúdo |  | ✓ | — | — |
+| Breadcrumb | Um caminho da raiz até a localização atual | [Recolhimento do breadcrumb](../../spec/widgets.md#breadcrumb-collapse) | ✓ | — | — |
+| Paginação (Pagination) | Botões de anterior, próximo e número de página |  | ✓ | — | — |
+| Indicador de página (Page indicator) | Pontos para a página atual de um carrossel |  | ✓ | — | — |
+| Etapas (Steps) | Um indicador de etapas com o conteúdo da etapa atual |  | ✓ | — | — |
+| Índice (Table of contents) | As seções de uma página, acompanhando a rolagem |  | ✓ | — | — |
+| Menu de navegação (Navigation menu) | Um menu de cabeçalho no estilo de sites, com painéis suspensos |  | ✓ `oito2_ui_extras` | — | — |
+
+## Layout e contêineres
+
+| Componente | Finalidade | Regras | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Ilha (Island) | Um cartão de conteúdo sobre a moldura |  | ✓ | — | — |
+| Seção (Section) | Um grupo de conteúdo com título em um contêiner com borda |  | ✓ | — | — |
+| Contêiner com borda (Border container) | Um contêiner com uma borda fina |  | ✓ | — | — |
+| Contêiner selecionável (Selectable container) | Um contêiner que pode ser selecionado, como em uma grade de escolhas |  | ✓ | — | — |
+| Expansível, painel de expansão (Expandable, expansion panel) | Um cabeçalho que mostra ou oculta conteúdo; um acordeão com borda |  | ✓ | — | — |
+| Tile, tile de lista (Tile, list tile) | Uma linha com widgets à frente e ao final, para listas e configurações |  | ✓ | — | — |
+| Lista de propriedades (Property list) | Rótulos e valores em duas colunas alinhadas |  | ✓ | — | — |
+| Vista dividida, divisor (Paned view, splitter) | Um painel e uma página; painéis com divisores arrastáveis |  | ✓ | — | — |
+| Página mestre e detalhe (Master and detail page) | Uma lista ao lado da página do item selecionado |  | ✓ | — | — |
+| Área de rolagem (Scroll area) | Uma caixa rolável com as barras de rolagem do tema |  | ✓ | — | — |
+| Sombra de fim de rolagem (Scroll undershoot) | Uma sombra suave nas bordas enquanto há mais a rolar |  | ✓ | — | — |
+| Painel flutuante (Floating panel) | Uma janela não modal dentro do app, como um inspetor |  | ✓ | — | — |
+| Banner | Um cartão clicável que promove conteúdo |  | ✓ | — | — |
+| Carrossel (Carousel) | Páginas mostradas uma de cada vez, com botões de anterior e próximo |  | ✓ | — | — |
+| Arrastável (Draggable) | Um widget movido com o ponteiro ou as setas do teclado |  | ✓ | — | — |
+| Marca-d'água, corte diagonal (Watermark, diagonal clip) | Auxiliares decorativos: uma marca discreta atrás do conteúdo; um corte diagonal |  | ✓ | — | — |
+
+## Janela
+
+| Componente | Finalidade | Regras | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Barra de título, barra de título da janela (Title bar, window title bar) | A barra do app com os botões da janela na disposição do sistema | [Window](../../spec/window.md) | ✓ | — | — |
+| Barra de cabeçalho (Header bar) | Uma barra de título que abriga os controles do app, como nos apps GNOME |  | ✓ | — | — |
+| Barra de título do diálogo (Dialog title bar) | O título de um diálogo e seu botão de fechar |  | ✓ | — | — |
+| Barra de status (Status bar) | A barra ao longo da base da janela |  | ✓ | — | — |
+| Painel de aparência (Appearance panel) | O estilo, o contraste, o acento, o arredondamento, a densidade e a decoração do usuário | [Platform](../../spec/platform.md) | ✓ | — | — |
+
+## Listas e dados
+
+| Componente | Finalidade | Regras | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Caixa de lista (List box) | Uma lista da qual o usuário seleciona |  | ✓ | — | — |
+| Lista virtual (Virtual list) | Uma lista de milhares de itens que constrói apenas as linhas visíveis |  | ✓ | — | — |
+| Tabela de dados (Data table) | Uma tabela ordenável com colunas fixas e flexíveis | [Ciclo de ordenação da tabela](../../spec/widgets.md#table-sort-cycle), [larguras das colunas](../../spec/widgets.md#table-column-widths) | ✓ | — | — |
+| Vista em árvore (Tree view) | Uma árvore com nós abertos, selecionados e marcados |  | ✓ | — | — |
+| Vista em árvore de JSON (JSON tree view) | Uma árvore de JSON decodificado nas cores de sintaxe |  | ✓ | — | — |
+| Grade de agenda semanal (Week schedule grid) | Uma semana de intervalos de tempo, um valor por intervalo | [Índice da agenda semanal](../../spec/widgets.md#week-schedule-index) | ✓ | — | — |
+| Sparkline | Um pequeno gráfico estático de uma série | [Estatísticas do sparkline](../../spec/widgets.md#sparkline-statistics) | ✓ | — | — |
+| Barra de uso (Usage bar) | Quanto de uma cota está em uso | [Barra de uso](../../spec/widgets.md#usage-bar) | ✓ | — | — |
+
+## Feedback
+
+| Componente | Finalidade | Regras | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Alerta (Alert) | Uma mensagem em linha sobre uma página ou tarefa, com o tom do seu tipo | [Pilha de alertas](../../spec/widgets.md#alert-stack) | ✓ | — | — |
+| Caixa de informação (Info box) | Uma caixa de mensagem com o tom do seu tipo | [Severidade da informação](../../spec/widgets.md#information-severity) | ✓ | — | — |
+| Pílula de status (Status pill) | Um rótulo compacto para o estado de um item |  | ✓ | — | — |
+| Página de status (Status page) | Uma mensagem centralizada para uma página vazia ou com falha |  | ✓ | — | — |
+| Indicador de progresso (Progress indicator) | Progresso linear ou circular |  | ✓ | — | — |
+| Skeleton | Formas provisórias enquanto o conteúdo carrega |  | ✓ | — | — |
+| Toasts | Mensagens curtas sobre o app, com ações opcionais |  | ✓ | — | — |
+| Tour | Um tour guiado que destaca partes da janela |  | ✓ | — | — |
+
+## Sobreposições
+
+| Componente | Finalidade | Regras | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Popover | Um painel não modal ancorado a um controle |  | ✓ | — | — |
+| Hover card | Detalhe extra sobre um elemento enquanto o ponteiro repousa nele |  | ✓ | — | — |
+| Sheet | Um painel que desliza a partir de uma borda |  | ✓ | — | — |
+
+## Texto, código e mídia
+
+| Componente | Finalidade | Regras | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Texto destacado (Highlighted text) | Texto com as ocorrências de uma busca enfatizadas |  | ✓ | — | — |
+| Marquee | Rola um texto que não cabe |  | ✓ | — | — |
+| Texto de cronômetro (Timer text) | Uma contagem regressiva ou cronômetro em algarismos tabulares |  | ✓ | — | — |
+| Bloco de código (Code block) | Código destacado somente leitura com um botão de copiar | [Destaque de sintaxe](../../spec/syntax.md) | ✓ `oito2_ui_syntax` | — | — |
+| Editor de código (Code editor) | Um campo de código editável com números de linha e marcadores |  | ✓ `oito2_ui_code_editor` | — | — |
+| Código QR (QR code) | Um código QR com a zona silenciosa padrão | [Códigos QR](../../spec/qr.md) | ✓ | — | — |
+| Avatar | Uma imagem, iniciais ou um ícone para uma pessoa ou coisa |  | ✓ | — | — |
+| Ícone provisório (Placeholder icon) | Um quadrado decorativo para uma imagem ausente |  | ✓ | — | — |
+| Ícone animado, alternância (Animated icon, swap) | Um ícone animado desenhado; uma alternância animada entre dois estados |  | ✓ | — | — |
+| Borda de foco (Focus border) | Desenha o anel de foco ao redor de um grupo de widgets |  | ✓ | — | — |
+
+## Como propor um componente
+
+Um novo componente começa como uma issue que descreve a necessidade, o componente existente a partir do qual ele não pode ser construído e seu comportamento com ponteiro, toque e teclado. Depois de aceito, ele é adicionado aqui com seu status, e toda regra que possa ser medida vai para a [especificação de comportamento](../../spec/README.md) com vetores de conformidade.

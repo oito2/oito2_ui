@@ -1,0 +1,162 @@
+# Components
+
+🌐 **Language:** English · [Português](../pt-br/components.md)
+
+The components of OITO2 UI, by family, with their status in each SDK. A component follows the [foundations](README.md#contents) and the [accessibility](accessibility.md) rules in every SDK; where its behavior can be measured, the **Rules** column links to its specification and conformance vectors.
+
+Standard controls that every toolkit has (buttons, text fields, dialogs, menus, chips, tooltips) are not listed: the SDKs style the toolkit's own controls with the OITO2 theme, so they follow the same foundations.
+
+Status:
+
+| Mark | Meaning |
+|---|---|
+| ✓ | Available in the SDK's current release (Flutter 0.3.1); the package is named when it is not the main one |
+| — | Planned: the SDK implements it on its way to OITO2 UI 1.0 |
+
+The Iced and Svelte SDKs are being rebuilt on this product; their components arrive with their 0.4 releases.
+
+
+## Actions
+
+| Component | Purpose | Rules | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Icon button | A square button with only an icon, at the control height |  | ✓ | — | — |
+| Option button | A small outlined button for secondary options, such as the buttons next to a list |  | ✓ | — | — |
+| Split button | A main action with an attached menu of related actions |  | ✓ | — | — |
+| Busy button | Shows a busy state on any button without changing its size |  | ✓ | — | — |
+| Copy button | Copies a text to the clipboard |  | ✓ | — | — |
+| Toggle group | A joined row of buttons that turn on and off, such as text formatting |  | ✓ | — | — |
+| Command palette | Searches and runs the app's commands, with their shortcuts |  | ✓ | — | — |
+| Command search button | The search field look-alike that opens the command palette |  | ✓ | — | — |
+| Download trigger | Saves a file built on demand |  | ✓ `oito2_ui_files` | — | — |
+
+## Selection and input
+
+| Component | Purpose | Rules | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Checkbox, check button | A check box, alone or with a clickable label |  | ✓ | — | — |
+| Radio, radio button | A radio button, alone or with a clickable label |  | ✓ | — | — |
+| Switch, switch button | A switch, alone or with a clickable label |  | ✓ | — | — |
+| Toggle button | A compact row with a toggle control, a title and a subtitle |  | ✓ | — | — |
+| Segment group | Mutually exclusive choices with a sliding marker |  | ✓ | — | — |
+| Choice chip bar | Filters picked from connected pill segments |  | ✓ | — | — |
+| Slider, angle slider | A value on a track; an angle on a dial |  | ✓ | — | — |
+| Rating | A row of stars |  | ✓ | — | — |
+| Color disk, color picker | A selectable swatch; a full color picker |  | ✓ | — | — |
+| Calendar | A month grid that picks a date or a range |  | ✓ | — | — |
+| Date and time entry | A date and a time field that give one value |  | ✓ | — | — |
+| Number entry | A number field with decrease and increase buttons |  | ✓ | — | — |
+| PIN entry | A code in one-character cells |  | ✓ | — | — |
+| Segmented entry | Short fields joined by a delimiter, such as an IP address |  | ✓ | — | — |
+| Password field | Shows or hides the text and warns about Caps Lock; with the [password strength](../../spec/password.md) estimate |  | ✓ | — | — |
+| Search field | A field with a search icon and a clear button |  | ✓ | — | — |
+| Tags field | Tags as chips with a text input after them |  | ✓ | — | — |
+| Autocomplete | A field that suggests items as the user types |  | ✓ | — | — |
+| Popup menu button | A field-like button that opens a menu of choices |  | ✓ | — | — |
+| Editable label | A label that turns into a field to rename it in place |  | ✓ | — | — |
+| Form | Groups fields, validates them and reports the errors |  | ✓ | — | — |
+| File upload | A drop zone and the list of accepted and refused files |  | ✓ `oito2_ui_files` | — | — |
+| Signature pad | An area to sign with a pointer, finger or pen |  | ✓ `oito2_ui_extras` | — | — |
+| Image cropper | Zooms, pans, rotates and crops an image |  | ✓ `oito2_ui_extras` | — | — |
+
+## Navigation
+
+| Component | Purpose | Rules | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Navigation page | Top-level navigation that adapts to the width and the input |  | ✓ | — | — |
+| Navigation rail | A vertical bar of destinations: compact, labelled or extended |  | ✓ | — | — |
+| Sidebar | The sidebar of the frame and islands layout, with sections |  | ✓ | — | — |
+| Account switcher | The current account with a menu to switch to another |  | ✓ | — | — |
+| Menu bar | The classic text menu of an app |  | ✓ | — | — |
+| Context menu | A menu on a secondary click, long press, Shift+F10 or the menu key |  | ✓ | — | — |
+| Tab bar, vertical tabs | Tabs with a rounded marker; tabs beside their content |  | ✓ | — | — |
+| Breadcrumb | A path from the root to the current location | [Breadcrumb collapse](../../spec/widgets.md#breadcrumb-collapse) | ✓ | — | — |
+| Pagination | Previous, next and page number buttons |  | ✓ | — | — |
+| Page indicator | Dots for the current page of a carousel |  | ✓ | — | — |
+| Steps | A step indicator with the current step's content |  | ✓ | — | — |
+| Table of contents | The sections of a page, following the scroll |  | ✓ | — | — |
+| Navigation menu | A website-style header menu with flyout panels |  | ✓ `oito2_ui_extras` | — | — |
+
+## Layout and containers
+
+| Component | Purpose | Rules | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Island | A card of content over the frame |  | ✓ | — | — |
+| Section | A titled group of content in a bordered container |  | ✓ | — | — |
+| Border container | A container with a thin border |  | ✓ | — | — |
+| Selectable container | A container that can be selected, as in a grid of choices |  | ✓ | — | — |
+| Expandable, expansion panel | A header that shows or hides content; a bordered accordion |  | ✓ | — | — |
+| Tile, list tile | A row with leading and trailing widgets, for lists and settings |  | ✓ | — | — |
+| Property list | Labels and values in two aligned columns |  | ✓ | — | — |
+| Paned view, splitter | A pane and a page; panes with draggable dividers |  | ✓ | — | — |
+| Master and detail page | A list next to the page of the selected item |  | ✓ | — | — |
+| Scroll area | A scrollable box with the themed scroll bars |  | ✓ | — | — |
+| Scroll undershoot | A soft shadow at the edges while there is more to scroll |  | ✓ | — | — |
+| Floating panel | A non-modal window inside the app, such as an inspector |  | ✓ | — | — |
+| Banner | A clickable card that promotes content |  | ✓ | — | — |
+| Carousel | Pages shown one at a time with previous and next buttons |  | ✓ | — | — |
+| Draggable | A widget moved with the pointer or the arrow keys |  | ✓ | — | — |
+| Watermark, diagonal clip | Decorative helpers: a faint mark behind content; a diagonal cut |  | ✓ | — | — |
+
+## Window
+
+| Component | Purpose | Rules | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Title bar, window title bar | The app's bar with the window buttons in the system layout | [Window](../../spec/window.md) | ✓ | — | — |
+| Header bar | A title bar holding the app's controls, as in GNOME apps |  | ✓ | — | — |
+| Dialog title bar | A dialog's title and close button |  | ✓ | — | — |
+| Status bar | The bar along the bottom of the window |  | ✓ | — | — |
+| Appearance panel | The user's style, contrast, accent, roundness, density and decoration | [Platform](../../spec/platform.md) | ✓ | — | — |
+
+## Lists and data
+
+| Component | Purpose | Rules | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| List box | A list the user selects from |  | ✓ | — | — |
+| Virtual list | A list of thousands of items that builds only the rows in view |  | ✓ | — | — |
+| Data table | A sortable table with fixed and flexible columns | [Table sort cycle](../../spec/widgets.md#table-sort-cycle), [column widths](../../spec/widgets.md#table-column-widths) | ✓ | — | — |
+| Tree view | A tree with open, selected and checked nodes |  | ✓ | — | — |
+| JSON tree view | A tree of decoded JSON in the syntax colors |  | ✓ | — | — |
+| Week schedule grid | A week of time slots, one value per slot | [Week schedule index](../../spec/widgets.md#week-schedule-index) | ✓ | — | — |
+| Sparkline | A small static chart of a series | [Sparkline statistics](../../spec/widgets.md#sparkline-statistics) | ✓ | — | — |
+| Usage bar | How much of a quota is used | [Usage bar](../../spec/widgets.md#usage-bar) | ✓ | — | — |
+
+## Feedback
+
+| Component | Purpose | Rules | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Alert | An inline message about a page or task, tinted by its type | [Alert stack](../../spec/widgets.md#alert-stack) | ✓ | — | — |
+| Info box | A message box tinted by its type | [Information severity](../../spec/widgets.md#information-severity) | ✓ | — | — |
+| Status pill | A compact label for the state of an item |  | ✓ | — | — |
+| Status page | A centered message for an empty or failed page |  | ✓ | — | — |
+| Progress indicator | Linear or circular progress |  | ✓ | — | — |
+| Skeleton | Placeholder shapes while content loads |  | ✓ | — | — |
+| Toasts | Short messages over the app, with optional actions |  | ✓ | — | — |
+| Tour | A guided tour that highlights parts of the window |  | ✓ | — | — |
+
+## Overlays
+
+| Component | Purpose | Rules | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Popover | A non-modal panel anchored to a control |  | ✓ | — | — |
+| Hover card | Extra detail over an element while the pointer rests on it |  | ✓ | — | — |
+| Sheet | A panel sliding in from an edge |  | ✓ | — | — |
+
+## Text, code and media
+
+| Component | Purpose | Rules | Flutter | Iced | Svelte |
+|---|---|---|---|---|---|
+| Highlighted text | Text with the matches of a search emphasized |  | ✓ | — | — |
+| Marquee | Scrolls text that does not fit |  | ✓ | — | — |
+| Timer text | A countdown or stopwatch in tabular figures |  | ✓ | — | — |
+| Code block | Read-only highlighted code with a copy button | [Syntax highlighting](../../spec/syntax.md) | ✓ `oito2_ui_syntax` | — | — |
+| Code editor | An editable code field with line numbers and markers |  | ✓ `oito2_ui_code_editor` | — | — |
+| QR code | A QR code with the standard quiet zone | [QR codes](../../spec/qr.md) | ✓ | — | — |
+| Avatar | A picture, initials or an icon for a person or thing |  | ✓ | — | — |
+| Placeholder icon | A decorative square for a missing picture |  | ✓ | — | — |
+| Animated icon, swap | A drawn animated icon; an animated switch between two states |  | ✓ | — | — |
+| Focus border | Draws the focus ring around a group of widgets |  | ✓ | — | — |
+
+## Proposing a component
+
+A new component starts as an issue that describes the need, the existing component it cannot be built from, and its behavior on pointer, touch and keyboard. Once accepted, it is added here with its status, and any rule that can be measured goes to the [behavior specification](../../spec/README.md) with conformance vectors.

@@ -21,6 +21,7 @@ pub mod arb;
 pub mod conformance;
 pub mod dart;
 pub mod dart_l10n;
+pub mod docs;
 pub mod dtcg;
 pub mod model;
 pub mod npm;
@@ -139,7 +140,10 @@ pub fn outputs(sources: &Sources) -> Result<Vec<(PathBuf, String)>, String> {
     let groups = model::groups(&sources.tokens).map_err(|e| e.to_string())?;
     let rust = rust::generate(&groups, &sources.catalog, &sources.words)?;
     let npm = npm::generate(&groups, &sources.catalog, &sources.words)?;
-    let mut out = Vec::new();
+    let mut out: Vec<(PathBuf, String)> = docs::generate(&groups)
+        .into_iter()
+        .map(|(path, content)| (PathBuf::from(path), content))
+        .collect();
     for (dir, files) in [
         (DART_PACKAGE_DIR, dart),
         (RUST_PACKAGE_DIR, rust),

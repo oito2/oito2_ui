@@ -109,6 +109,8 @@ Escreva uma linha de resumo concisa explicando por que a mudança foi feita; o d
 
 Os documentos da raiz (README, CONTRIBUTING, CODE_OF_CONDUCT) ficam em inglês na raiz, com espelhos em português em [`docs/pt-br/`](.) (`leiame.md`, `contribuindo.md`, `codigo-de-conduta.md`); atualize os dois idiomas no mesmo pull request.
 
+As diretrizes ficam em [`docs/en/`](../en/), com um espelho em português de cada página, com o mesmo nome de arquivo, em [`docs/pt-br/`](.); atualize as duas no mesmo pull request. Elas trazem regras e citam os nomes dos tokens; não repetem os valores dos tokens. A referência de tokens, [`docs/en/tokens.md`](../en/tokens.md), é gerada pelo `oito2-ui-gen` a partir das descrições dos tokens (só em inglês): altere o `$description` do token e gere de novo, nunca edite à mão. As diretrizes são licenciadas sob CC BY-SA 4.0 ([`docs/LICENSE`](../LICENSE)).
+
 Adicione uma entrada em `[Unreleased]` no [`CHANGELOG.md`](../../CHANGELOG.md) para toda mudança visível ao usuário, e no `CHANGELOG.md` do próprio pacote quando um pacote mudar. Os changelogs seguem o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e ficam só em inglês.
 
 ## Pull requests

@@ -103,3 +103,21 @@ fn texts_escape_their_target_syntax() {
         file(&npm, "l10n.js").contains(r#"  q: (x) => `A "${x}" \`back\` $${x} \${b} \\ end`,"#)
     );
 }
+
+#[test]
+fn token_reference_lists_every_token_with_its_names() {
+    let s = sources();
+    let groups = model::groups(&s.tokens).unwrap();
+    let files = oito2_ui_gen::docs::generate(&groups);
+    let reference = file(&files, "docs/en/tokens.md");
+    let count: usize = groups.iter().map(|g| g.items.len()).sum();
+    assert_eq!(reference.matches("\n| `").count(), count);
+    for expected in [
+        "| Rust, [`oito2_ui`](https://crates.io/crates/oito2_ui) | `tokens::color::ACCENT_BLUE` |",
+        "| `color.status.light.link` | `{color.status.light.info}`: #006CC4 |",
+        "| `motion.easing.standard` | cubic-bezier(0.2, 0, 0, 1) |",
+        "Inter 400, 14 px, line height 1.43, letter spacing 0 px",
+    ] {
+        assert!(reference.contains(expected), "missing {expected:?}");
+    }
+}

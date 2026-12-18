@@ -1,5 +1,6 @@
 {
   "motion": {
+    "$description": "Animation durations and easing; every animation is skipped when the system asks for reduced motion.",
     "duration": {
       "$type": "duration",
       "$description": "Animation durations.",

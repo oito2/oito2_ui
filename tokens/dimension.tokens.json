@@ -4,30 +4,35 @@
     "$description": "Corner radii per roundness profile (the COSMIC Roundness scale).",
     "round": {
       "xs": {
+        "$description": "Check boxes, and menus and dropdown lists with their items.",
         "$value": {
           "value": 4,
           "unit": "px"
         }
       },
       "s": {
+        "$description": "Text fields, navigation and sidebar items, chips, tooltips and islands.",
         "$value": {
           "value": 8,
           "unit": "px"
         }
       },
       "m": {
+        "$description": "Cards, popovers, dialogs and sheets.",
         "$value": {
           "value": 16,
           "unit": "px"
         }
       },
       "l": {
+        "$description": "Large app surfaces.",
         "$value": {
           "value": 32,
           "unit": "px"
         }
       },
       "full": {
+        "$description": "Buttons, the search field and badges: a pill at the round level.",
         "$value": {
           "value": 9999,
           "unit": "px"
@@ -36,30 +41,35 @@
     },
     "slightlyRound": {
       "xs": {
+        "$description": "Check boxes, and menus and dropdown lists with their items.",
         "$value": {
           "value": 2,
           "unit": "px"
         }
       },
       "s": {
+        "$description": "Text fields, navigation and sidebar items, chips, tooltips and islands.",
         "$value": {
           "value": 8,
           "unit": "px"
         }
       },
       "m": {
+        "$description": "Cards, popovers, dialogs and sheets.",
         "$value": {
           "value": 8,
           "unit": "px"
         }
       },
       "l": {
+        "$description": "Large app surfaces.",
         "$value": {
           "value": 8,
           "unit": "px"
         }
       },
       "full": {
+        "$description": "Buttons, the search field and badges: a pill at the round level.",
         "$value": {
           "value": 8,
           "unit": "px"
@@ -68,30 +78,35 @@
     },
     "square": {
       "xs": {
+        "$description": "Check boxes, and menus and dropdown lists with their items.",
         "$value": {
           "value": 2,
           "unit": "px"
         }
       },
       "s": {
+        "$description": "Text fields, navigation and sidebar items, chips, tooltips and islands.",
         "$value": {
           "value": 2,
           "unit": "px"
         }
       },
       "m": {
+        "$description": "Cards, popovers, dialogs and sheets.",
         "$value": {
           "value": 2,
           "unit": "px"
         }
       },
       "l": {
+        "$description": "Large app surfaces.",
         "$value": {
           "value": 2,
           "unit": "px"
         }
       },
       "full": {
+        "$description": "Buttons, the search field and badges: a pill at the round level.",
         "$value": {
           "value": 2,
           "unit": "px"
@@ -103,54 +118,63 @@
     "$type": "dimension",
     "$description": "Fixed spacing scale on a 4 px grid (2 px for xxs); page is the page margin.",
     "xxs": {
+      "$description": "The smallest fixed spacing.",
       "$value": {
         "value": 2,
         "unit": "px"
       }
     },
     "xs": {
+      "$description": "Extra-small fixed spacing.",
       "$value": {
         "value": 4,
         "unit": "px"
       }
     },
     "sm": {
+      "$description": "Small fixed spacing.",
       "$value": {
         "value": 8,
         "unit": "px"
       }
     },
     "md": {
+      "$description": "Medium fixed spacing.",
       "$value": {
         "value": 12,
         "unit": "px"
       }
     },
     "lg": {
+      "$description": "Large fixed spacing.",
       "$value": {
         "value": 16,
         "unit": "px"
       }
     },
     "page": {
+      "$description": "The default padding around page content.",
       "$value": {
         "value": 20,
         "unit": "px"
       }
     },
     "xl": {
+      "$description": "Extra-large fixed spacing.",
       "$value": {
         "value": 24,
         "unit": "px"
       }
     },
     "xxl": {
+      "$description": "Extra-extra-large fixed spacing.",
       "$value": {
         "value": 32,
         "unit": "px"
       }
     },
     "xxxl": {
+      "$description": "The largest fixed spacing.",
       "$value": {
         "value": 48,
         "unit": "px"
@@ -162,42 +186,49 @@
     "$description": "Spacing per density profile (the COSMIC Density scale); standard equals the fixed scale.",
     "compact": {
       "xs": {
+        "$description": "Extra-small spacing at the compact density.",
         "$value": {
           "value": 4,
           "unit": "px"
         }
       },
       "sm": {
+        "$description": "Small spacing at the compact density.",
         "$value": {
           "value": 4,
           "unit": "px"
         }
       },
       "md": {
+        "$description": "Medium spacing at the compact density.",
         "$value": {
           "value": 8,
           "unit": "px"
         }
       },
       "lg": {
+        "$description": "Large spacing at the compact density.",
         "$value": {
           "value": 8,
           "unit": "px"
         }
       },
       "xl": {
+        "$description": "Extra-large spacing at the compact density.",
         "$value": {
           "value": 16,
           "unit": "px"
         }
       },
       "xxl": {
+        "$description": "Extra-extra-large spacing at the compact density.",
         "$value": {
           "value": 24,
           "unit": "px"
         }
       },
       "xxxl": {
+        "$description": "The largest spacing at the compact density.",
         "$value": {
           "value": 32,
           "unit": "px"
@@ -206,42 +237,49 @@
     },
     "standard": {
       "xs": {
+        "$description": "Extra-small spacing at the standard (the default) density.",
         "$value": {
           "value": 4,
           "unit": "px"
         }
       },
       "sm": {
+        "$description": "Small spacing at the standard (the default) density.",
         "$value": {
           "value": 8,
           "unit": "px"
         }
       },
       "md": {
+        "$description": "Medium spacing at the standard (the default) density.",
         "$value": {
           "value": 12,
           "unit": "px"
         }
       },
       "lg": {
+        "$description": "Large spacing at the standard (the default) density.",
         "$value": {
           "value": 16,
           "unit": "px"
         }
       },
       "xl": {
+        "$description": "Extra-large spacing at the standard (the default) density.",
         "$value": {
           "value": 24,
           "unit": "px"
         }
       },
       "xxl": {
+        "$description": "Extra-extra-large spacing at the standard (the default) density.",
         "$value": {
           "value": 32,
           "unit": "px"
         }
       },
       "xxxl": {
+        "$description": "The largest spacing at the standard (the default) density.",
         "$value": {
           "value": 48,
           "unit": "px"
@@ -250,42 +288,49 @@
     },
     "spacious": {
       "xs": {
+        "$description": "Extra-small spacing at the spacious density.",
         "$value": {
           "value": 8,
           "unit": "px"
         }
       },
       "sm": {
+        "$description": "Small spacing at the spacious density.",
         "$value": {
           "value": 12,
           "unit": "px"
         }
       },
       "md": {
+        "$description": "Medium spacing at the spacious density.",
         "$value": {
           "value": 16,
           "unit": "px"
         }
       },
       "lg": {
+        "$description": "Large spacing at the spacious density.",
         "$value": {
           "value": 24,
           "unit": "px"
         }
       },
       "xl": {
+        "$description": "Extra-large spacing at the spacious density.",
         "$value": {
           "value": 32,
           "unit": "px"
         }
       },
       "xxl": {
+        "$description": "Extra-extra-large spacing at the spacious density.",
         "$value": {
           "value": 48,
           "unit": "px"
         }
       },
       "xxxl": {
+        "$description": "The largest spacing at the spacious density.",
         "$value": {
           "value": 64,
           "unit": "px"

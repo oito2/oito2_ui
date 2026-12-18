@@ -1,0 +1,77 @@
+# Cor
+
+🌐 **Idioma:** [English](../en/color.md) · Português
+
+A cor no OITO2 UI é fria e discreta: neutros com tom de ardósia sustentam a interface, um acento marca o que pode ser feito e as cores de status reportam estado. Toda cor de texto é medida contra as superfícies em que aparece.
+
+Valores: [tokens de `color`](../en/tokens.md#color). Regras para montar um esquema completo: [Esquemas de cores](../../spec/schemes.md) e [Cor e contraste](../../spec/color.md).
+
+## Acentos
+
+O acento é a única cor de interação: o botão primário, a seleção, o anel de foco, os links e os estados ativos.
+
+| Acento | Token | Uso |
+|---|---|---|
+| Azul | `color.accent.blue` | A cor de ação da marca e o acento **padrão** |
+| Ciano | `color.accent.cyan` | O azul secundário da marca |
+| Verde, laranja, roxo, rosa | `color.accent.green`, `.orange`, `.purple`, `.pink` | As cores das áreas da marca, oferecidas como acentos |
+
+- O usuário PODE escolher qualquer um dos seis acentos; um app DEVERIA oferecê-los nas configurações de aparência.
+- Um app PODE seguir a cor de acento do sistema (portal, KDE, GNOME, Windows, macOS, Android). Isso vem desativado: o azul da marca é o padrão.
+- Um acento nunca reporta estado: um acento verde não significa sucesso.
+
+O acento bruto não é usado como está. Preenchido com texto branco, o azul da marca `#008CFF` dá apenas 3,39:1, então o preenchimento (`primary`) é escurecido até que o texto branco atinja a meta de texto, e o texto na cor de acento (`primaryText`) é ajustado contra cada superfície. Os dois ajustes só mudam a luminosidade e mantêm o matiz, então o acento continua reconhecível.
+
+## Neutros
+
+As superfícies neutras têm tom de ardósia, nunca cinza puro. Cada estilo tem seu próprio conjunto, de `surface` a `surfaceContainerHighest`, além da barra de título, do texto (`onSurface`, `onSurfaceVariant`) e dos contornos (`outline`, `outlineVariant`).
+
+| Estilo | Base | Texto |
+|---|---|---|
+| Claro | Superfícies brancas, com contêineres ficando um pouco mais escuros conforme a ênfase | `onSurface` azul-noite, `onSurfaceVariant` ardósia |
+| Escuro | Superfícies grafite, com contêineres ficando mais claros conforme a ênfase | `onSurface` quase branco, `onSurfaceVariant` ardósia clara |
+
+Use os degraus de contêiner para criar camadas: um contêiner um degrau acima fica visualmente sobre o que está abaixo dele. Use `outlineVariant` para divisores finos e `outline` para bordas que precisam ser vistas, como a borda de um campo.
+
+## Superfícies da janela
+
+Além dos degraus neutros, um esquema tem as superfícies da janela, as cores `chrome`: `background`, `sidebar`, `mainbar`, `titleBar`, `dialog` e as duas cores do [layout moldura e ilhas](layout.md#moldura-e-ilhas), `frame` e `island`. A moldura é sempre a mais escura das duas em um esquema escuro e a mais acinzentada em um esquema claro, para que as ilhas se destaquem nos dois.
+
+## Cores de status
+
+| Status | Token (claro / escuro) | Uso |
+|---|---|---|
+| Sucesso | `color.status.<style>.success` | Uma tarefa concluída com êxito, um valor válido |
+| Aviso | `color.status.<style>.warning` | Algo precisa de atenção, mas nada falhou |
+| Erro | `color.status.<style>.error` | Algo falhou ou um valor é inválido |
+| Informação | `color.status.<style>.info` | Informação neutra |
+| Link | `color.status.<style>.link` | Links; a mesma cor da informação |
+
+- As cores de status são seguras para texto nas superfícies do seu estilo. Use-as em texto e ícones, e como um tom suave atrás de uma mensagem em linha (alerta, caixa de informação, pílula de status).
+- Nunca use uma cor de status só como decoração, e nunca dependa só da cor: combine-a com um ícone ou uma palavra (veja [Acessibilidade](accessibility.md)).
+
+## Claro, escuro e alto contraste
+
+Todo esquema existe em quatro variantes: claro e escuro, cada um no nível normal e no de alto contraste.
+
+| Meta | Normal | Alto contraste |
+|---|---|---|
+| Texto sobre qualquer superfície | 4,5:1 (WCAG AA) | 7:1 (WCAG AAA) |
+| Não textual (contornos, ícones que carregam significado) | 3:1 | 4,5:1 |
+
+- O estilo (claro, escuro ou do sistema) e o nível de contraste DEVERIAM seguir o sistema, a menos que o usuário escolha outra coisa.
+- As cores são ajustadas, não substituídas: quando uma cor não atinge sua meta, sua luminosidade se move até atingi-la, escurecendo primeiro.
+
+## Cores de sintaxe
+
+O código é destacado com onze papéis (`foreground`, `comment`, `keyword`, `string`, `number`, `function`, `type`, `tag`, `attribute`, `constant`, `invalid`), a partir dos tokens `color.syntax.<style>.*` e verificados quanto ao contraste como texto. Veja [Destaque de sintaxe](../../spec/syntax.md).
+
+## Predefinições de tema
+
+Um app PODE oferecer predefinições de tema: esquemas de cores construídos a partir de famílias de temas publicadas (Everforest, Rosé Pine, Nord, Dracula e Catppuccin). Elas são derivadas com as mesmas regras do esquema base, então mantêm as mesmas garantias de contraste. O esquema base do OITO2 continua sendo o padrão.
+
+## O que não fazer
+
+- Não digite uma cor à mão: tire-a dos tokens ou do esquema.
+- Não use superfícies de cinza puro nem o acento de outra plataforma.
+- Não coloque texto na cor de acento bruta ou na cor de status bruta sobre uma superfície; use os tons seguros para texto do esquema.

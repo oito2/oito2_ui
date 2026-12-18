@@ -66,6 +66,8 @@ pub struct Item {
     pub path: String,
     /// The documentation: the description, then the value or the target.
     pub doc: String,
+    /// The description alone, ending with a period.
+    pub description: String,
     /// The path of the referenced token, for a reference.
     pub alias: Option<String>,
     /// The value, references resolved.
@@ -135,6 +137,7 @@ fn item(set: &TokenSet, token: &Token) -> Result<Item, Error> {
     if !doc.ends_with('.') {
         doc.push('.');
     }
+    let description = doc.clone();
     let shown = shown(&value);
     let alias = match &token.value {
         TokenValue::Alias(a) => Some(a.clone()),
@@ -150,6 +153,7 @@ fn item(set: &TokenSet, token: &Token) -> Result<Item, Error> {
         names: token.path[1..].to_vec(),
         path,
         doc,
+        description,
         alias,
         value,
     })
@@ -224,7 +228,7 @@ fn resolved(set: &TokenSet, token: &Token) -> Result<Value, Error> {
 }
 
 /// Returns a short, human-readable form of a value for documentation.
-fn shown(value: &Value) -> String {
+pub fn shown(value: &Value) -> String {
     match value {
         Value::Color([r, g, b, a]) => {
             if *a == 255 {

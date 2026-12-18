@@ -12,7 +12,10 @@ export interface TextStyle {
   readonly lineHeight: number;
 }
 
-/** The `color` tokens of OITO2 UI. */
+/**
+ * Colors: the brand accents, and the neutral, status and base syntax colors for
+ * light and dark schemes.
+ */
 export declare const color: {
   /** Blue, the brand action color and the default accent. Value: #008CFF. */
   readonly accentBlue: string;
@@ -166,35 +169,59 @@ export declare const color: {
 
 /** Corner radii per roundness profile (the COSMIC Roundness scale). */
 export declare const radius: {
-  /** The `radius.round.xs` token. Value: 4 px. */
+  /**
+   * Check boxes, and menus and dropdown lists with their items. Value: 4 px.
+   */
   readonly roundXs: number;
-  /** The `radius.round.s` token. Value: 8 px. */
+  /**
+   * Text fields, navigation and sidebar items, chips, tooltips and islands.
+   * Value: 8 px.
+   */
   readonly roundS: number;
-  /** The `radius.round.m` token. Value: 16 px. */
+  /** Cards, popovers, dialogs and sheets. Value: 16 px. */
   readonly roundM: number;
-  /** The `radius.round.l` token. Value: 32 px. */
+  /** Large app surfaces. Value: 32 px. */
   readonly roundL: number;
-  /** The `radius.round.full` token. Value: 9999 px. */
+  /**
+   * Buttons, the search field and badges: a pill at the round level. Value:
+   * 9999 px.
+   */
   readonly roundFull: number;
-  /** The `radius.slightlyRound.xs` token. Value: 2 px. */
+  /**
+   * Check boxes, and menus and dropdown lists with their items. Value: 2 px.
+   */
   readonly slightlyRoundXs: number;
-  /** The `radius.slightlyRound.s` token. Value: 8 px. */
+  /**
+   * Text fields, navigation and sidebar items, chips, tooltips and islands.
+   * Value: 8 px.
+   */
   readonly slightlyRoundS: number;
-  /** The `radius.slightlyRound.m` token. Value: 8 px. */
+  /** Cards, popovers, dialogs and sheets. Value: 8 px. */
   readonly slightlyRoundM: number;
-  /** The `radius.slightlyRound.l` token. Value: 8 px. */
+  /** Large app surfaces. Value: 8 px. */
   readonly slightlyRoundL: number;
-  /** The `radius.slightlyRound.full` token. Value: 8 px. */
+  /**
+   * Buttons, the search field and badges: a pill at the round level. Value: 8
+   * px.
+   */
   readonly slightlyRoundFull: number;
-  /** The `radius.square.xs` token. Value: 2 px. */
+  /**
+   * Check boxes, and menus and dropdown lists with their items. Value: 2 px.
+   */
   readonly squareXs: number;
-  /** The `radius.square.s` token. Value: 2 px. */
+  /**
+   * Text fields, navigation and sidebar items, chips, tooltips and islands.
+   * Value: 2 px.
+   */
   readonly squareS: number;
-  /** The `radius.square.m` token. Value: 2 px. */
+  /** Cards, popovers, dialogs and sheets. Value: 2 px. */
   readonly squareM: number;
-  /** The `radius.square.l` token. Value: 2 px. */
+  /** Large app surfaces. Value: 2 px. */
   readonly squareL: number;
-  /** The `radius.square.full` token. Value: 2 px. */
+  /**
+   * Buttons, the search field and badges: a pill at the round level. Value: 2
+   * px.
+   */
   readonly squareFull: number;
 };
 
@@ -202,23 +229,23 @@ export declare const radius: {
  * Fixed spacing scale on a 4 px grid (2 px for xxs); page is the page margin.
  */
 export declare const spacing: {
-  /** The `spacing.xxs` token. Value: 2 px. */
+  /** The smallest fixed spacing. Value: 2 px. */
   readonly xxs: number;
-  /** The `spacing.xs` token. Value: 4 px. */
+  /** Extra-small fixed spacing. Value: 4 px. */
   readonly xs: number;
-  /** The `spacing.sm` token. Value: 8 px. */
+  /** Small fixed spacing. Value: 8 px. */
   readonly sm: number;
-  /** The `spacing.md` token. Value: 12 px. */
+  /** Medium fixed spacing. Value: 12 px. */
   readonly md: number;
-  /** The `spacing.lg` token. Value: 16 px. */
+  /** Large fixed spacing. Value: 16 px. */
   readonly lg: number;
-  /** The `spacing.page` token. Value: 20 px. */
+  /** The default padding around page content. Value: 20 px. */
   readonly page: number;
-  /** The `spacing.xl` token. Value: 24 px. */
+  /** Extra-large fixed spacing. Value: 24 px. */
   readonly xl: number;
-  /** The `spacing.xxl` token. Value: 32 px. */
+  /** Extra-extra-large fixed spacing. Value: 32 px. */
   readonly xxl: number;
-  /** The `spacing.xxxl` token. Value: 48 px. */
+  /** The largest fixed spacing. Value: 48 px. */
   readonly xxxl: number;
 };
 
@@ -227,47 +254,54 @@ export declare const spacing: {
  * fixed scale.
  */
 export declare const density: {
-  /** The `density.compact.xs` token. Value: 4 px. */
+  /** Extra-small spacing at the compact density. Value: 4 px. */
   readonly compactXs: number;
-  /** The `density.compact.sm` token. Value: 4 px. */
+  /** Small spacing at the compact density. Value: 4 px. */
   readonly compactSm: number;
-  /** The `density.compact.md` token. Value: 8 px. */
+  /** Medium spacing at the compact density. Value: 8 px. */
   readonly compactMd: number;
-  /** The `density.compact.lg` token. Value: 8 px. */
+  /** Large spacing at the compact density. Value: 8 px. */
   readonly compactLg: number;
-  /** The `density.compact.xl` token. Value: 16 px. */
+  /** Extra-large spacing at the compact density. Value: 16 px. */
   readonly compactXl: number;
-  /** The `density.compact.xxl` token. Value: 24 px. */
+  /** Extra-extra-large spacing at the compact density. Value: 24 px. */
   readonly compactXxl: number;
-  /** The `density.compact.xxxl` token. Value: 32 px. */
+  /** The largest spacing at the compact density. Value: 32 px. */
   readonly compactXxxl: number;
-  /** The `density.standard.xs` token. Value: 4 px. */
+  /** Extra-small spacing at the standard (the default) density. Value: 4 px. */
   readonly standardXs: number;
-  /** The `density.standard.sm` token. Value: 8 px. */
+  /** Small spacing at the standard (the default) density. Value: 8 px. */
   readonly standardSm: number;
-  /** The `density.standard.md` token. Value: 12 px. */
+  /** Medium spacing at the standard (the default) density. Value: 12 px. */
   readonly standardMd: number;
-  /** The `density.standard.lg` token. Value: 16 px. */
+  /** Large spacing at the standard (the default) density. Value: 16 px. */
   readonly standardLg: number;
-  /** The `density.standard.xl` token. Value: 24 px. */
+  /**
+   * Extra-large spacing at the standard (the default) density. Value: 24 px.
+   */
   readonly standardXl: number;
-  /** The `density.standard.xxl` token. Value: 32 px. */
+  /**
+   * Extra-extra-large spacing at the standard (the default) density. Value: 32
+   * px.
+   */
   readonly standardXxl: number;
-  /** The `density.standard.xxxl` token. Value: 48 px. */
+  /**
+   * The largest spacing at the standard (the default) density. Value: 48 px.
+   */
   readonly standardXxxl: number;
-  /** The `density.spacious.xs` token. Value: 8 px. */
+  /** Extra-small spacing at the spacious density. Value: 8 px. */
   readonly spaciousXs: number;
-  /** The `density.spacious.sm` token. Value: 12 px. */
+  /** Small spacing at the spacious density. Value: 12 px. */
   readonly spaciousSm: number;
-  /** The `density.spacious.md` token. Value: 16 px. */
+  /** Medium spacing at the spacious density. Value: 16 px. */
   readonly spaciousMd: number;
-  /** The `density.spacious.lg` token. Value: 24 px. */
+  /** Large spacing at the spacious density. Value: 24 px. */
   readonly spaciousLg: number;
-  /** The `density.spacious.xl` token. Value: 32 px. */
+  /** Extra-large spacing at the spacious density. Value: 32 px. */
   readonly spaciousXl: number;
-  /** The `density.spacious.xxl` token. Value: 48 px. */
+  /** Extra-extra-large spacing at the spacious density. Value: 48 px. */
   readonly spaciousXxl: number;
-  /** The `density.spacious.xxxl` token. Value: 64 px. */
+  /** The largest spacing at the spacious density. Value: 64 px. */
   readonly spaciousXxxl: number;
 };
 
@@ -312,7 +346,10 @@ export declare const size: {
   readonly minTouchTarget: number;
 };
 
-/** The `motion` tokens of OITO2 UI. */
+/**
+ * Animation durations and easing; every animation is skipped when the system
+ * asks for reduced motion.
+ */
 export declare const motion: {
   /** Small state changes, such as hover and press. Value: 100 ms. */
   readonly durationFast: number;
@@ -326,7 +363,7 @@ export declare const motion: {
   readonly easingStandard: CubicBezier;
 };
 
-/** The `typography` tokens of OITO2 UI. */
+/** Font families, sizes and weights, and the text style scale. */
 export declare const typography: {
   /** Interface font, bundled by the SDKs. Value: Inter. */
   readonly fontFamilyUi: string;
@@ -353,34 +390,34 @@ export declare const typography: {
   readonly fontSizeMono: number;
   /** Weight of headlines, titles and labelLarge. Value: 600. */
   readonly fontWeightEmphasis: number;
-  /** The `typography.scale.displayLarge` token. */
+  /** The largest display text. */
   readonly scaleDisplayLarge: TextStyle;
-  /** The `typography.scale.displayMedium` token. */
+  /** Medium display text. */
   readonly scaleDisplayMedium: TextStyle;
-  /** The `typography.scale.displaySmall` token. */
+  /** Small display text. */
   readonly scaleDisplaySmall: TextStyle;
-  /** The `typography.scale.headlineLarge` token. */
+  /** The largest headline. */
   readonly scaleHeadlineLarge: TextStyle;
-  /** The `typography.scale.headlineMedium` token. */
+  /** Medium headline. */
   readonly scaleHeadlineMedium: TextStyle;
-  /** The `typography.scale.headlineSmall` token. */
+  /** Small headline. */
   readonly scaleHeadlineSmall: TextStyle;
-  /** The `typography.scale.titleLarge` token. */
+  /** Page title. */
   readonly scaleTitleLarge: TextStyle;
-  /** The `typography.scale.titleMedium` token. */
+  /** Section title. */
   readonly scaleTitleMedium: TextStyle;
-  /** The `typography.scale.titleSmall` token. */
+  /** Small title. */
   readonly scaleTitleSmall: TextStyle;
-  /** The `typography.scale.bodyLarge` token. */
+  /** Large body text, for reading-focused content. */
   readonly scaleBodyLarge: TextStyle;
-  /** The `typography.scale.bodyMedium` token. */
+  /** Body text, the default for the interface. */
   readonly scaleBodyMedium: TextStyle;
-  /** The `typography.scale.bodySmall` token. */
+  /** Small body text, such as secondary lines. */
   readonly scaleBodySmall: TextStyle;
-  /** The `typography.scale.labelLarge` token. */
+  /** Labels of buttons and fields. */
   readonly scaleLabelLarge: TextStyle;
-  /** The `typography.scale.labelMedium` token. */
+  /** Medium labels. */
   readonly scaleLabelMedium: TextStyle;
-  /** The `typography.scale.labelSmall` token. */
+  /** Caption, the smallest text. */
   readonly scaleLabelSmall: TextStyle;
 };
