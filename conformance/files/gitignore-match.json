@@ -2257,6 +2257,105 @@
           }
         ]
       }
+    },
+    {
+      "name": "ignoring the case of ASCII letters only",
+      "input": {
+        "text": "café\nk*\n[a-c]x\n",
+        "ignoreCase": true,
+        "paths": [
+          {
+            "path": "CAFÉ",
+            "isDirectory": false
+          },
+          {
+            "path": "Café",
+            "isDirectory": false
+          },
+          {
+            "path": "Kelvin",
+            "isDirectory": false
+          },
+          {
+            "path": "Kelvin",
+            "isDirectory": false
+          },
+          {
+            "path": "Bx",
+            "isDirectory": false
+          }
+        ]
+      },
+      "expected": {
+        "rules": [
+          {
+            "line": 1,
+            "pattern": "café",
+            "negated": false,
+            "directoryOnly": false,
+            "anchored": false,
+            "isValid": true
+          },
+          {
+            "line": 2,
+            "pattern": "k*",
+            "negated": false,
+            "directoryOnly": false,
+            "anchored": false,
+            "isValid": true
+          },
+          {
+            "line": 3,
+            "pattern": "[a-c]x",
+            "negated": false,
+            "directoryOnly": false,
+            "anchored": false,
+            "isValid": true
+          }
+        ],
+        "paths": [
+          {
+            "path": "CAFÉ",
+            "isIgnored": false,
+            "match": null
+          },
+          {
+            "path": "Café",
+            "isIgnored": true,
+            "match": {
+              "line": 1,
+              "pattern": "café",
+              "negated": false,
+              "path": "Café"
+            }
+          },
+          {
+            "path": "Kelvin",
+            "isIgnored": true,
+            "match": {
+              "line": 2,
+              "pattern": "k*",
+              "negated": false,
+              "path": "Kelvin"
+            }
+          },
+          {
+            "path": "Kelvin",
+            "isIgnored": false,
+            "match": null
+          },
+          {
+            "path": "Bx",
+            "isIgnored": true,
+            "match": {
+              "line": 3,
+              "pattern": "[a-c]x",
+              "negated": false,
+              "path": "Bx"
+            }
+          }
+        ]
+      }
     }
   ]
 }

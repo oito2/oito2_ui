@@ -329,6 +329,8 @@ export declare const size: {
   readonly iconSize: number;
   /** Large icon size. Value: 20 px. */
   readonly iconSizeLarge: number;
+  /** Icon size of navigation destinations on touch platforms. Value: 24 px. */
+  readonly iconSizeTouch: number;
   /** Thickness of linear progress indicators. Value: 6 px. */
   readonly progressHeight: number;
   /** Width of the focus ring. Value: 2 px. */
@@ -347,6 +349,39 @@ export declare const size: {
 };
 
 /**
+ * Widths and breakpoints of the app layout: navigation rail, sidebar and
+ * master-detail panes.
+ */
+export declare const layout: {
+  /** Width of a navigation rail with icons only. Value: 64 px. */
+  readonly railWidth: number;
+  /** Width of a navigation rail with labels under the icons. Value: 88 px. */
+  readonly railWidthLabelled: number;
+  /**
+   * Width of an expanded navigation rail, with labels beside the icons. Value:
+   * 240 px.
+   */
+  readonly railWidthExpanded: number;
+  /** Default width of the sidebar. Value: 220 px. */
+  readonly sidebarWidth: number;
+  /** Width of a collapsed sidebar, with icons only. Value: 56 px. */
+  readonly sidebarWidthCollapsed: number;
+  /**
+   * Window width from which a master-detail layout shows both panes side by
+   * side. Value: 620 px.
+   */
+  readonly masterDetailBreakpoint: number;
+  /** Default width of the master pane. Value: 280 px. */
+  readonly masterPaneSize: number;
+  /** Smallest width a resizable pane can take. Value: 180 px. */
+  readonly minPaneSize: number;
+  /** Smallest width left to the page beside a resizable pane. Value: 320 px. */
+  readonly minPageSize: number;
+  /** Distance a pane divider moves for each arrow key press. Value: 16 px. */
+  readonly paneResizeStep: number;
+};
+
+/**
  * Animation durations and easing; every animation is skipped when the system
  * asks for reduced motion.
  */
@@ -361,6 +396,40 @@ export declare const motion: {
   readonly durationEmphasis: number;
   /** Standard easing curve. Value: cubic-bezier(0.2, 0, 0, 1). */
   readonly easingStandard: CubicBezier;
+  /**
+   * Time the pointer rests on a control before its tooltip appears. Value: 500
+   * ms.
+   */
+  readonly delayTooltip: number;
+};
+
+/**
+ * Opacities, from 0 (transparent) to 1 (opaque): disabled controls, state
+ * layers and scrims.
+ */
+export declare const opacity: {
+  /** A whole widget that is disabled, faded as one piece. Value: 0.5. */
+  readonly disabled: number;
+  /**
+   * Text and icons of a disabled control, applied to the content color. Value:
+   * 0.38.
+   */
+  readonly disabledContent: number;
+  /** State layer of a control under the pointer. Value: 0.08. */
+  readonly hover: number;
+  /** State layer of a control that has the keyboard focus. Value: 0.12. */
+  readonly focus: number;
+  /** State layer of a control being pressed. Value: 0.12. */
+  readonly pressed: number;
+  /** State layer of a selected item. Value: 0.12. */
+  readonly selected: number;
+  /**
+   * Black layer that dims the content behind a modal, a tour step or outside a
+   * crop area. Value: 0.5.
+   */
+  readonly scrim: number;
+  /** Title bar content of a window that is not focused. Value: 0.7. */
+  readonly inactiveWindow: number;
 };
 
 /** Font families, sizes and weights, and the text style scale. */
@@ -420,4 +489,6 @@ export declare const typography: {
   readonly scaleLabelMedium: TextStyle;
   /** Caption, the smallest text. */
   readonly scaleLabelSmall: TextStyle;
+  /** Line height of code blocks and code editors, in pixels. Value: 18 px. */
+  readonly codeLineHeight: number;
 };

@@ -511,6 +511,40 @@ export interface Strings {
   readonly discardChanges: string;
   /** The button that saves the changes before leaving a page. */
   readonly saveChanges: string;
+  /** The name of the root node of a JSON tree. */
+  readonly jsonRoot: string;
+  /** A compact page counter: page [page] of [count], counted from 1. */
+  pageCounter(page: number, count: number): string;
+  /** The visible text of a bubble standing for [count] hidden items. */
+  moreCountShort(count: number): string;
+  /**
+   * An error in a list of errors: the [label] of the field, then the error
+   * [message].
+   */
+  labelledError(label: string, message: string): string;
+  /**
+   * The accessible label of the command search: its [hint], then the label of
+   * its [shortcut].
+   */
+  commandSearchLabel(hint: string, shortcut: string): string;
+  /** The choice that shows a color as a hexadecimal code. */
+  readonly colorFormatHex: string;
+  /** The choice that shows a color as red, green and blue channels. */
+  readonly colorFormatRgb: string;
+  /** The choice that shows a color as hue, saturation and lightness. */
+  readonly colorFormatHsl: string;
+  /** The one-letter label of the red channel of a color. */
+  readonly redShort: string;
+  /** The one-letter label of the green channel of a color. */
+  readonly greenShort: string;
+  /** The one-letter label of the blue channel of a color. */
+  readonly blueShort: string;
+  /** The one-letter label of the hue of a color. */
+  readonly hueShort: string;
+  /** The one-letter label of the saturation of a color. */
+  readonly saturationShort: string;
+  /** The one-letter label of the lightness of a color. */
+  readonly lightnessShort: string;
 }
 
 /** The locales of the catalog; the first is the fallback. */

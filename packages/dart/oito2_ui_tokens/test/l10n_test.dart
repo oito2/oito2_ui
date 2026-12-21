@@ -38,6 +38,14 @@ List<Map<String, Object?>> cases(String name) {
 Set<String> wordList(String name) =>
     File('$passwordDirectory/$name').readAsLinesSync().toSet();
 
+/// A catalog that writes no member by hand and forwards every one.
+final class Forwarded with Oito2StringsForwarder {
+  Forwarded(this.strings);
+
+  @override
+  final Oito2Strings strings;
+}
+
 void main() {
   group('messages follow the conformance vectors', () {
     for (final c in cases('l10n/messages')) {
@@ -47,6 +55,20 @@ void main() {
       final args = input['args']! as Map<String, Object?>;
       test('$locale $message $args', () {
         final strings = Oito2Strings.forLocale(locale);
+        expect(strings.localeName, locale);
+        expect(messageManifest[message]!(strings, args), c['expected']);
+      });
+    }
+  });
+
+  group('the forwarder returns the texts of its catalog', () {
+    for (final c in cases('l10n/messages')) {
+      final input = c['input']! as Map<String, Object?>;
+      final locale = input['locale']! as String;
+      final message = input['message']! as String;
+      final args = input['args']! as Map<String, Object?>;
+      test('$locale $message $args', () {
+        final strings = Forwarded(Oito2Strings.forLocale(locale));
         expect(strings.localeName, locale);
         expect(messageManifest[message]!(strings, args), c['expected']);
       });

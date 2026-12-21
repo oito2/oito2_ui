@@ -660,7 +660,11 @@ fn parse_value(ty: TokenType, value: &Value, path: &str) -> Result<TokenValue, E
             TokenValue::Dimension(parse_measure(value, &["px"], "dimension", path)?)
         }
         TokenType::Duration => {
-            TokenValue::Duration(parse_measure(value, &["ms", "s"], "duration", path)?)
+            let m = parse_measure(value, &["ms", "s"], "duration", path)?;
+            if m.amount() < 0.0 {
+                return Err(Error::new(path, "a duration cannot be negative"));
+            }
+            TokenValue::Duration(m)
         }
         TokenType::CubicBezier => {
             let Value::Array(items) = value else {

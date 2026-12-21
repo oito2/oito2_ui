@@ -193,7 +193,55 @@
         "code": "Digit1",
         "shift": true
       },
-      "expected": "!"
+      "expected": "1"
+    },
+    {
+      "input": {
+        "key": "1",
+        "code": "Digit1",
+        "shift": true
+      },
+      "expected": "1"
+    },
+    {
+      "input": {
+        "key": "@",
+        "code": "Digit2",
+        "shift": true
+      },
+      "expected": "2"
+    },
+    {
+      "input": {
+        "key": "¨",
+        "code": "Digit6",
+        "shift": true
+      },
+      "expected": "6"
+    },
+    {
+      "input": {
+        "key": ")",
+        "code": "Digit0",
+        "shift": true
+      },
+      "expected": "0"
+    },
+    {
+      "input": {
+        "key": "&",
+        "code": "Digit1",
+        "shift": false
+      },
+      "expected": "&"
+    },
+    {
+      "input": {
+        "key": "1",
+        "code": "Numpad1",
+        "shift": false
+      },
+      "expected": "1"
     }
   ]
 }

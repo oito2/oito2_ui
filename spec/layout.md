@@ -31,7 +31,7 @@ Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/theme/the
 
 ## Navigation style
 
-An app's top-level destinations are shown as a bottom bar, a compact rail of icons, a rail with labels under the icons or an extended rail with labels beside them, chosen from the width and the input.
+An app's top-level destinations are shown as a bottom bar, a compact rail of icons, a rail with labels under the icons or an extended rail with labels beside them, chosen from the width and the input. The three rails are `layout.railWidth`, `layout.railWidthLabelled` and `layout.railWidthExpanded` wide.
 
 Vectors: [conformance/layout/navigation-style.json](../conformance/layout/navigation-style.json)
 
@@ -68,7 +68,7 @@ Vectors: [conformance/layout/master-detail.json](../conformance/layout/master-de
 **Input**
 
 - `width`: the width of the page.
-- `breakpoint`: optional; the width from which the master shows beside the detail. Without it, `breakpoint` of the suite's `constants` (620).
+- `breakpoint`: optional; the width from which the master shows beside the detail. Without it, `breakpoint` of the suite's `constants`: 620, the token `layout.masterDetailBreakpoint`.
 
 **Output**
 
@@ -77,7 +77,7 @@ Vectors: [conformance/layout/master-detail.json](../conformance/layout/master-de
 **Rules**
 
 1. The result MUST be `wide` when the width is at least `breakpoint`, and `narrow` otherwise.
-2. In the wide layout, the master MUST be a resizable pane at the start, with the [pane size](#pane-size) rule and the defaults `size` 280, `minPaneSize` 180 and `minPageSize` 320.
+2. In the wide layout, the master MUST be a resizable pane at the start, with the [pane size](#pane-size) rule and the defaults `size` 280, `minPaneSize` 180 and `minPageSize` 320: the tokens `layout.masterPaneSize`, `layout.minPaneSize` and `layout.minPageSize`.
 3. In the narrow layout, the master MUST fill the page; selecting an item MUST open its detail over the master with a way back, and going back MUST return to the master and clear the selection.
 4. Changing between the layouts MUST keep the selected item.
 5. When the shown detail has unsaved changes, selecting another item SHOULD ask first, as for any [unsaved change](../docs/en/user-workflow.md#unsaved-changes).
@@ -105,7 +105,7 @@ Vectors: [conformance/layout/pane-size.json](../conformance/layout/pane-size.jso
 
 1. The pane size MUST be `size` clamped between `minPaneSize` and the larger of `minPaneSize` and `available − minPageSize`. When the view is too small for both minimums, the pane keeps `minPaneSize` and the page gets what is left.
 2. The requested size MUST be kept while the window is resized, so the pane returns to it when there is room again.
-3. The divider MUST be movable with the pointer and, when focused, with the arrow keys, by 16 pixels per press.
+3. The divider MUST be movable with the pointer and, when focused, with the arrow keys, by 16 pixels per press, the token `layout.paneResizeStep`.
 4. When the app lets the user collapse the pane, dragging the divider below half of `minPaneSize` MUST collapse it and dragging it back past that point MUST expand it; shrinking it with the arrow keys when it is already at `minPaneSize` MUST collapse it; and a double click, Enter or Space on the divider MUST collapse or expand it.
 
 Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/widgets/paned_view.dart`, `Oito2PanedView`

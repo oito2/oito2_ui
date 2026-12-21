@@ -53,7 +53,9 @@ fn names(group: &str, item: &Item) -> [String; 4] {
 
 /// Escapes the characters that end a Markdown table cell.
 fn cell(text: &str) -> String {
-    text.replace('\\', "\\\\").replace('|', "\\|")
+    text.replace('\\', "\\\\")
+        .replace('|', "\\|")
+        .replace(['\r', '\n'], " ")
 }
 
 fn value(item: &Item) -> String {
@@ -94,18 +96,26 @@ fn reference(groups: &[Group]) -> String {
     }
     out.push_str("Groups:\n\n");
     for group in groups {
-        let _ = writeln!(out, "- [`{0}`](#{0})", group.name);
+        let _ = writeln!(out, "- [`{}`](#{})", group.name, group.name.to_lowercase());
     }
     for group in groups {
         let _ = write!(out, "\n## {}\n\n{}\n\n", group.name, group.doc.trim());
         out.push_str("| Token | Value | Description |\n|---|---|---|\n");
         for item in &group.items {
+            let mut description = cell(&item.description);
+            match item.deprecated.as_deref() {
+                Some("") => description.push_str(" **Deprecated.**"),
+                Some(reason) => {
+                    let _ = write!(description, " **Deprecated:** {}", cell(reason.trim()));
+                }
+                None => {}
+            }
             let _ = writeln!(
                 out,
                 "| `{}` | {} | {} |",
                 item.path,
                 value(item),
-                cell(&item.description)
+                description
             );
         }
     }

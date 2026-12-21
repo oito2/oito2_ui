@@ -7,7 +7,7 @@
 OITO2 UI is flat and tonal.
 
 - **Fixed panels** (sidebar, content, context panel, bars) are separated by their surface tone and, where needed, a thin `outlineVariant` line. They cast no shadow.
-- **Overlays** (menus, popovers, hover cards, dialogs, sheets, toasts) cast one short shadow and have a thin outline, so they read as floating above the content.
+- **Overlays** (menus, popovers, hover cards, dialogs, sheets, toasts) cast one short shadow, so they read as floating above the content; all but dialogs also have a thin outline.
 - A higher surface container step means a higher layer: `surfaceContainerLow` under `surfaceContainer` under `surfaceContainerHigh`.
 - Modal overlays dim what is behind them with the scheme's `scrim`.
 
@@ -24,6 +24,7 @@ Values: [`motion` tokens](tokens.md#motion).
 | 240 ms | `motion.duration.slow` | Panels, sheets and drawers entering and leaving |
 | 360 ms | `motion.duration.emphasis` | Rare emphasis on a large change of the screen |
 
+- A tooltip appears after the pointer rests on its control for 500 ms (`motion.delay.tooltip`).
 - Use the standard easing, `motion.easing.standard` (`cubic-bezier(0.2, 0, 0, 1)`): fast at the start, gentle at the end.
 - **Reduced motion:** when the system or the app asks for reduced motion, every component MUST change state at once, with no animation. Custom animations MUST follow the same setting.
 - Page transitions follow the platform: on Linux and Windows the new page fades in while sliding a short distance; other platforms keep their native transition.

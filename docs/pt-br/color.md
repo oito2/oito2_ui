@@ -37,6 +37,23 @@ Use os degraus de contêiner para criar camadas: um contêiner um degrau acima f
 
 Além dos degraus neutros, um esquema tem as superfícies da janela, as cores `chrome`: `background`, `sidebar`, `mainbar`, `titleBar`, `dialog` e as duas cores do [layout moldura e ilhas](layout.md#moldura-e-ilhas), `frame` e `island`. A moldura é sempre a mais escura das duas em um esquema escuro e a mais acinzentada em um esquema claro, para que as ilhas se destaquem nos dois.
 
+## Estados e opacidade
+
+Os controles mostram seu estado com uma camada da cor do conteúdo sobre o fundo, e esmaecem quando desabilitados. Valores: [tokens `opacity`](../en/tokens.md#opacity).
+
+| Estado | Token | Valor |
+|---|---|---|
+| Sob o ponteiro | `opacity.hover` | 0,08 |
+| Foco do teclado | `opacity.focus` | 0,12, mais o anel de foco |
+| Pressionado | `opacity.pressed` | 0,12 |
+| Selecionado | `opacity.selected` | 0,12 |
+| Texto e ícones desabilitados | `opacity.disabledContent` | 0,38 da cor do conteúdo |
+| Widget desabilitado, esmaecido como uma peça só | `opacity.disabled` | 0,5 |
+| Conteúdo atrás de um modal, de um passo do tour ou fora de uma área de recorte | `opacity.scrim` | 0,5 de preto |
+| Barra de título de uma janela sem foco | `opacity.inactiveWindow` | 0,7 |
+
+- Um controle esmaece seu texto e seus ícones com `opacity.disabledContent`; um widget composto (um grupo de botões, um grupo de segmentos, uma área de soltar) esmaece como uma peça só com `opacity.disabled`.
+
 ## Cores de status
 
 | Status | Token (claro / escuro) | Uso |

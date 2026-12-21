@@ -10,10 +10,10 @@ Status:
 
 | Mark | Meaning |
 |---|---|
-| ✓ | Available in the SDK's current release (Flutter 0.3.1); the package is named when it is not the main one |
+| ✓ | Available in the SDK; the package is named when it is not the main one. The SDK's changelog gives the version that added it |
 | — | Planned: the SDK implements it on its way to OITO2 UI 1.0 |
 
-The Iced and Svelte SDKs are being rebuilt on this product; their components arrive with their 0.5 releases.
+OITO2 UI SDKs for Iced and Svelte will be built on this product; their components arrive in their later releases.
 
 
 ## Actions
@@ -26,8 +26,11 @@ The Iced and Svelte SDKs are being rebuilt on this product; their components arr
 | Busy button | Shows a busy state on any button without changing its size |  | ✓ | — | — |
 | Copy button | Copies a text to the clipboard |  | ✓ | — | — |
 | Toggle group | A joined row of buttons that turn on and off, such as text formatting |  | ✓ | — | — |
-| Command palette | Searches and runs the app's commands, with their shortcuts |  | ✓ | — | — |
-| Command search button | The search field look-alike that opens the command palette |  | ✓ | — | — |
+| Command palette | Searches and runs the app's commands, with their shortcuts | [Shortcut dispatch](../../spec/shortcuts.md#shortcut-dispatch) | ✓ | — | — |
+| Shortcuts help | Lists and searches the app's keyboard shortcuts, by group | [Shortcut labels](../../spec/shortcuts.md#shortcut-labels) | ✓ | — | — |
+| Command search button | The search field look-alike that opens the command palette | [Shortcut labels](../../spec/shortcuts.md#shortcut-labels) | ✓ | — | — |
+| Shortcut label | Shows a shortcut as key caps, in the platform's notation | [Shortcut labels](../../spec/shortcuts.md#shortcut-labels) | ✓ | — | — |
+| Shortcut recorder | A field that records a one-chord shortcut, as in keyboard settings |  | ✓ | — | — |
 | Download trigger | Saves a file built on demand |  | ✓ `oito2_ui_files` | — | — |
 
 ## Selection and input
@@ -41,21 +44,27 @@ The Iced and Svelte SDKs are being rebuilt on this product; their components arr
 | Segment group | Mutually exclusive choices with a sliding marker |  | ✓ | — | — |
 | Choice chip bar | Filters picked from connected pill segments |  | ✓ | — | — |
 | Slider, angle slider | A value on a track; an angle on a dial |  | ✓ | — | — |
+| Range slider | A range between two values on a track, with optional marks |  | ✓ | — | — |
 | Rating | A row of stars |  | ✓ | — | — |
 | Color disk, color picker | A selectable swatch; a full color picker |  | ✓ | — | — |
 | Calendar | A month grid that picks a date or a range |  | ✓ | — | — |
+| Date picker | A field-like button that shows a date or a range and opens a calendar |  | ✓ | — | — |
 | Date and time entry | A date and a time field that give one value |  | ✓ | — | — |
 | Number entry | A number field with decrease and increase buttons |  | ✓ | — | — |
 | PIN entry | A code in one-character cells |  | ✓ | — | — |
 | Segmented entry | Short fields joined by a delimiter, such as an IP address |  | ✓ | — | — |
-| Password field | Shows or hides the text and warns about Caps Lock; with the [password strength](../../spec/password.md) estimate |  | ✓ | — | — |
+| Password field | Shows or hides the text and warns about Caps Lock; with the [password strength](../../spec/password.md) estimate | [Password strength](../../spec/password.md#password-strength) | ✓ | — | — |
 | Search field | A field with a search icon and a clear button |  | ✓ | — | — |
+| Copy field | A read-only field, such as a link or a token, with a copy button |  | ✓ | — | — |
 | Tags field | Tags as chips with a text input after them |  | ✓ | — | — |
 | Autocomplete | A field that suggests items as the user types |  | ✓ | — | — |
 | Popup menu button | A field-like button that opens a menu of choices |  | ✓ | — | — |
+| Select | A popup menu button that picks one value of a collection, with groups |  | ✓ | — | — |
 | Editable label | A label that turns into a field to rename it in place |  | ✓ | — | — |
 | Form | Groups fields, validates them and reports the errors |  | ✓ | — | — |
-| File upload | A drop zone and the list of accepted and refused files |  | ✓ `oito2_ui_files` | — | — |
+| Field label | The label of a field, above it and outside its border |  | ✓ | — | — |
+| Unsaved changes guard | Asks before leaving a page with unsaved changes; its scope tracks them for the page switchers | [Unsaved changes](user-workflow.md#unsaved-changes) | ✓ | — | — |
+| File upload | A drop zone and the list of accepted and refused files | [Byte sizes](../../spec/format.md#byte-sizes) | ✓ `oito2_ui_files` | — | — |
 | Signature pad | An area to sign with a pointer, finger or pen |  | ✓ `oito2_ui_extras` | — | — |
 | Image cropper | Zooms, pans, rotates and crops an image |  | ✓ `oito2_ui_extras` | — | — |
 
@@ -63,9 +72,11 @@ The Iced and Svelte SDKs are being rebuilt on this product; their components arr
 
 | Component | Purpose | Rules | Flutter | Iced | Svelte |
 |---|---|---|---|---|---|
-| Navigation page | Top-level navigation that adapts to the width and the input |  | ✓ | — | — |
-| Navigation rail | A vertical bar of destinations: compact, labelled or extended |  | ✓ | — | — |
+| Navigation page | Top-level navigation that adapts to the width and the input | [Navigation style](../../spec/layout.md#navigation-style) | ✓ | — | — |
+| Back button | The icon button that goes back to the previous page |  | ✓ | — | — |
+| Navigation rail | A vertical bar of destinations: compact, labelled or extended | [Navigation style](../../spec/layout.md#navigation-style) | ✓ | — | — |
 | Sidebar | The sidebar of the frame and islands layout, with sections |  | ✓ | — | — |
+| Sidebar toggle button | Hides and shows the sidebar, at the start of the frame bar |  | ✓ | — | — |
 | Account switcher | The current account with a menu to switch to another |  | ✓ | — | — |
 | Menu bar | The classic text menu of an app |  | ✓ | — | — |
 | Context menu | A menu on a secondary click, long press, Shift+F10 or the menu key |  | ✓ | — | — |
@@ -83,13 +94,15 @@ The Iced and Svelte SDKs are being rebuilt on this product; their components arr
 |---|---|---|---|---|---|
 | Island | A card of content over the frame |  | ✓ | — | — |
 | Section | A titled group of content in a bordered container |  | ✓ | — | — |
+| Page header | The title of a page inside an island, with a subtitle and actions |  | ✓ | — | — |
+| Preferences group, preferences row | A titled list of settings rows, each with its control at the end |  | ✓ | — | — |
 | Border container | A container with a thin border |  | ✓ | — | — |
 | Selectable container | A container that can be selected, as in a grid of choices |  | ✓ | — | — |
 | Expandable, expansion panel | A header that shows or hides content; a bordered accordion |  | ✓ | — | — |
 | Tile, list tile | A row with leading and trailing widgets, for lists and settings |  | ✓ | — | — |
 | Property list | Labels and values in two aligned columns |  | ✓ | — | — |
-| Paned view, splitter | A pane and a page; panes with draggable dividers |  | ✓ | — | — |
-| Master and detail page | A list next to the page of the selected item |  | ✓ | — | — |
+| Paned view, splitter | A pane and a page; panes with draggable dividers | [Pane size](../../spec/layout.md#pane-size) | ✓ | — | — |
+| Master and detail page | A list next to the page of the selected item | [Master-detail](../../spec/layout.md#master-detail) | ✓ | — | — |
 | Scroll area | A scrollable box with the themed scroll bars |  | ✓ | — | — |
 | Scroll undershoot | A soft shadow at the edges while there is more to scroll |  | ✓ | — | — |
 | Floating panel | A non-modal window inside the app, such as an inspector |  | ✓ | — | — |
@@ -106,6 +119,7 @@ The Iced and Svelte SDKs are being rebuilt on this product; their components arr
 | Header bar | A title bar holding the app's controls, as in GNOME apps |  | ✓ | — | — |
 | Dialog title bar | A dialog's title and close button |  | ✓ | — | — |
 | Status bar | The bar along the bottom of the window |  | ✓ | — | — |
+| Window resize edges | Invisible resize borders and corners for a window without system decorations |  | ✓ | — | — |
 | Appearance panel | The user's style, contrast, accent, roundness, density and decoration | [Platform](../../spec/platform.md) | ✓ | — | — |
 
 ## Lists and data
@@ -114,6 +128,7 @@ The Iced and Svelte SDKs are being rebuilt on this product; their components arr
 |---|---|---|---|---|---|
 | List box | A list the user selects from |  | ✓ | — | — |
 | Virtual list | A list of thousands of items that builds only the rows in view |  | ✓ | — | — |
+| Async list | Loads the items of a list page by page |  | ✓ | — | — |
 | Data table | A sortable table with fixed and flexible columns | [Table sort cycle](../../spec/widgets.md#table-sort-cycle), [column widths](../../spec/widgets.md#table-column-widths) | ✓ | — | — |
 | Tree view | A tree with open, selected and checked nodes |  | ✓ | — | — |
 | JSON tree view | A tree of decoded JSON in the syntax colors |  | ✓ | — | — |
@@ -127,11 +142,12 @@ The Iced and Svelte SDKs are being rebuilt on this product; their components arr
 |---|---|---|---|---|---|
 | Alert | An inline message about a page or task, tinted by its type | [Alert stack](../../spec/widgets.md#alert-stack) | ✓ | — | — |
 | Info box | A message box tinted by its type | [Information severity](../../spec/widgets.md#information-severity) | ✓ | — | — |
-| Badge | A small label tinted by its type, for a status or a count of new items ([when to use](feedback.md#badges)) |  | ✓ | — | — |
+| Status badge | A small label tinted by its type, for the state of an item ([badges](feedback.md#badges)) |  | ✓ | — | — |
 | Status pill | A compact label for the state of an item |  | ✓ | — | — |
 | Status page | A centered message for an empty or failed page |  | ✓ | — | — |
 | Progress indicator | Linear or circular progress |  | ✓ | — | — |
 | Skeleton | Placeholder shapes while content loads |  | ✓ | — | — |
+| Skeleton switcher | Shows a skeleton while loading, then fades to the content |  | ✓ | — | — |
 | Toasts | Short messages over the app, with optional actions |  | ✓ | — | — |
 | Tour | A guided tour that highlights parts of the window |  | ✓ | — | — |
 
@@ -154,6 +170,7 @@ The Iced and Svelte SDKs are being rebuilt on this product; their components arr
 | Code editor | An editable code field with line numbers and markers |  | ✓ `oito2_ui_code_editor` | — | — |
 | QR code | A QR code with the standard quiet zone | [QR codes](../../spec/qr.md) | ✓ | — | — |
 | Avatar | A picture, initials or an icon for a person or thing |  | ✓ | — | — |
+| Avatar group | Overlapping avatars, with a "+N" bubble for the rest |  | ✓ | — | — |
 | Placeholder icon | A decorative square for a missing picture |  | ✓ | — | — |
 | Animated icon, swap | A drawn animated icon; an animated switch between two states |  | ✓ | — | — |
 | Focus border | Draws the focus ring around a group of widgets |  | ✓ | — | — |

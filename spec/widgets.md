@@ -243,7 +243,7 @@ Vectors: [conformance/widgets/week-schedule-day-order.json](../conformance/widge
 **Rules**
 
 1. The two numberings differ and MUST NOT be mixed: `firstDayOfWeekIndex` counts from Sunday 0; `days` counts from Monday 0, as the schedule does.
-2. `firstDayOfWeekIndex` MUST come from the locale's week data in the Unicode CLDR. The reference implementation reads the first day of the week of the locale's date symbols (counted from Monday 0, as CLDR data is exposed by the `intl` package) and converts it as `(firstDay + 1) % 7`. The vectors fix: `en` 0 (Sunday), `en-GB` 1 (Monday), `pt-BR` 0 (Sunday).
+2. `firstDayOfWeekIndex` MUST come from the locale's week data in the Unicode CLDR. The reference implementation reads the first day of the week of the locale's date symbols (counted from Monday 0, as CLDR data is exposed by the `intl` package) and converts it as `(firstDay + 1) % 7`. A locale without its own week data takes the CLDR world default (territory `001`), Monday, so `xx` gives 1. The vectors fix: `en` 0 (Sunday), `en-GB` 1 (Monday), `pt-BR` 0 (Sunday), `pt-PT` 0 (Sunday), `de` 1 (Monday), `ar-EG` 6 (Saturday), `xx` 1 (Monday).
 3. The day on row `row` MUST be `(firstDayOfWeekIndex + row + 6) % 7`, for `row` from 0 to 6. So a Sunday-first locale gives `[6, 0, 1, 2, 3, 4, 5]` and a Monday-first locale gives `[0, 1, 2, 3, 4, 5, 6]`.
 4. The value of a cell on row `row` at slot `slot` MUST be read from and written to the schedule index of `(days[row], slot)`, as given by [Week schedule index](#week-schedule-index).
 
@@ -261,7 +261,7 @@ Vectors: [conformance/widgets/sparkline.json](../conformance/widgets/sparkline.j
 
 **Input**
 
-- `values`: the series, in order. Each item is a number, or one of the strings `"NaN"`, `"Infinity"` and `"-Infinity"`, which stand for the non-finite values NaN, positive infinity and negative infinity.
+- `values`: the series, in order. Each item is a number, or one of the strings `"NaN"`, `"Infinity"` and `"-Infinity"`, which stand for the non-finite values NaN, positive infinity and negative infinity. The summary rules cover finite values whose absolute value is below 10^18; the summary of a larger value is not defined.
 - `trendThreshold`: the fraction of the range of the values that the change from the first to the last value must exceed to count as a trend.
 
 **Output**
@@ -292,7 +292,7 @@ Vectors: [conformance/widgets/sparkline.json](../conformance/widgets/sparkline.j
    - at least one integer digit and at most three fraction digits, rounding the magnitude to the nearest multiple of 0.001 (ties away from zero); trailing fraction zeros and a trailing decimal separator are dropped, so a whole number has no fraction part (5 is "5", 5.4 is "5.4", 1.25 is "1.25");
    - the integer part grouped by thousands;
    - `en`: decimal separator "." and group separator ","; `pt-BR`: decimal separator "," and group separator "." (1499.75 is "1,499.75" in `en` and "1.499,75" in `pt-BR`);
-   - a negative number starts with "-" (U+002D HYPHEN-MINUS): -1.5 is "-1.5" in `en` and "-1,5" in `pt-BR`.
+   - a negative number starts with "-" (U+002D HYPHEN-MINUS): -1.5 is "-1.5" in `en` and "-1,5" in `pt-BR`; a number that rounds to zero, such as -0.0004, has no sign and reads "0".
 7. Numeric fields of `stats` are compared with the file's `tolerance`; `count`, the indexes, `trend` and the summary strings are compared exactly.
 
 Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/widgets/sparkline.dart`, `Oito2SparklineStats.of`, `Oito2SparklineStats.trendOf` and `Oito2SparklineStats.describe` (strings in `packages/oito2_ui/lib/src/l10n/oito2_localizations.dart`)

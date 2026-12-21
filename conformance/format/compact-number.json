@@ -212,6 +212,265 @@
         "value": 2.5
       },
       "expected": "2.5"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1000000000000000.0
+      },
+      "expected": "1000T"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1000000000000000.0
+      },
+      "expected": "1000 tri"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1500000000000000.0
+      },
+      "expected": "1500T"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1500000000000000.0
+      },
+      "expected": "1500 tri"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 9.99e+17
+      },
+      "expected": "999000T"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 9.99e+17
+      },
+      "expected": "999000 tri"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 0.012345
+      },
+      "expected": "0.0123"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 0.012345
+      },
+      "expected": "0,0123"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 0.0012345
+      },
+      "expected": "0.00123"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 0.0012345
+      },
+      "expected": "0,00123"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1235
+      },
+      "expected": "1.24K"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1235
+      },
+      "expected": "1,24 mil"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1255
+      },
+      "expected": "1.25K"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1255
+      },
+      "expected": "1,25 mil"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 999.5
+      },
+      "expected": "1K"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 999.5
+      },
+      "expected": "1 mil"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 999.4
+      },
+      "expected": "999"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 999.4
+      },
+      "expected": "999"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1e-10
+      },
+      "expected": "0.0000000001"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1e-10
+      },
+      "expected": "0,0000000001"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": -1235
+      },
+      "expected": "-1.24K"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": -1235
+      },
+      "expected": "-1,24 mil"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 999949
+      },
+      "expected": "1M"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 999949
+      },
+      "expected": "1 mi"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1005
+      },
+      "expected": "1K"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1005
+      },
+      "expected": "1 mil"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": -0.0
+      },
+      "expected": "0"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": "NaN"
+      },
+      "expected": "NaN"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": "Infinity"
+      },
+      "expected": "∞"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": "-Infinity"
+      },
+      "expected": "-∞"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": -0.0
+      },
+      "expected": "0"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": "NaN"
+      },
+      "expected": "NaN"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": "Infinity"
+      },
+      "expected": "∞"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": "-Infinity"
+      },
+      "expected": "-∞"
+    },
+    {
+      "input": {
+        "locale": "pt_BR",
+        "value": 1234
+      },
+      "expected": "1,23 mil"
+    },
+    {
+      "input": {
+        "locale": "PT-br",
+        "value": 1234
+      },
+      "expected": "1,23 mil"
+    },
+    {
+      "input": {
+        "locale": "pt",
+        "value": 1234
+      },
+      "expected": "1,23 mil"
     }
   ]
 }

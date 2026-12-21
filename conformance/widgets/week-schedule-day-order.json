@@ -53,6 +53,74 @@
           5
         ]
       }
+    },
+    {
+      "input": {
+        "locale": "pt-PT"
+      },
+      "expected": {
+        "firstDayOfWeekIndex": 0,
+        "days": [
+          6,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "input": {
+        "locale": "de"
+      },
+      "expected": {
+        "firstDayOfWeekIndex": 1,
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "input": {
+        "locale": "ar-EG"
+      },
+      "expected": {
+        "firstDayOfWeekIndex": 6,
+        "days": [
+          5,
+          6,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "input": {
+        "locale": "xx"
+      },
+      "expected": {
+        "firstDayOfWeekIndex": 1,
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
     }
   ]
 }

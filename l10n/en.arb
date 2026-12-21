@@ -1134,5 +1134,90 @@
   "saveChanges": "Save",
   "@saveChanges": {
     "description": "The button that saves the changes before leaving a page."
+  },
+  "jsonRoot": "root",
+  "@jsonRoot": {
+    "description": "The name of the root node of a JSON tree."
+  },
+  "pageCounter": "{page} / {count}",
+  "@pageCounter": {
+    "description": "A compact page counter: page [page] of [count], counted from 1.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreCountShort": "+{count}",
+  "@moreCountShort": {
+    "description": "The visible text of a bubble standing for [count] hidden items.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "labelledError": "{label}: {message}",
+  "@labelledError": {
+    "description": "An error in a list of errors: the [label] of the field, then the error [message].",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "commandSearchLabel": "{hint}, {shortcut}",
+  "@commandSearchLabel": {
+    "description": "The accessible label of the command search: its [hint], then the label of its [shortcut].",
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      },
+      "shortcut": {
+        "type": "String"
+      }
+    }
+  },
+  "colorFormatHex": "HEX",
+  "@colorFormatHex": {
+    "description": "The choice that shows a color as a hexadecimal code."
+  },
+  "colorFormatRgb": "RGB",
+  "@colorFormatRgb": {
+    "description": "The choice that shows a color as red, green and blue channels."
+  },
+  "colorFormatHsl": "HSL",
+  "@colorFormatHsl": {
+    "description": "The choice that shows a color as hue, saturation and lightness."
+  },
+  "redShort": "R",
+  "@redShort": {
+    "description": "The one-letter label of the red channel of a color."
+  },
+  "greenShort": "G",
+  "@greenShort": {
+    "description": "The one-letter label of the green channel of a color."
+  },
+  "blueShort": "B",
+  "@blueShort": {
+    "description": "The one-letter label of the blue channel of a color."
+  },
+  "hueShort": "H",
+  "@hueShort": {
+    "description": "The one-letter label of the hue of a color."
+  },
+  "saturationShort": "S",
+  "@saturationShort": {
+    "description": "The one-letter label of the saturation of a color."
+  },
+  "lightnessShort": "L",
+  "@lightnessShort": {
+    "description": "The one-letter label of the lightness of a color."
   }
 }

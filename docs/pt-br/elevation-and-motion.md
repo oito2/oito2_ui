@@ -7,7 +7,7 @@
 O OITO2 UI é plano e tonal.
 
 - Os **painéis fixos** (barra lateral, conteúdo, painel de contexto, barras) são separados pelo tom da superfície e, quando necessário, por uma linha fina de `outlineVariant`. Eles não projetam sombra.
-- As **sobreposições** (menus, popovers, hover cards, diálogos, sheets, toasts) projetam uma sombra curta e têm um contorno fino, para que pareçam flutuar sobre o conteúdo.
+- As **sobreposições** (menus, popovers, hover cards, diálogos, sheets, toasts) projetam uma sombra curta, para que pareçam flutuar sobre o conteúdo; todas menos os diálogos também têm um contorno fino.
 - Um degrau mais alto de contêiner de superfície significa uma camada mais alta: `surfaceContainerLow` sob `surfaceContainer` sob `surfaceContainerHigh`.
 - As sobreposições modais escurecem o que está atrás delas com o `scrim` do esquema.
 
@@ -24,6 +24,7 @@ Valores: [tokens de `motion`](../en/tokens.md#motion).
 | 240 ms | `motion.duration.slow` | Painéis, sheets e gavetas entrando e saindo |
 | 360 ms | `motion.duration.emphasis` | Ênfase rara em uma grande mudança da tela |
 
+- Um tooltip aparece depois que o ponteiro para sobre seu controle por 500 ms (`motion.delay.tooltip`).
 - Use a curva padrão, `motion.easing.standard` (`cubic-bezier(0.2, 0, 0, 1)`): rápida no começo, suave no fim.
 - **Movimento reduzido:** quando o sistema ou o app pede movimento reduzido, todo componente DEVE mudar de estado de uma vez, sem animação. Animações personalizadas DEVEM seguir a mesma configuração.
 - As transições de página seguem a plataforma: no Linux e no Windows a nova página surge em fade enquanto desliza uma curta distância; as outras plataformas mantêm sua transição nativa.

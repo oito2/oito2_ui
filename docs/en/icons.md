@@ -9,7 +9,7 @@ OITO2 UI uses the [Lucide](https://lucide.dev) icon set: outlined icons with rou
 | Place | Pointer | Touch |
 |---|---|---|
 | Inside controls (buttons, fields, menus) | 16 px (`size.iconSize`) | 20 px (`size.iconSizeLarge`) |
-| Navigation (rails, sidebars) | 20 px | 24 px |
+| Navigation (rails, sidebars) | 20 px (`size.iconSizeLarge`) | 24 px (`size.iconSizeTouch`) |
 
 - Icons take the color of the text next to them; an icon alone takes `onSurfaceVariant`, or the accent's text tone when it marks the selected item.
 - An icon-only button MUST have a tooltip and an accessible label with the same words.

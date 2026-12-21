@@ -145,7 +145,7 @@ Pattern syntax:
     - An expression without a closing `]` makes the rule invalid (`[unclosed`).
     - A non-negated expression matches a character in its set; a negated one matches a character not in its set. Neither matches `/`, even when `/` is in the set (`s[/]t` matches nothing).
 14. Every other character matches itself.
-15. With `ignoreCase`, a letter in a pattern (literal or escaped) MUST match either case, and bracket expressions MUST compare case-insensitively (`[A-C]x` matches `bx`), by simple case folding of single characters. Without it, characters MUST match exactly.
+15. With `ignoreCase`, a letter in a pattern (literal or escaped) MUST match either case, and bracket expressions MUST compare case-insensitively (`[A-C]x` matches `bx`), by ASCII case only, as git does: `A` to `Z` match `a` to `z` and nothing else changes, so `É` does not match `é` and the Kelvin sign `K` (U+212A) does not match `k`. Without it, characters MUST match exactly.
 16. A pattern MUST match the whole path it is compared with, not a part of it.
 17. Matching SHOULD take time proportional to the pattern length times the path length (for example by remembering the result of each pattern position and path position), so that patterns such as `*a*a*a*a*a*b` stay fast on long paths.
 

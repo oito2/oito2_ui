@@ -26,7 +26,7 @@ Um app diz ao usuário o que aconteceu, o que está acontecendo e o que precisa 
 - Os **botões** nomeiam a ação com um verbo, nunca "OK" ou "Sim": "Excluir", "Descartar", "Salvar". Cancelar é "Cancelar".
 - **Ordem:** o botão que segue em frente fica por último, no lado final; Cancelar (ou a escolha segura, como "Continuar editando") fica logo antes dele; as outras escolhas vêm antes de Cancelar; um botão que não fecha o diálogo, como Ajuda, fica no lado inicial.
 - Um diálogo tem no máximo **um** botão em destaque: a ação que segue em frente, preenchido; quando essa ação destrói algo, é preenchido na cor de perigo.
-- **Foco:** um diálogo abre com o foco no botão em destaque quando a ação é segura, e em Cancelar ou na escolha segura quando é destrutiva, para que Enter nunca destrua nada por acidente. Esc é Cancelar.
+- **Foco:** um diálogo abre com o foco no botão em destaque, a menos que um dos seus botões destrua algo (exclua, descarte alterações): então o foco fica em Cancelar ou na escolha segura, para que Enter nunca destrua nada por acidente. Esc é Cancelar.
 - Prefira [desfazer](user-workflow.md#desfazer-em-vez-de-perguntar) a um diálogo de confirmação sempre que a ação puder ser revertida.
 - Um diálogo para uma tarefa que leva mais de alguns segundos, ou que tem mais que um punhado de campos, DEVERIA ser uma página ou um [sheet](layout.md#diálogos-e-sheets).
 
@@ -39,7 +39,10 @@ Um app diz ao usuário o que aconteceu, o que está acontecendo e o que precisa 
 
 ## Selos
 
-- Um selo conta itens **novos que precisam do usuário** desde a última vez que ele olhou: mensagens não lidas, convites pendentes.
+Um **selo de contagem** mostra um número; um **selo de estado** (o Selo de estado do [catálogo](components.md#feedback)) é um rótulo tingido para o estado de um item, como "Beta" ou "Falhou", e segue as [cores de status](color.md#cores-de-status).
+
+- Um selo de contagem conta itens **novos que precisam do usuário** desde a última vez que ele olhou: mensagens não lidas, convites pendentes.
 - Nunca mostra totais nem contagens que raramente mudam, como o número de arquivos em uma pasta.
 - Desaparece quando o usuário viu os itens, não só quando age sobre eles.
 - Acima de 99, mostra "99+".
+- Um contador ao lado de um item da barra lateral não é um selo de contagem: ele PODE mostrar um total, como o número de itens de uma pasta, e não tem limite.

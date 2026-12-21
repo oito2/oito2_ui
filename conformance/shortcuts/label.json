@@ -99,7 +99,7 @@
         "shortcut": "Meta+K",
         "os": "windows"
       },
-      "expected": "Super+K"
+      "expected": "Win+K"
     },
     {
       "input": {
@@ -225,7 +225,7 @@
         "shortcut": "Ctrl+Alt+Shift+Meta+K",
         "os": "windows"
       },
-      "expected": "Ctrl+Alt+Shift+Super+K"
+      "expected": "Ctrl+Alt+Shift+Win+K"
     },
     {
       "input": {

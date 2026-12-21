@@ -425,6 +425,32 @@
           "pt-BR": "Mínimo 980,25, máximo 1.500, último valor 1.499,75, em alta"
         }
       }
+    },
+    {
+      "input": {
+        "values": [
+          -0.0004,
+          -0.0001
+        ],
+        "trendThreshold": 0.1
+      },
+      "expected": {
+        "stats": {
+          "count": 2,
+          "min": -0.0004,
+          "max": -0.0001,
+          "first": -0.0004,
+          "last": -0.0001,
+          "minIndex": 0,
+          "maxIndex": 1,
+          "lastIndex": 1,
+          "trend": "rising"
+        },
+        "summary": {
+          "en": "Minimum 0, maximum 0, last 0, rising",
+          "pt-BR": "Mínimo 0, máximo 0, último valor 0, em alta"
+        }
+      }
     }
   ]
 }

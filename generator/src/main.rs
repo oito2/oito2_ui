@@ -24,7 +24,8 @@ Usage: oito2-ui-gen [--check] [--root <dir>]
 Reads the DTCG token files in <dir>/tokens, the text catalog in
 <dir>/l10n and the word lists in <dir>/data, and writes the generated
 token packages under <dir>/packages. Checks the conformance vectors in
-<dir>/conformance and their links to <dir>/spec.
+<dir>/conformance, their links to <dir>/spec, the text vectors and
+the package versions, and refuses generated files it no longer writes.
 
 Options:
   --check       Write nothing; exit with status 1 when a generated file
@@ -65,7 +66,13 @@ fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
-    match oito2_ui_gen::conformance::check(&root) {
+    let checked = oito2_ui_gen::conformance::check(&root).and_then(|summary| {
+        oito2_ui_gen::check_versions(&root, &summary.spec)?;
+        oito2_ui_gen::load_catalog(&root)
+            .and_then(|c| oito2_ui_gen::check_text_vectors(&root, &c))?;
+        Ok(summary)
+    });
+    match checked {
         Ok(summary) => println!(
             "conformance: spec {}, {} suites, {} cases",
             summary.spec, summary.suites, summary.cases
@@ -74,6 +81,15 @@ fn main() -> ExitCode {
             eprintln!("error: {message}");
             return ExitCode::FAILURE;
         }
+    }
+
+    let orphans = oito2_ui_gen::orphans(&root, &outputs);
+    if !orphans.is_empty() {
+        for path in &orphans {
+            eprintln!("no longer generated: {}", path.display());
+        }
+        eprintln!("delete these files or generate them again");
+        return ExitCode::FAILURE;
     }
 
     if check {

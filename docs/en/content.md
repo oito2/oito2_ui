@@ -8,7 +8,7 @@ Interface text in OITO2 apps is short, direct and calm. The components ship thei
 
 - **Short.** Labels are one to three words; messages one sentence. Cut "please", "successfully" and "simply".
 - **Direct.** Address the user as "you" only when needed; say what happened and what to do next.
-- **Calm.** No exclamation marks, no blame ("Invalid input" becomes "Enter a date such as 2026-12-31"), no jokes in errors.
+- **Calm.** No exclamation marks, no blame ("Invalid input" becomes "Enter a date such as 2026-12-31"), no jokes in errors. A generic text, such as "Invalid value" in the text catalog, is only the fallback of a field that can't say more.
 - **Concrete.** Name the thing: "Delete 3 files?", not "Are you sure?".
 
 ## Style
@@ -21,7 +21,7 @@ Interface text in OITO2 apps is short, direct and calm. The components ship thei
 | Hints and placeholders | A fragment, no final period | "Search or run a command" |
 | Messages and errors | A sentence, with a final period when it has more than one clause | "This field is required" |
 | Confirmations | The action as the button, the consequence in the text | Text: "The 3 files will be deleted permanently." Button: "Delete" |
-| Ellipsis | Only on an item that asks for more input before acting (see [Typographic characters](#typographic-characters)) | "Rename…" |
+| Ellipsis | Only on an item that asks for more input before acting, or on a state in progress (see [Typographic characters](#typographic-characters)) | "Rename…" |
 
 - Use the same word for the same thing everywhere (the catalog sets the words of the components).
 - Write numbers as digits, with the units and formats below.
@@ -33,7 +33,7 @@ Numbers, sizes and times are formatted by the SDKs with specified rules, so they
 | What | Rule | Example (en) |
 |---|---|---|
 | Byte sizes | [Byte sizes](../../spec/format.md#byte-sizes) | 1.2 GB |
-| Compact numbers | [Compact numbers](../../spec/format.md#compact-numbers) | 12K |
+| Compact numbers | [Compact numbers](../../spec/format.md#compact-numbers) | 12.3K |
 | Relative times | [Relative times](../../spec/format.md#relative-times) | 3 minutes ago |
 | Dates and times | The locale's format, from the platform | |
 
@@ -50,7 +50,7 @@ Use the real characters, not their keyboard stand-ins:
 
 | Character | Use | Not |
 |---|---|---|
-| … (ellipsis, U+2026) | A command that needs more input before it acts, such as "Open…", "Export…", "Rename…"; text cut short | `...` |
+| … (ellipsis, U+2026) | A command that needs more input before it acts, such as "Open…", "Export…", "Rename…"; a state in progress, such as "Loading more…"; text cut short | `...` |
 | “ ” and ‘ ’ (curly quotes) | Quoting names and words in messages; ’ as the apostrophe | `"` and `'` |
 | – (en dash, U+2013) | Ranges, without spaces: "2020–2026", "pages 3–8" | `-` |
 | — (em dash, U+2014) | A break in a sentence, and between parts of a window title | `--` |

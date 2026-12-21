@@ -1,0 +1,38 @@
+{
+  "opacity": {
+    "$type": "number",
+    "$description": "Opacities, from 0 (transparent) to 1 (opaque): disabled controls, state layers and scrims.",
+    "disabled": {
+      "$value": 0.5,
+      "$description": "A whole widget that is disabled, faded as one piece."
+    },
+    "disabledContent": {
+      "$value": 0.38,
+      "$description": "Text and icons of a disabled control, applied to the content color."
+    },
+    "hover": {
+      "$value": 0.08,
+      "$description": "State layer of a control under the pointer."
+    },
+    "focus": {
+      "$value": 0.12,
+      "$description": "State layer of a control that has the keyboard focus."
+    },
+    "pressed": {
+      "$value": 0.12,
+      "$description": "State layer of a control being pressed."
+    },
+    "selected": {
+      "$value": 0.12,
+      "$description": "State layer of a selected item."
+    },
+    "scrim": {
+      "$value": 0.5,
+      "$description": "Black layer that dims the content behind a modal, a tour step or outside a crop area."
+    },
+    "inactiveWindow": {
+      "$value": 0.7,
+      "$description": "Title bar content of a window that is not focused."
+    }
+  }
+}

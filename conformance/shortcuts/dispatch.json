@@ -1,0 +1,761 @@
+{
+  "suite": "shortcuts/dispatch",
+  "spec": "spec/shortcuts.md#shortcut-dispatch",
+  "description": "Commands a sequence of key presses runs, from the shortcuts declared in nested scopes.",
+  "cases": [
+    {
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "search",
+              "shortcuts": [
+                "Mod+K"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Ctrl+K"
+          }
+        ]
+      },
+      "expected": [
+        "search"
+      ]
+    },
+    {
+      "input": {
+        "os": "macos",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "search",
+              "shortcuts": [
+                "Mod+K"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Ctrl+K"
+          },
+          {
+            "chord": "Meta+K"
+          }
+        ]
+      },
+      "expected": [
+        "search"
+      ]
+    },
+    {
+      "input": {
+        "os": "windows",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "search",
+              "shortcuts": [
+                "Mod+K"
+              ]
+            },
+            {
+              "command": "palette",
+              "shortcuts": [
+                "Ctrl+K"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Ctrl+K"
+          }
+        ]
+      },
+      "expected": [
+        "search"
+      ]
+    },
+    {
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "goHome",
+              "shortcuts": [
+                "G H"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "G"
+          },
+          {
+            "chord": "H"
+          }
+        ]
+      },
+      "expected": [
+        "goHome"
+      ]
+    },
+    {
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "goHome",
+              "shortcuts": [
+                "G H"
+              ]
+            },
+            {
+              "command": "next",
+              "shortcuts": [
+                "K"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "G"
+          },
+          {
+            "chord": "K"
+          }
+        ]
+      },
+      "expected": [
+        "next"
+      ]
+    },
+    {
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "goHome",
+              "shortcuts": [
+                "G H"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "G"
+          },
+          {
+            "chord": "X"
+          },
+          {
+            "chord": "H"
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "goHome",
+              "shortcuts": [
+                "G H"
+              ]
+            },
+            {
+              "command": "goInbox",
+              "shortcuts": [
+                "G I"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "G"
+          },
+          {
+            "chord": "G"
+          },
+          {
+            "chord": "H"
+          }
+        ]
+      },
+      "expected": [
+        "goHome"
+      ]
+    },
+    {
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "go",
+              "shortcuts": [
+                "G"
+              ]
+            },
+            {
+              "command": "goHome",
+              "shortcuts": [
+                "G H"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "G"
+          },
+          {
+            "chord": "H"
+          }
+        ]
+      },
+      "expected": [
+        "go"
+      ]
+    },
+    {
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "copyLink",
+              "shortcuts": [
+                "Mod+K Mod+C"
+              ]
+            },
+            {
+              "command": "upper",
+              "shortcuts": [
+                "Mod+K Mod+U"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Ctrl+K"
+          },
+          {
+            "chord": "Ctrl+U"
+          }
+        ]
+      },
+      "expected": [
+        "upper"
+      ]
+    },
+    {
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "inner",
+              "shortcuts": [
+                "Mod+S"
+              ]
+            }
+          ],
+          [
+            {
+              "command": "outer",
+              "shortcuts": [
+                "Mod+S"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Ctrl+S"
+          }
+        ]
+      },
+      "expected": [
+        "inner"
+      ]
+    },
+    {
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "first",
+              "shortcuts": [
+                "Mod+S"
+              ]
+            },
+            {
+              "command": "second",
+              "shortcuts": [
+                "Ctrl+S"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Ctrl+S"
+          }
+        ]
+      },
+      "expected": [
+        "first"
+      ]
+    },
+    {
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "inner",
+              "shortcuts": [
+                "Mod+K"
+              ]
+            }
+          ],
+          [
+            {
+              "command": "outer",
+              "shortcuts": [
+                "Mod+K Mod+C"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Ctrl+K"
+          },
+          {
+            "chord": "Ctrl+C"
+          }
+        ]
+      },
+      "expected": [
+        "inner"
+      ]
+    },
+    {
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "next",
+              "shortcuts": [
+                "J"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "J"
+          },
+          {
+            "chord": "J",
+            "repeat": true
+          },
+          {
+            "chord": "J",
+            "repeat": true
+          },
+          {
+            "chord": "J"
+          }
+        ]
+      },
+      "expected": [
+        "next",
+        "next"
+      ]
+    },
+    {
+      "input": {
+        "os": "linux",
+        "textField": true,
+        "scopes": [
+          [
+            {
+              "command": "goHome",
+              "shortcuts": [
+                "G H"
+              ]
+            },
+            {
+              "command": "help",
+              "shortcuts": [
+                "Shift+/"
+              ]
+            },
+            {
+              "command": "find",
+              "shortcuts": [
+                "Mod+F"
+              ]
+            },
+            {
+              "command": "manual",
+              "shortcuts": [
+                "F1"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "G"
+          },
+          {
+            "chord": "H"
+          },
+          {
+            "chord": "Shift+/"
+          },
+          {
+            "chord": "Ctrl+F"
+          },
+          {
+            "chord": "F1"
+          }
+        ]
+      },
+      "expected": [
+        "find",
+        "manual"
+      ]
+    },
+    {
+      "input": {
+        "os": "linux",
+        "textField": true,
+        "scopes": [
+          [
+            {
+              "command": "clear",
+              "shortcuts": [
+                "Mod+K Mod+L"
+              ]
+            },
+            {
+              "command": "format",
+              "shortcuts": [
+                "Mod+K F"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Ctrl+K"
+          },
+          {
+            "chord": "Ctrl+L"
+          },
+          {
+            "chord": "Ctrl+K"
+          },
+          {
+            "chord": "F"
+          }
+        ]
+      },
+      "expected": [
+        "clear",
+        "format"
+      ]
+    },
+    {
+      "input": {
+        "os": "windows",
+        "textField": true,
+        "scopes": [
+          [
+            {
+              "command": "a",
+              "shortcuts": [
+                "Alt+K"
+              ]
+            },
+            {
+              "command": "b",
+              "shortcuts": [
+                "Ctrl+Alt+K"
+              ]
+            },
+            {
+              "command": "c",
+              "shortcuts": [
+                "Ctrl+Alt+Shift+K"
+              ]
+            },
+            {
+              "command": "d",
+              "shortcuts": [
+                "Alt+Shift+K"
+              ]
+            },
+            {
+              "command": "e",
+              "shortcuts": [
+                "Meta+Alt+K"
+              ]
+            },
+            {
+              "command": "f",
+              "shortcuts": [
+                "Ctrl+Shift+K"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Alt+K"
+          },
+          {
+            "chord": "Ctrl+Alt+K"
+          },
+          {
+            "chord": "Ctrl+Alt+Shift+K"
+          },
+          {
+            "chord": "Alt+Shift+K"
+          },
+          {
+            "chord": "Meta+Alt+K"
+          },
+          {
+            "chord": "Ctrl+Shift+K"
+          }
+        ]
+      },
+      "expected": [
+        "e",
+        "f"
+      ]
+    },
+    {
+      "input": {
+        "os": "windows",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "a",
+              "shortcuts": [
+                "Alt+K"
+              ]
+            },
+            {
+              "command": "b",
+              "shortcuts": [
+                "Ctrl+Alt+K"
+              ]
+            },
+            {
+              "command": "c",
+              "shortcuts": [
+                "Ctrl+Alt+Shift+K"
+              ]
+            },
+            {
+              "command": "d",
+              "shortcuts": [
+                "Alt+Shift+K"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Alt+K"
+          },
+          {
+            "chord": "Ctrl+Alt+K"
+          },
+          {
+            "chord": "Ctrl+Alt+Shift+K"
+          },
+          {
+            "chord": "Alt+Shift+K"
+          }
+        ]
+      },
+      "expected": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "input": {
+        "os": "macos",
+        "textField": true,
+        "scopes": [
+          [
+            {
+              "command": "a",
+              "shortcuts": [
+                "Alt+K"
+              ]
+            },
+            {
+              "command": "b",
+              "shortcuts": [
+                "Mod+Alt+K"
+              ]
+            },
+            {
+              "command": "c",
+              "shortcuts": [
+                "Ctrl+Alt+K"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Alt+K"
+          },
+          {
+            "chord": "Meta+Alt+K"
+          },
+          {
+            "chord": "Ctrl+Alt+K"
+          }
+        ]
+      },
+      "expected": [
+        "b"
+      ]
+    },
+    {
+      "input": {
+        "os": "linux",
+        "textField": true,
+        "scopes": [
+          [
+            {
+              "command": "b",
+              "shortcuts": [
+                "Mod+Alt+K"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Ctrl+Alt+K"
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "os": "windows",
+        "textField": true,
+        "scopes": [
+          [
+            {
+              "command": "close",
+              "shortcuts": [
+                "Alt+F4"
+              ]
+            },
+            {
+              "command": "rename",
+              "shortcuts": [
+                "F2"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Alt+F4"
+          },
+          {
+            "chord": "F2"
+          }
+        ]
+      },
+      "expected": [
+        "close",
+        "rename"
+      ]
+    },
+    {
+      "input": {
+        "os": "linux",
+        "textField": true,
+        "scopes": [
+          [
+            {
+              "command": "cancel",
+              "shortcuts": [
+                "Esc"
+              ]
+            },
+            {
+              "command": "save",
+              "shortcuts": [
+                "Mod+S"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Esc"
+          },
+          {
+            "chord": "Ctrl+S"
+          }
+        ]
+      },
+      "expected": [
+        "save"
+      ]
+    }
+  ]
+}

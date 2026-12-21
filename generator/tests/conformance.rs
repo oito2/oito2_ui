@@ -32,7 +32,7 @@ impl Root {
         fs::create_dir_all(dir.join("conformance/area")).unwrap();
         fs::write(
             dir.join("spec/area.md"),
-            "# Area\n\n## Some rule\n\n```\n## Not a heading\n```\n",
+            "# Area\n\n## Some rule\n\nVectors: [conformance/area/rule.json](../conformance/area/rule.json)\n\n```\n## Not a heading\n```\n",
         )
         .unwrap();
         Root(dir)
@@ -139,9 +139,17 @@ fn invalid_vectors_are_rejected() {
             suite(r#"[{"input": {}, "expected": 1}]"#),
             "does not exist",
         ),
+        (
+            INDEX,
+            suite(r#"[{"input": {}, "expected": 1}]"#),
+            "no Vectors line links",
+        ),
     ];
     for (i, (index, text, expected)) in cases.into_iter().enumerate() {
         let root = Root::new(&format!("invalid-{i}"));
+        if expected.contains("Vectors") {
+            root.write("spec/area.md", "# Area\n\n## Some rule\n");
+        }
         root.write("conformance/index.json", index);
         root.write("conformance/area/rule.json", &text);
         let error = conformance::check(root.path()).expect_err(&text);
@@ -166,4 +174,11 @@ fn anchors_follow_markdown_headings() {
         conformance::anchor("Foreground for a background (WCAG)"),
         "foreground-for-a-background-wcag"
     );
+    let found = conformance::anchors(
+        "# A\n\n## Rule\n\n## Rule\n\n~~~\n## Fenced\n```\n## Still fenced\n~~~\n\n## Rule\n",
+    );
+    for expected in ["a", "rule", "rule-1", "rule-2"] {
+        assert!(found.contains(expected), "missing {expected}");
+    }
+    assert!(!found.contains("fenced") && !found.contains("still-fenced"));
 }

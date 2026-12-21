@@ -121,6 +121,7 @@
   --oito2-size-status-bar-height: 26px;
   --oito2-size-icon-size: 16px;
   --oito2-size-icon-size-large: 20px;
+  --oito2-size-icon-size-touch: 24px;
   --oito2-size-progress-height: 6px;
   --oito2-size-focus-border-width: 2px;
   --oito2-size-window-control-size: 24px;
@@ -128,11 +129,32 @@
   --oito2-size-min-pointer-target: 24px;
   --oito2-size-min-touch-target: 48px;
 
+  --oito2-layout-rail-width: 64px;
+  --oito2-layout-rail-width-labelled: 88px;
+  --oito2-layout-rail-width-expanded: 240px;
+  --oito2-layout-sidebar-width: 220px;
+  --oito2-layout-sidebar-width-collapsed: 56px;
+  --oito2-layout-master-detail-breakpoint: 620px;
+  --oito2-layout-master-pane-size: 280px;
+  --oito2-layout-min-pane-size: 180px;
+  --oito2-layout-min-page-size: 320px;
+  --oito2-layout-pane-resize-step: 16px;
+
   --oito2-motion-duration-fast: 100ms;
   --oito2-motion-duration-normal: 160ms;
   --oito2-motion-duration-slow: 240ms;
   --oito2-motion-duration-emphasis: 360ms;
   --oito2-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --oito2-motion-delay-tooltip: 500ms;
+
+  --oito2-opacity-disabled: 0.5;
+  --oito2-opacity-disabled-content: 0.38;
+  --oito2-opacity-hover: 0.08;
+  --oito2-opacity-focus: 0.12;
+  --oito2-opacity-pressed: 0.12;
+  --oito2-opacity-selected: 0.12;
+  --oito2-opacity-scrim: 0.5;
+  --oito2-opacity-inactive-window: 0.7;
 
   --oito2-typography-font-family-ui: Inter;
   --oito2-typography-font-family-mono: "JetBrains Mono";
@@ -175,4 +197,5 @@
   --oito2-typography-scale-label-medium-letter-spacing: 0.5px;
   --oito2-typography-scale-label-small: 500 12px/1.3333333333333333 Inter;
   --oito2-typography-scale-label-small-letter-spacing: 0.5px;
+  --oito2-typography-code-line-height: 18px;
 }

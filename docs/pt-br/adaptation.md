@@ -12,7 +12,7 @@ A entrada primária vem da plataforma: toque no Android e no iOS (nativo ou em u
 |---|---|---|
 | Altura de controle | 40 px; 32 px dentro de uma barra de título | 40 px |
 | Ícones em controles | 16 px | 20 px |
-| Ícones de navegação | 20 px | 24 px |
+| Ícones de navegação | 20 px (`size.iconSizeLarge`) | 24 px (`size.iconSizeTouch`) |
 | Espaçamento interno | A densidade que o usuário ou o sistema escolhe | Sempre padrão |
 | Alvo | O próprio controle, com pelo menos 24 px | Pelo menos 48 × 48 px ao redor do controle ([Tap target](../../spec/layout.md#tap-target)) |
 | Hover | Estados de hover e hover cards | Sem hover; os hover cards abrem com um toque longo |
@@ -23,9 +23,9 @@ Cada componente mede a própria largura, então também se adapta dentro de um p
 
 | Largura disponível | Navegação (ponteiro) | Navegação (toque) |
 |---|---|---|
-| Abaixo de 600 px | Rail compacto, 64 px: ícones, rótulos como tooltips | Barra de navegação inferior |
-| A partir de 600 px | Rail com rótulos, 88 px: rótulos pequenos abaixo dos ícones | Rail com rótulos |
-| A partir de uma largura escolhida pelo app (nenhuma por padrão) | Rail estendido, 240 px: rótulos ao lado dos ícones | Rail estendido |
+| Abaixo de 600 px | Rail compacto, 64 px (`layout.railWidth`): ícones, rótulos como tooltips | Barra de navegação inferior (com um destino só, o rail compacto) |
+| A partir de 600 px | Rail com rótulos, 88 px (`layout.railWidthLabelled`): rótulos pequenos abaixo dos ícones | Rail com rótulos |
+| A partir de uma largura escolhida pelo app (nenhuma por padrão) | Rail estendido, 240 px (`layout.railWidthExpanded`): rótulos ao lado dos ícones | Rail estendido |
 
 No [layout moldura e ilhas](layout.md#moldura-e-ilhas), janelas estreitas e o toque mudam as peças:
 
@@ -37,7 +37,7 @@ No [layout moldura e ilhas](layout.md#moldura-e-ilhas), janelas estreitas e o to
 | Ilha de conteúdo | Ocupa toda a largura |
 | Painel de contexto | Uma sheet, ou oculto |
 | Barra de status | Oculta |
-| Mestre e detalhe | Empilhados abaixo de 620 px: a lista, depois a página do item |
+| Mestre e detalhe | Empilhados abaixo de 620 px (`layout.masterDetailBreakpoint`): a lista, depois a página do item |
 
 ## Integração com o desktop
 

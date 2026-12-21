@@ -11,10 +11,10 @@ Valores: [tokens de `radius`](../en/tokens.md#radius).
 | Degrau | Usado por | Arredondado (padrão) | Levemente arredondado | Quadrado |
 |---|---|---|---|---|
 | `xs` | Caixas de seleção; menus e listas suspensas, com seus itens | 4 | 2 | 2 |
-| `s` | Campos de texto, itens de navegação e da barra lateral, chips, tooltips, ilhas | 8 | 8 | 2 |
+| `s` | Campos de texto (inclusive o campo de busca), itens de navegação e da barra lateral, chips, tooltips, ilhas | 8 | 8 | 2 |
 | `m` | Cartões, popovers, diálogos, sheets | 16 | 8 | 2 |
 | `l` | Grandes superfícies do app | 32 | 8 | 2 |
-| `full` | Botões, o campo de busca, badges | pílula | 8 | 2 |
+| `full` | Botões, o botão de busca de comandos, selos | pílula | 8 | 2 |
 
 - Os componentes escolhem um **degrau**, nunca um número: o nível transforma o degrau em um raio. Um componente personalizado DEVE fazer o mesmo, para seguir a escolha do usuário.
 - O nível padrão é **arredondado** em toda parte, exceto no COSMIC, onde segue o sistema.

@@ -25,7 +25,7 @@ O layout recomendado de um app OITO2 coloca o conteúdo em **ilhas sobre uma mol
 |---|---|
 | **Moldura** | O fundo da janela atrás de tudo, na cor `frame` do esquema: mais acinzentada que as ilhas em um esquema claro, mais escura que elas em um esquema escuro |
 | **Barra** | Largura total, na cor da moldura, com 40 px de altura (`size.titleBarHeight`). A partir do lado do início: o botão que recolhe a barra lateral, o menu de texto clássico (Arquivo, Editar, Exibir…), o campo de busca no meio que abre a paleta de comandos (com a dica Ctrl+K), depois as ações e os botões da janela como ícones. Sem título de janela |
-| **Barra lateral** | Sobre a moldura, sem cartão e sem transparência. 220 px de largura, 56 px recolhida. No topo: a marca ou o espaço de trabalho; ações como itens (busca, novo); seções com um título pequeno, recolhíveis e com um "+" opcional; contadores e badges opcionais; o item selecionado como um fundo suave de acento com texto de acento; divisores entre grupos; um rodapé fixo (configurações, lixeira) |
+| **Barra lateral** | Sobre a moldura, sem cartão e sem transparência. 220 px de largura (`layout.sidebarWidth`), 56 px recolhida (`layout.sidebarWidthCollapsed`). No topo: a marca ou o espaço de trabalho; ações como itens (busca, novo); seções com um título pequeno, recolhíveis e com um "+" opcional; contadores e badges opcionais; o item selecionado como um fundo suave de acento com texto de acento; divisores entre grupos; um rodapé fixo (configurações, lixeira) |
 | **Ilha de conteúdo** | Um cartão com a cor `island` e o raio `s`, separado da moldura pelo vão `density.*.sm` |
 | **Cabeçalho da página** | Dentro da ilha: um título grande com um subtítulo (uma data, uma contagem); no lado do fim, controles em pílula (hoje, ‹ ›, filtro, alternância de visão). Os botões de voltar e avançar e o breadcrumb, quando existem, também ficam dentro da ilha |
 | **Painel de contexto** | Opcional, no lado do fim, de 260 a 280 px, também uma ilha; recolhível |
@@ -35,7 +35,7 @@ Tags e estados dentro das ilhas são pílulas coloridas suaves. Os toasts flutua
 
 ## Painéis
 
-- **Mestre e detalhe:** uma lista ao lado da página do item selecionado. O painel da lista começa com 280 px, nunca fica mais estreito que 180 px e sempre deixa pelo menos 320 px para a página. Abaixo de 620 px de largura disponível, a lista ocupa a área e abrir um item empilha sua página. As regras exatas são [Master-detail](../../spec/layout.md#master-detail) e [Pane size](../../spec/layout.md#pane-size).
+- **Mestre e detalhe:** uma lista ao lado da página do item selecionado. O painel da lista começa com 280 px (`layout.masterPaneSize`), nunca fica mais estreito que 180 px (`layout.minPaneSize`) e sempre deixa pelo menos 320 px para a página (`layout.minPageSize`). Abaixo de 620 px (`layout.masterDetailBreakpoint`) de largura disponível, a lista ocupa a área e abrir um item empilha sua página. As regras exatas são [Master-detail](../../spec/layout.md#master-detail) e [Pane size](../../spec/layout.md#pane-size).
 - **Painéis divididos:** dois ou mais painéis com um divisor de 1 px arrastável. Um divisor com foco se move com as setas (16 px por passo); Enter, Space ou um clique duplo recolhe e restaura um painel recolhível. Um painel recolhido mantém seu estado e tamanho.
 - **Tabelas:** as colunas são fixas ou flexíveis com uma largura mínima. Quando as colunas não cabem, a tabela rola para os lados em vez de espremer as células. Uma coluna redimensionável nunca fica mais estreita que 32 px.
 
@@ -57,6 +57,6 @@ As regras exatas estão em [Window](../../spec/window.md).
 
 ## Diálogos e sheets
 
-- Um diálogo é centralizado, com o raio `m`, uma barra de título com um botão de fechar e suas ações no canto inferior do fim: a ação primária por último.
+- Um diálogo é centralizado, com o raio `m`, e suas ações no canto inferior do fim: a ação primária por último. Ele PODE ter uma barra de título de diálogo com um botão de fechar; uma confirmação, como o diálogo de alterações não salvas, tem só seu título e sua mensagem.
 - Uma sheet desliza a partir da borda do início, do fim ou da base para uma tarefa que precisa de mais espaço que um diálogo, ou para um painel que fica ao lado da página.
 - Use um popover, não um diálogo, para um formulário curto ou um seletor ancorado a um controle.

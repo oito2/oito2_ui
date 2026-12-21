@@ -7,13 +7,13 @@ Um app OITO2 respeita o tempo e o trabalho do usuário: abre pronto para usar, l
 ## Primeira execução
 
 - O app DEVE abrir direto na janela principal. Sem assistente de configuração e sem diálogo antes da janela: tudo o que o app pode decidir, ele decide com um padrão sensato, e tudo o que pode pedir ao sistema (o nome do usuário, o idioma, a localização, o tema) ele toma do sistema.
-- Quando o app precisa de algo antes de ser útil, como uma pasta de músicas ou uma conta, a janela principal mostra uma **página de boas-vindas**: uma [página de status](components.md) com uma linha curta sobre a situação e uma ação para cada caminho possível, cada uma com um nome e uma descrição de uma linha ("Escolher uma pasta" — "Carregue músicas de uma pasta neste computador ou de uma rede").
+- Quando o app precisa de algo antes de ser útil, como uma pasta de músicas ou uma conta, a janela principal mostra uma **página de boas-vindas**: uma [página de status](components.md#feedback) com uma linha curta sobre a situação e uma ação para cada caminho possível, cada uma com um nome e uma descrição de uma linha ("Escolher uma pasta" — "Carregue músicas de uma pasta neste computador ou de uma rede").
 - Um trabalho longo na primeira execução, como indexar uma biblioteca, roda em segundo plano enquanto a janela já é utilizável; o que depende dele mostra um indicador de progresso e fica desativado até estar pronto.
 - Limpar os dados do app traz de volta o estado de primeira execução, página de boas-vindas incluída.
 
 ## Abertura
 
-- Sem tela de abertura (splash screen). A janela aparece de imediato, com placeholders ([skeletons](components.md)) para o conteúdo que ainda está carregando.
+- Sem tela de abertura (splash screen). A janela aparece de imediato, com placeholders ([skeletons](components.md#feedback)) para o conteúdo que ainda está carregando.
 - O app DEVE restaurar onde o usuário estava: o tamanho e a posição da janela, a visão e a seleção abertas, a posição de rolagem e o cursor em um documento.
 - Sem conteúdo para mostrar, o app exibe uma página de status com o que o usuário pode fazer a seguir ("Nenhum projeto ainda" e um botão "Novo projeto"), nunca uma área vazia.
 
@@ -34,7 +34,7 @@ Perguntar "Tem certeza?" interrompe toda vez e protege mal, porque os usuários 
 
 Onde o trabalho não pode ser salvo automaticamente, como um formulário enviado a um servidor, sair dele NÃO DEVE descartar as alterações em silêncio.
 
-- Sair de uma página, escolher outro item em uma página [mestre e detalhe](../../spec/layout.md#master-detail) ou fechar a janela com alterações não salvas pergunta antes, com "Continuar editando", "Descartar" e, quando as alterações podem ser salvas, "Salvar".
+- Sair de uma página, escolher outro item em uma página [mestre e detalhe](../../spec/layout.md#master-detail) ou fechar a janela com alterações não salvas pergunta antes, com "Descartar", "Continuar editando" e, quando as alterações podem ser salvas, "Salvar", nessa ordem.
 - "Continuar editando" recebe o foco inicial, para que Enter nunca descarte as alterações, e dispensar o diálogo mantém a edição.
 
 ## Fechamento

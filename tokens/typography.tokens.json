@@ -325,6 +325,14 @@
           "lineHeight": 1.3333333333333333
         }
       }
+    },
+    "codeLineHeight": {
+      "$type": "dimension",
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "Line height of code blocks and code editors, in pixels."
     }
   }
 }

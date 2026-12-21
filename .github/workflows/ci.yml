@@ -20,6 +20,9 @@ defaults:
 env:
   # Dart SDK of the token package checks (at least 14 days old).
   DART_VERSION: 3.14.0
+  # Oldest versions the packages declare (pubspec.yaml sdk, Cargo.toml rust-version).
+  DART_MIN_VERSION: 3.13.0
+  RUST_MIN_VERSION: "1.85"
 
 jobs:
   generator:
@@ -67,6 +70,29 @@ jobs:
         run: dart analyze --fatal-infos
       - name: Test
         run: dart test
+      - name: Package
+        run: dart pub publish --dry-run
+
+  dart-tokens-min:
+    name: dart (oito2_ui_tokens, oldest SDK)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: packages/dart/oito2_ui_tokens
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        with:
+          sdk: ${{ env.DART_MIN_VERSION }}
+      - name: Install dependencies
+        run: dart pub get --enforce-lockfile
+      - name: Analyze
+        run: dart analyze --fatal-infos
+      - name: Test
+        run: dart test
 
   rust-crate:
     name: rust (oito2_ui)
@@ -89,7 +115,23 @@ jobs:
       - name: Test
         run: cargo test --locked
       - name: Package
-        run: cargo package --locked --allow-dirty --list
+        run: cargo package --locked
+
+  rust-crate-min:
+    name: rust (oito2_ui, oldest toolchain)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: packages/rust/oito2_ui
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install "$RUST_MIN_VERSION" --profile minimal
+      - name: Test
+        run: cargo "+$RUST_MIN_VERSION" test --locked
 
   npm-package:
     name: npm (@oito2/ui)

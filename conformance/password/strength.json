@@ -1118,6 +1118,157 @@
           "avoidPersonalInfo"
         ]
       }
+    },
+    {
+      "input": {
+        "password": "1990dcba4321dcba",
+        "userInputs": []
+      },
+      "expected": {
+        "level": 1,
+        "hints": [
+          "avoidDates",
+          "avoidSequences",
+          "mixCharacters"
+        ]
+      }
+    },
+    {
+      "input": {
+        "password": "1990house1990mesa",
+        "userInputs": []
+      },
+      "expected": {
+        "level": 2,
+        "hints": [
+          "avoidWords",
+          "avoidDates",
+          "mixCharacters"
+        ]
+      }
+    },
+    {
+      "input": {
+        "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "userInputs": []
+      },
+      "expected": {
+        "level": 0,
+        "hints": [
+          "avoidRepeats",
+          "mixCharacters"
+        ]
+      }
+    },
+    {
+      "input": {
+        "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "userInputs": []
+      },
+      "expected": {
+        "level": 0,
+        "hints": [
+          "avoidRepeats",
+          "mixCharacters"
+        ]
+      }
+    },
+    {
+      "input": {
+        "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "userInputs": []
+      },
+      "expected": {
+        "level": 0,
+        "hints": [
+          "avoidRepeats",
+          "mixCharacters"
+        ]
+      }
+    },
+    {
+      "input": {
+        "password": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+        "userInputs": []
+      },
+      "expected": {
+        "level": 0,
+        "hints": [
+          "avoidRepeats",
+          "mixCharacters"
+        ]
+      }
+    },
+    {
+      "input": {
+        "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaB1",
+        "userInputs": []
+      },
+      "expected": {
+        "level": 0,
+        "hints": [
+          "avoidRepeats"
+        ]
+      }
+    },
+    {
+      "input": {
+        "password": "correcthorsecorrecthorsecorrecthorsecorrecthorsecorrecthorsecorrecthorsecorrecthorsecorrecthorsecorrecthorsecorrecthorsecorrecthorse",
+        "userInputs": []
+      },
+      "expected": {
+        "level": 4,
+        "hints": []
+      }
+    },
+    {
+      "input": {
+        "password": "DVWqyfkrF%AZd6!6X#_yZl!DcI*08WoHmiXWnhREl#*A~si=e!ys~6~4K@T2rum-OT#%zNtT+K&j%=CSFbLRCIe2GWM1wYovdzuMobWRv^3Dr0^501kiKmekn*+Ut%!t",
+        "userInputs": []
+      },
+      "expected": {
+        "level": 4,
+        "hints": []
+      }
+    },
+    {
+      "input": {
+        "password": "DVWqyfkrF%AZd6!6X#_yZl!DcI*08WoHmiXWnhREl#*A~si=e!ys~6~4K@T2rum-OT#%zNtT+K&j%=CSFbLRCIe2GWM1wYovdzuMobWRv^3Dr0^501kiKmekn*+Ut%!tiycrRX_pMSPUa#Ahe~wwR34pkzC#8tWpn~5q4&l8^YU6Cgzg5onBacU3+l%^z%DP+X*zaLLkPZCLk?1VP*MTLnz!VW~NALYX+T~U2z!+%kIui#I1oJLJ%IJ0FUFF%6FD+zV#noXkv^2frcyHlm76K^lqTiOekrUjDeOCLTPi*oS3uuGXt3im-CkLwRzngh@wv@PLF%9o^krqCPB0wvr4h5~K13~V^!U+xNI8qJ#%-&LB^+Yr!8pLYeeV%LSWdsbkx5~q2^~nV%fVTnOn9vE9U_SV2VesOheD&U9U8@wMrIc4K~H6LLZ#5l#4Rr~nU6U8_XA=*ws%el?NBsZGzobe4BOOdacq_MNbfBQOl1Eam*&z91o2%sjsS3gG0zdKi!OuChYNHN*JcZAByo#tOEk3S%?#7Urv8mC*Ru@EC2zRq^Ij4P_sEYcOZTNppX50b!R?zcb%OV9~nwog4Jk?dzFjhQSXO!u!Jh97~F=h&&Z5*8up_&vQL^=Zo5?xMuTT+hZJjF?84Ky9?iiLixYm?pxx!P^Ey4FWd*SNp+*!_f~m4VGQnny!2^5mqdTqX5Q*2oW81qjxE4zJ@tB*aQUlv%O@1MrCWbntCius#K=Xl4KjX4#3Q9DNf~nc@U2bHVfwi=!g%cgmOrFUT%-TkEy&EJm1dyco0Os%IChPT&W+uPMucIc+fL?sM=Adrf*qTI4HSMrU64D*=Ok-H_aKR%oIba~7Z~+zbaq@gQQ@CW@^A!6LZ*~2!mX+P2#=Wh-zD@uX1OFH?R%bME1Y-H9Qh!D_wTvuDyhW_*D^mqHLet9kUm&+Io~qgoSKSJr_huZbd47VZDhU7QM?0rI2ijCQy+Zh5LENPJ0hab2eyD=nk8rx4#jd",
+        "userInputs": []
+      },
+      "expected": {
+        "level": 4,
+        "hints": []
+      }
+    },
+    {
+      "input": {
+        "password": "Σοφοσ#2024x",
+        "userInputs": [
+          "ΣΟΦΟΣ"
+        ]
+      },
+      "expected": {
+        "level": 0,
+        "hints": [
+          "avoidPersonalInfo",
+          "avoidDates",
+          "addLength"
+        ]
+      }
+    },
+    {
+      "input": {
+        "password": "İnverno#47",
+        "userInputs": []
+      },
+      "expected": {
+        "level": 1,
+        "hints": [
+          "avoidWords",
+          "addLength"
+        ]
+      }
     }
   ]
 }

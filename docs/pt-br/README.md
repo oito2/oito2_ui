@@ -37,7 +37,7 @@ As diretrizes dizem o que fazer e por quê. Os valores exatos são os [design to
 - **Construir um componente:** siga os fundamentos e a [acessibilidade](accessibility.md), tire todo valor dos tokens e adicione o componente ao [catálogo](components.md).
 - **Escrever um SDK:** implemente a [especificação de comportamento](../../spec/README.md), passe nos seus vetores de conformidade e dependa do pacote de tokens da sua tecnologia (veja [Nomes e versões](names-and-versions.md)).
 
-As palavras-chave DEVE, DEVERIA e PODE, onde estas páginas as usam, têm o significado definido na RFC 2119.
+As palavras-chave DEVE (DEVEM), NÃO DEVE (NÃO DEVEM), DEVERIA (DEVERIAM) e PODE, onde estas páginas as usam, são as palavras MUST, MUST NOT, SHOULD e MAY da RFC 2119.
 
 ## Licença
 

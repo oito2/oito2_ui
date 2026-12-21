@@ -1,6 +1,6 @@
 # OITO2 UI
 
-O design system OITO2 UI: tokens de design no formato DTCG e o gerador que os transforma em pacotes de tokens para os SDKs do OITO2 UI.
+O design system OITO2 UI: as diretrizes, os tokens de design, o catálogo de textos e a especificação de comportamento que os SDKs do OITO2 UI compartilham, e o gerador que os transforma em pacotes de tokens.
 
 [![CI](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml/badge.svg)](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml)
 [![Código: GPL-3.0](https://img.shields.io/badge/c%C3%B3digo-GPL--3.0-blue.svg)](../../LICENSE)
@@ -20,15 +20,15 @@ O design system OITO2 UI: tokens de design no formato DTCG e o gerador que os tr
 
 ## Visão geral
 
-O OITO2 UI é um design system para aplicativos de desktop, celular e web. Este repositório guarda o produto; cada SDK o implementa para uma tecnologia: [Flutter](https://github.com/oito2/oito2_ui_flutter), Rust com [Iced](https://github.com/oito2/oito2_ui_iced) (sobre o [oito2_ui_platform](https://github.com/oito2/oito2_ui_platform)) e [Svelte](https://github.com/oito2/oito2_ui_svelte).
+O OITO2 UI é um design system para aplicativos de desktop, celular e web. Este repositório guarda o produto; cada SDK o implementa para uma tecnologia. O [SDK Flutter](https://github.com/oito2/oito2_ui_flutter) o implementa hoje; SDKs para Rust e Svelte virão depois.
 
 O que existe hoje:
 
-- **Diretrizes** (`docs/en/`, com espelho em português em `docs/pt-br/`): princípios, fundamentos (cor, tipografia, forma, espaçamento, elevação e movimento, ícones), layout, adaptação, acessibilidade, conteúdo, o catálogo de componentes com o status em cada SDK, nomes e versões com a política de estabilidade, e a referência de tokens gerada a partir dos tokens. Comece por [`docs/pt-br/README.md`](README.md).
-- **Tokens de design** (`tokens/`): cores (acentos da marca, paletas neutras, cores de status e cores de sintaxe base para claro e escuro), raios de canto por arredondamento, espaçamento por densidade, tamanhos de componentes, tipografia e movimento, escritos no [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) (DTCG).
+- **Diretrizes** (`docs/en/`, com espelho em português em `docs/pt-br/`): princípios, fundamentos (cor, tipografia, forma, espaçamento, elevação e movimento, ícones), fluxo do usuário, layout, adaptação, acessibilidade e atalhos de teclado, feedback e diálogos, escolha de controles, conteúdo, o catálogo de componentes com o status em cada SDK, nomes e versões com a política de estabilidade, e a referência de tokens gerada a partir dos tokens. Comece por [`docs/pt-br/README.md`](README.md).
+- **Tokens de design** (`tokens/`): cores (acentos da marca, paletas neutras, cores de status e cores de sintaxe base para claro e escuro), raios de canto por arredondamento, espaçamento por densidade, tamanhos de componentes, larguras do layout, opacidades, tipografia e movimento, escritos no [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) (DTCG).
 - **Catálogo de textos** (`l10n/`): os textos que os widgets mostram por conta própria, em inglês e português do Brasil, em arquivos ARB com mensagens ICU; e as **listas de palavras da senha** (`data/password/`), usadas na estimativa de força de senha.
-- **Spec de comportamento** (`spec/`) e **vetores de conformidade** (`conformance/`): as regras que todo SDK segue — contraste, esquemas de cor e presets de tema, detecção de desktop e plataforma, botões da janela, formatação, força de senha, códigos QR, regras de gitignore, ícones MIME, papéis de sintaxe, regras de widgets e textos —, cada uma com casos de entrada e saída esperada que o SDK roda como testes. Veja [`spec/README.md`](../../spec/README.md) (em inglês).
-- **Gerador** (`generator/`): a ferramenta de linha de comando `oito2-ui-gen`, em Rust. Ela valida os arquivos de tokens (tipos, unidades, valores de cor, referências), o catálogo de textos, as listas de palavras e os vetores de conformidade, e escreve os pacotes de tokens; `--check` falha quando um arquivo gerado está desatualizado.
+- **Especificação de comportamento** (`spec/`) e **vetores de conformidade** (`conformance/`): as regras que todo SDK segue — contraste, esquemas de cor e presets de tema, detecção de desktop e plataforma, botões da janela, formatação, força de senha, códigos QR, regras de gitignore, ícones MIME, papéis de sintaxe, layout, atalhos de teclado, regras de widgets e textos —, cada uma com casos de entrada e saída esperada que o SDK roda como testes. Veja [`spec/README.md`](../../spec/README.md) (em inglês).
+- **Gerador** (`generator/`): a ferramenta de linha de comando `oito2-ui-gen`, em Rust. Ela valida os arquivos de tokens (tipos, unidades, valores de cor, referências), o catálogo de textos, as listas de palavras e os vetores de conformidade, e escreve os pacotes de tokens; `--check` falha quando um arquivo gerado está desatualizado ou sobrando, ou quando a versão de um pacote difere da versão da spec.
 - **Pacotes de tokens**, gerados pelo `oito2-ui-gen`, cada um com os tokens, os textos e as listas de palavras:
   - [`oito2_ui_tokens`](https://pub.dev/packages/oito2_ui_tokens) no pub.dev (`packages/dart/oito2_ui_tokens`): Dart puro, sem Flutter;
   - [`oito2_ui`](https://crates.io/crates/oito2_ui) no crates.io (`packages/rust/oito2_ui`): constantes Rust, sem dependências;
@@ -73,5 +73,5 @@ cargo test --manifest-path generator/Cargo.toml
 
 ## Licença
 
-Código (gerador e pacotes de tokens): GPL-3.0 — veja [LICENSE](../../LICENSE).
-Diretrizes em `docs/`: CC BY-SA 4.0 — veja [docs/LICENSE](../LICENSE).
+Código (gerador e pacotes de tokens) e os dados de que eles são feitos (`tokens/`, `data/`, `conformance/`): GPL-3.0-or-later — veja [LICENSE](../../LICENSE).
+Diretrizes (`docs/`), especificação (`spec/`) e catálogo de textos (`l10n/`): CC BY-SA 4.0 — veja [docs/LICENSE](../LICENSE).

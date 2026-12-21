@@ -390,6 +390,13 @@
       },
       "$description": "Large icon size."
     },
+    "iconSizeTouch": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Icon size of navigation destinations on touch platforms."
+    },
     "progressHeight": {
       "$value": {
         "value": 6,
@@ -431,6 +438,80 @@
         "unit": "px"
       },
       "$description": "Minimum target size on touch platforms."
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "$description": "Widths and breakpoints of the app layout: navigation rail, sidebar and master-detail panes.",
+    "railWidth": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Width of a navigation rail with icons only."
+    },
+    "railWidthLabelled": {
+      "$value": {
+        "value": 88,
+        "unit": "px"
+      },
+      "$description": "Width of a navigation rail with labels under the icons."
+    },
+    "railWidthExpanded": {
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      },
+      "$description": "Width of an expanded navigation rail, with labels beside the icons."
+    },
+    "sidebarWidth": {
+      "$value": {
+        "value": 220,
+        "unit": "px"
+      },
+      "$description": "Default width of the sidebar."
+    },
+    "sidebarWidthCollapsed": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Width of a collapsed sidebar, with icons only."
+    },
+    "masterDetailBreakpoint": {
+      "$value": {
+        "value": 620,
+        "unit": "px"
+      },
+      "$description": "Window width from which a master-detail layout shows both panes side by side."
+    },
+    "masterPaneSize": {
+      "$value": {
+        "value": 280,
+        "unit": "px"
+      },
+      "$description": "Default width of the master pane."
+    },
+    "minPaneSize": {
+      "$value": {
+        "value": 180,
+        "unit": "px"
+      },
+      "$description": "Smallest width a resizable pane can take."
+    },
+    "minPageSize": {
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Smallest width left to the page beside a resizable pane."
+    },
+    "paneResizeStep": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Distance a pane divider moves for each arrow key press."
     }
   }
 }

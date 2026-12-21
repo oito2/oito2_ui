@@ -18,16 +18,16 @@ Accessibility is part of every component, not an option. The rules below apply t
 
 Everything that works with a pointer MUST work with the keyboard.
 
-- Tab and Shift+Tab move through the controls in reading order; arrow keys move inside a group (lists, trees, tabs, segmented controls, menus, radio groups).
+- Tab and Shift+Tab move through the controls in reading order; arrow keys move inside a group (lists, trees, tabs, segment groups, menus, radio groups).
 - Enter or Space activates; Escape closes a menu, popover, dialog, sheet or hover card and returns the focus to where it was.
 - The context menu opens with Shift+F10 or the menu key, as well as a secondary click or long press.
-- Ctrl+K opens the command palette in the [frame and islands layout](layout.md#frame-and-islands); an app SHOULD list its shortcuts in it.
+- Mod+K opens the command palette in the [frame and islands layout](layout.md#frame-and-islands); an app SHOULD list its shortcuts in it.
 - Shortcuts use the platform's main modifier: Cmd on macOS and iOS, Ctrl elsewhere. How a shortcut is written, matched and shown is in the [shortcut rules](../../spec/shortcuts.md).
-- While a text field has focus, single-key shortcuts don't run, so typing never triggers them.
+- While a text field has focus, typing never triggers a shortcut: only shortcuts with Mod, Ctrl or Meta, and function keys (F1 to F12), run. Alt and AltGr type characters on many keyboards, so shortcuts with only Alt, or Ctrl and Alt, don't run there either ([Shortcut dispatch](../../spec/shortcuts.md#shortcut-dispatch)). Esc in a text field belongs to the field and to the overlay around it, never to an app shortcut.
 
 ## Default shortcuts
 
-The SDKs provide these shortcuts; an app MUST NOT give them another meaning. `Mod` is Cmd on macOS and iOS and Ctrl elsewhere.
+These shortcuts are reserved: an app MUST NOT give them another meaning. `Mod` is Cmd on macOS and iOS and Ctrl elsewhere. The SDK's controls handle Tab, Enter, Space and Esc themselves; the other actions run when the app has them, for example by registering the command palette and the shortcuts help as commands.
 
 | Shortcut | Action |
 |---|---|
@@ -37,7 +37,7 @@ The SDKs provide these shortcuts; an app MUST NOT give them another meaning. `Mo
 | Shift+F10, menu key | Open the context menu |
 | F2 | Rename the selected item, where items can be renamed |
 | Mod+K | Open the command palette |
-| F1, Mod+Shift+/ | Show the keyboard shortcuts (Mod+? on US English and ABNT2 keyboards) |
+| F1, Mod+Shift+/ | Show the keyboard shortcuts (on US English and ABNT2 keyboards, Mod+Shift+/ is Mod with the `?` key) |
 
 When an app has these actions, it SHOULD use these shortcuts:
 
@@ -56,13 +56,14 @@ When an app has these actions, it SHOULD use these shortcuts:
 | Alt+Left, Alt+Right | Back and forward (Mod+[ and Mod+] on macOS) |
 | Delete | Delete the selection (to the trash, with [Undo](user-workflow.md#undo-instead-of-asking)) |
 
+- Where a shortcut differs by platform, the app declares one shortcut for each platform and registers the one of the current platform; the shortcut syntax has no per-platform form.
 - Every shortcut is listed in the command palette and in the shortcuts help, next to its command.
 - Single-key shortcuts and sequences, such as `G H`, are for apps used mostly with the keyboard; they never replace a shortcut with a modifier.
 
 ## Focus
 
 - The focused control shows a **2 px ring** (`size.focusBorderWidth`) in the scheme's text-safe accent tone, only while the keyboard is used.
-- The focus MUST never be lost: opening an overlay moves it inside; closing it brings it back to the control that opened it.
+- The focus MUST NOT be lost: opening an overlay moves it inside; closing it brings it back to the control that opened it.
 - Dialogs and modal sheets keep the focus inside them while open.
 
 ## Assistive technologies

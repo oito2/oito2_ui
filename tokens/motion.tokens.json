@@ -45,6 +45,17 @@
         ],
         "$description": "Standard easing curve."
       }
+    },
+    "delay": {
+      "$type": "duration",
+      "$description": "Waits before something appears.",
+      "tooltip": {
+        "$value": {
+          "value": 500,
+          "unit": "ms"
+        },
+        "$description": "Time the pointer rests on a control before its tooltip appears."
+      }
     }
   }
 }

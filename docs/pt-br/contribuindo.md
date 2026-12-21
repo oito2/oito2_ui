@@ -40,6 +40,7 @@ dart pub get
 dart format --output=none --set-exit-if-changed .
 dart analyze --fatal-infos
 dart test
+dart pub publish --dry-run
 cd ../../..
 
 # Crate Rust
@@ -47,6 +48,7 @@ cd packages/rust/oito2_ui
 cargo fmt --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
+cargo package --locked --allow-dirty
 cd ../../..
 
 # Pacote npm
@@ -55,7 +57,7 @@ node --test
 npm pack --dry-run
 ```
 
-O [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) as executa a cada push e pull request para `main`.
+O [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) as executa a cada push e pull request para `main`, e também testa o pacote Dart com o SDK mais antigo que ele aceita (`sdk` no `pubspec.yaml`) e o crate Rust com o seu `rust-version`.
 
 ## Como alterar um token
 
@@ -81,7 +83,7 @@ O que o gerador aceita:
 | `number` | qualquer número |
 | `typography` | `fontFamily` (um único nome), `fontSize`, `fontWeight`, `letterSpacing`, `lineHeight` (um múltiplo do tamanho da fonte) |
 
-Todo token tem um `$type`, nele mesmo ou em um grupo acima dele. Um valor pode ser uma referência a outro token do mesmo tipo (`"{color.status.light.info}"`). Nomes de tokens e grupos viram identificadores, então usam letras e dígitos e começam com uma letra. Cada grupo de primeiro nível vira uma classe Dart, um módulo Rust e um objeto JavaScript, e o resto do caminho vira o nome da constante: `color.accent.blue` é `Oito2ColorTokens.accentBlue` em Dart, `tokens::color::ACCENT_BLUE` em Rust, `color.accentBlue` em JavaScript e `--oito2-color-accent-blue` em CSS.
+Todo token tem um `$type`, nele mesmo ou em um grupo acima dele. Um valor pode ser uma referência a outro token do mesmo tipo (`"{color.status.light.info}"`). Nomes de tokens e grupos viram identificadores, então usam letras e dígitos e começam com uma letra. Cada grupo de primeiro nível vira uma classe Dart, um módulo Rust e um objeto JavaScript, e o resto do caminho vira o nome da constante: `color.accent.blue` é `Oito2ColorTokens.accentBlue` em Dart, `tokens::color::ACCENT_BLUE` em Rust, `color.accentBlue` em JavaScript e `--oito2-color-accent-blue` em CSS. Um nome que é palavra reservada em Dart, Rust ou JavaScript é recusado. Para aposentar um token, marque-o com `$deprecated` (`true` ou um motivo, como `"Use size.iconSizeLarge."`) no token ou no seu grupo: todo pacote o marca como obsoleto, e a referência de tokens diz isso; remova-o numa versão posterior, como permite [Nomes e versões](names-and-versions.md).
 
 ## Como alterar um texto
 
@@ -109,7 +111,7 @@ Escreva uma linha de resumo concisa explicando por que a mudança foi feita; o d
 
 Os documentos da raiz (README, CONTRIBUTING, CODE_OF_CONDUCT) ficam em inglês na raiz, com espelhos em português em [`docs/pt-br/`](.) (`leiame.md`, `contribuindo.md`, `codigo-de-conduta.md`); atualize os dois idiomas no mesmo pull request.
 
-As diretrizes ficam em [`docs/en/`](../en/), com um espelho em português de cada página, com o mesmo nome de arquivo, em [`docs/pt-br/`](.); atualize as duas no mesmo pull request. Elas trazem regras e citam os nomes dos tokens; não repetem os valores dos tokens. A referência de tokens, [`docs/en/tokens.md`](../en/tokens.md), é gerada pelo `oito2-ui-gen` a partir das descrições dos tokens (só em inglês): altere o `$description` do token e gere de novo, nunca edite à mão. As diretrizes são licenciadas sob CC BY-SA 4.0 ([`docs/LICENSE`](../LICENSE)).
+As diretrizes ficam em [`docs/en/`](../en/), com um espelho em português de cada página, com o mesmo nome de arquivo, em [`docs/pt-br/`](.); atualize as duas no mesmo pull request. Elas trazem regras e citam cada valor com o nome do seu token, como "40 px (`size.titleBarHeight`)". A referência de tokens, [`docs/en/tokens.md`](../en/tokens.md), é gerada pelo `oito2-ui-gen` a partir das descrições dos tokens (só em inglês): altere o `$description` do token e gere de novo, nunca edite à mão. As diretrizes são licenciadas sob CC BY-SA 4.0 ([`docs/LICENSE`](../LICENSE)).
 
 Adicione uma entrada em `[Unreleased]` no [`CHANGELOG.md`](../../CHANGELOG.md) para toda mudança visível ao usuário, e no `CHANGELOG.md` do próprio pacote quando um pacote mudar. Os changelogs seguem o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e ficam só em inglês.
 
@@ -125,16 +127,17 @@ Os três pacotes de tokens compartilham a versão da spec: uma tag anotada `vX.Y
 
 Para publicar uma versão:
 
-1. Confira se a versão da spec em `conformance/index.json` e as versões em `packages/dart/oito2_ui_tokens/pubspec.yaml`, `packages/rust/oito2_ui/Cargo.toml` e `packages/npm/ui/package.json` são todas `X.Y.Z`.
-2. Mova as entradas de `[Unreleased]` do [`CHANGELOG.md`](../../CHANGELOG.md) e dos changelogs dos três pacotes para uma seção `## [X.Y.Z] - AAAA-MM-DD`, e faça o merge dessa mudança em `main`.
-3. Crie a tag no commit de merge e envie a tag:
+1. Ponha a versão `X.Y.Z` em `conformance/index.json` (`spec`), `packages/dart/oito2_ui_tokens/pubspec.yaml`, `packages/rust/oito2_ui/Cargo.toml`, `packages/npm/ui/package.json` e `generator/Cargo.toml`, e atualize os dois lockfiles (`cargo update --workspace` em `generator/` e em `packages/rust/oito2_ui/`). O `oito2-ui-gen --check` falha enquanto uma versão diferir da versão da spec.
+2. Mova as entradas de `[Unreleased]` do [`CHANGELOG.md`](../../CHANGELOG.md) e dos changelogs dos três pacotes para uma seção `## [X.Y.Z] - AAAA-MM-DD`, e acrescente o link de comparação da versão no fim do changelog da raiz.
+3. Faça o commit da versão na `main` (o histórico é linear: sem commits de merge) e envie.
+4. Crie a tag nesse commit e envie a tag:
 
    ```bash
    git tag -a vX.Y.Z -m "OITO2 UI X.Y.Z"
    git push origin vX.Y.Z
    ```
 
-O [`.github/workflows/release.yml`](../../.github/workflows/release.yml) então confere a tag com as versões e os changelogs ([`.github/scripts/release-check.sh`](../../.github/scripts/release-check.sh)) e se os arquivos gerados estão atualizados, publica por OIDC (sem tokens de registro no repositório) cada pacote que seu registro ainda não tem, cada job no seu ambiente (`pub.dev`, `crates.io`, `npm`), e cria a release no GitHub com as notas da seção do changelog da raiz.
+O [`.github/workflows/release.yml`](../../.github/workflows/release.yml) então confere se o commit da tag está na `main` e se o CI passou nele (esperando uma execução ainda em andamento), a tag com as versões, os lockfiles e os changelogs ([`.github/scripts/release-check.sh`](../../.github/scripts/release-check.sh)) e se os arquivos gerados estão atualizados, publica por OIDC (sem tokens de registro no repositório) cada pacote que seu registro ainda não tem, cada job no seu ambiente (`pub.dev`, `crates.io`, `npm`), e cria a release no GitHub com as notas da seção do changelog da raiz.
 
 A primeira versão de cada pacote é publicada à mão, porque nenhum registro aceita OIDC para um pacote que ainda não existe: rode `dart pub publish` em `packages/dart/oito2_ui_tokens`, `cargo publish` em `packages/rust/oito2_ui` e `npm publish --access public` em `packages/npm/ui`, e depois configure o publicador confiável de cada pacote (repositório `oito2/oito2_ui`, workflow `release.yml`, o ambiente do seu job; no pub.dev, o padrão de tag `v{{version}}`). A tag dessa versão ainda cria a release no GitHub; o workflow pula os pacotes já publicados.
 

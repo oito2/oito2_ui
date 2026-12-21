@@ -31,9 +31,9 @@ The names of the Tauri plugins will be fixed with the Svelte SDK. Packages that 
 
 ## Version numbers
 
-- The **specification has its own version**, in [`conformance/index.json`](../../conformance/index.json). The current one is 0.5.
-- The **token packages** (`oito2_ui_tokens`, `oito2_ui` crate, `@oito2/ui`) always carry the specification version: 0.4.x holds the tokens, texts and lists of spec 0.4. One tag of this repository publishes the three.
-- **Until 1.0.0, an SDK's minor version is the minor version of the specification it implements**: Flutter 0.4.x, Iced 0.4.x and Svelte 0.4.x implement spec 0.4. Each SDK moves its patch version on its own, for its own fixes.
+- The **specification has its own version**, in [`conformance/index.json`](../../conformance/index.json). The current one is 0.6.
+- The **token packages** (`oito2_ui_tokens`, `oito2_ui` crate, `@oito2/ui`) always carry the specification version: 0.6.x holds the tokens, texts and lists of spec 0.6. One tag of this repository publishes the three.
+- **Until 1.0.0, an SDK's minor version is the minor version of the specification it implements**: Flutter 0.6.x, Iced 0.6.x and Svelte 0.6.x implement spec 0.6. Each SDK moves its patch version on its own, for its own fixes. An SDK released before this rule jumps, in its next release, to the minor version of the specification it implements: Flutter goes from 0.3.1 to 0.6.0.
 - **1.0.0 is a joint release**: the specification and the SDKs reach it together, when every SDK implements the whole specification.
 
 An SDK states the specification version it implements in its README and runs the conformance vectors of that version, copied from the matching tag of this repository.
@@ -42,8 +42,8 @@ An SDK states the specification version it implements in its README and runs the
 
 ### Before 1.0.0
 
-- A **minor** release (0.4 → 0.5) MAY break compatibility: rename or remove a token, a text or a component, or change an expected value of the conformance vectors. Every such change is listed in the release's changelog, under its own heading, with what to do instead.
-- A **patch** release (0.4.0 → 0.4.1) never breaks compatibility: it fixes a value or a behavior to match what the specification already says, adds texts or fixes their wording.
+- A **minor** release (0.4 → 0.5) adds tokens, texts, components, rules, conformance suites or cases, and MAY break compatibility: rename or remove a token, a text or a component, or change an expected value of the conformance vectors. Every breaking change is listed in the release's changelog, under its own heading, with what to do instead.
+- A **patch** release (0.4.0 → 0.4.1) never breaks compatibility and adds nothing: it fixes a value or a behavior to match what the specification already says, or fixes the wording of a text.
 - **Fixes go to the latest minor only.** When 0.5 is out, 0.4 gets no more releases; update to the latest minor to get fixes, security fixes included.
 
 ### From 1.0.0

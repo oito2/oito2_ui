@@ -3080,6 +3080,141 @@
         "fractionDigits": 2
       },
       "expected": "4,440.89 PiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 9223372036854775807,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "9,223.4 PB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 9223372036854775807,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "8,192 PiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": -9223372036854775807,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "-9,223.4 PB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": -9223372036854775807,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "-8,192 PiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1000000000000000000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1,000 PB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1000000000000000000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "888.2 PiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 9223372036854775807,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "9.223,4 PB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 9223372036854775807,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "8.192 PiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": -9223372036854775807,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "-9.223,4 PB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": -9223372036854775807,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "-8.192 PiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1000000000000000000,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1.000 PB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1000000000000000000,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "888,2 PiB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": -9223372036854775808,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "-9,223.4 PB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": -9223372036854775808,
+        "units": "iec",
+        "fractionDigits": 1
+      },
+      "expected": "-8,192 PiB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": -9223372036854775808,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "-9.223,4 PB"
     }
   ]
 }

@@ -878,6 +878,24 @@
         "error": "unknownModifier",
         "name": "hyper"
       }
+    },
+    {
+      "input": {
+        "text": "Mod+ç"
+      },
+      "expected": {
+        "error": "unknownKey",
+        "name": "ç"
+      }
+    },
+    {
+      "input": {
+        "text": "Ctrl+É"
+      },
+      "expected": {
+        "error": "unknownKey",
+        "name": "É"
+      }
     }
   ]
 }

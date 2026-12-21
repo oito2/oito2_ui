@@ -6,7 +6,7 @@ Locale-aware formatting of byte sizes, compact numbers and relative times. The t
 
 Locale rules, common to every section:
 
-1. A locale is given as a BCP 47 tag, such as `en` or `pt-BR`. SDKs MUST support `en` and `pt-BR`.
+1. A locale is given as a BCP 47 tag, such as `en` or `pt-BR`, compared in lower case with `_` read as `-` (so `pt_BR` and `PT-br` are `pt-BR`). SDKs MUST support `en` and `pt-BR`.
 2. Number symbols (decimal separator, grouping separator, minus sign, compact suffixes) come from the locale:
 
    | Locale | Decimal separator | Grouping separator | Minus sign |
@@ -15,7 +15,7 @@ Locale rules, common to every section:
    | `pt-BR` | `,` | `.` | `-` (U+002D) |
 
 3. For a locale other than `en` and `pt-BR`, number symbols SHOULD follow the CLDR data of that locale, looked up by the full tag first and then by its language subtag alone. When neither is known, number formatting MUST fall back to `en`. The vectors use the tag `xx` for such an unsupported locale: its output equals the `en` output.
-4. Translated words (relative times) exist in English and Brazilian Portuguese. Any locale whose language subtag is `pt` MUST use the Portuguese words; every other locale, `xx` included, MUST use the English words.
+4. Translated words (relative times) exist in English and Brazilian Portuguese. Any locale whose language subtag is `pt` MUST use the Portuguese words; every other locale, `xx` included, MUST use the English words. A formatter MUST take its words from the text catalog of its own locale ([Texts](l10n.md)) unless the app gives it others, so a formatter created for `pt-BR` uses the Portuguese words without further setup.
 5. Unless stated otherwise, "rounding" means rounding half away from zero (2.5 becomes 3, -2.5 becomes -3), computed on IEEE 754 binary64 values.
 
 ## Byte sizes
@@ -27,7 +27,7 @@ Vectors: [conformance/format/bytes.json](../conformance/format/bytes.json)
 **Input**
 
 - `locale`: the locale tag.
-- `bytes`: the byte count, an integer that may be negative and may exceed 2^53.
+- `bytes`: the byte count, a signed 64-bit integer (from -2^63 to 2^63 - 1), which may exceed 2^53.
 - `units`: `si` (powers of 1000) or `iec` (powers of 1024). The default is `si`.
 - `fractionDigits`: the most fraction digits shown, an integer of 0 or more. The default is 1.
 
@@ -48,14 +48,14 @@ The formatted size, a string.
    | 4 | `TB` | `TiB` |
    | 5 | `PB` | `PiB` |
 
-2. The base is 1000 for `si` and 1024 for `iec`. The sign is `-` when `bytes` is negative and empty otherwise. The value is the absolute value of `bytes` as a binary64 number, and the unit index starts at 0.
+2. The base is 1000 for `si` and 1024 for `iec`. The sign is `-` when `bytes` is negative and empty otherwise. The value is the absolute value of `bytes` taken after converting it to a binary64 number, so -2^63 gives 2^63 and never overflows; the unit index starts at 0.
 3. While the value is at least the base and the unit index is below 5, the value MUST be divided by the base and the unit index increased by 1. Petabytes (index 5) are the largest unit: larger counts stay in petabytes, such as "5,000 PB".
 4. After step 3, when the unit index is between 1 and 4 and the value rounded to `fractionDigits` decimals (`round(value × 10^fractionDigits) / 10^fractionDigits`) is at least the base, the value MUST be divided by the base once more and the unit index increased by 1. So 999950 bytes with one fraction digit read "1 MB", not "1,000 kB".
 5. The number of fraction digits shown is 0 when the unit index is 0 (plain bytes never show decimals) and `fractionDigits` otherwise.
 6. The value MUST be formatted as a decimal number with that many fraction digits at most:
    - The integer part is `floor(value)`; the fraction part is `value - floor(value)` multiplied by 10^digits and rounded. When that rounding reaches 10^digits, the integer part is increased by 1 and the fraction becomes 0 (0.99995 with one digit reads "1").
    - Trailing zeros of the fraction are removed. When no fraction digit remains, the decimal separator is omitted (115.0 reads "115").
-   - The integer part has at least one digit and is grouped by threes from the right with the locale's grouping separator ("4,440.9" in `en`, "4.440,9" in `pt-BR`).
+   - The integer part has at least one digit and is grouped with the locale's grouping separator: by threes from the right in `en` and `pt-BR` ("4,440.9" in `en`, "4.440,9" in `pt-BR`), and as the CLDR data says in other locales (rule 3 of the locale rules).
 7. The result MUST be the sign, the formatted number, one space (U+0020) and the unit name, such as `-1.95 KiB`.
 8. A count of 0 MUST read `0 B`.
 
@@ -70,7 +70,7 @@ Vectors: [conformance/format/compact-number.json](../conformance/format/compact-
 **Input**
 
 - `locale`: the locale tag.
-- `value`: the number, integer or fractional, positive or negative.
+- `value`: the number, integer or fractional, positive or negative, or one of the non-finite values `NaN`, `Infinity` and `-Infinity`. The rules cover finite values whose absolute value is below 10^18 (up to `999999T`); the result for a larger finite value is not defined.
 
 **Output**
 
@@ -92,8 +92,9 @@ The formatted number, a string.
 3. The scale MUST be chosen as follows. Let `r` be the absolute value rounded to three significant digits, and start with no scale. For each scale of the table, from 10^3 up: when `r` is below the scale, stop; otherwise the scale becomes the chosen one and `r` becomes `r / scale` rounded to three significant digits, multiplied by the scale. When no scale was chosen, no suffix applies. So 999 reads `999`; 999999 first takes the scale 10^3, where it rounds to 1000 × 10^3, and then the scale 10^6, so it reads `1M` and not `1000K`.
 4. With a scale, the absolute value MUST be divided by the scale and rounded to three significant digits; without one, the absolute value itself is rounded to three significant digits.
 5. Trailing zeros of the fraction MUST be removed, together with the decimal separator when no fraction digit remains. The decimal separator is the locale's. Digits are never grouped (a value of 1.5 × 10^15 reads `1500T`).
-6. A negative value MUST start with the minus sign `-`, before the number (`-4.32K`, `-4,32 mil` with U+00A0).
+6. A negative value MUST start with the minus sign `-`, before the number (`-4.32K`, `-4,32 mil` with U+00A0). Negative zero is not negative: it reads `0`.
 7. Examples that MUST hold: 0 reads `0`; 2.5 reads `2.5` in `en` and `2,5` in `pt-BR`; 1000 reads `1K` and `1 mil` (U+00A0); 1234 reads `1.23K`; 12345 reads `12.3K`.
+8. NaN MUST read `NaN`, positive infinity `∞` (U+221E) and negative infinity `-∞`, in every locale.
 
 Reference implementation: oito2_ui_flutter, packages/oito2_ui/lib/src/format/format.dart, `Oito2Format.compactNumber`.
 

@@ -372,6 +372,9 @@ abstract final class Oito2SizeTokens {
   /// Large icon size. Value: 20 px.
   static const double iconSizeLarge = 20.0;
 
+  /// Icon size of navigation destinations on touch platforms. Value: 24 px.
+  static const double iconSizeTouch = 24.0;
+
   /// Thickness of linear progress indicators. Value: 6 px.
   static const double progressHeight = 6.0;
 
@@ -390,6 +393,42 @@ abstract final class Oito2SizeTokens {
 
   /// Minimum target size on touch platforms. Value: 48 px.
   static const double minTouchTarget = 48.0;
+}
+
+/// Widths and breakpoints of the app layout: navigation rail, sidebar and
+/// master-detail panes.
+abstract final class Oito2LayoutTokens {
+  /// Width of a navigation rail with icons only. Value: 64 px.
+  static const double railWidth = 64.0;
+
+  /// Width of a navigation rail with labels under the icons. Value: 88 px.
+  static const double railWidthLabelled = 88.0;
+
+  /// Width of an expanded navigation rail, with labels beside the icons. Value:
+  /// 240 px.
+  static const double railWidthExpanded = 240.0;
+
+  /// Default width of the sidebar. Value: 220 px.
+  static const double sidebarWidth = 220.0;
+
+  /// Width of a collapsed sidebar, with icons only. Value: 56 px.
+  static const double sidebarWidthCollapsed = 56.0;
+
+  /// Window width from which a master-detail layout shows both panes side by
+  /// side. Value: 620 px.
+  static const double masterDetailBreakpoint = 620.0;
+
+  /// Default width of the master pane. Value: 280 px.
+  static const double masterPaneSize = 280.0;
+
+  /// Smallest width a resizable pane can take. Value: 180 px.
+  static const double minPaneSize = 180.0;
+
+  /// Smallest width left to the page beside a resizable pane. Value: 320 px.
+  static const double minPageSize = 320.0;
+
+  /// Distance a pane divider moves for each arrow key press. Value: 16 px.
+  static const double paneResizeStep = 16.0;
 }
 
 /// Animation durations and easing; every animation is skipped when the system
@@ -414,6 +453,40 @@ abstract final class Oito2MotionTokens {
     0.0,
     1.0,
   );
+
+  /// Time the pointer rests on a control before its tooltip appears. Value: 500
+  /// ms.
+  static const Duration delayTooltip = Duration(milliseconds: 500);
+}
+
+/// Opacities, from 0 (transparent) to 1 (opaque): disabled controls, state
+/// layers and scrims.
+abstract final class Oito2OpacityTokens {
+  /// A whole widget that is disabled, faded as one piece. Value: 0.5.
+  static const double disabled = 0.5;
+
+  /// Text and icons of a disabled control, applied to the content color. Value:
+  /// 0.38.
+  static const double disabledContent = 0.38;
+
+  /// State layer of a control under the pointer. Value: 0.08.
+  static const double hover = 0.08;
+
+  /// State layer of a control that has the keyboard focus. Value: 0.12.
+  static const double focus = 0.12;
+
+  /// State layer of a control being pressed. Value: 0.12.
+  static const double pressed = 0.12;
+
+  /// State layer of a selected item. Value: 0.12.
+  static const double selected = 0.12;
+
+  /// Black layer that dims the content behind a modal, a tour step or outside a
+  /// crop area. Value: 0.5.
+  static const double scrim = 0.5;
+
+  /// Title bar content of a window that is not focused. Value: 0.7.
+  static const double inactiveWindow = 0.7;
 }
 
 /// Font families, sizes and weights, and the text style scale.
@@ -593,4 +666,7 @@ abstract final class Oito2TypographyTokens {
     letterSpacing: 0.5,
     lineHeight: 1.3333333333333333,
   );
+
+  /// Line height of code blocks and code editors, in pixels. Value: 18 px.
+  static const double codeLineHeight = 18.0;
 }

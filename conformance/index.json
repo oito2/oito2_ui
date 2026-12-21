@@ -1,5 +1,5 @@
 {
-  "spec": "0.5.0",
+  "spec": "0.6.0",
   "source": {
     "repository": "oito2/oito2_ui_flutter",
     "commit": "2569f0fe3747db755bb51fad46c59b98884186a7",
@@ -14,6 +14,7 @@
       "catppuccin_flutter": "1.0.0",
       "flutter_lucide": "1.88.0",
       "intl": "0.20.3",
+      "material_color_utilities": "0.13.0",
       "material_ui": "1.13.0",
       "qr": "4.0.1",
       "re_highlight": "0.0.3"
@@ -59,6 +60,7 @@
     "layout/pane-size",
     "shortcuts/parse",
     "shortcuts/match",
+    "shortcuts/dispatch",
     "shortcuts/label",
     "shortcuts/event-key"
   ]

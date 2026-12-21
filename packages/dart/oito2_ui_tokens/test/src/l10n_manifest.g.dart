@@ -256,4 +256,20 @@ final Map<String, MessageCall> messageManifest = {
   'keepEditing': (s, a) => s.keepEditing,
   'discardChanges': (s, a) => s.discardChanges,
   'saveChanges': (s, a) => s.saveChanges,
+  'jsonRoot': (s, a) => s.jsonRoot,
+  'pageCounter': (s, a) => s.pageCounter(a['page']! as int, a['count']! as int),
+  'moreCountShort': (s, a) => s.moreCountShort(a['count']! as int),
+  'labelledError': (s, a) =>
+      s.labelledError(a['label']! as String, a['message']! as String),
+  'commandSearchLabel': (s, a) =>
+      s.commandSearchLabel(a['hint']! as String, a['shortcut']! as String),
+  'colorFormatHex': (s, a) => s.colorFormatHex,
+  'colorFormatRgb': (s, a) => s.colorFormatRgb,
+  'colorFormatHsl': (s, a) => s.colorFormatHsl,
+  'redShort': (s, a) => s.redShort,
+  'greenShort': (s, a) => s.greenShort,
+  'blueShort': (s, a) => s.blueShort,
+  'hueShort': (s, a) => s.hueShort,
+  'saturationShort': (s, a) => s.saturationShort,
+  'lightnessShort': (s, a) => s.lightnessShort,
 };

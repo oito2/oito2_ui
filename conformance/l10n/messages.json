@@ -4374,6 +4374,252 @@
         "args": {}
       },
       "expected": " ou "
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "jsonRoot",
+        "args": {}
+      },
+      "expected": "root"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "jsonRoot",
+        "args": {}
+      },
+      "expected": "raiz"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "pageCounter",
+        "args": {
+          "page": 2,
+          "count": 5
+        }
+      },
+      "expected": "2 / 5"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "pageCounter",
+        "args": {
+          "page": 2,
+          "count": 5
+        }
+      },
+      "expected": "2 / 5"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "moreCountShort",
+        "args": {
+          "count": 3
+        }
+      },
+      "expected": "+3"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "moreCountShort",
+        "args": {
+          "count": 3
+        }
+      },
+      "expected": "+3"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "labelledError",
+        "args": {
+          "label": "Email",
+          "message": "Required"
+        }
+      },
+      "expected": "Email: Required"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "labelledError",
+        "args": {
+          "label": "Email",
+          "message": "Required"
+        }
+      },
+      "expected": "Email: Required"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "commandSearchLabel",
+        "args": {
+          "hint": "Search",
+          "shortcut": "Ctrl+K"
+        }
+      },
+      "expected": "Search, Ctrl+K"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "commandSearchLabel",
+        "args": {
+          "hint": "Search",
+          "shortcut": "Ctrl+K"
+        }
+      },
+      "expected": "Search, Ctrl+K"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "colorFormatHex",
+        "args": {}
+      },
+      "expected": "HEX"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "colorFormatHex",
+        "args": {}
+      },
+      "expected": "HEX"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "colorFormatRgb",
+        "args": {}
+      },
+      "expected": "RGB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "colorFormatRgb",
+        "args": {}
+      },
+      "expected": "RGB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "colorFormatHsl",
+        "args": {}
+      },
+      "expected": "HSL"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "colorFormatHsl",
+        "args": {}
+      },
+      "expected": "HSL"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "redShort",
+        "args": {}
+      },
+      "expected": "R"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "redShort",
+        "args": {}
+      },
+      "expected": "R"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "greenShort",
+        "args": {}
+      },
+      "expected": "G"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "greenShort",
+        "args": {}
+      },
+      "expected": "G"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "blueShort",
+        "args": {}
+      },
+      "expected": "B"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "blueShort",
+        "args": {}
+      },
+      "expected": "B"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "hueShort",
+        "args": {}
+      },
+      "expected": "H"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "hueShort",
+        "args": {}
+      },
+      "expected": "H"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "saturationShort",
+        "args": {}
+      },
+      "expected": "S"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "saturationShort",
+        "args": {}
+      },
+      "expected": "S"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "lightnessShort",
+        "args": {}
+      },
+      "expected": "L"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "lightnessShort",
+        "args": {}
+      },
+      "expected": "L"
     }
   ]
 }

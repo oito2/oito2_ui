@@ -70,6 +70,10 @@ pub struct Item {
     pub description: String,
     /// The path of the referenced token, for a reference.
     pub alias: Option<String>,
+    /// The deprecation reason, for a deprecated token: its `$deprecated`
+    /// text, empty when it is `true` without a reason. Given on the token
+    /// or inherited from its nearest group that gives it.
+    pub deprecated: Option<String>,
     /// The value, references resolved.
     pub value: Value,
 }
@@ -97,10 +101,10 @@ pub fn groups(set: &TokenSet) -> Result<Vec<Group>, Error> {
                 });
             };
             let mut tokens = Vec::new();
-            collect(group, &mut tokens);
+            collect(group, deprecation(&group.meta, None), &mut tokens);
             let mut items = Vec::new();
-            for token in tokens {
-                items.push(item(set, token)?);
+            for (token, deprecated) in tokens {
+                items.push(item(set, token, deprecated)?);
             }
             out.push(Group {
                 name: top.clone(),
@@ -116,16 +120,31 @@ pub fn groups(set: &TokenSet) -> Result<Vec<Group>, Error> {
     Ok(out)
 }
 
-fn collect<'a>(group: &'a crate::dtcg::Group, out: &mut Vec<&'a Token>) {
+/// Returns the deprecation that `meta` gives, or `inherited` when it gives
+/// none: `$deprecated: false` clears an inherited deprecation.
+fn deprecation(meta: &crate::dtcg::Meta, inherited: Option<String>) -> Option<String> {
+    match &meta.deprecated {
+        Some(serde_json::Value::Bool(true)) => Some(String::new()),
+        Some(serde_json::Value::String(reason)) => Some(reason.clone()),
+        Some(_) => None,
+        None => inherited,
+    }
+}
+
+fn collect<'a>(
+    group: &'a crate::dtcg::Group,
+    deprecated: Option<String>,
+    out: &mut Vec<(&'a Token, Option<String>)>,
+) {
     for (_, node) in &group.children {
         match node {
-            Node::Group(g) => collect(g, out),
-            Node::Token(t) => out.push(t),
+            Node::Group(g) => collect(g, deprecation(&g.meta, deprecated.clone()), out),
+            Node::Token(t) => out.push((t, deprecation(&t.meta, deprecated.clone()))),
         }
     }
 }
 
-fn item(set: &TokenSet, token: &Token) -> Result<Item, Error> {
+fn item(set: &TokenSet, token: &Token, deprecated: Option<String>) -> Result<Item, Error> {
     let path = token.dotted();
     let target = set.resolve(token)?;
     let value = resolved(set, target)?;
@@ -149,12 +168,23 @@ fn item(set: &TokenSet, token: &Token) -> Result<Item, Error> {
         None if !shown.is_empty() => doc.push_str(&format!(" Value: {shown}.")),
         None => {}
     }
+    match deprecated.as_deref() {
+        Some("") => doc.push_str(" Deprecated."),
+        Some(reason) => {
+            doc.push_str(&format!(" Deprecated: {}", reason.trim()));
+            if !reason.trim().ends_with('.') {
+                doc.push('.');
+            }
+        }
+        None => {}
+    }
     Ok(Item {
         names: token.path[1..].to_vec(),
         path,
         doc,
         description,
         alias,
+        deprecated,
         value,
     })
 }

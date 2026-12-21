@@ -4,7 +4,7 @@ The key words MUST, MUST NOT, SHOULD and MAY in this document are to be interpre
 
 These rules measure the contrast between two colors and adjust a color until it reaches a contrast target. The color schemes in [schemes.md](schemes.md) are built on them.
 
-Colors in these rules are sRGB colors. A color read from a `#RRGGBB` string has the channels `R/255`, `G/255` and `B/255`, each a real number from 0 to 1, where `R`, `G` and `B` are the 8-bit values of the string. Some colors produced by the schemes have channels that are not multiples of 1/255 (see [schemes.md](schemes.md#base-schemes)); the rules below take such channels as they are unless a rule says to quantize them. All arithmetic is IEEE 754 double precision.
+Colors in these rules are sRGB colors. A color read from a `#RRGGBB` string has the channels `R/255`, `G/255` and `B/255`, each a real number from 0 to 1, where `R`, `G` and `B` are the 8-bit values of the string. Some colors produced by the schemes have channels that are not multiples of 1/255 (see [schemes.md](schemes.md#base-schemes)); the rules below take such channels as they are unless a rule says to quantize them. All arithmetic is IEEE 754 double precision. The vectors give opaque colors only; the rules that mention alpha describe what an SDK does with a color that carries one.
 
 ## Contrast ratio
 

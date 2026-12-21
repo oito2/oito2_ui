@@ -11,14 +11,14 @@ O controle certo torna uma escolha óbvia antes de o usuário tocar nele. Estas 
 | Um recurso, ligado ou desligado, com efeito imediato | **Interruptor** |
 | Uma opção com a qual concordar ou que incluir, aplicada com um formulário | **Caixa de seleção** |
 | Várias opções independentes de uma lista | **Caixas de seleção** |
-| Uma opção entre duas e cinco, todas dignas de serem vistas | **Botões de opção única**, ou um **controle segmentado** quando as opções cabem em uma ou duas palavras ou em um ícone cada |
-| Uma opção de uma lista longa | **Seletor** (lista suspensa); com busca quando a lista tem mais de uns quinze itens |
-| Uma visão ou modo do mesmo conteúdo, como lista ou grade | **Controle segmentado** |
-| Um número em um intervalo | **Controle deslizante** quando o valor exato importa pouco, um **campo numérico** quando importa |
+| Uma opção entre duas e cinco, todas dignas de serem vistas | **Botões de opção única**, ou um **grupo de segmentos** quando as opções cabem em uma ou duas palavras ou em um ícone cada |
+| Uma opção de uma lista longa | **Seleção** (lista suspensa); com busca quando a lista tem mais de uns quinze itens |
+| Uma visão ou modo do mesmo conteúdo, como lista ou grade | **Grupo de segmentos** |
+| Um número em um intervalo | **Controle deslizante** quando o valor exato importa pouco, uma **entrada numérica** quando importa |
 | Um comando | **Botão**; um **botão de menu** quando há vários comandos relacionados |
 
 - Um interruptor nunca fica dentro de um item de lista que abre outra coisa, e nunca precisa de um botão Salvar: ele age de imediato.
-- Em um controle segmentado, use só ícones ou só texto em todas as opções, sem misturar; opções só com ícone têm tooltips.
+- Em um grupo de segmentos, use só ícones ou só texto em todas as opções, sem misturar; opções só com ícone têm tooltips.
 - Clicar ou tocar no rótulo de uma caixa de seleção, de um botão de opção única ou de um interruptor o alterna.
 
 ## Rótulos

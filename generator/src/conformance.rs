@@ -95,24 +95,76 @@ pub fn anchor(heading: &str) -> String {
 }
 
 /// Returns the anchors of every ATX heading of a Markdown text, outside
-/// fenced code blocks.
+/// code blocks fenced with backticks or tildes. A heading whose anchor
+/// was already taken gets `-1`, `-2` and so on, as GitHub writes them.
 pub fn anchors(markdown: &str) -> HashSet<String> {
     let mut out = HashSet::new();
-    let mut fenced = false;
+    let mut fence: Option<&str> = None;
     for line in markdown.lines() {
-        if line.trim_start().starts_with("```") {
-            fenced = !fenced;
-            continue;
+        let trimmed = line.trim_start();
+        let marker = ["```", "~~~"].into_iter().find(|m| trimmed.starts_with(m));
+        match (fence, marker) {
+            (None, Some(m)) => {
+                fence = Some(m);
+                continue;
+            }
+            (Some(open), Some(m)) if open == m => {
+                fence = None;
+                continue;
+            }
+            _ => {}
         }
-        if fenced {
+        if fence.is_some() {
             continue;
         }
         let hashes = line.chars().take_while(|&c| c == '#').count();
         if (1..=6).contains(&hashes) && line[hashes..].starts_with(' ') {
-            out.insert(anchor(&line[hashes..]));
+            let base = anchor(&line[hashes..]);
+            let mut name = base.clone();
+            let mut n = 0;
+            while out.contains(&name) {
+                n += 1;
+                name = format!("{base}-{n}");
+            }
+            out.insert(name);
         }
     }
     out
+}
+
+/// Returns the suites the `Vectors:` lines of the specification link to,
+/// each with the spec file that holds the line.
+fn vector_links(root: &Path) -> Result<Vec<(String, String)>, String> {
+    let dir = root.join("spec");
+    let entries = fs::read_dir(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    let mut files: Vec<PathBuf> = entries
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.extension().is_some_and(|e| e == "md"))
+        .collect();
+    files.sort();
+    let mut out = Vec::new();
+    for path in files {
+        let text = fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let file = format!(
+            "spec/{}",
+            path.file_name().unwrap_or_default().to_string_lossy()
+        );
+        for line in text.lines() {
+            let Some(rest) = line.strip_prefix("Vectors: [") else {
+                continue;
+            };
+            let Some(id) = rest
+                .split(']')
+                .next()
+                .and_then(|l| l.strip_prefix("conformance/"))
+                .and_then(|l| l.strip_suffix(".json"))
+            else {
+                return Err(format!("{file}: malformed Vectors line {line:?}"));
+            };
+            out.push((id.to_string(), file.clone()));
+        }
+    }
+    Ok(out)
 }
 
 fn check_spec_link(root: &Path, link: &str, here: &str) -> Result<(), String> {
@@ -286,10 +338,38 @@ pub fn check(root: &Path) -> Result<Summary, String> {
     if let Some(extra) = present.difference(&listed_ids).next() {
         return Err(format!("{DIR}/{extra}.json is not listed in {here}"));
     }
+    let links = vector_links(root)?;
+    let mut linked = BTreeSet::new();
+    for (id, file) in &links {
+        if !listed_ids.contains(id) {
+            return Err(format!(
+                "{file}: Vectors links {id:?}, which {here} does not list"
+            ));
+        }
+        if !linked.insert(id.clone()) {
+            return Err(format!(
+                "{file}: suite {id:?} has more than one Vectors line"
+            ));
+        }
+    }
+    if let Some(unlinked) = listed_ids.difference(&linked).next() {
+        return Err(format!("spec: no Vectors line links {unlinked:?}"));
+    }
     let mut cases = 0;
     for id in &listed_ids {
         let value = read_json(&dir.join(format!("{id}.json")))?;
         cases += check_suite(root, id, &value)?;
+        let spec_file = value
+            .get("spec")
+            .and_then(Value::as_str)
+            .and_then(|l| l.split_once('#'))
+            .map(|(f, _)| f);
+        let link_file = links.iter().find(|(l, _)| l == id).map(|(_, f)| f.as_str());
+        if spec_file != link_file {
+            return Err(format!(
+                "{DIR}/{id}.json: \"spec\" points to {spec_file:?}, but its Vectors line is in {link_file:?}"
+            ));
+        }
     }
     Ok(Summary {
         spec,

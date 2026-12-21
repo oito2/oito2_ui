@@ -253,6 +253,7 @@ pub fn tokens() -> Vec<(&'static str, Value)> {
         ("size.statusBarHeight", size::STATUS_BAR_HEIGHT.repr()),
         ("size.iconSize", size::ICON_SIZE.repr()),
         ("size.iconSizeLarge", size::ICON_SIZE_LARGE.repr()),
+        ("size.iconSizeTouch", size::ICON_SIZE_TOUCH.repr()),
         ("size.progressHeight", size::PROGRESS_HEIGHT.repr()),
         ("size.focusBorderWidth", size::FOCUS_BORDER_WIDTH.repr()),
         ("size.windowControlSize", size::WINDOW_CONTROL_SIZE.repr()),
@@ -262,11 +263,42 @@ pub fn tokens() -> Vec<(&'static str, Value)> {
         ),
         ("size.minPointerTarget", size::MIN_POINTER_TARGET.repr()),
         ("size.minTouchTarget", size::MIN_TOUCH_TARGET.repr()),
+        ("layout.railWidth", layout::RAIL_WIDTH.repr()),
+        (
+            "layout.railWidthLabelled",
+            layout::RAIL_WIDTH_LABELLED.repr(),
+        ),
+        (
+            "layout.railWidthExpanded",
+            layout::RAIL_WIDTH_EXPANDED.repr(),
+        ),
+        ("layout.sidebarWidth", layout::SIDEBAR_WIDTH.repr()),
+        (
+            "layout.sidebarWidthCollapsed",
+            layout::SIDEBAR_WIDTH_COLLAPSED.repr(),
+        ),
+        (
+            "layout.masterDetailBreakpoint",
+            layout::MASTER_DETAIL_BREAKPOINT.repr(),
+        ),
+        ("layout.masterPaneSize", layout::MASTER_PANE_SIZE.repr()),
+        ("layout.minPaneSize", layout::MIN_PANE_SIZE.repr()),
+        ("layout.minPageSize", layout::MIN_PAGE_SIZE.repr()),
+        ("layout.paneResizeStep", layout::PANE_RESIZE_STEP.repr()),
         ("motion.duration.fast", motion::DURATION_FAST.repr()),
         ("motion.duration.normal", motion::DURATION_NORMAL.repr()),
         ("motion.duration.slow", motion::DURATION_SLOW.repr()),
         ("motion.duration.emphasis", motion::DURATION_EMPHASIS.repr()),
         ("motion.easing.standard", motion::EASING_STANDARD.repr()),
+        ("motion.delay.tooltip", motion::DELAY_TOOLTIP.repr()),
+        ("opacity.disabled", opacity::DISABLED.repr()),
+        ("opacity.disabledContent", opacity::DISABLED_CONTENT.repr()),
+        ("opacity.hover", opacity::HOVER.repr()),
+        ("opacity.focus", opacity::FOCUS.repr()),
+        ("opacity.pressed", opacity::PRESSED.repr()),
+        ("opacity.selected", opacity::SELECTED.repr()),
+        ("opacity.scrim", opacity::SCRIM.repr()),
+        ("opacity.inactiveWindow", opacity::INACTIVE_WINDOW.repr()),
         (
             "typography.fontFamily.ui",
             typography::FONT_FAMILY_UI.repr(),
@@ -370,6 +402,10 @@ pub fn tokens() -> Vec<(&'static str, Value)> {
         (
             "typography.scale.labelSmall",
             typography::SCALE_LABEL_SMALL.repr(),
+        ),
+        (
+            "typography.codeLineHeight",
+            typography::CODE_LINE_HEIGHT.repr(),
         ),
     ]
 }

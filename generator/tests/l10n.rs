@@ -159,6 +159,10 @@ fn a_small_catalog_generates_dart() {
         "    _ => 'teclas ${keys.join(or)}',",
         "      _ when language == 'pt' => const Oito2StringsPtBr(),",
         "final class Oito2StringsPtBr extends Oito2Strings {",
+        "abstract mixin class Oito2StringsForwarder implements Oito2Strings {",
+        "  String get localeName => strings.localeName;",
+        "  String ago(int count, Unit unit) => strings.ago(count, unit);",
+        "  String get hello => strings.hello;",
     ] {
         assert!(library.contains(expected), "missing {expected:?}");
     }
@@ -174,6 +178,70 @@ fn a_small_catalog_generates_dart() {
         .unwrap()
         .1;
     assert!(manifest.contains("  'ago': (s, a) =>"));
+}
+
+#[test]
+fn reserved_names_are_rejected() {
+    let cases = [
+        (
+            TEMPLATE
+                .replace("\"hello\"", "\"strings\"")
+                .replace("@hello", "@strings"),
+            PT.replace("\"hello\"", "\"strings\""),
+            "message name \"strings\" is reserved",
+        ),
+        (
+            TEMPLATE
+                .replace("{keys", "{strings")
+                .replace("\"keys\": {\"type\"", "\"strings\": {\"type\""),
+            PT.replace("{keys", "{strings"),
+            "placeholder \"strings\" of \"keys\" is reserved",
+        ),
+        (
+            TEMPLATE
+                .replace("{count", "{default")
+                .replace("\"count\": {\"type\"", "\"default\": {\"type\""),
+            PT.replace("{count", "{default"),
+            "placeholder \"default\" of \"ago\" is a reserved word in Dart and JavaScript",
+        ),
+        (
+            TEMPLATE
+                .replace("\"hello\"", "\"match\"")
+                .replace("@hello", "@match"),
+            PT.replace("\"hello\"", "\"match\""),
+            "message name \"match\" is a reserved word in Rust",
+        ),
+        (
+            TEMPLATE
+                .replace("\"hello\"", "\"locale\"")
+                .replace("@hello", "@locale"),
+            PT.replace("\"hello\"", "\"locale\""),
+            "message name \"locale\" is reserved by the generated catalog",
+        ),
+        (
+            TEMPLATE
+                .replace("\"week\": \"Weeks.\"", "\"values\": \"Weeks.\"")
+                .replace("week {week}", "values {week}")
+                .replace("week {weeks}", "values {weeks}"),
+            PT.replace("week {semana}", "values {semana}")
+                .replace("week {semanas}", "values {semanas}"),
+            "value \"values\" of \"Unit\" is a member of every Dart enum",
+        ),
+        (
+            TEMPLATE.replace("\"Unit\"", "\"Oito2Locale\""),
+            PT.to_string(),
+            "enum \"Oito2Locale\" names a type the generator already writes",
+        ),
+    ];
+    for (i, (template, pt, expected)) in cases.iter().enumerate() {
+        let catalog = Catalog::parse(&files(template, pt)).unwrap();
+        let error = oito2_ui_gen::names::check_catalog(&catalog)
+            .expect_err(&format!("case {i} should fail with {expected:?}"));
+        assert!(
+            error.contains(expected),
+            "case {i}: got {error:?}, expected {expected:?}"
+        );
+    }
 }
 
 #[test]
@@ -242,6 +310,14 @@ fn invalid_catalogs_are_rejected() {
             PT.replace("\"Olá\"", "\"{hello}\""),
             "unknown placeholder {hello}",
         ),
+        (
+            TEMPLATE.replace(
+                "{keys, plural, =1 {key {keys}}",
+                "{keys, plural, =-1 {none} =1 {key {keys}}",
+            ),
+            PT.to_string(),
+            "a list has no negative length",
+        ),
     ];
     for (i, (template, pt, expected)) in cases.iter().enumerate() {
         let error = Catalog::parse(&files(template, pt))
@@ -272,4 +348,46 @@ fn word_lists_are_checked() {
         let error = read_list("f", text, words).expect_err(text);
         assert!(error.contains(expected), "{text:?}: got {error:?}");
     }
+}
+
+#[test]
+fn icu_messages_flatten_into_every_combination() {
+    use oito2_ui_gen::icu::{Choice, Part, choices, combinations, flatten, selectors};
+    let catalog = Catalog::parse(&files(TEMPLATE, PT)).unwrap();
+    let message = catalog.message("ago").unwrap();
+    let nodes = &message.texts[0];
+    let mut args = Vec::new();
+    selectors(nodes, &mut args);
+    assert_eq!(args, ["count", "unit"]);
+    let all: Vec<Vec<Choice>> = args
+        .iter()
+        .map(|a| {
+            choices(
+                &catalog,
+                message,
+                a,
+                message.texts.iter().map(Vec::as_slice),
+            )
+        })
+        .collect();
+    assert_eq!(all[0], [Choice::Exact(1), Choice::Other]);
+    let combos = combinations(&all);
+    assert_eq!(combos.len(), 4);
+    assert_eq!(combos[1], [Choice::Exact(1), Choice::Value("week".into())]);
+    let text = |parts: Vec<Part>| -> String {
+        parts
+            .iter()
+            .map(|p| match p {
+                Part::Text(t) => t.clone(),
+                Part::Arg(a) => format!("<{a}>"),
+                Part::Count(a) => format!("#{a}"),
+            })
+            .collect()
+    };
+    assert_eq!(text(flatten(nodes, &args, &combos[1])), "1 week ago");
+    assert_eq!(text(flatten(nodes, &args, &combos[2])), "#count days ago");
+    assert_eq!(
+        text(flatten(&message.texts[1], &args, &combos[3])),
+        "há #count semanas"
+    );
 }

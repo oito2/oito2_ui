@@ -18,16 +18,16 @@ A acessibilidade faz parte de cada componente, não é opcional. As regras abaix
 
 Tudo o que funciona com um ponteiro DEVE funcionar com o teclado.
 
-- Tab e Shift+Tab percorrem os controles na ordem de leitura; as setas se movem dentro de um grupo (listas, árvores, abas, controles segmentados, menus, grupos de botões de opção).
+- Tab e Shift+Tab percorrem os controles na ordem de leitura; as setas se movem dentro de um grupo (listas, árvores, abas, grupos de segmentos, menus, grupos de botões de opção).
 - Enter ou Space ativa; Escape fecha um menu, popover, diálogo, sheet ou hover card e devolve o foco ao lugar onde estava.
 - O menu de contexto abre com Shift+F10 ou com a tecla de menu, além do clique secundário ou do toque longo.
-- Ctrl+K abre a paleta de comandos no [layout moldura e ilhas](layout.md#moldura-e-ilhas); um app DEVERIA listar nela seus atalhos.
+- Mod+K abre a paleta de comandos no [layout moldura e ilhas](layout.md#moldura-e-ilhas); um app DEVERIA listar nela seus atalhos.
 - Os atalhos usam o modificador principal da plataforma: Cmd no macOS e no iOS, Ctrl nos demais. Como um atalho é escrito, reconhecido e exibido está nas [regras de atalhos](../../spec/shortcuts.md).
-- Enquanto um campo de texto tem o foco, os atalhos de uma tecla só não executam, para que digitar nunca os acione.
+- Enquanto um campo de texto tem o foco, digitar nunca aciona um atalho: só executam atalhos com Mod, Ctrl ou Meta, e as teclas de função (F1 a F12). Alt e AltGr digitam caracteres em muitos teclados, então atalhos só com Alt, ou com Ctrl e Alt, também não executam ali ([Shortcut dispatch](../../spec/shortcuts.md#shortcut-dispatch)). Esc num campo de texto pertence ao campo e à sobreposição em volta dele, nunca a um atalho do app.
 
 ## Atalhos padrão
 
-Os SDKs fornecem estes atalhos; um app NÃO DEVE dar a eles outro significado. `Mod` é Cmd no macOS e no iOS e Ctrl nos demais.
+Estes atalhos são reservados: um app NÃO DEVE dar a eles outro significado. `Mod` é Cmd no macOS e no iOS e Ctrl nos demais. Os controles do SDK tratam Tab, Enter, Space e Esc sozinhos; as outras ações executam quando o app as tem, por exemplo registrando a paleta de comandos e a ajuda de atalhos como comandos.
 
 | Atalho | Ação |
 |---|---|
@@ -37,7 +37,7 @@ Os SDKs fornecem estes atalhos; um app NÃO DEVE dar a eles outro significado. `
 | Shift+F10, tecla de menu | Abrir o menu de contexto |
 | F2 | Renomear o item selecionado, onde os itens podem ser renomeados |
 | Mod+K | Abrir a paleta de comandos |
-| F1, Mod+Shift+/ | Mostrar os atalhos de teclado (Mod+? em teclados inglês dos EUA e ABNT2) |
+| F1, Mod+Shift+/ | Mostrar os atalhos de teclado (em teclados inglês dos EUA e ABNT2, Mod+Shift+/ é Mod com a tecla `?`) |
 
 Quando um app tem estas ações, DEVERIA usar estes atalhos:
 
@@ -56,6 +56,7 @@ Quando um app tem estas ações, DEVERIA usar estes atalhos:
 | Alt+Left, Alt+Right | Voltar e avançar (Mod+[ e Mod+] no macOS) |
 | Delete | Excluir a seleção (para a lixeira, com [Desfazer](user-workflow.md#desfazer-em-vez-de-perguntar)) |
 
+- Quando um atalho muda conforme a plataforma, o app declara um atalho para cada plataforma e registra o da plataforma atual; a sintaxe de atalhos não tem forma por plataforma.
 - Todo atalho é listado na paleta de comandos e na ajuda de atalhos, ao lado do seu comando.
 - Atalhos de uma tecla e sequências, como `G H`, são para apps usados principalmente com o teclado; nunca substituem um atalho com modificador.
 

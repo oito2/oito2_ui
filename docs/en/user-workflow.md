@@ -7,13 +7,13 @@ An OITO2 app respects the user's time and work: it opens ready to use, remembers
 ## First launch
 
 - The app MUST open straight to its main window. No setup wizard and no dialog before the window: anything the app can decide, it decides with a sensible default, and anything it can ask the system for (the user's name, language, location, theme) it takes from the system.
-- When the app needs something before it is useful, such as a folder of music or an account, the main window shows a **welcome page**: a [status page](components.md) with a short line on the situation and one action per way forward, each with a name and a one-line description ("Choose a folder" — "Load music from a folder on this computer or a network").
+- When the app needs something before it is useful, such as a folder of music or an account, the main window shows a **welcome page**: a [status page](components.md#feedback) with a short line on the situation and one action per way forward, each with a name and a one-line description ("Choose a folder" — "Load music from a folder on this computer or a network").
 - Long work at first launch, such as indexing a library, runs in the background while the window is already usable; what depends on it shows a progress indicator and is disabled until it is ready.
 - Clearing the app's data brings back the first-launch state, welcome page included.
 
 ## Launching
 
-- No splash screen. The window appears at once, with placeholders ([skeletons](components.md)) for content that is still loading.
+- No splash screen. The window appears at once, with placeholders ([skeletons](components.md#feedback)) for content that is still loading.
 - The app MUST restore where the user was: the window size and position, the open view and selection, the scroll position, and the cursor in a document.
 - With no content to show, the app shows a status page with what the user can do next ("No projects yet" and a "New project" button), not an empty area.
 
@@ -34,7 +34,7 @@ Asking "Are you sure?" interrupts every time and protects badly, because users l
 
 Where work can't be saved automatically, such as a form sent to a server, leaving it MUST NOT drop the changes silently.
 
-- Leaving a page, picking another item in a [master-detail](../../spec/layout.md#master-detail) page or closing the window with unsaved changes asks first, with "Keep editing", "Discard" and, when the changes can be saved, "Save".
+- Leaving a page, picking another item in a [master-detail](../../spec/layout.md#master-detail) page or closing the window with unsaved changes asks first, with "Discard", "Keep editing" and, when the changes can be saved, "Save", in that order.
 - "Keep editing" has the initial focus, so Enter never drops the changes, and dismissing the dialog keeps editing.
 
 ## Closing

@@ -37,7 +37,7 @@ The guidelines say what to do and why. The exact values are the [design tokens](
 - **Building a component:** follow the foundations and [accessibility](accessibility.md), take every value from the tokens, and add it to the [catalog](components.md).
 - **Writing an SDK:** implement the [behavior specification](../../spec/README.md), pass its conformance vectors, and depend on the token package of your technology (see [Names and versions](names-and-versions.md)).
 
-The key words MUST, SHOULD and MAY, where these pages use them, mean what RFC 2119 says.
+The key words MUST, MUST NOT, SHOULD and MAY, where these pages use them, mean what RFC 2119 says.
 
 ## License
 

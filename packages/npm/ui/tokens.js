@@ -317,6 +317,8 @@ export const size = Object.freeze({
   iconSize: 16,
   /** Large icon size. Value: 20 px. */
   iconSizeLarge: 20,
+  /** Icon size of navigation destinations on touch platforms. Value: 24 px. */
+  iconSizeTouch: 24,
   /** Thickness of linear progress indicators. Value: 6 px. */
   progressHeight: 6,
   /** Width of the focus ring. Value: 2 px. */
@@ -335,6 +337,39 @@ export const size = Object.freeze({
 });
 
 /**
+ * Widths and breakpoints of the app layout: navigation rail, sidebar and
+ * master-detail panes.
+ */
+export const layout = Object.freeze({
+  /** Width of a navigation rail with icons only. Value: 64 px. */
+  railWidth: 64,
+  /** Width of a navigation rail with labels under the icons. Value: 88 px. */
+  railWidthLabelled: 88,
+  /**
+   * Width of an expanded navigation rail, with labels beside the icons. Value:
+   * 240 px.
+   */
+  railWidthExpanded: 240,
+  /** Default width of the sidebar. Value: 220 px. */
+  sidebarWidth: 220,
+  /** Width of a collapsed sidebar, with icons only. Value: 56 px. */
+  sidebarWidthCollapsed: 56,
+  /**
+   * Window width from which a master-detail layout shows both panes side by
+   * side. Value: 620 px.
+   */
+  masterDetailBreakpoint: 620,
+  /** Default width of the master pane. Value: 280 px. */
+  masterPaneSize: 280,
+  /** Smallest width a resizable pane can take. Value: 180 px. */
+  minPaneSize: 180,
+  /** Smallest width left to the page beside a resizable pane. Value: 320 px. */
+  minPageSize: 320,
+  /** Distance a pane divider moves for each arrow key press. Value: 16 px. */
+  paneResizeStep: 16,
+});
+
+/**
  * Animation durations and easing; every animation is skipped when the system
  * asks for reduced motion.
  */
@@ -349,6 +384,40 @@ export const motion = Object.freeze({
   durationEmphasis: 360,
   /** Standard easing curve. Value: cubic-bezier(0.2, 0, 0, 1). */
   easingStandard: Object.freeze([0.2, 0, 0, 1]),
+  /**
+   * Time the pointer rests on a control before its tooltip appears. Value: 500
+   * ms.
+   */
+  delayTooltip: 500,
+});
+
+/**
+ * Opacities, from 0 (transparent) to 1 (opaque): disabled controls, state
+ * layers and scrims.
+ */
+export const opacity = Object.freeze({
+  /** A whole widget that is disabled, faded as one piece. Value: 0.5. */
+  disabled: 0.5,
+  /**
+   * Text and icons of a disabled control, applied to the content color. Value:
+   * 0.38.
+   */
+  disabledContent: 0.38,
+  /** State layer of a control under the pointer. Value: 0.08. */
+  hover: 0.08,
+  /** State layer of a control that has the keyboard focus. Value: 0.12. */
+  focus: 0.12,
+  /** State layer of a control being pressed. Value: 0.12. */
+  pressed: 0.12,
+  /** State layer of a selected item. Value: 0.12. */
+  selected: 0.12,
+  /**
+   * Black layer that dims the content behind a modal, a tour step or outside a
+   * crop area. Value: 0.5.
+   */
+  scrim: 0.5,
+  /** Title bar content of a window that is not focused. Value: 0.7. */
+  inactiveWindow: 0.7,
 });
 
 /** Font families, sizes and weights, and the text style scale. */
@@ -498,4 +567,6 @@ export const typography = Object.freeze({
     letterSpacing: 0.5,
     lineHeight: 1.3333333333333333,
   }),
+  /** Line height of code blocks and code editors, in pixels. Value: 18 px. */
+  codeLineHeight: 18,
 });

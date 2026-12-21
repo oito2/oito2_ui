@@ -18,14 +18,14 @@ defaults:
   run:
     shell: bash
 
-env:
-  DART_VERSION: 3.14.0
-
 jobs:
   verify:
     name: verify
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
     outputs:
       pub: ${{ steps.check.outputs.pub }}
       crates: ${{ steps.check.outputs.crates }}
@@ -34,6 +34,33 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: The tagged commit is on main and passed CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          if ! git merge-base --is-ancestor "$SHA" origin/main; then
+            echo "error: $SHA is not on main" >&2
+            exit 1
+          fi
+          # Waits for the CI run of the commit, which may still be running
+          # when the tag is pushed right after the commit.
+          for _ in $(seq 50); do
+            states="$(gh run list --workflow ci.yml --commit "$SHA" --event push \
+              --json status,conclusion --jq '.[] | "\(.status) \(.conclusion)"')"
+            if grep -q "^completed success$" <<< "$states"; then
+              exit 0
+            fi
+            if [[ -n "$states" ]] && ! grep -qv "^completed" <<< "$states"; then
+              echo "error: CI did not pass on $SHA" >&2
+              exit 1
+            fi
+            sleep 30
+          done
+          echo "error: CI did not finish on $SHA" >&2
+          exit 1
       - name: Install Rust
         working-directory: generator
         run: rustup toolchain install
@@ -51,6 +78,7 @@ jobs:
           name: release-notes
           path: release-notes.md
           if-no-files-found: error
+          retention-days: 7
 
   pub-dev:
     name: pub.dev (oito2_ui_tokens)

@@ -31,9 +31,9 @@ Os nomes dos plugins Tauri serão definidos com o SDK Svelte. Os pacotes que ain
 
 ## Números de versão
 
-- A **especificação tem sua própria versão**, em [`conformance/index.json`](../../conformance/index.json). A atual é a 0.5.
-- Os **pacotes de tokens** (`oito2_ui_tokens`, o crate `oito2_ui`, `@oito2/ui`) sempre levam a versão da especificação: a 0.4.x contém os tokens, textos e listas da especificação 0.4. Uma tag deste repositório publica os três.
-- **Até a 1.0.0, a versão minor de um SDK é a versão minor da especificação que ele implementa**: Flutter 0.4.x, Iced 0.4.x e Svelte 0.4.x implementam a especificação 0.4. Cada SDK avança sua versão patch por conta própria, para suas próprias correções.
+- A **especificação tem sua própria versão**, em [`conformance/index.json`](../../conformance/index.json). A atual é a 0.6.
+- Os **pacotes de tokens** (`oito2_ui_tokens`, o crate `oito2_ui`, `@oito2/ui`) sempre levam a versão da especificação: a 0.6.x contém os tokens, textos e listas da especificação 0.6. Uma tag deste repositório publica os três.
+- **Até a 1.0.0, a versão minor de um SDK é a versão minor da especificação que ele implementa**: Flutter 0.6.x, Iced 0.6.x e Svelte 0.6.x implementam a especificação 0.6. Cada SDK avança sua versão patch por conta própria, para suas próprias correções. Um SDK lançado antes desta regra pula, na versão seguinte, para a minor da especificação que implementa: o Flutter passa da 0.3.1 para a 0.6.0.
 - **A 1.0.0 é uma versão conjunta**: a especificação e os SDKs chegam a ela juntos, quando todo SDK implementa a especificação inteira.
 
 Um SDK declara no seu README a versão da especificação que implementa e executa os vetores de conformidade dessa versão, copiados da tag correspondente deste repositório.
@@ -42,8 +42,8 @@ Um SDK declara no seu README a versão da especificação que implementa e execu
 
 ### Antes da 1.0.0
 
-- Uma versão **minor** (0.4 → 0.5) PODE quebrar a compatibilidade: renomear ou remover um token, um texto ou um componente, ou mudar um valor esperado dos vetores de conformidade. Toda mudança assim é listada no changelog da versão, sob um título próprio, com o que fazer no lugar.
-- Uma versão **patch** (0.4.0 → 0.4.1) nunca quebra a compatibilidade: corrige um valor ou um comportamento para coincidir com o que a especificação já diz, adiciona textos ou corrige a redação deles.
+- Uma versão **minor** (0.4 → 0.5) adiciona tokens, textos, componentes, regras, suítes ou casos de conformidade, e PODE quebrar a compatibilidade: renomear ou remover um token, um texto ou um componente, ou mudar um valor esperado dos vetores de conformidade. Toda mudança que quebra é listada no changelog da versão, sob um título próprio, com o que fazer no lugar.
+- Uma versão **patch** (0.4.0 → 0.4.1) nunca quebra a compatibilidade e não adiciona nada: corrige um valor ou um comportamento para coincidir com o que a especificação já diz, ou corrige a redação de um texto.
 - **As correções vão apenas para a última minor.** Quando a 0.5 sai, a 0.4 não recebe mais versões; atualize para a última minor para obter correções, inclusive as de segurança.
 
 ### A partir da 1.0.0

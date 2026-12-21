@@ -5,7 +5,8 @@
 # Usage: release-check.sh vX.Y.Z
 #
 # Fails unless the tag version equals the spec version in
-# conformance/index.json and the versions of the Dart, Rust and npm packages,
+# conformance/index.json, the versions of the Dart, Rust and npm packages and
+# of the generator, and the versions their Cargo.lock files record,
 # and unless the root changelog and the three package changelogs have a
 # "## [X.Y.Z]" section. Writes the section of the root changelog to
 # release-notes.md. When GITHUB_OUTPUT is set, writes "pub", "crates" and
@@ -37,6 +38,14 @@ check "$dart_dir/pubspec.yaml version" \
   "$(sed -n 's/^version: *//p' "$dart_dir/pubspec.yaml")"
 check "$rust_dir/Cargo.toml version" \
   "$(sed -n 's/^version = "\(.*\)"$/\1/p' "$rust_dir/Cargo.toml" | head -n 1)"
+check "generator/Cargo.toml version" \
+  "$(sed -n 's/^version = "\(.*\)"$/\1/p' generator/Cargo.toml | head -n 1)"
+# The version a Cargo.lock records for a package: the line after its name.
+locked() {
+  sed -n "/^name = \"$2\"\$/{n;s/^version = \"\(.*\)\"\$/\1/p;}" "$1"
+}
+check "$rust_dir/Cargo.lock version of oito2_ui" "$(locked "$rust_dir/Cargo.lock" oito2_ui)"
+check "generator/Cargo.lock version of oito2-ui-gen" "$(locked generator/Cargo.lock oito2-ui-gen)"
 check "$npm_dir/package.json version" \
   "$(jq -r .version "$npm_dir/package.json")"
 

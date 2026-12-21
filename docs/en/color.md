@@ -37,6 +37,23 @@ Use the container steps for layering: a container one step higher sits visually 
 
 Besides the neutral steps, a scheme has the surfaces of the window, the `chrome` colors: `background`, `sidebar`, `mainbar`, `titleBar`, `dialog`, and the two colors of the [frame and islands layout](layout.md#frame-and-islands), `frame` and `island`. The frame is always the darker of the two in a dark scheme and the grayer one in a light scheme, so islands stand out in both.
 
+## States and opacity
+
+Controls show their state with a layer of their content color over their background, and fade when disabled. Values: [`opacity` tokens](tokens.md#opacity).
+
+| State | Token | Value |
+|---|---|---|
+| Under the pointer | `opacity.hover` | 0.08 |
+| Keyboard focus | `opacity.focus` | 0.12, plus the focus ring |
+| Pressed | `opacity.pressed` | 0.12 |
+| Selected | `opacity.selected` | 0.12 |
+| Disabled text and icons | `opacity.disabledContent` | 0.38 of the content color |
+| Disabled widget, faded as one piece | `opacity.disabled` | 0.5 |
+| Content behind a modal, a tour step or outside a crop area | `opacity.scrim` | 0.5 of black |
+| Title bar of a window that is not focused | `opacity.inactiveWindow` | 0.7 |
+
+- A control fades its text and icons with `opacity.disabledContent`; a composite widget (a button group, a segment group, a drop area) fades as one piece with `opacity.disabled`.
+
 ## Status colors
 
 | Status | Token (light / dark) | Use |

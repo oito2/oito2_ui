@@ -26,7 +26,7 @@ An app tells the user what happened, what is happening and what needs their atte
 - The **buttons** name the action with a verb, never "OK" or "Yes": "Delete", "Discard", "Save". Cancel is "Cancel".
 - **Order:** the button that goes ahead is last, at the end side; Cancel (or the safe choice, such as "Keep editing") is right before it; other choices come before Cancel; a button that doesn't close the dialog, such as Help, is at the start side.
 - A dialog has at most **one** emphasized button: the action that goes ahead, filled; when that action destroys something, it is filled in the danger color.
-- **Focus:** a dialog opens with the focus on its emphasized button when the action is safe, and on Cancel or the safe choice when it is destructive, so Enter never destroys anything by accident. Escape is Cancel.
+- **Focus:** a dialog opens with the focus on its emphasized button, unless one of its buttons destroys something (deletes, discards changes): then the focus is on Cancel or the safe choice, so Enter never destroys anything by accident. Escape is Cancel.
 - Prefer [undo](user-workflow.md#undo-instead-of-asking) to a confirmation dialog whenever the action can be reversed.
 - A dialog for a task that takes more than a few seconds, or that has more than a handful of fields, SHOULD be a page or a [sheet](layout.md#dialogs-and-sheets) instead.
 
@@ -39,7 +39,10 @@ An app tells the user what happened, what is happening and what needs their atte
 
 ## Badges
 
-- A badge counts items that are **new and need the user** since they last looked: unread messages, pending invitations.
+A **count badge** shows a number; a **status badge** (the [catalog](components.md#feedback)'s Status badge) is a tinted label for the state of an item, such as "Beta" or "Failed", and follows the [status colors](color.md#status-colors).
+
+- A count badge counts items that are **new and need the user** since they last looked: unread messages, pending invitations.
 - It never shows totals or counts that rarely change, such as the number of files in a folder.
 - It disappears when the user has seen the items, not only when they act on them.
 - Above 99, it shows "99+".
+- A counter next to a sidebar item is not a count badge: it MAY show a total, such as the number of items in a folder, and has no limit.

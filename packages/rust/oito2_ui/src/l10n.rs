@@ -1914,4 +1914,116 @@ impl Strings {
             Locale::PtBr => "Salvar",
         }
     }
+
+    /// The name of the root node of a JSON tree.
+    pub fn json_root(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "root",
+            Locale::PtBr => "raiz",
+        }
+    }
+
+    /// A compact page counter: page [page] of [count], counted from 1.
+    pub fn page_counter(&self, page: i64, count: i64) -> String {
+        match self.locale {
+            Locale::En => format!("{page} / {count}"),
+            Locale::PtBr => format!("{page} / {count}"),
+        }
+    }
+
+    /// The visible text of a bubble standing for [count] hidden items.
+    pub fn more_count_short(&self, count: i64) -> String {
+        match self.locale {
+            Locale::En => format!("+{count}"),
+            Locale::PtBr => format!("+{count}"),
+        }
+    }
+
+    /// An error in a list of errors: the [label] of the field, then the error [message].
+    pub fn labelled_error(&self, label: &str, message: &str) -> String {
+        match self.locale {
+            Locale::En => format!("{label}: {message}"),
+            Locale::PtBr => format!("{label}: {message}"),
+        }
+    }
+
+    /// The accessible label of the command search: its [hint], then the label of its [shortcut].
+    pub fn command_search_label(&self, hint: &str, shortcut: &str) -> String {
+        match self.locale {
+            Locale::En => format!("{hint}, {shortcut}"),
+            Locale::PtBr => format!("{hint}, {shortcut}"),
+        }
+    }
+
+    /// The choice that shows a color as a hexadecimal code.
+    pub fn color_format_hex(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "HEX",
+            Locale::PtBr => "HEX",
+        }
+    }
+
+    /// The choice that shows a color as red, green and blue channels.
+    pub fn color_format_rgb(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "RGB",
+            Locale::PtBr => "RGB",
+        }
+    }
+
+    /// The choice that shows a color as hue, saturation and lightness.
+    pub fn color_format_hsl(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "HSL",
+            Locale::PtBr => "HSL",
+        }
+    }
+
+    /// The one-letter label of the red channel of a color.
+    pub fn red_short(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "R",
+            Locale::PtBr => "R",
+        }
+    }
+
+    /// The one-letter label of the green channel of a color.
+    pub fn green_short(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "G",
+            Locale::PtBr => "G",
+        }
+    }
+
+    /// The one-letter label of the blue channel of a color.
+    pub fn blue_short(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "B",
+            Locale::PtBr => "B",
+        }
+    }
+
+    /// The one-letter label of the hue of a color.
+    pub fn hue_short(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "H",
+            Locale::PtBr => "H",
+        }
+    }
+
+    /// The one-letter label of the saturation of a color.
+    pub fn saturation_short(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "S",
+            Locale::PtBr => "S",
+        }
+    }
+
+    /// The one-letter label of the lightness of a color.
+    pub fn lightness_short(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "L",
+            Locale::PtBr => "L",
+        }
+    }
 }

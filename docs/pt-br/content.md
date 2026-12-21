@@ -8,7 +8,7 @@ O texto da interface nos apps OITO2 é curto, direto e calmo. Os componentes tra
 
 - **Curta.** Os rótulos têm de uma a três palavras; as mensagens, uma frase. Corte "por favor", "com sucesso" e "simplesmente".
 - **Direta.** Trate o usuário por "você" só quando necessário; diga o que aconteceu e o que fazer em seguida.
-- **Calma.** Sem pontos de exclamação, sem culpar ("Entrada inválida" vira "Informe uma data como 31/12/2026"), sem piadas em erros.
+- **Calma.** Sem pontos de exclamação, sem culpar ("Entrada inválida" vira "Informe uma data como 31/12/2026"), sem piadas em erros. Um texto genérico, como "Valor inválido" no catálogo de textos, é só a última opção de um campo que não consegue dizer mais.
 - **Concreta.** Nomeie a coisa: "Excluir 3 arquivos?", não "Tem certeza?".
 
 ## Estilo
@@ -21,7 +21,7 @@ O texto da interface nos apps OITO2 é curto, direto e calmo. Os componentes tra
 | Dicas e placeholders | Um fragmento, sem ponto final | "Buscar ou executar um comando" |
 | Mensagens e erros | Uma frase, com ponto final quando tem mais de uma oração | "Este campo é obrigatório" |
 | Confirmações | A ação como botão, a consequência no texto | Texto: "Os 3 arquivos serão excluídos permanentemente." Botão: "Excluir" |
-| Reticências | Só em um item que pede mais informações antes de agir (veja [Caracteres tipográficos](#caracteres-tipográficos)) | "Renomear…" |
+| Reticências | Só em um item que pede mais informações antes de agir, ou em um estado em andamento (veja [Caracteres tipográficos](#caracteres-tipográficos)) | "Renomear…" |
 
 - Use a mesma palavra para a mesma coisa em todo lugar (o catálogo define as palavras dos componentes).
 - Escreva números como algarismos, com as unidades e os formatos abaixo.
@@ -50,7 +50,7 @@ Use os caracteres de verdade, não seus substitutos de teclado:
 
 | Caractere | Uso | Não |
 |---|---|---|
-| … (reticências, U+2026) | Um comando que precisa de mais informações antes de agir, como "Abrir…", "Exportar…", "Renomear…"; texto cortado | `...` |
+| … (reticências, U+2026) | Um comando que precisa de mais informações antes de agir, como "Abrir…", "Exportar…", "Renomear…"; um estado em andamento, como "Carregando mais…"; texto cortado | `...` |
 | “ ” e ‘ ’ (aspas curvas) | Citar nomes e palavras em mensagens; ’ como apóstrofo | `"` e `'` |
 | – (travessão curto, U+2013) | Intervalos, sem espaços: "2020–2026", "páginas 3–8" | `-` |
 | — (travessão longo, U+2014) | Uma quebra em uma frase e entre as partes do título de uma janela | `--` |

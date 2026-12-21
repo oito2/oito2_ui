@@ -26,7 +26,7 @@ A escala tem quinze estilos de texto (`typography.scale.*`). Estes são os mais 
 | Corpo pequeno | `bodySmall` | 13 / 18 | 400 |
 | Rótulos de botões e campos | `labelLarge` | 14 / 20 | 600 |
 | Legenda | `labelSmall` | 12 / 16 | 500 |
-| Código | `typography.fontFamily.mono`, `typography.fontSize.mono` | 12 / 18 | 400 |
+| Código | `typography.fontFamily.mono`, `typography.fontSize.mono`, `typography.codeLineHeight` | 12 / 18 | 400 |
 
 Os estilos display e headline são para os poucos lugares que precisam de texto grande, como uma tela de boas-vindas ou uma página vazia.
 

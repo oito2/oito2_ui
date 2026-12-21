@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-21
+
+### Added
+
+- Tokens: the `layout` token group (navigation rail, sidebar and master-detail widths, the master-detail breakpoint and the pane resize step), the `opacity` group (disabled, state layers, scrim, inactive window), `size.iconSizeTouch`, `typography.codeLineHeight` and `motion.delay.tooltip`. The guidelines and `spec/layout.md` cite them; a new "States and opacity" section in the color guidelines.
+- Text catalog: 14 texts for what the widgets wrote as fixed text: `jsonRoot`, `pageCounter`, `moreCountShort`, `labelledError`, `commandSearchLabel`, the color formats `colorFormatHex`, `colorFormatRgb`, `colorFormatHsl` and the one-letter channel labels `redShort`, `greenShort`, `blueShort`, `hueShort`, `saturationShort`, `lightnessShort`.
+- Token files: `$deprecated` on a token or a group now marks the token as deprecated in every package (`@Deprecated` in Dart, `#[deprecated]` in Rust, `@deprecated` in the TypeScript declarations) and in the token reference.
+- `oito2-ui-gen --check` also checks that the package versions equal the specification version, that `l10n/messages` has a case for every text in every locale, that every suite has exactly one `Vectors:` line in the specification, in the file its `spec` link points to, and that no generated file is left over.
+- `Oito2StringsForwarder` in `oito2_ui_tokens`, generated with the text catalog: it forwards every text to another catalog. `strings` is now a reserved name for messages and placeholders.
+- Shortcut dispatch rules in their own section of `spec/shortcuts.md`, with the new suite `shortcuts/dispatch`: a broken sequence starts over with the new chord, the innermost scope and then the first declared command win, and a repeating key triggers nothing.
+- Conventions common to every rule in `spec/README.md`: binary64 numbers and rounding, 64-bit integers, white space, lower case and the Unicode version; and the source of each suite's vectors.
+- Vectors for long passwords, for totals that reach a level limit and for `Σ` and `İ` (`password/strength`); for non-ASCII key names (`shortcuts/parse`); for digit keys (`shortcuts/event-key`); for large, tiny, tied, negative-zero and non-finite numbers and tag spellings (`format/compact-number`); for the 64-bit limits (`format/bytes`); for more locales (`widgets/week-schedule-day-order`); for negative numbers that round to zero (`widgets/sparkline`); and for ASCII-only case folding (`files/gitignore-match`).
+
+### Changed
+
+- Stability policy: adding a token, a text, a component, a rule, a suite or a case is a minor change before 1.0.0 too; a patch release only fixes.
+- Clarified rules with no change to the vectors: the order of operations of the QR balance penalty; the bounds and the lookbehind of the password rules 12, 13 and 15; the key names of the shortcut syntax (ASCII letters only, `NumpadEnter` only in key events); the Material Color Utilities options of the tonal roles; locale tags and the words of a formatter; the grouping of byte sizes in other locales.
+
+- Guidelines: the unsaved changes dialog orders its buttons Discard, Keep editing, Save, and a dialog with a destructive button opens with the focus on the safe choice; count badges and status badges are told apart, and a sidebar counter may show an uncapped total; the default shortcuts are reserved, and the SDK handles only the navigation keys itself; a shortcut that differs by platform is declared once per platform; the text-field rule for shortcuts and Esc; the search field takes the `s` radius, dialogs have no outline and MAY have no title bar, the field label gap follows the density; the 4 px grid applies to spacing and positions, with its exceptions listed; `controls.md` uses the catalog names, and the catalog lists 16 more components and links the rules of its components.
+- Licenses: the specification (`spec/`) and the text catalog (`l10n/`) are CC BY-SA 4.0; the token files, the word lists and the conformance vectors are GPL-3.0-or-later.
+- CI tests the Dart package with its oldest SDK and the Rust crate with its `rust-version`, and dry-runs both publishes; a release tag publishes only a commit on `main` on which CI passed.
+- Generator: the names of messages, placeholders, enums, enum values and token groups are checked once against the reserved words of Dart, Rust and JavaScript and the names the packages already use; a negative duration and a negative exact value on a list plural are rejected. Template literals in the JavaScript texts escape every `$`, Dart strings escape control characters, and JSDoc comments escape `*/`; the generated files do not change.
+
+### Changed in the rules (breaking)
+
+- Password strength: only the first 128 characters are estimated (a longer password gets the level of its first 128); lower case is the simple mapping (`İ` becomes `i`), applied character by character to user inputs; a total no more than 10^-9 below a level limit reaches it. SDKs: cap the estimate and lowercase each character on its own.
+- Keyboard shortcuts: in a text field, a first chord whose modifiers are Alt, or Control and Alt, with or without Shift, is not considered, unless its key is a function key; with Shift, a digit key is read as its digit (`Shift+1` on every layout); Meta is labelled `Win` on Windows. The `shortcuts/event-key` case for `!` on `Digit1` now expects `1`, and the two `windows` cases with Meta in `shortcuts/label` expect `Win`.
+- `.gitignore` matching: `ignoreCase` folds ASCII letters only, as git does.
+- Compact numbers: negative zero reads `0`; NaN, positive and negative infinity read `NaN`, `∞` and `-∞`; the rule covers absolute values below 10^18. Sparkline summaries: a number that rounds to zero reads `0`, without sign.
+- Byte sizes: the input is a signed 64-bit integer whose absolute value is taken in binary64, so -2^63 reads `-9,223.4 PB`.
+- Week schedule: a locale without week data takes Monday, the CLDR world default.
+
 ## [0.5.0] - 2026-12-18
 
 ### Added
@@ -34,3 +66,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Password word lists (`data/password/`): the 508 common passwords and 1341 common words of the password strength estimate.
 - `oito2_ui`, the Rust crate, and `@oito2/ui`, the npm package (CSS custom properties and an ES module with TypeScript declarations), each with the tokens, the texts and the word lists, generated by `oito2-ui-gen`, on crates.io and npm.
 - Release workflow: one annotated `vX.Y.Z` tag publishes the three packages through OIDC and creates the GitHub release.
+
+[Unreleased]: https://github.com/oito2/oito2_ui/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/oito2/oito2_ui/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/oito2/oito2_ui/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/oito2/oito2_ui/releases/tag/v0.4.0

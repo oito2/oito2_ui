@@ -12,7 +12,7 @@ The primary input comes from the platform: touch on Android and iOS (natively or
 |---|---|---|
 | Control height | 40 px; 32 px inside a title bar | 40 px |
 | Icons in controls | 16 px | 20 px |
-| Navigation icons | 20 px | 24 px |
+| Navigation icons | 20 px (`size.iconSizeLarge`) | 24 px (`size.iconSizeTouch`) |
 | Inner spacing | The density the user or system picks | Always standard |
 | Target | The control itself, at least 24 px | At least 48 × 48 px around the control ([Tap target](../../spec/layout.md#tap-target)) |
 | Hover | Hover states and hover cards | No hover; hover cards open on a long press |
@@ -23,9 +23,9 @@ Each component measures its own width, so it also adapts inside a split pane or 
 
 | Available width | Navigation (pointer) | Navigation (touch) |
 |---|---|---|
-| Below 600 px | Compact rail, 64 px: icons, labels as tooltips | Bottom navigation bar |
-| From 600 px | Labelled rail, 88 px: small labels below the icons | Labelled rail |
-| From an app-chosen width (none by default) | Extended rail, 240 px: labels beside the icons | Extended rail |
+| Below 600 px | Compact rail, 64 px (`layout.railWidth`): icons, labels as tooltips | Bottom navigation bar (with a single destination, the compact rail) |
+| From 600 px | Labelled rail, 88 px (`layout.railWidthLabelled`): small labels below the icons | Labelled rail |
+| From an app-chosen width (none by default) | Extended rail, 240 px (`layout.railWidthExpanded`): labels beside the icons | Extended rail |
 
 In the [frame and islands layout](layout.md#frame-and-islands), narrow windows and touch change the pieces:
 
@@ -37,7 +37,7 @@ In the [frame and islands layout](layout.md#frame-and-islands), narrow windows a
 | Content island | Fills the width |
 | Context panel | A sheet, or hidden |
 | Status bar | Hidden |
-| Master and detail | Stacked below 620 px: the list, then the item's page |
+| Master and detail | Stacked below 620 px (`layout.masterDetailBreakpoint`): the list, then the item's page |
 
 ## Desktop integration
 

@@ -271,6 +271,20 @@ export const stringsEn = Object.freeze({
   keepEditing: "Keep editing",
   discardChanges: "Discard",
   saveChanges: "Save",
+  jsonRoot: "root",
+  pageCounter: (page, count) => `${page} / ${count}`,
+  moreCountShort: (count) => `+${count}`,
+  labelledError: (label, message) => `${label}: ${message}`,
+  commandSearchLabel: (hint, shortcut) => `${hint}, ${shortcut}`,
+  colorFormatHex: "HEX",
+  colorFormatRgb: "RGB",
+  colorFormatHsl: "HSL",
+  redShort: "R",
+  greenShort: "G",
+  blueShort: "B",
+  hueShort: "H",
+  saturationShort: "S",
+  lightnessShort: "L",
 });
 
 /** The texts of the locale `pt-BR`. */
@@ -544,6 +558,20 @@ export const stringsPtBr = Object.freeze({
   keepEditing: "Continuar editando",
   discardChanges: "Descartar",
   saveChanges: "Salvar",
+  jsonRoot: "raiz",
+  pageCounter: (page, count) => `${page} / ${count}`,
+  moreCountShort: (count) => `+${count}`,
+  labelledError: (label, message) => `${label}: ${message}`,
+  commandSearchLabel: (hint, shortcut) => `${hint}, ${shortcut}`,
+  colorFormatHex: "HEX",
+  colorFormatRgb: "RGB",
+  colorFormatHsl: "HSL",
+  redShort: "R",
+  greenShort: "G",
+  blueShort: "B",
+  hueShort: "H",
+  saturationShort: "S",
+  lightnessShort: "L",
 });
 
 /**

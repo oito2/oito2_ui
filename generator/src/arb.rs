@@ -166,8 +166,7 @@ impl Catalog {
                 others.push((name.clone(), map));
             }
         }
-        let (template_name, template) =
-            template.ok_or_else(|| format!("l10n: {TEMPLATE} is missing"))?;
+        let (template_name, template) = template.ok_or_else(|| format!("{TEMPLATE} is missing"))?;
         let mut catalog = read_template(&template_name, &template)?;
         for (name, map) in &others {
             read_translation(&mut catalog, name, map)?;
@@ -446,14 +445,7 @@ fn check_message(
 ) -> Result<(), String> {
     let here = format!("{file}: {}", message.name);
     let mut used = BTreeSet::new();
-    check_nodes(
-        catalog,
-        message,
-        &message.texts[index],
-        false,
-        &mut used,
-        &here,
-    )?;
+    check_nodes(catalog, message, &message.texts[index], &mut used, &here)?;
     for p in &message.placeholders {
         if !used.contains(p.name.as_str()) {
             return Err(format!("{here}: placeholder {} is not used", p.name));
@@ -466,15 +458,12 @@ fn check_nodes<'a>(
     catalog: &Catalog,
     message: &Message,
     nodes: &'a [Node],
-    in_plural: bool,
     used: &mut BTreeSet<&'a str>,
     here: &str,
 ) -> Result<(), String> {
     for node in nodes {
         match node {
-            Node::Text(_) => {}
-            Node::Pound if !in_plural => return Err(format!("{here}: # outside a plural")),
-            Node::Pound => {}
+            Node::Text(_) | Node::Pound => {}
             Node::Arg(name) => {
                 let p = Catalog::placeholder(message, name)
                     .ok_or_else(|| format!("{here}: unknown placeholder {{{name}}}"))?;
@@ -497,9 +486,14 @@ fn check_nodes<'a>(
                     if !seen.insert(*value) {
                         return Err(format!("{here}: plural on {arg} repeats ={value}"));
                     }
-                    check_nodes(catalog, message, arm, true, used, here)?;
+                    if *value < 0 && matches!(p.ty, ArgType::List { .. }) {
+                        return Err(format!(
+                            "{here}: plural on {arg} has ={value}, but a list has no negative length"
+                        ));
+                    }
+                    check_nodes(catalog, message, arm, used, here)?;
                 }
-                check_nodes(catalog, message, other, true, used, here)?;
+                check_nodes(catalog, message, other, used, here)?;
             }
             Node::Select { arg, arms } => {
                 let p = Catalog::placeholder(message, arg)
@@ -525,7 +519,7 @@ fn check_nodes<'a>(
                     ));
                 }
                 for (_, arm) in arms {
-                    check_nodes(catalog, message, arm, in_plural, used, here)?;
+                    check_nodes(catalog, message, arm, used, here)?;
                 }
             }
         }

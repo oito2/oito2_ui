@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-21
+
+### Added
+
+- `Oito2StringsForwarder`, a mixin that implements `Oito2Strings` by forwarding every text, and `localeName`, to its `strings` getter. A class that mixes it in keeps compiling when a later version adds texts.
+- `Oito2LayoutTokens` and `Oito2OpacityTokens`; `Oito2SizeTokens.iconSizeTouch`, `Oito2TypographyTokens.codeLineHeight` and `Oito2MotionTokens.delayTooltip`.
+- 14 texts for what the widgets wrote as fixed text: `jsonRoot`, `pageCounter`, `moreCountShort`, `labelledError`, `commandSearchLabel`, the color formats `colorFormatHex`, `colorFormatRgb`, `colorFormatHsl` and the one-letter channel labels `redShort`, `greenShort`, `blueShort`, `hueShort`, `saturationShort`, `lightnessShort`.
+
 ## [0.5.0] - 2026-12-18
 
 ### Changed

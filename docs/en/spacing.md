@@ -6,7 +6,7 @@ Values: [`spacing`, `density` and `size` tokens](tokens.md#spacing).
 
 ## Grid
 
-Everything sits on a **4 px grid**: spacing, sizes and positions are multiples of 4, with 2 px as the only finer step (hairline gaps, the focus ring).
+Spacing and positions sit on a **4 px grid**: they are multiples of 4, with 2 px as the only finer step (hairline gaps, the focus ring). Most sizes are multiples of 4 too. The exceptions come from the platforms and from type: the status bar (26 px), the linear progress bar (6 px), the Windows window buttons (46 px wide), font sizes and line heights (such as 13, 15, 18 and 22 px) and 1 px dividers and outlines.
 
 ## Spacing and density
 
@@ -42,11 +42,16 @@ The user picks one of three densities, from the COSMIC desktop:
 | Title bar | `size.titleBarHeight` | 40 px |
 | Status bar | `size.statusBarHeight` | 26 px |
 | Icon in a control | `size.iconSize`, `size.iconSizeLarge` | 16 px with pointer, 20 px with touch |
+| Icon of a navigation destination | `size.iconSizeLarge`, `size.iconSizeTouch` | 20 px with pointer, 24 px with touch |
 | Linear progress bar | `size.progressHeight` | 6 px |
 | Focus ring | `size.focusBorderWidth` | 2 px |
 | Window buttons | `size.windowControlSize`, `size.windowsWindowControlWidth` | 24 px; 46 px wide on Windows |
 | Minimum target | `size.minPointerTarget`, `size.minTouchTarget` | 24 px with pointer, 48 × 48 px with touch |
+| Navigation rail | `layout.railWidth`, `layout.railWidthLabelled`, `layout.railWidthExpanded` | 64 px with icons only, 88 px with labels below, 240 px extended |
+| Sidebar | `layout.sidebarWidth`, `layout.sidebarWidthCollapsed` | 220 px, 56 px collapsed |
+| Master and detail | `layout.masterDetailBreakpoint`, `layout.masterPaneSize`, `layout.minPaneSize`, `layout.minPageSize` | Side by side from 620 px; list 280 px, at least 180 px, page at least 320 px |
+| Pane divider moved with the keyboard | `layout.paneResizeStep` | 16 px per arrow key press |
 
 - Every single-line field has the control height, including the tags field.
-- A field's label sits **above the field, outside its border**, in the `labelLarge` style with a 4 px gap; it never floats on the border.
+- A field's label sits **above the field, outside its border**, in the `labelLarge` style with a gap of the density's `xs` spacing (4 px at the standard density); it never floats on the border.
 - Rows of lists, trees and tables take the control height unless a component needs more, so a list keeps the rhythm of the buttons around it.

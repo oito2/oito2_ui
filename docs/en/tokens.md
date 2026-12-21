@@ -20,7 +20,9 @@ Groups:
 - [`spacing`](#spacing)
 - [`density`](#density)
 - [`size`](#size)
+- [`layout`](#layout)
 - [`motion`](#motion)
+- [`opacity`](#opacity)
 - [`typography`](#typography)
 
 ## color
@@ -169,12 +171,30 @@ Component sizes.
 | `size.statusBarHeight` | 26 px | Height of the status bar. |
 | `size.iconSize` | 16 px | Default icon size. |
 | `size.iconSizeLarge` | 20 px | Large icon size. |
+| `size.iconSizeTouch` | 24 px | Icon size of navigation destinations on touch platforms. |
 | `size.progressHeight` | 6 px | Thickness of linear progress indicators. |
 | `size.focusBorderWidth` | 2 px | Width of the focus ring. |
 | `size.windowControlSize` | 24 px | Size of the window control buttons (close, maximize, minimize). |
 | `size.windowsWindowControlWidth` | 46 px | Width of the window control buttons on Windows. |
 | `size.minPointerTarget` | 24 px | Minimum target size on pointer platforms. |
 | `size.minTouchTarget` | 48 px | Minimum target size on touch platforms. |
+
+## layout
+
+Widths and breakpoints of the app layout: navigation rail, sidebar and master-detail panes.
+
+| Token | Value | Description |
+|---|---|---|
+| `layout.railWidth` | 64 px | Width of a navigation rail with icons only. |
+| `layout.railWidthLabelled` | 88 px | Width of a navigation rail with labels under the icons. |
+| `layout.railWidthExpanded` | 240 px | Width of an expanded navigation rail, with labels beside the icons. |
+| `layout.sidebarWidth` | 220 px | Default width of the sidebar. |
+| `layout.sidebarWidthCollapsed` | 56 px | Width of a collapsed sidebar, with icons only. |
+| `layout.masterDetailBreakpoint` | 620 px | Window width from which a master-detail layout shows both panes side by side. |
+| `layout.masterPaneSize` | 280 px | Default width of the master pane. |
+| `layout.minPaneSize` | 180 px | Smallest width a resizable pane can take. |
+| `layout.minPageSize` | 320 px | Smallest width left to the page beside a resizable pane. |
+| `layout.paneResizeStep` | 16 px | Distance a pane divider moves for each arrow key press. |
 
 ## motion
 
@@ -187,6 +207,22 @@ Animation durations and easing; every animation is skipped when the system asks 
 | `motion.duration.slow` | 240 ms | Larger movements, such as panels and sheets. |
 | `motion.duration.emphasis` | 360 ms | Emphasized transitions. |
 | `motion.easing.standard` | cubic-bezier(0.2, 0, 0, 1) | Standard easing curve. |
+| `motion.delay.tooltip` | 500 ms | Time the pointer rests on a control before its tooltip appears. |
+
+## opacity
+
+Opacities, from 0 (transparent) to 1 (opaque): disabled controls, state layers and scrims.
+
+| Token | Value | Description |
+|---|---|---|
+| `opacity.disabled` | 0.5 | A whole widget that is disabled, faded as one piece. |
+| `opacity.disabledContent` | 0.38 | Text and icons of a disabled control, applied to the content color. |
+| `opacity.hover` | 0.08 | State layer of a control under the pointer. |
+| `opacity.focus` | 0.12 | State layer of a control that has the keyboard focus. |
+| `opacity.pressed` | 0.12 | State layer of a control being pressed. |
+| `opacity.selected` | 0.12 | State layer of a selected item. |
+| `opacity.scrim` | 0.5 | Black layer that dims the content behind a modal, a tour step or outside a crop area. |
+| `opacity.inactiveWindow` | 0.7 | Title bar content of a window that is not focused. |
 
 ## typography
 
@@ -220,3 +256,4 @@ Font families, sizes and weights, and the text style scale.
 | `typography.scale.labelLarge` | Inter 600, 14 px, line height 1.43, letter spacing 0.1 px | Labels of buttons and fields. |
 | `typography.scale.labelMedium` | Inter 500, 12 px, line height 1.33, letter spacing 0.5 px | Medium labels. |
 | `typography.scale.labelSmall` | Inter 500, 12 px, line height 1.3333333333333333, letter spacing 0.5 px | Caption, the smallest text. |
+| `typography.codeLineHeight` | 18 px | Line height of code blocks and code editors, in pixels. |

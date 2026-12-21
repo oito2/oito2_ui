@@ -9,22 +9,22 @@ The right control makes a choice obvious before the user touches it. These rules
 | The choice | Control |
 |---|---|
 | One feature, on or off, taking effect at once | **Switch** |
-| One option to agree to or include, applied with a form | **Check box** |
-| Several independent options from a list | **Check boxes** |
-| One option from two to five, all worth seeing | **Radio buttons**, or a **segmented control** when the options fit in one or two words or an icon each |
+| One option to agree to or include, applied with a form | **Checkbox** |
+| Several independent options from a list | **Checkboxes** |
+| One option from two to five, all worth seeing | **Radio buttons**, or a **segment group** when the options fit in one or two words or an icon each |
 | One option from a long list | **Select** (dropdown list); with search when the list is longer than about fifteen items |
-| A view or mode of the same content, such as list or grid | **Segmented control** |
-| A number in a range | **Slider** when the exact value matters little, a **number field** when it does |
+| A view or mode of the same content, such as list or grid | **Segment group** |
+| A number in a range | **Slider** when the exact value matters little, a **number entry** when it does |
 | A command | **Button**; a **menu button** when there are several related commands |
 
 - A switch never sits inside a list item that opens something else, and never needs a Save button: it acts at once.
-- In a segmented control, use only icons or only text across its options, not a mix; icon-only options have tooltips.
-- Clicking or tapping the label of a check box, radio button or switch toggles it.
+- In a segment group, use only icons or only text across its options, not a mix; icon-only options have tooltips.
+- Clicking or tapping the label of a checkbox, radio button or switch toggles it.
 
 ## Labels
 
 - A **switch** names the feature, not the action or the state: "Notifications", "Automatic updates"; not "Enable notifications" or "On".
-- A **check box** label is a short phrase that reads true when it is checked: "Remember this device".
+- A **checkbox** label is a short phrase that reads true when it is checked: "Remember this device".
 - A **button** names the action with a verb, or the place it goes: "Save", "Add account", "Import 20 photos". Never a state ("Low battery") or "OK".
 - An **icon-only button** always has a tooltip that names its action and shows its shortcut, if any: "Search (Ctrl+F)".
 - A **search field** says what it searches: "Search contacts"; for an online service, the service's name.

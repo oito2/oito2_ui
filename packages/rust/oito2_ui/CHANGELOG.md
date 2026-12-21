@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-21
+
+### Added
+
+- The token groups `tokens::layout` and `tokens::opacity`; `size::ICON_SIZE_TOUCH`, `typography::CODE_LINE_HEIGHT` and `motion::DELAY_TOOLTIP`.
+- 14 texts for what the widgets wrote as fixed text: `jsonRoot`, `pageCounter`, `moreCountShort`, `labelledError`, `commandSearchLabel`, the color formats `colorFormatHex`, `colorFormatRgb`, `colorFormatHsl` and the one-letter channel labels `redShort`, `greenShort`, `blueShort`, `hueShort`, `saturationShort`, `lightnessShort`.
+
 ## [0.5.0] - 2026-12-18
 
 ### Changed

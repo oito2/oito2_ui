@@ -213,6 +213,10 @@ fn dart_literals_are_escaped_and_typed() {
         "1.4666666666666666"
     );
     assert_eq!(oito2_ui_gen::dart::string("it's $x"), r"'it\'s \$x'");
+    assert_eq!(
+        oito2_ui_gen::dart::string("a\nb\tc\u{1}"),
+        r"'a\nb\tc\u{1}'"
+    );
 }
 
 #[test]
@@ -220,4 +224,81 @@ fn names_that_are_not_dart_identifiers_are_rejected() {
     let set = parse(r#"{"a": {"$type": "number", "2x": {"$value": 1}}}"#).unwrap();
     let error = oito2_ui_gen::dart::generate(&set).unwrap_err();
     assert!(error.message.contains("Dart identifier"));
+}
+
+#[test]
+fn token_group_names_are_checked() {
+    use oito2_ui_gen::model::Group;
+    let group = |name: &str| Group {
+        name: name.to_string(),
+        doc: String::new(),
+        items: Vec::new(),
+    };
+    assert!(oito2_ui_gen::names::check_groups(&[group("color"), group("layout")]).is_ok());
+    for (name, expected) in [
+        ("static", "reserved word in Rust and JavaScript"),
+        ("match", "reserved word in Rust"),
+        ("forLocale", "export of the JavaScript modules"),
+        ("Color", "lowerCamelCase identifier"),
+        ("line-height", "lowerCamelCase identifier"),
+    ] {
+        let error = oito2_ui_gen::names::check_groups(&[group(name)]).unwrap_err();
+        assert!(error.contains(expected), "{name}: {error}");
+    }
+}
+
+#[test]
+fn deprecated_tokens_are_marked_in_every_output() {
+    let set = parse(
+        r#"{"size": {"$type": "number",
+            "old": {"$value": 1, "$deprecated": "Use size.current."},
+            "current": {"$value": 2},
+            "legacy": {"$deprecated": true,
+                "a": {"$value": 3},
+                "b": {"$value": 4, "$deprecated": false}}}}"#,
+    )
+    .unwrap();
+    let groups = oito2_ui_gen::model::groups(&set).unwrap();
+    let deprecated: Vec<_> = groups[0]
+        .items
+        .iter()
+        .map(|i| (i.path.as_str(), i.deprecated.as_deref()))
+        .collect();
+    assert_eq!(
+        deprecated,
+        [
+            ("size.old", Some("Use size.current.")),
+            ("size.current", None),
+            ("size.legacy.a", Some("")),
+            ("size.legacy.b", None),
+        ]
+    );
+    let dart = &oito2_ui_gen::dart::generate(&set).unwrap()[0].1;
+    assert!(dart.contains("  @Deprecated('Use size.current.')\n  static const double old = 1.0;"));
+    assert!(dart.contains("  @Deprecated('Deprecated.')\n  static const double legacyA = 3.0;"));
+    let catalog = oito2_ui_gen::arb::Catalog::parse(&[(
+        "en.arb".to_string(),
+        r#"{"@@locale": "en", "hi": "Hi", "@hi": {"description": "A greeting."}}"#.to_string(),
+    )])
+    .unwrap();
+    let words = oito2_ui_gen::words::WordLists::parse("a\n", "abcd\n").unwrap();
+    let rust = oito2_ui_gen::rust::generate(&groups, &catalog, &words).unwrap();
+    let tokens = &rust.iter().find(|(p, _)| p == "src/tokens.rs").unwrap().1;
+    assert!(tokens.contains("#[allow(deprecated)]\npub mod size {"));
+    assert!(tokens.contains("    #[deprecated(note = \"Use size.current.\")]\n    pub const OLD"));
+    assert!(tokens.contains("    #[deprecated]\n    pub const LEGACY_A"));
+    let npm = oito2_ui_gen::npm::generate(&groups, &catalog, &words).unwrap();
+    let dts = &npm.iter().find(|(p, _)| p == "tokens.d.ts").unwrap().1;
+    assert!(dts.contains("   * @deprecated Use size.current.\n   */\n  readonly old: number;"));
+    let docs = &oito2_ui_gen::docs::generate(&groups)[0].1;
+    assert!(docs.contains("**Deprecated:** Use size.current."));
+}
+
+#[test]
+fn negative_durations_are_rejected() {
+    let error = parse(
+        r#"{"motion": {"$type": "duration", "back": {"$value": {"value": -1, "unit": "ms"}}}}"#,
+    )
+    .unwrap_err();
+    assert!(error.to_string().contains("cannot be negative"), "{error}");
 }

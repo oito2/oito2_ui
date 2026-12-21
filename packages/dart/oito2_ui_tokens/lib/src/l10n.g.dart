@@ -725,6 +725,736 @@ abstract class Oito2Strings {
 
   /// The button that saves the changes before leaving a page.
   String get saveChanges;
+
+  /// The name of the root node of a JSON tree.
+  String get jsonRoot;
+
+  /// A compact page counter: page [page] of [count], counted from 1.
+  String pageCounter(int page, int count);
+
+  /// The visible text of a bubble standing for [count] hidden items.
+  String moreCountShort(int count);
+
+  /// An error in a list of errors: the [label] of the field, then the error
+  /// [message].
+  String labelledError(String label, String message);
+
+  /// The accessible label of the command search: its [hint], then the label of
+  /// its [shortcut].
+  String commandSearchLabel(String hint, String shortcut);
+
+  /// The choice that shows a color as a hexadecimal code.
+  String get colorFormatHex;
+
+  /// The choice that shows a color as red, green and blue channels.
+  String get colorFormatRgb;
+
+  /// The choice that shows a color as hue, saturation and lightness.
+  String get colorFormatHsl;
+
+  /// The one-letter label of the red channel of a color.
+  String get redShort;
+
+  /// The one-letter label of the green channel of a color.
+  String get greenShort;
+
+  /// The one-letter label of the blue channel of a color.
+  String get blueShort;
+
+  /// The one-letter label of the hue of a color.
+  String get hueShort;
+
+  /// The one-letter label of the saturation of a color.
+  String get saturationShort;
+
+  /// The one-letter label of the lightness of a color.
+  String get lightnessShort;
+}
+
+/// Implements [Oito2Strings] by forwarding every member to [strings]. A class
+/// that mixes it in implements every text of the catalog, including texts added
+/// by later versions of this package.
+abstract mixin class Oito2StringsForwarder implements Oito2Strings {
+  /// The texts every member returns.
+  Oito2Strings get strings;
+
+  @override
+  String get localeName => strings.localeName;
+
+  @override
+  String get minimizeWindow => strings.minimizeWindow;
+
+  @override
+  String get maximizeWindow => strings.maximizeWindow;
+
+  @override
+  String get restoreWindow => strings.restoreWindow;
+
+  @override
+  String get closeWindow => strings.closeWindow;
+
+  @override
+  String get resizePane => strings.resizePane;
+
+  @override
+  String get moreOptions => strings.moreOptions;
+
+  @override
+  String get scrollBack => strings.scrollBack;
+
+  @override
+  String get scrollForward => strings.scrollForward;
+
+  @override
+  String pageOf(int page, int count) => strings.pageOf(page, count);
+
+  @override
+  String partOf(int part, int count) => strings.partOf(part, count);
+
+  @override
+  String get justNow => strings.justNow;
+
+  @override
+  String timeAgo(int count, Oito2TimeUnit unit) => strings.timeAgo(count, unit);
+
+  @override
+  String timeFromNow(int count, Oito2TimeUnit unit) =>
+      strings.timeFromNow(count, unit);
+
+  @override
+  String get commandPaletteHint => strings.commandPaletteHint;
+
+  @override
+  String get noCommandsFound => strings.noCommandsFound;
+
+  @override
+  String get pressShortcut => strings.pressShortcut;
+
+  @override
+  String get noShortcut => strings.noShortcut;
+
+  @override
+  String get clearShortcut => strings.clearShortcut;
+
+  @override
+  String get keyboardShortcuts => strings.keyboardShortcuts;
+
+  @override
+  String get searchShortcutsHint => strings.searchShortcutsHint;
+
+  @override
+  String get noShortcutsFound => strings.noShortcutsFound;
+
+  @override
+  String get generalShortcuts => strings.generalShortcuts;
+
+  @override
+  String shortcutEntry(String label, List<String> shortcuts) =>
+      strings.shortcutEntry(label, shortcuts);
+
+  @override
+  String get shortcutListSeparator => strings.shortcutListSeparator;
+
+  @override
+  String get noResults => strings.noResults;
+
+  @override
+  String resultCount(int count) => strings.resultCount(count);
+
+  @override
+  String get close => strings.close;
+
+  @override
+  String get dismiss => strings.dismiss;
+
+  @override
+  String get notifications => strings.notifications;
+
+  @override
+  String get resizeSheet => strings.resizeSheet;
+
+  @override
+  String get tourBack => strings.tourBack;
+
+  @override
+  String get tourNext => strings.tourNext;
+
+  @override
+  String get tourDone => strings.tourDone;
+
+  @override
+  String get tourSkip => strings.tourSkip;
+
+  @override
+  String tourProgress(int step, int total) => strings.tourProgress(step, total);
+
+  @override
+  String get showPassword => strings.showPassword;
+
+  @override
+  String get hidePassword => strings.hidePassword;
+
+  @override
+  String get capsLockOn => strings.capsLockOn;
+
+  @override
+  String get increase => strings.increase;
+
+  @override
+  String get decrease => strings.decrease;
+
+  @override
+  String codeEntry(int length) => strings.codeEntry(length);
+
+  @override
+  String ratingValue(String value, int max) => strings.ratingValue(value, max);
+
+  @override
+  String removeItem(String label) => strings.removeItem(label);
+
+  @override
+  String get editText => strings.editText;
+
+  @override
+  String get hue => strings.hue;
+
+  @override
+  String get saturation => strings.saturation;
+
+  @override
+  String get brightness => strings.brightness;
+
+  @override
+  String get lightness => strings.lightness;
+
+  @override
+  String get opacity => strings.opacity;
+
+  @override
+  String get red => strings.red;
+
+  @override
+  String get green => strings.green;
+
+  @override
+  String get blue => strings.blue;
+
+  @override
+  String get saturationAndBrightness => strings.saturationAndBrightness;
+
+  @override
+  String get weekNumberHeading => strings.weekNumberHeading;
+
+  @override
+  String weekNumber(int week) => strings.weekNumber(week);
+
+  @override
+  String get copied => strings.copied;
+
+  @override
+  String get copyFailed => strings.copyFailed;
+
+  @override
+  String get moveWithArrowKeys => strings.moveWithArrowKeys;
+
+  @override
+  String get mainMenu => strings.mainMenu;
+
+  @override
+  String get searchOrRunCommand => strings.searchOrRunCommand;
+
+  @override
+  String get showSidebar => strings.showSidebar;
+
+  @override
+  String get hideSidebar => strings.hideSidebar;
+
+  @override
+  String addTo(String section) => strings.addTo(section);
+
+  @override
+  String get appearanceStyle => strings.appearanceStyle;
+
+  @override
+  String get appearanceMode => strings.appearanceMode;
+
+  @override
+  String get appearanceSystem => strings.appearanceSystem;
+
+  @override
+  String get appearanceLight => strings.appearanceLight;
+
+  @override
+  String get appearanceDark => strings.appearanceDark;
+
+  @override
+  String get appearanceHighContrast => strings.appearanceHighContrast;
+
+  @override
+  String get appearanceAccentColor => strings.appearanceAccentColor;
+
+  @override
+  String get appearanceSystemAccent => strings.appearanceSystemAccent;
+
+  @override
+  String get appearanceShapes => strings.appearanceShapes;
+
+  @override
+  String get appearanceCorners => strings.appearanceCorners;
+
+  @override
+  String get appearanceRound => strings.appearanceRound;
+
+  @override
+  String get appearanceSlightlyRound => strings.appearanceSlightlyRound;
+
+  @override
+  String get appearanceSquare => strings.appearanceSquare;
+
+  @override
+  String get appearanceSpacing => strings.appearanceSpacing;
+
+  @override
+  String get appearanceCompact => strings.appearanceCompact;
+
+  @override
+  String get appearanceStandard => strings.appearanceStandard;
+
+  @override
+  String get appearanceSpacious => strings.appearanceSpacious;
+
+  @override
+  String get appearanceWindow => strings.appearanceWindow;
+
+  @override
+  String get appearanceDecoration => strings.appearanceDecoration;
+
+  @override
+  String get appearanceAutomatic => strings.appearanceAutomatic;
+
+  @override
+  String get appearanceDecorationApp => strings.appearanceDecorationApp;
+
+  @override
+  String get appearanceDecorationSystem => strings.appearanceDecorationSystem;
+
+  @override
+  String accentName(Oito2AccentColor accent) => strings.accentName(accent);
+
+  @override
+  String get moveUp => strings.moveUp;
+
+  @override
+  String get moveDown => strings.moveDown;
+
+  @override
+  String get moveLeft => strings.moveLeft;
+
+  @override
+  String get moveRight => strings.moveRight;
+
+  @override
+  String get activateItem => strings.activateItem;
+
+  @override
+  String pageNumber(int page) => strings.pageNumber(page);
+
+  @override
+  String get itemsPerPage => strings.itemsPerPage;
+
+  @override
+  String stepOf(int step, int count) => strings.stepOf(step, count);
+
+  @override
+  String get stepCompleted => strings.stepCompleted;
+
+  @override
+  String get stepCurrent => strings.stepCurrent;
+
+  @override
+  String get stepError => strings.stepError;
+
+  @override
+  String get removeTagHint => strings.removeTagHint;
+
+  @override
+  String get hexColor => strings.hexColor;
+
+  @override
+  String dateRange(String start, String end) => strings.dateRange(start, end);
+
+  @override
+  String get infoInformation => strings.infoInformation;
+
+  @override
+  String get infoSuccess => strings.infoSuccess;
+
+  @override
+  String get infoWarning => strings.infoWarning;
+
+  @override
+  String get infoDanger => strings.infoDanger;
+
+  @override
+  String get infoImportant => strings.infoImportant;
+
+  @override
+  String get loading => strings.loading;
+
+  @override
+  String get pendingChange => strings.pendingChange;
+
+  @override
+  String resizeColumn(String column) => strings.resizeColumn(column);
+
+  @override
+  String get notSorted => strings.notSorted;
+
+  @override
+  String get sortedAscending => strings.sortedAscending;
+
+  @override
+  String get sortedDescending => strings.sortedDescending;
+
+  @override
+  String get loadingMore => strings.loadingMore;
+
+  @override
+  String get loadFailed => strings.loadFailed;
+
+  @override
+  String get retry => strings.retry;
+
+  @override
+  String get noItems => strings.noItems;
+
+  @override
+  String showMore(int count) => strings.showMore(count);
+
+  @override
+  String get showFewer => strings.showFewer;
+
+  @override
+  String get statusOnline => strings.statusOnline;
+
+  @override
+  String get statusAway => strings.statusAway;
+
+  @override
+  String get statusBusy => strings.statusBusy;
+
+  @override
+  String get statusOffline => strings.statusOffline;
+
+  @override
+  String moreCount(int count) => strings.moreCount(count);
+
+  @override
+  String get qrCode => strings.qrCode;
+
+  @override
+  String get qrTooLong => strings.qrTooLong;
+
+  @override
+  String get signature => strings.signature;
+
+  @override
+  String get signHere => strings.signHere;
+
+  @override
+  String get signed => strings.signed;
+
+  @override
+  String get empty => strings.empty;
+
+  @override
+  String get undo => strings.undo;
+
+  @override
+  String get clear => strings.clear;
+
+  @override
+  String get imageCropper => strings.imageCropper;
+
+  @override
+  String get rotateLeft => strings.rotateLeft;
+
+  @override
+  String get rotateRight => strings.rotateRight;
+
+  @override
+  String get flipHorizontally => strings.flipHorizontally;
+
+  @override
+  String get zoomIn => strings.zoomIn;
+
+  @override
+  String get zoomOut => strings.zoomOut;
+
+  @override
+  String get reset => strings.reset;
+
+  @override
+  String get dropFilesHere => strings.dropFilesHere;
+
+  @override
+  String get chooseFiles => strings.chooseFiles;
+
+  @override
+  String get chooseFile => strings.chooseFile;
+
+  @override
+  String acceptedFileTypes(String types) => strings.acceptedFileTypes(types);
+
+  @override
+  String maxFileSizeHint(String size) => strings.maxFileSizeHint(size);
+
+  @override
+  String fileTypeNotAccepted(String name) => strings.fileTypeNotAccepted(name);
+
+  @override
+  String fileTooLarge(String name, String size) =>
+      strings.fileTooLarge(name, size);
+
+  @override
+  String tooManyFiles(String name, int max) => strings.tooManyFiles(name, max);
+
+  @override
+  String folderNotAccepted(String name) => strings.folderNotAccepted(name);
+
+  @override
+  String fileUnreadable(String name) => strings.fileUnreadable(name);
+
+  @override
+  String get download => strings.download;
+
+  @override
+  String get downloadUnavailable => strings.downloadUnavailable;
+
+  @override
+  String get passwordStrength => strings.passwordStrength;
+
+  @override
+  String get passwordVeryWeak => strings.passwordVeryWeak;
+
+  @override
+  String get passwordWeak => strings.passwordWeak;
+
+  @override
+  String get passwordFair => strings.passwordFair;
+
+  @override
+  String get passwordGood => strings.passwordGood;
+
+  @override
+  String get passwordStrong => strings.passwordStrong;
+
+  @override
+  String get passwordAvoidCommon => strings.passwordAvoidCommon;
+
+  @override
+  String get passwordAvoidPersonalInfo => strings.passwordAvoidPersonalInfo;
+
+  @override
+  String get passwordAvoidWords => strings.passwordAvoidWords;
+
+  @override
+  String get passwordAvoidDates => strings.passwordAvoidDates;
+
+  @override
+  String get passwordAvoidSequences => strings.passwordAvoidSequences;
+
+  @override
+  String get passwordAvoidRepeats => strings.passwordAvoidRepeats;
+
+  @override
+  String get passwordAddLength => strings.passwordAddLength;
+
+  @override
+  String get passwordMixCharacters => strings.passwordMixCharacters;
+
+  @override
+  String get weekSchedule => strings.weekSchedule;
+
+  @override
+  String scheduleSlot(String day, String start, String end, String value) =>
+      strings.scheduleSlot(day, start, end, value);
+
+  @override
+  String usageOf(String used, String total) => strings.usageOf(used, total);
+
+  @override
+  String get noData => strings.noData;
+
+  @override
+  String get trendRising => strings.trendRising;
+
+  @override
+  String get trendSteady => strings.trendSteady;
+
+  @override
+  String get trendFalling => strings.trendFalling;
+
+  @override
+  String sparklineValue(String value) => strings.sparklineValue(value);
+
+  @override
+  String sparklineSummary(String min, String max, String last, String trend) =>
+      strings.sparklineSummary(min, max, last, trend);
+
+  @override
+  String get codeEditor => strings.codeEditor;
+
+  @override
+  String get applyingSyntaxHighlighting => strings.applyingSyntaxHighlighting;
+
+  @override
+  String lineMessage(int line, String kind, String message) =>
+      strings.lineMessage(line, kind, message);
+
+  @override
+  String get dropFilesOrFoldersHere => strings.dropFilesOrFoldersHere;
+
+  @override
+  String get folderItem => strings.folderItem;
+
+  @override
+  String get accounts => strings.accounts;
+
+  @override
+  String get addAccount => strings.addAccount;
+
+  @override
+  String switchAccount(String current) => strings.switchAccount(current);
+
+  @override
+  String pendingCount(int count) => strings.pendingCount(count);
+
+  @override
+  String get pathBar => strings.pathBar;
+
+  @override
+  String get showPathSegments => strings.showPathSegments;
+
+  @override
+  String get editPath => strings.editPath;
+
+  @override
+  String get currentLocation => strings.currentLocation;
+
+  @override
+  String get dragToReorder => strings.dragToReorder;
+
+  @override
+  String get cantDropHere => strings.cantDropHere;
+
+  @override
+  String dragItemCount(int count) => strings.dragItemCount(count);
+
+  @override
+  String movedToPosition(String item, int position, int count) =>
+      strings.movedToPosition(item, position, count);
+
+  @override
+  String movedInto(String item, String parent, int position) =>
+      strings.movedInto(item, parent, position);
+
+  @override
+  String movedToTopLevel(String item, int position) =>
+      strings.movedToTopLevel(item, position);
+
+  @override
+  String get indentItem => strings.indentItem;
+
+  @override
+  String get outdentItem => strings.outdentItem;
+
+  @override
+  String get moveColumnLeft => strings.moveColumnLeft;
+
+  @override
+  String get moveColumnRight => strings.moveColumnRight;
+
+  @override
+  String movedColumn(String column, int position, int count) =>
+      strings.movedColumn(column, position, count);
+
+  @override
+  String get resetColumns => strings.resetColumns;
+
+  @override
+  String get fieldRequired => strings.fieldRequired;
+
+  @override
+  String get invalidValue => strings.invalidValue;
+
+  @override
+  String formErrorSummary(int count) => strings.formErrorSummary(count);
+
+  @override
+  String formErrorCount(int count) => strings.formErrorCount(count);
+
+  @override
+  String get goToField => strings.goToField;
+
+  @override
+  String get unsavedChangesTitle => strings.unsavedChangesTitle;
+
+  @override
+  String get unsavedChangesMessage => strings.unsavedChangesMessage;
+
+  @override
+  String get keepEditing => strings.keepEditing;
+
+  @override
+  String get discardChanges => strings.discardChanges;
+
+  @override
+  String get saveChanges => strings.saveChanges;
+
+  @override
+  String get jsonRoot => strings.jsonRoot;
+
+  @override
+  String pageCounter(int page, int count) => strings.pageCounter(page, count);
+
+  @override
+  String moreCountShort(int count) => strings.moreCountShort(count);
+
+  @override
+  String labelledError(String label, String message) =>
+      strings.labelledError(label, message);
+
+  @override
+  String commandSearchLabel(String hint, String shortcut) =>
+      strings.commandSearchLabel(hint, shortcut);
+
+  @override
+  String get colorFormatHex => strings.colorFormatHex;
+
+  @override
+  String get colorFormatRgb => strings.colorFormatRgb;
+
+  @override
+  String get colorFormatHsl => strings.colorFormatHsl;
+
+  @override
+  String get redShort => strings.redShort;
+
+  @override
+  String get greenShort => strings.greenShort;
+
+  @override
+  String get blueShort => strings.blueShort;
+
+  @override
+  String get hueShort => strings.hueShort;
+
+  @override
+  String get saturationShort => strings.saturationShort;
+
+  @override
+  String get lightnessShort => strings.lightnessShort;
 }
 
 /// The texts of the locale `en`.
@@ -1417,6 +2147,48 @@ final class Oito2StringsEn extends Oito2Strings {
 
   @override
   String get saveChanges => 'Save';
+
+  @override
+  String get jsonRoot => 'root';
+
+  @override
+  String pageCounter(int page, int count) => '$page / $count';
+
+  @override
+  String moreCountShort(int count) => '+$count';
+
+  @override
+  String labelledError(String label, String message) => '$label: $message';
+
+  @override
+  String commandSearchLabel(String hint, String shortcut) => '$hint, $shortcut';
+
+  @override
+  String get colorFormatHex => 'HEX';
+
+  @override
+  String get colorFormatRgb => 'RGB';
+
+  @override
+  String get colorFormatHsl => 'HSL';
+
+  @override
+  String get redShort => 'R';
+
+  @override
+  String get greenShort => 'G';
+
+  @override
+  String get blueShort => 'B';
+
+  @override
+  String get hueShort => 'H';
+
+  @override
+  String get saturationShort => 'S';
+
+  @override
+  String get lightnessShort => 'L';
 }
 
 /// The texts of the locale `pt-BR`.
@@ -2113,4 +2885,46 @@ final class Oito2StringsPtBr extends Oito2Strings {
 
   @override
   String get saveChanges => 'Salvar';
+
+  @override
+  String get jsonRoot => 'raiz';
+
+  @override
+  String pageCounter(int page, int count) => '$page / $count';
+
+  @override
+  String moreCountShort(int count) => '+$count';
+
+  @override
+  String labelledError(String label, String message) => '$label: $message';
+
+  @override
+  String commandSearchLabel(String hint, String shortcut) => '$hint, $shortcut';
+
+  @override
+  String get colorFormatHex => 'HEX';
+
+  @override
+  String get colorFormatRgb => 'RGB';
+
+  @override
+  String get colorFormatHsl => 'HSL';
+
+  @override
+  String get redShort => 'R';
+
+  @override
+  String get greenShort => 'G';
+
+  @override
+  String get blueShort => 'B';
+
+  @override
+  String get hueShort => 'H';
+
+  @override
+  String get saturationShort => 'S';
+
+  @override
+  String get lightnessShort => 'L';
 }

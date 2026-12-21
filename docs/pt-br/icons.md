@@ -9,7 +9,7 @@ O OITO2 UI usa o conjunto de ícones [Lucide](https://lucide.dev): ícones de co
 | Lugar | Ponteiro | Toque |
 |---|---|---|
 | Dentro de controles (botões, campos, menus) | 16 px (`size.iconSize`) | 20 px (`size.iconSizeLarge`) |
-| Navegação (rails, barras laterais) | 20 px | 24 px |
+| Navegação (rails, barras laterais) | 20 px (`size.iconSizeLarge`) | 24 px (`size.iconSizeTouch`) |
 
 - Os ícones assumem a cor do texto ao lado; um ícone sozinho assume `onSurfaceVariant`, ou o tom de texto do acento quando marca o item selecionado.
 - Um botão só com ícone DEVE ter uma tooltip e um rótulo acessível com as mesmas palavras.

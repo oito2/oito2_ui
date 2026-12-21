@@ -83,7 +83,7 @@ Data placement and masking:
     - for every module, count its neighbors (up to 8, within the symbol) of the same color; when the count is above 5, add 3 + (count − 5);
     - for every 2 × 2 square of modules of one color (squares may overlap), add 3;
     - for every horizontal or vertical sequence of seven modules dark, light, dark, dark, dark, light, dark (no light margin required), add 40;
-    - add 2 × |100 × dark modules / n² − 50|, computed without rounding.
+    - add the balance term, computed in binary64 in exactly this order, without rounding: `d = 100 × dark modules`, then `d / n`, then that divided by `n` again, minus 50; take its absolute value, divide by 5, then multiply by 10. The result is 2 × |100 × dark / n² − 50|, but another order can change the last bit and, on a tie, the mask.
 19. The mask with the lowest penalty MUST be used; on a tie, the lowest mask number. Its format information then replaces the light format modules, the dark module is set, and the version information is written.
 
 Output and rendering:

@@ -361,6 +361,9 @@ pub mod size {
     /// Large icon size. Value: 20 px.
     pub const ICON_SIZE_LARGE: f64 = 20.0;
 
+    /// Icon size of navigation destinations on touch platforms. Value: 24 px.
+    pub const ICON_SIZE_TOUCH: f64 = 24.0;
+
     /// Thickness of linear progress indicators. Value: 6 px.
     pub const PROGRESS_HEIGHT: f64 = 6.0;
 
@@ -378,6 +381,39 @@ pub mod size {
 
     /// Minimum target size on touch platforms. Value: 48 px.
     pub const MIN_TOUCH_TARGET: f64 = 48.0;
+}
+
+/// Widths and breakpoints of the app layout: navigation rail, sidebar and master-detail panes.
+pub mod layout {
+    /// Width of a navigation rail with icons only. Value: 64 px.
+    pub const RAIL_WIDTH: f64 = 64.0;
+
+    /// Width of a navigation rail with labels under the icons. Value: 88 px.
+    pub const RAIL_WIDTH_LABELLED: f64 = 88.0;
+
+    /// Width of an expanded navigation rail, with labels beside the icons. Value: 240 px.
+    pub const RAIL_WIDTH_EXPANDED: f64 = 240.0;
+
+    /// Default width of the sidebar. Value: 220 px.
+    pub const SIDEBAR_WIDTH: f64 = 220.0;
+
+    /// Width of a collapsed sidebar, with icons only. Value: 56 px.
+    pub const SIDEBAR_WIDTH_COLLAPSED: f64 = 56.0;
+
+    /// Window width from which a master-detail layout shows both panes side by side. Value: 620 px.
+    pub const MASTER_DETAIL_BREAKPOINT: f64 = 620.0;
+
+    /// Default width of the master pane. Value: 280 px.
+    pub const MASTER_PANE_SIZE: f64 = 280.0;
+
+    /// Smallest width a resizable pane can take. Value: 180 px.
+    pub const MIN_PANE_SIZE: f64 = 180.0;
+
+    /// Smallest width left to the page beside a resizable pane. Value: 320 px.
+    pub const MIN_PAGE_SIZE: f64 = 320.0;
+
+    /// Distance a pane divider moves for each arrow key press. Value: 16 px.
+    pub const PANE_RESIZE_STEP: f64 = 16.0;
 }
 
 /// Animation durations and easing; every animation is skipped when the system asks for reduced
@@ -400,6 +436,37 @@ pub mod motion {
 
     /// Standard easing curve. Value: cubic-bezier(0.2, 0, 0, 1).
     pub const EASING_STANDARD: CubicBezier = CubicBezier::new(0.2, 0.0, 0.0, 1.0);
+
+    /// Time the pointer rests on a control before its tooltip appears. Value: 500 ms.
+    pub const DELAY_TOOLTIP: Duration = Duration::from_millis(500);
+}
+
+/// Opacities, from 0 (transparent) to 1 (opaque): disabled controls, state layers and scrims.
+pub mod opacity {
+    /// A whole widget that is disabled, faded as one piece. Value: 0.5.
+    pub const DISABLED: f64 = 0.5;
+
+    /// Text and icons of a disabled control, applied to the content color. Value: 0.38.
+    pub const DISABLED_CONTENT: f64 = 0.38;
+
+    /// State layer of a control under the pointer. Value: 0.08.
+    pub const HOVER: f64 = 0.08;
+
+    /// State layer of a control that has the keyboard focus. Value: 0.12.
+    pub const FOCUS: f64 = 0.12;
+
+    /// State layer of a control being pressed. Value: 0.12.
+    pub const PRESSED: f64 = 0.12;
+
+    /// State layer of a selected item. Value: 0.12.
+    pub const SELECTED: f64 = 0.12;
+
+    /// Black layer that dims the content behind a modal, a tour step or outside a crop area. Value:
+    /// 0.5.
+    pub const SCRIM: f64 = 0.5;
+
+    /// Title bar content of a window that is not focused. Value: 0.7.
+    pub const INACTIVE_WINDOW: f64 = 0.7;
 }
 
 /// Font families, sizes and weights, and the text style scale.
@@ -581,4 +648,7 @@ pub mod typography {
         letter_spacing: 0.5,
         line_height: 1.3333333333333333,
     };
+
+    /// Line height of code blocks and code editors, in pixels. Value: 18 px.
+    pub const CODE_LINE_HEIGHT: f64 = 18.0;
 }

@@ -26,7 +26,7 @@ The scale has fifteen text styles (`typography.scale.*`). These are the ones an 
 | Small body | `bodySmall` | 13 / 18 | 400 |
 | Labels of buttons and fields | `labelLarge` | 14 / 20 | 600 |
 | Caption | `labelSmall` | 12 / 16 | 500 |
-| Code | `typography.fontFamily.mono`, `typography.fontSize.mono` | 12 / 18 | 400 |
+| Code | `typography.fontFamily.mono`, `typography.fontSize.mono`, `typography.codeLineHeight` | 12 / 18 | 400 |
 
 The display and headline styles are for the few places that need large text, such as a welcome screen or an empty page.
 

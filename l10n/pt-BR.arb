@@ -206,5 +206,19 @@
   "unsavedChangesMessage": "As alterações feitas aqui serão perdidas.",
   "keepEditing": "Continuar editando",
   "discardChanges": "Descartar",
-  "saveChanges": "Salvar"
+  "saveChanges": "Salvar",
+  "jsonRoot": "raiz",
+  "pageCounter": "{page} / {count}",
+  "moreCountShort": "+{count}",
+  "labelledError": "{label}: {message}",
+  "commandSearchLabel": "{hint}, {shortcut}",
+  "colorFormatHex": "HEX",
+  "colorFormatRgb": "RGB",
+  "colorFormatHsl": "HSL",
+  "redShort": "R",
+  "greenShort": "G",
+  "blueShort": "B",
+  "hueShort": "H",
+  "saturationShort": "S",
+  "lightnessShort": "L"
 }
