@@ -87,8 +87,10 @@ jobs:
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
         with:
           sdk: ${{ env.DART_MIN_VERSION }}
+      # No lockfile is committed: pub resolves the newest versions that
+      # accept this SDK.
       - name: Install dependencies
-        run: dart pub get --enforce-lockfile
+        run: dart pub get
       - name: Analyze
         run: dart analyze --fatal-infos
       - name: Test
