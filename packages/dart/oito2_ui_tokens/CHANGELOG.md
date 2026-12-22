@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-22
+
 ### Added
 
 - `Oito2LayoutTokens.sidebarItemHeight` (36 px), the height of a sidebar item on pointer platforms.
