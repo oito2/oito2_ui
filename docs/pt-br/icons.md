@@ -23,3 +23,6 @@ Os arquivos mostram ícones da Icon Naming Specification do freedesktop, escolhi
 ## Ícones do app e da marca
 
 Os ícones de app e as marcas da marca OITO2 não são ícones de interface; pertencem aos ativos da marca.
+
+- O logo ou o wordmark do app PODE aparecer dentro do app só como imagem (um SVG com o texto convertido em contornos, do kit da marca) em telas de marca: Sobre, boas-vindas e tela de abertura. Nunca é texto vivo, e a fonte da marca (Michroma) nunca é uma fonte da interface.
+- As faixas diagonais da marca PODEM aparecer só nessas mesmas telas, como imagem pronta. Nunca são usadas em controles, barras de progresso ou superfícies do app.

@@ -6,27 +6,17 @@
 
 O layout recomendado de um app OITO2 coloca o conteúdo em **ilhas sobre uma moldura**. Ele não é obrigatório, e os componentes funcionam em qualquer layout, mas os apps que o usam parecem uma só família. Os SDKs fornecem as peças; o app as organiza. Um esqueleto de app pronto é um projeto separado, planejado para depois do OITO2 UI 1.0.
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│ ☰  Arquivo Editar Exibir  [ Buscar ou executar  Ctrl+K ]    ⋯ │  barra (cor da moldura)
-├────────────┬───────────────────────────────┬─────────────────┤
-│ Barra      │ ╭───────────────────────────╮ │ ╭─────────────╮ │
-│ lateral    │ │ Cabeçalho da página       │ │ │ Painel de   │ │
-│ (moldura)  │ │                           │ │ │ contexto    │ │
-│ Seção    + │ │ Ilha de conteúdo          │ │ │ (ilha)      │ │
-│  • Item    │ │                           │ │ │             │ │
-│  • Item    │ ╰───────────────────────────╯ │ ╰─────────────╯ │
-├────────────┴───────────────────────────────┴─────────────────┤
-│ barra de status (cor da moldura)                             │
-└──────────────────────────────────────────────────────────────┘
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/guide-layout-dark-pt-br.svg">
+  <img alt="O layout de moldura e ilhas: barra, barra lateral, ilha de conteúdo, painel de contexto e barra de status" src="../img/guide-layout-light-pt-br.svg" width="100%">
+</picture>
 
 | Peça | Regras |
 |---|---|
 | **Moldura** | O fundo da janela atrás de tudo, na cor `frame` do esquema: mais acinzentada que as ilhas em um esquema claro, mais escura que elas em um esquema escuro |
 | **Barra** | Largura total, na cor da moldura, com 40 px de altura (`size.titleBarHeight`). A partir do lado do início: o botão que recolhe a barra lateral, o menu de texto clássico (Arquivo, Editar, Exibir…), o campo de busca no meio que abre a paleta de comandos (com a dica Ctrl+K), depois as ações e os botões da janela como ícones. Sem título de janela |
-| **Barra lateral** | Sobre a moldura, sem cartão e sem transparência. 220 px de largura (`layout.sidebarWidth`), 56 px recolhida (`layout.sidebarWidthCollapsed`). No topo: a marca ou o espaço de trabalho; ações como itens (busca, novo); seções com um título pequeno, recolhíveis e com um "+" opcional; contadores e badges opcionais; o item selecionado como um fundo suave de acento com texto de acento; divisores entre grupos; um rodapé fixo (configurações, lixeira) |
-| **Ilha de conteúdo** | Um cartão com a cor `island` e o raio `s`, separado da moldura pelo vão `density.*.sm` |
+| **Barra lateral** | Sobre a moldura, sem cartão e sem transparência. 220 px de largura (`layout.sidebarWidth`), 56 px recolhida (`layout.sidebarWidthCollapsed`). No topo: a marca ou o espaço de trabalho; ações como itens (busca, novo); seções com um título pequeno, recolhíveis e com um "+" opcional; contadores e badges opcionais; itens de 36 px de altura com ponteiro (`layout.sidebarItemHeight`) e 48 px com toque; o item selecionado sobre `chrome.selection`, com o texto em `chrome.onSelection` (veja [Cor](color.md#superfícies-da-janela)); divisores entre grupos; um rodapé fixo (configurações, lixeira) |
+| **Ilha de conteúdo** | Um cartão com a cor `island` e o raio `s`, separado da moldura pelo vão `density.*.sm`. No alto contraste, tem uma borda de 1 px em `chrome.islandOutline` |
 | **Cabeçalho da página** | Dentro da ilha: um título grande com um subtítulo (uma data, uma contagem); no lado do fim, controles em pílula (hoje, ‹ ›, filtro, alternância de visão). Os botões de voltar e avançar e o breadcrumb, quando existem, também ficam dentro da ilha |
 | **Painel de contexto** | Opcional, no lado do fim, de 260 a 280 px, também uma ilha; recolhível |
 | **Barra de status** | Opcional, ao longo da base, com 26 px de altura (`size.statusBarHeight`), na cor da moldura: o estado no lado do início, os detalhes (posição, contagens) no lado do fim |

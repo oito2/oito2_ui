@@ -278,6 +278,10 @@ pub fn tokens() -> Vec<(&'static str, Value)> {
             layout::SIDEBAR_WIDTH_COLLAPSED.repr(),
         ),
         (
+            "layout.sidebarItemHeight",
+            layout::SIDEBAR_ITEM_HEIGHT.repr(),
+        ),
+        (
             "layout.masterDetailBreakpoint",
             layout::MASTER_DETAIL_BREAKPOINT.repr(),
         ),

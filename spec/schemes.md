@@ -29,7 +29,7 @@ An object with these members; every color is a string as defined in rule 3.
 | `background` | The page background |
 | `colorScheme` | The 46 Material-style roles: `primary`, `onPrimary`, `primaryContainer`, `onPrimaryContainer`, `primaryFixed`, `primaryFixedDim`, `onPrimaryFixed`, `onPrimaryFixedVariant`, the same eight for `secondary` and for `tertiary`, `error`, `onError`, `errorContainer`, `onErrorContainer`, `surface`, `onSurface`, `surfaceDim`, `surfaceBright`, `surfaceContainerLowest`, `surfaceContainerLow`, `surfaceContainer`, `surfaceContainerHigh`, `surfaceContainerHighest`, `onSurfaceVariant`, `outline`, `outlineVariant`, `shadow`, `scrim`, `inverseSurface`, `onInverseSurface`, `inversePrimary`, `surfaceTint` |
 | `semantic` | `primaryText`, `errorText`, `success`, `warning`, `info`, `link` |
-| `chrome` | `background`, `sidebar`, `mainbar`, `titleBar`, `dialog`, `frame`, `island` |
+| `chrome` | `background`, `sidebar`, `mainbar`, `titleBar`, `dialog`, `frame`, `island`, `selection`, `onSelection`, `islandOutline` |
 | `syntax` | `foreground`, `comment`, `keyword`, `string`, `number`, `function`, `type`, `tag`, `attribute`, `constant`, `invalid` |
 
 **Rules**
@@ -50,7 +50,7 @@ An object with these members; every color is a string as defined in rule 3.
 
 ### Inputs of the assembly
 
-The base scheme feeds the assembly (rules 12 to 32) with these values, where `<b>` is the input `brightness`:
+The base scheme feeds the assembly (rules 12 to 35) with these values, where `<b>` is the input `brightness`:
 
 | Assembly input | Base scheme value |
 |---|---|
@@ -169,6 +169,12 @@ The base scheme feeds the assembly (rules 12 to 32) with these values, where `<b
 31. An implementation MUST produce the colors of these roles exactly as the Material Color Utilities dynamic scheme does, including its contrast adjustment of tones; the tones above are the nominal values before that adjustment. An SDK SHOULD use a port of Material Color Utilities that follows the 2021 color specification (the reference implementation uses version 0.13.0 of the Dart library, which predates the choice of version and platform). In a later port that offers these choices, the scheme MUST use the 2021 color specification (`SpecVersion.spec2021`), the `phone` platform and contrast level 0.
 32. The tonal roles do not depend on `highContrast` except through `primary`, and they are not adjusted for contrast against the OITO2 surfaces.
 
+### Assembly: selection and island outline
+
+33. `chrome.selection`, the background of the selected item of a sidebar or of a navigation bar or rail, MUST be the blend (rule 5) of `semantic.primaryText` at opacity 0.12 (the token `opacity.selected`) over `chrome.frame`, quantized to 8 bits. It is measured quantized in rule 34.
+34. `chrome.onSelection`, the text and icon color of the selected item, MUST be ensure(`semantic.primaryText`, [`chrome.selection`], text target). With `highContrast` it reaches 7:1 on the selection.
+35. `chrome.islandOutline`, the 1 px border of an island against the frame, MUST be the resolved `colorScheme.outline` when `highContrast` is true, and `chrome.island` otherwise, so that the border disappears at the normal contrast level.
+
 Reference implementation: oito2_ui_flutter, packages/oito2_ui/lib/src/theme/color_theme.dart, `Oito2ColorTheme.light`, `Oito2ColorTheme.dark`, `Oito2ColorTheme._base` and `Oito2ColorTheme._assemble`; chrome in packages/oito2_ui/lib/src/theme/extensions/chrome_colors.dart, `Oito2ChromeColors.fromColorScheme`; syntax in packages/oito2_ui/lib/src/syntax/syntax_palette.dart, `Oito2SyntaxPalette.ensureContrast` and `Oito2SyntaxPalette.highlightedLineOf`; palettes in packages/oito2_ui/lib/src/tokens/colors.dart, `Oito2NeutralPalette`, `Oito2StatusPalette` and `Oito2AccentColor`.
 
 ## Theme presets
@@ -250,7 +256,7 @@ Vectors: [conformance/schemes/presets.json](../conformance/schemes/presets.json)
 
 ### From role colors to the scheme
 
-5. The scheme MUST be the assembly of [Base schemes](#base-schemes) (rules 12 to 32, with the targets of rules 6 to 8 for the input `highContrast`) with these inputs:
+5. The scheme MUST be the assembly of [Base schemes](#base-schemes) (rules 12 to 35, with the targets of rules 6 to 8 for the input `highContrast`) with these inputs:
 
 | Assembly input | Value |
 |---|---|

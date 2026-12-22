@@ -13,16 +13,16 @@ pub mod color {
     /// Cyan, the brand's secondary blue. Value: #12C6EE.
     pub const ACCENT_CYAN: Color = Color::from_argb(0xFF12C6EE);
 
-    /// Green, a brand area color. Value: #0FA358.
+    /// Green, the brand color of the EDU area. Value: #0FA358.
     pub const ACCENT_GREEN: Color = Color::from_argb(0xFF0FA358);
 
-    /// Orange, a brand area color. Value: #F2780F.
+    /// Orange, the brand color of the LABS area. Value: #F2780F.
     pub const ACCENT_ORANGE: Color = Color::from_argb(0xFFF2780F);
 
-    /// Purple, a brand area color. Value: #6A3DF0.
+    /// Purple, the brand color of the GAMES area. Value: #6A3DF0.
     pub const ACCENT_PURPLE: Color = Color::from_argb(0xFF6A3DF0);
 
-    /// Pink, a brand area color. Value: #EC2777.
+    /// Pink, the brand color of the APPS area. Value: #EC2777.
     pub const ACCENT_PINK: Color = Color::from_argb(0xFFEC2777);
 
     /// The default surface for content. Value: #FFFFFF.
@@ -34,7 +34,7 @@ pub mod color {
     /// A low-emphasis container surface. Value: #FAFBFB.
     pub const NEUTRAL_LIGHT_SURFACE_CONTAINER_LOW: Color = Color::from_argb(0xFFFAFBFB);
 
-    /// The default container surface. Value: #F5F7F8.
+    /// The default container surface; the brand color Off (#F5F7F8). Value: #F5F7F8.
     pub const NEUTRAL_LIGHT_SURFACE_CONTAINER: Color = Color::from_argb(0xFFF5F7F8);
 
     /// A high-emphasis container surface. Value: #F1F3F4.
@@ -43,15 +43,15 @@ pub mod color {
     /// The highest-emphasis container surface. Value: #EBEEF0.
     pub const NEUTRAL_LIGHT_SURFACE_CONTAINER_HIGHEST: Color = Color::from_argb(0xFFEBEEF0);
 
-    /// The window title bar background. Value: #F5F7F8.
+    /// The window title bar background; the brand color Off (#F5F7F8). Value: #F5F7F8.
     pub const NEUTRAL_LIGHT_TITLE_BAR: Color = Color::from_argb(0xFFF5F7F8);
 
-    /// Primary text and icons on any surface; 4.5:1 on every surface of the palette. Value:
-    /// #0B1520.
+    /// Primary text and icons on any surface; 4.5:1 on every surface of the palette; the brand
+    /// color Noite (#0B1520). Value: #0B1520.
     pub const NEUTRAL_LIGHT_ON_SURFACE: Color = Color::from_argb(0xFF0B1520);
 
-    /// Secondary text and icons on any surface; 4.5:1 on every surface of the palette. Value:
-    /// #3B5466.
+    /// Secondary text and icons on any surface; 4.5:1 on every surface of the palette; the brand
+    /// color Ardósia (#3B5466). Value: #3B5466.
     pub const NEUTRAL_LIGHT_ON_SURFACE_VARIANT: Color = Color::from_argb(0xFF3B5466);
 
     /// Borders of interactive components, such as input fields; 3:1 on every surface of the
@@ -61,7 +61,7 @@ pub mod color {
     /// Decorative borders and dividers. Value: #E4E7EA.
     pub const NEUTRAL_LIGHT_OUTLINE_VARIANT: Color = Color::from_argb(0xFFE4E7EA);
 
-    /// The default surface for content. Value: #202428.
+    /// The default surface for content; the brand color Grafite (#202428). Value: #202428.
     pub const NEUTRAL_DARK_SURFACE: Color = Color::from_argb(0xFF202428);
 
     /// The lowest-emphasis container surface. Value: #171D24.
@@ -82,16 +82,16 @@ pub mod color {
     /// The window title bar background. Value: #22282D.
     pub const NEUTRAL_DARK_TITLE_BAR: Color = Color::from_argb(0xFF22282D);
 
-    /// Primary text and icons on any surface; 4.5:1 on every surface of the palette. Value:
-    /// #F5F7F8.
+    /// Primary text and icons on any surface; 4.5:1 on every surface of the palette; the brand
+    /// color Off (#F5F7F8). Value: #F5F7F8.
     pub const NEUTRAL_DARK_ON_SURFACE: Color = Color::from_argb(0xFFF5F7F8);
 
-    /// Secondary text and icons on any surface; 4.5:1 on every surface of the palette. Value:
-    /// #B9C4CE.
+    /// Secondary text and icons on any surface; 4.5:1 on every surface of the palette; the brand
+    /// neutral b (#B9C4CE). Value: #B9C4CE.
     pub const NEUTRAL_DARK_ON_SURFACE_VARIANT: Color = Color::from_argb(0xFFB9C4CE);
 
     /// Borders of interactive components, such as input fields; 3:1 on every surface of the
-    /// palette. Value: #8796A4.
+    /// palette; the brand neutral a (#8796A4). Value: #8796A4.
     pub const NEUTRAL_DARK_OUTLINE: Color = Color::from_argb(0xFF8796A4);
 
     /// Decorative borders and dividers. Value: #2B3842.
@@ -109,7 +109,8 @@ pub mod color {
     /// Information messages and badges (base hue: the brand action color #008CFF). Value: #006CC4.
     pub const STATUS_LIGHT_INFO: Color = Color::from_argb(0xFF006CC4);
 
-    /// Links; the same color as info. Same as `color.status.light.info`: #006CC4.
+    /// Link color where no accent applies; with an accent, links use the scheme's accent text color
+    /// (semantic.link). Same as `color.status.light.info`: #006CC4.
     pub const STATUS_LIGHT_LINK: Color = STATUS_LIGHT_INFO;
 
     /// Success messages and badges (base hue #18A267). Value: #1AB271.
@@ -124,7 +125,8 @@ pub mod color {
     /// Information messages and badges (base hue: the brand action color #008CFF). Value: #2BA0FF.
     pub const STATUS_DARK_INFO: Color = Color::from_argb(0xFF2BA0FF);
 
-    /// Links; the same color as info. Same as `color.status.dark.info`: #2BA0FF.
+    /// Link color where no accent applies; with an accent, links use the scheme's accent text color
+    /// (semantic.link). Same as `color.status.dark.info`: #2BA0FF.
     pub const STATUS_DARK_LINK: Color = STATUS_DARK_INFO;
 
     /// Plain code text. Value: #202020.
@@ -133,20 +135,20 @@ pub mod color {
     /// Comments. Value: #77767B.
     pub const SYNTAX_LIGHT_COMMENT: Color = Color::from_argb(0xFF77767B);
 
-    /// Keywords. Value: #9141AC.
-    pub const SYNTAX_LIGHT_KEYWORD: Color = Color::from_argb(0xFF9141AC);
+    /// Keywords: the brand purple of the GAMES area. Value: #6A3DF0.
+    pub const SYNTAX_LIGHT_KEYWORD: Color = Color::from_argb(0xFF6A3DF0);
 
-    /// String literals. Value: #26A269.
-    pub const SYNTAX_LIGHT_STRING: Color = Color::from_argb(0xFF26A269);
+    /// String literals: the brand green of the EDU area. Value: #0FA358.
+    pub const SYNTAX_LIGHT_STRING: Color = Color::from_argb(0xFF0FA358);
 
-    /// Number literals. Value: #C64600.
-    pub const SYNTAX_LIGHT_NUMBER: Color = Color::from_argb(0xFFC64600);
+    /// Number literals: the brand orange of the LABS area. Value: #F2780F.
+    pub const SYNTAX_LIGHT_NUMBER: Color = Color::from_argb(0xFFF2780F);
 
-    /// Function names. Value: #1C71D8.
-    pub const SYNTAX_LIGHT_FUNCTION: Color = Color::from_argb(0xFF1C71D8);
+    /// Function names: the brand action blue. Value: #008CFF.
+    pub const SYNTAX_LIGHT_FUNCTION: Color = Color::from_argb(0xFF008CFF);
 
-    /// Type names. Value: #2190A4.
-    pub const SYNTAX_LIGHT_TYPE: Color = Color::from_argb(0xFF2190A4);
+    /// Type names: the brand cyan. Value: #12C6EE.
+    pub const SYNTAX_LIGHT_TYPE: Color = Color::from_argb(0xFF12C6EE);
 
     /// Markup tags. Value: #C01C28.
     pub const SYNTAX_LIGHT_TAG: Color = Color::from_argb(0xFFC01C28);
@@ -154,8 +156,8 @@ pub mod color {
     /// Markup attributes. Value: #986A44.
     pub const SYNTAX_LIGHT_ATTRIBUTE: Color = Color::from_argb(0xFF986A44);
 
-    /// Constants. Value: #D56199.
-    pub const SYNTAX_LIGHT_CONSTANT: Color = Color::from_argb(0xFFD56199);
+    /// Constants: the brand pink of the APPS area. Value: #EC2777.
+    pub const SYNTAX_LIGHT_CONSTANT: Color = Color::from_argb(0xFFEC2777);
 
     /// Invalid code. Value: #E01B24.
     pub const SYNTAX_LIGHT_INVALID: Color = Color::from_argb(0xFFE01B24);
@@ -166,20 +168,20 @@ pub mod color {
     /// Comments. Value: #9A9996.
     pub const SYNTAX_DARK_COMMENT: Color = Color::from_argb(0xFF9A9996);
 
-    /// Keywords. Value: #DC8ADD.
-    pub const SYNTAX_DARK_KEYWORD: Color = Color::from_argb(0xFFDC8ADD);
+    /// Keywords: the brand purple of the GAMES area. Value: #A983FF.
+    pub const SYNTAX_DARK_KEYWORD: Color = Color::from_argb(0xFFA983FF);
 
-    /// String literals. Value: #8FF0A4.
-    pub const SYNTAX_DARK_STRING: Color = Color::from_argb(0xFF8FF0A4);
+    /// String literals: the brand green of the EDU area. Value: #6ED66B.
+    pub const SYNTAX_DARK_STRING: Color = Color::from_argb(0xFF6ED66B);
 
-    /// Number literals. Value: #FFA348.
-    pub const SYNTAX_DARK_NUMBER: Color = Color::from_argb(0xFFFFA348);
+    /// Number literals: the brand orange of the LABS area. Value: #FFB547.
+    pub const SYNTAX_DARK_NUMBER: Color = Color::from_argb(0xFFFFB547);
 
-    /// Function names. Value: #99C1F1.
-    pub const SYNTAX_DARK_FUNCTION: Color = Color::from_argb(0xFF99C1F1);
+    /// Function names: the brand action blue. Value: #008CFF.
+    pub const SYNTAX_DARK_FUNCTION: Color = Color::from_argb(0xFF008CFF);
 
-    /// Type names. Value: #93DDC2.
-    pub const SYNTAX_DARK_TYPE: Color = Color::from_argb(0xFF93DDC2);
+    /// Type names: the brand cyan. Value: #12C6EE.
+    pub const SYNTAX_DARK_TYPE: Color = Color::from_argb(0xFF12C6EE);
 
     /// Markup tags. Value: #F66151.
     pub const SYNTAX_DARK_TAG: Color = Color::from_argb(0xFFF66151);
@@ -187,8 +189,8 @@ pub mod color {
     /// Markup attributes. Value: #F9F06B.
     pub const SYNTAX_DARK_ATTRIBUTE: Color = Color::from_argb(0xFFF9F06B);
 
-    /// Constants. Value: #F49AC1.
-    pub const SYNTAX_DARK_CONSTANT: Color = Color::from_argb(0xFFF49AC1);
+    /// Constants: the brand pink of the APPS area. Value: #FF73A6.
+    pub const SYNTAX_DARK_CONSTANT: Color = Color::from_argb(0xFFFF73A6);
 
     /// Invalid code. Value: #FF7B63.
     pub const SYNTAX_DARK_INVALID: Color = Color::from_argb(0xFFFF7B63);
@@ -208,7 +210,7 @@ pub mod radius {
     /// Large app surfaces. Value: 32 px.
     pub const ROUND_L: f64 = 32.0;
 
-    /// Buttons, the search field and badges: a pill at the round level. Value: 9999 px.
+    /// Buttons, the command search button and badges: a pill at the round level. Value: 9999 px.
     pub const ROUND_FULL: f64 = 9999.0;
 
     /// Check boxes, and menus and dropdown lists with their items. Value: 2 px.
@@ -223,7 +225,7 @@ pub mod radius {
     /// Large app surfaces. Value: 8 px.
     pub const SLIGHTLY_ROUND_L: f64 = 8.0;
 
-    /// Buttons, the search field and badges: a pill at the round level. Value: 8 px.
+    /// Buttons, the command search button and badges: a pill at the round level. Value: 8 px.
     pub const SLIGHTLY_ROUND_FULL: f64 = 8.0;
 
     /// Check boxes, and menus and dropdown lists with their items. Value: 2 px.
@@ -238,7 +240,7 @@ pub mod radius {
     /// Large app surfaces. Value: 2 px.
     pub const SQUARE_L: f64 = 2.0;
 
-    /// Buttons, the search field and badges: a pill at the round level. Value: 2 px.
+    /// Buttons, the command search button and badges: a pill at the round level. Value: 2 px.
     pub const SQUARE_FULL: f64 = 2.0;
 }
 
@@ -400,6 +402,10 @@ pub mod layout {
     /// Width of a collapsed sidebar, with icons only. Value: 56 px.
     pub const SIDEBAR_WIDTH_COLLAPSED: f64 = 56.0;
 
+    /// Height of a sidebar item on pointer platforms; on touch platforms it is size.minTouchTarget.
+    /// Value: 36 px.
+    pub const SIDEBAR_ITEM_HEIGHT: f64 = 36.0;
+
     /// Window width from which a master-detail layout shows both panes side by side. Value: 620 px.
     pub const MASTER_DETAIL_BREAKPOINT: f64 = 620.0;
 
@@ -490,22 +496,22 @@ pub mod typography {
         "Noto Sans",
     ];
 
-    /// Page title (titleLarge). Value: 22 px.
+    /// Page title; the size of the titleLarge style. Value: 22 px.
     pub const FONT_SIZE_PAGE_TITLE: f64 = 22.0;
 
-    /// Section title (titleMedium). Value: 15 px.
+    /// Section title; the size of the titleMedium style. Value: 15 px.
     pub const FONT_SIZE_SECTION_TITLE: f64 = 15.0;
 
-    /// Large body text. Value: 16 px.
+    /// Large body text; the size of the bodyLarge style. Value: 16 px.
     pub const FONT_SIZE_BODY_LARGE: f64 = 16.0;
 
-    /// Body text. Value: 14 px.
+    /// Body text; the size of the bodyMedium style. Value: 14 px.
     pub const FONT_SIZE_BODY_MEDIUM: f64 = 14.0;
 
-    /// Small body text. Value: 13 px.
+    /// Small body text; the size of the bodySmall style. Value: 13 px.
     pub const FONT_SIZE_BODY_SMALL: f64 = 13.0;
 
-    /// Caption (labelSmall). Value: 12 px.
+    /// Caption; the size of the labelSmall style. Value: 12 px.
     pub const FONT_SIZE_CAPTION: f64 = 12.0;
 
     /// Monospace text, such as code. Value: 12 px.

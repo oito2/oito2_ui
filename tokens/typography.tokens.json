@@ -30,42 +30,42 @@
           "value": 22,
           "unit": "px"
         },
-        "$description": "Page title (titleLarge)."
+        "$description": "Page title; the size of the titleLarge style."
       },
       "sectionTitle": {
         "$value": {
           "value": 15,
           "unit": "px"
         },
-        "$description": "Section title (titleMedium)."
+        "$description": "Section title; the size of the titleMedium style."
       },
       "bodyLarge": {
         "$value": {
           "value": 16,
           "unit": "px"
         },
-        "$description": "Large body text."
+        "$description": "Large body text; the size of the bodyLarge style."
       },
       "bodyMedium": {
         "$value": {
           "value": 14,
           "unit": "px"
         },
-        "$description": "Body text."
+        "$description": "Body text; the size of the bodyMedium style."
       },
       "bodySmall": {
         "$value": {
           "value": 13,
           "unit": "px"
         },
-        "$description": "Small body text."
+        "$description": "Small body text; the size of the bodySmall style."
       },
       "caption": {
         "$value": {
           "value": 12,
           "unit": "px"
         },
-        "$description": "Caption (labelSmall)."
+        "$description": "Caption; the size of the labelSmall style."
       },
       "mono": {
         "$value": {
@@ -185,10 +185,7 @@
         "$description": "Page title.",
         "$value": {
           "fontFamily": "{typography.fontFamily.ui}",
-          "fontSize": {
-            "value": 22,
-            "unit": "px"
-          },
+          "fontSize": "{typography.fontSize.pageTitle}",
           "fontWeight": 600,
           "letterSpacing": {
             "value": 0,
@@ -201,10 +198,7 @@
         "$description": "Section title.",
         "$value": {
           "fontFamily": "{typography.fontFamily.ui}",
-          "fontSize": {
-            "value": 15,
-            "unit": "px"
-          },
+          "fontSize": "{typography.fontSize.sectionTitle}",
           "fontWeight": 600,
           "letterSpacing": {
             "value": 0.15,
@@ -233,10 +227,7 @@
         "$description": "Large body text, for reading-focused content.",
         "$value": {
           "fontFamily": "{typography.fontFamily.ui}",
-          "fontSize": {
-            "value": 16,
-            "unit": "px"
-          },
+          "fontSize": "{typography.fontSize.bodyLarge}",
           "fontWeight": 400,
           "letterSpacing": {
             "value": 0,
@@ -249,10 +240,7 @@
         "$description": "Body text, the default for the interface.",
         "$value": {
           "fontFamily": "{typography.fontFamily.ui}",
-          "fontSize": {
-            "value": 14,
-            "unit": "px"
-          },
+          "fontSize": "{typography.fontSize.bodyMedium}",
           "fontWeight": 400,
           "letterSpacing": {
             "value": 0,
@@ -265,10 +253,7 @@
         "$description": "Small body text, such as secondary lines.",
         "$value": {
           "fontFamily": "{typography.fontFamily.ui}",
-          "fontSize": {
-            "value": 13,
-            "unit": "px"
-          },
+          "fontSize": "{typography.fontSize.bodySmall}",
           "fontWeight": 400,
           "letterSpacing": {
             "value": 0,
@@ -313,10 +298,7 @@
         "$description": "Caption, the smallest text.",
         "$value": {
           "fontFamily": "{typography.fontFamily.ui}",
-          "fontSize": {
-            "value": 12,
-            "unit": "px"
-          },
+          "fontSize": "{typography.fontSize.caption}",
           "fontWeight": 500,
           "letterSpacing": {
             "value": 0.5,

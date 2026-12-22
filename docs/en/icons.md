@@ -23,3 +23,6 @@ Files show icons from the freedesktop Icon Naming Specification, picked from the
 ## App and brand icons
 
 App icons and the OITO2 brand marks are not interface icons; they belong to the brand assets.
+
+- The app's logo or wordmark MAY appear inside the app only as an image (an SVG with its text converted to outlines, from the brand kit) on brand screens: About, welcome and splash. It is never live text, and the brand typeface (Michroma) is never a font of the interface.
+- The brand's diagonal stripes MAY appear only on those same screens, as a ready-made image. They are never used on controls, progress bars or app surfaces.

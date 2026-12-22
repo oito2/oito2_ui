@@ -4,6 +4,11 @@
 
 Values: [`typography` tokens](tokens.md#typography).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/guide-typography-dark.svg">
+  <img alt="The type scale in Inter, from displayLarge to labelSmall, and code in JetBrains Mono" src="../img/guide-typography-light.svg" width="100%">
+</picture>
+
 ## Typefaces
 
 | Typeface | Token | Use |
@@ -33,6 +38,7 @@ The display and headline styles are for the few places that need large text, suc
 - Use weight 600 (`typography.fontWeight.emphasis`) for titles and emphasis; don't use bold body text for structure, use a title style.
 - Body text has no extra letter spacing.
 - Keep one page title per page.
+- The `typography.fontSize.*` tokens are shortcuts to the sizes of the scale: `pageTitle` is the size of `titleLarge`, `sectionTitle` of `titleMedium`, `bodyLarge`, `bodyMedium` and `bodySmall` of the styles of the same names, and `caption` of `labelSmall`. The scale refers to them, so each size has one value. `mono` is the size of code.
 
 ## Numbers
 

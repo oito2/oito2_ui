@@ -1,6 +1,7 @@
-# OITO2 UI
-
-O design system OITO2 UI: as diretrizes, os tokens de design, o catálogo de textos e a especificação de comportamento que os SDKs do OITO2 UI compartilham, e o gerador que os transforma em pacotes de tokens.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/github-header-dark.svg">
+  <img alt="OITO2 UI by OITO2 Labs — design system para aplicativos de desktop, celular e web" src="../img/github-header-light.svg" width="100%">
+</picture>
 
 [![CI](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml/badge.svg)](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml)
 [![Código: GPL-3.0](https://img.shields.io/badge/c%C3%B3digo-GPL--3.0-blue.svg)](../../LICENSE)
@@ -25,7 +26,7 @@ O OITO2 UI é um design system para aplicativos de desktop, celular e web. Este 
 O que existe hoje:
 
 - **Diretrizes** (`docs/en/`, com espelho em português em `docs/pt-br/`): princípios, fundamentos (cor, tipografia, forma, espaçamento, elevação e movimento, ícones), fluxo do usuário, layout, adaptação, acessibilidade e atalhos de teclado, feedback e diálogos, escolha de controles, conteúdo, o catálogo de componentes com o status em cada SDK, nomes e versões com a política de estabilidade, e a referência de tokens gerada a partir dos tokens. Comece por [`docs/pt-br/README.md`](README.md).
-- **Tokens de design** (`tokens/`): cores (acentos da marca, paletas neutras, cores de status e cores de sintaxe base para claro e escuro), raios de canto por arredondamento, espaçamento por densidade, tamanhos de componentes, larguras do layout, opacidades, tipografia e movimento, escritos no [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) (DTCG).
+- **Tokens de design** (`tokens/`): cores (acentos da marca, paletas neutras, cores de status e cores de sintaxe base para claro e escuro), raios de canto por arredondamento, espaçamento por densidade, tamanhos de componentes, medidas do layout, opacidades, tipografia e movimento, escritos no [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) (DTCG).
 - **Catálogo de textos** (`l10n/`): os textos que os widgets mostram por conta própria, em inglês e português do Brasil, em arquivos ARB com mensagens ICU; e as **listas de palavras da senha** (`data/password/`), usadas na estimativa de força de senha.
 - **Especificação de comportamento** (`spec/`) e **vetores de conformidade** (`conformance/`): as regras que todo SDK segue — contraste, esquemas de cor e presets de tema, detecção de desktop e plataforma, botões da janela, formatação, força de senha, códigos QR, regras de gitignore, ícones MIME, papéis de sintaxe, layout, atalhos de teclado, regras de widgets e textos —, cada uma com casos de entrada e saída esperada que o SDK roda como testes. Veja [`spec/README.md`](../../spec/README.md) (em inglês).
 - **Gerador** (`generator/`): a ferramenta de linha de comando `oito2-ui-gen`, em Rust. Ela valida os arquivos de tokens (tipos, unidades, valores de cor, referências), o catálogo de textos, as listas de palavras e os vetores de conformidade, e escreve os pacotes de tokens; `--check` falha quando um arquivo gerado está desatualizado ou sobrando, ou quando a versão de um pacote difere da versão da spec.
@@ -74,4 +75,5 @@ cargo test --manifest-path generator/Cargo.toml
 ## Licença
 
 Código (gerador e pacotes de tokens) e os dados de que eles são feitos (`tokens/`, `data/`, `conformance/`): GPL-3.0-or-later — veja [LICENSE](../../LICENSE).
-Diretrizes (`docs/`), especificação (`spec/`) e catálogo de textos (`l10n/`): CC BY-SA 4.0 — veja [docs/LICENSE](../LICENSE).
+Diretrizes (`docs/`, incluindo as ilustrações das diretrizes em `docs/img/`), especificação (`spec/`) e catálogo de textos (`l10n/`): CC BY-SA 4.0 — veja [docs/LICENSE](../LICENSE).
+Os nomes e logos OITO2, OITO2 LABS e OITO2 UI (o header do README, a prévia social e os ícones em `docs/img/`) são marcas da OITO2 e não são licenciados por nenhuma das duas licenças.

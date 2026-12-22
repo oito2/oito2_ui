@@ -4,6 +4,11 @@
 
 Valores: [tokens de `spacing`, `density` e `size`](../en/tokens.md#spacing).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/guide-shape-spacing-dark-pt-br.svg">
+  <img alt="Raio de canto de cada passo nos três arredondamentos e espaço de cada passo nas três densidades" src="../img/guide-shape-spacing-light-pt-br.svg" width="100%">
+</picture>
+
 ## Grade
 
 Espaçamentos e posições ficam em uma **grade de 4 px**: são múltiplos de 4, com 2 px como único passo mais fino (vãos mínimos, o anel de foco). A maioria dos tamanhos também é múltipla de 4. As exceções vêm das plataformas e do texto: a barra de status (26 px), a barra de progresso linear (6 px), os botões da janela no Windows (46 px de largura), tamanhos de fonte e alturas de linha (como 13, 15, 18 e 22 px) e divisores e contornos de 1 px.
@@ -49,9 +54,10 @@ O usuário escolhe uma de três densidades, vindas do desktop COSMIC:
 | Alvo mínimo | `size.minPointerTarget`, `size.minTouchTarget` | 24 px com ponteiro, 48 × 48 px com toque |
 | Rail de navegação | `layout.railWidth`, `layout.railWidthLabelled`, `layout.railWidthExpanded` | 64 px só com ícones, 88 px com rótulos abaixo, 240 px estendido |
 | Barra lateral | `layout.sidebarWidth`, `layout.sidebarWidthCollapsed` | 220 px, 56 px recolhida |
+| Item da barra lateral | `layout.sidebarItemHeight`, `size.minTouchTarget` | 36 px com ponteiro, 48 px com toque |
 | Mestre e detalhe | `layout.masterDetailBreakpoint`, `layout.masterPaneSize`, `layout.minPaneSize`, `layout.minPageSize` | Lado a lado a partir de 620 px; lista com 280 px, no mínimo 180 px, página com no mínimo 320 px |
 | Divisor de painel movido pelo teclado | `layout.paneResizeStep` | 16 px por tecla de seta |
 
 - Todo campo de uma linha tem a altura de controle, inclusive o campo de tags.
 - O rótulo de um campo fica **acima do campo, fora da sua borda**, no estilo `labelLarge` com um vão igual ao espaçamento `xs` da densidade (4 px na densidade padrão); ele nunca flutua sobre a borda.
-- As linhas de listas, árvores e tabelas têm a altura de controle, a menos que um componente precise de mais, para que uma lista mantenha o ritmo dos botões ao redor.
+- As linhas de listas, árvores e tabelas têm a altura de controle, a menos que um componente precise de mais, para que uma lista mantenha o ritmo dos botões ao redor. A barra lateral é a exceção: seus itens têm 36 px de altura com ponteiro (`layout.sidebarItemHeight`), para que uma navegação longa caiba sem rolagem.

@@ -326,7 +326,10 @@
             "titleBar": "#FAF4E0",
             "dialog": "#FDF6E3",
             "frame": "#EFEBD4",
-            "island": "#F4F0D9"
+            "island": "#F4F0D9",
+            "selection": "#DEDCBB",
+            "onSelection": "#5A6601",
+            "islandOutline": "#F4F0D9"
           },
           "syntax": {
             "foreground": "#5B6971",
@@ -419,7 +422,10 @@
             "titleBar": "#FAF4E0",
             "dialog": "#FDF6E3",
             "frame": "#EFEBD4",
-            "island": "#F4F0D9"
+            "island": "#F4F0D9",
+            "selection": "#DBD9BB",
+            "onSelection": "#3D4501",
+            "islandOutline": "#686B5C"
           },
           "syntax": {
             "foreground": "#424C52",
@@ -512,7 +518,10 @@
             "titleBar": "#2F383E",
             "dialog": "#323C41",
             "frame": "#232A2E",
-            "island": "#343F44"
+            "island": "#343F44",
+            "selection": "#333C38",
+            "onSelection": "#A7C080",
+            "islandOutline": "#343F44"
           },
           "syntax": {
             "foreground": "#D3C6AA",
@@ -605,7 +614,10 @@
             "titleBar": "#2F383E",
             "dialog": "#323C41",
             "frame": "#232A2E",
-            "island": "#343F44"
+            "island": "#343F44",
+            "selection": "#373F3D",
+            "onSelection": "#C6D6AC",
+            "islandOutline": "#A6A8A3"
           },
           "syntax": {
             "foreground": "#E9E2D4",
@@ -698,7 +710,10 @@
             "titleBar": "#211F32",
             "dialog": "#242136",
             "frame": "#191724",
-            "island": "#26233A"
+            "island": "#26233A",
+            "selection": "#1E2636",
+            "onSelection": "#3F96B9",
+            "islandOutline": "#26233A"
           },
           "syntax": {
             "foreground": "#E0DEF4",
@@ -791,7 +806,10 @@
             "titleBar": "#211F32",
             "dialog": "#242136",
             "frame": "#191724",
-            "island": "#26233A"
+            "island": "#26233A",
+            "selection": "#252A39",
+            "onSelection": "#85BED5",
+            "islandOutline": "#8E8BA1"
           },
           "syntax": {
             "foreground": "#E0DEF4",
@@ -884,7 +902,10 @@
             "titleBar": "#2F2C45",
             "dialog": "#34304C",
             "frame": "#232136",
-            "island": "#393552"
+            "island": "#393552",
+            "selection": "#2B3248",
+            "onSelection": "#63ABC8",
+            "islandOutline": "#393552"
           },
           "syntax": {
             "foreground": "#E0DEF4",
@@ -977,7 +998,10 @@
             "titleBar": "#2F2C45",
             "dialog": "#34304C",
             "frame": "#232136",
-            "island": "#393552"
+            "island": "#393552",
+            "selection": "#33364A",
+            "onSelection": "#A7CFE0",
+            "islandOutline": "#A2A0B2"
           },
           "syntax": {
             "foreground": "#E0DEF4",
@@ -1070,7 +1094,10 @@
             "titleBar": "#FBF4ED",
             "dialog": "#FFFAF3",
             "frame": "#F2E9E1",
-            "island": "#FAF4ED"
+            "island": "#FAF4ED",
+            "selection": "#DADAD6",
+            "onSelection": "#27667F",
+            "islandOutline": "#FAF4ED"
           },
           "syntax": {
             "foreground": "#464261",
@@ -1163,7 +1190,10 @@
             "titleBar": "#FBF4ED",
             "dialog": "#FFFAF3",
             "frame": "#F2E9E1",
-            "island": "#FAF4ED"
+            "island": "#FAF4ED",
+            "selection": "#D9D7D2",
+            "onSelection": "#1B4556",
+            "islandOutline": "#71676E"
           },
           "syntax": {
             "foreground": "#464261",
@@ -1256,7 +1286,10 @@
             "titleBar": "#3E4556",
             "dialog": "#40495A",
             "frame": "#2E3440",
-            "island": "#434C5E"
+            "island": "#434C5E",
+            "selection": "#3A4552",
+            "onSelection": "#8FC4D3",
+            "islandOutline": "#434C5E"
           },
           "syntax": {
             "foreground": "#D8DEE9",
@@ -1349,7 +1382,10 @@
             "titleBar": "#3E4556",
             "dialog": "#40495A",
             "frame": "#2E3440",
-            "island": "#434C5E"
+            "island": "#434C5E",
+            "selection": "#424A55",
+            "onSelection": "#D8EBF0",
+            "islandOutline": "#B7BCC5"
           },
           "syntax": {
             "foreground": "#F7F8FA",
@@ -1442,7 +1478,10 @@
             "titleBar": "#E1E5EE",
             "dialog": "#E5E9F0",
             "frame": "#D8DEE9",
-            "island": "#ECEFF4"
+            "island": "#ECEFF4",
+            "selection": "#C7CFDD",
+            "onSelection": "#405A7C",
+            "islandOutline": "#ECEFF4"
           },
           "syntax": {
             "foreground": "#2E3440",
@@ -1535,7 +1574,10 @@
             "titleBar": "#E1E5EE",
             "dialog": "#E5E9F0",
             "frame": "#D8DEE9",
-            "island": "#ECEFF4"
+            "island": "#ECEFF4",
+            "selection": "#C4CCD9",
+            "onSelection": "#293B4F",
+            "islandOutline": "#5B626E"
           },
           "syntax": {
             "foreground": "#2E3440",
@@ -1628,7 +1670,10 @@
             "titleBar": "#4B4E60",
             "dialog": "#525566",
             "frame": "#282A36",
-            "island": "#5A5C6C"
+            "island": "#5A5C6C",
+            "selection": "#3E3E4E",
+            "onSelection": "#E2CFFC",
+            "islandOutline": "#5A5C6C"
           },
           "syntax": {
             "foreground": "#F8F8F2",
@@ -1721,7 +1766,10 @@
             "titleBar": "#4B4E60",
             "dialog": "#525566",
             "frame": "#282A36",
-            "island": "#5A5C6C"
+            "island": "#5A5C6C",
+            "selection": "#42444E",
+            "onSelection": "#FFFFFF",
+            "islandOutline": "#D6D7DA"
           },
           "syntax": {
             "foreground": "#FFFFFF",
@@ -1814,7 +1862,10 @@
             "titleBar": "#FBF7E7",
             "dialog": "#FFFBEB",
             "frame": "#F2EEDF",
-            "island": "#FFFBEB"
+            "island": "#FFFBEB",
+            "selection": "#E1DADC",
+            "onSelection": "#644AC9",
+            "islandOutline": "#FFFBEB"
           },
           "syntax": {
             "foreground": "#1F1F1F",
@@ -1907,7 +1958,10 @@
             "titleBar": "#FBF7E7",
             "dialog": "#FFFBEB",
             "frame": "#F2EEDF",
-            "island": "#FFFBEB"
+            "island": "#FFFBEB",
+            "selection": "#DED8DA",
+            "onSelection": "#462E9C",
+            "islandOutline": "#6E6C63"
           },
           "syntax": {
             "foreground": "#1F1F1F",
@@ -2000,7 +2054,10 @@
             "titleBar": "#E3E6EC",
             "dialog": "#EFF1F5",
             "frame": "#CCD0DA",
-            "island": "#E6E9EF"
+            "island": "#E6E9EF",
+            "selection": "#C1B9DC",
+            "onSelection": "#6211CD",
+            "islandOutline": "#E6E9EF"
           },
           "syntax": {
             "foreground": "#4C4F69",
@@ -2093,7 +2150,10 @@
             "titleBar": "#E3E6EC",
             "dialog": "#EFF1F5",
             "frame": "#CCD0DA",
-            "island": "#E6E9EF"
+            "island": "#E6E9EF",
+            "selection": "#BDB9D4",
+            "onSelection": "#3E0A82",
+            "islandOutline": "#555869"
           },
           "syntax": {
             "foreground": "#3A3C50",
@@ -2186,7 +2246,10 @@
             "titleBar": "#363A4C",
             "dialog": "#3B3F53",
             "frame": "#292C3C",
-            "island": "#414559"
+            "island": "#414559",
+            "selection": "#3D3A51",
+            "onSelection": "#CDA4E8",
+            "islandOutline": "#414559"
           },
           "syntax": {
             "foreground": "#C6D0F5",
@@ -2279,7 +2342,10 @@
             "titleBar": "#363A4C",
             "dialog": "#3B3F53",
             "frame": "#292C3C",
-            "island": "#414559"
+            "island": "#414559",
+            "selection": "#404152",
+            "onSelection": "#EAD9F5",
+            "islandOutline": "#AFB3C4"
           },
           "syntax": {
             "foreground": "#E0E5FA",
@@ -2372,7 +2438,10 @@
             "titleBar": "#2A2D41",
             "dialog": "#303448",
             "frame": "#1E2030",
-            "island": "#363A4F"
+            "island": "#363A4F",
+            "selection": "#322F48",
+            "onSelection": "#C6A0F6",
+            "islandOutline": "#363A4F"
           },
           "syntax": {
             "foreground": "#CAD3F5",
@@ -2465,7 +2534,10 @@
             "titleBar": "#2A2D41",
             "dialog": "#303448",
             "frame": "#1E2030",
-            "island": "#363A4F"
+            "island": "#363A4F",
+            "selection": "#353448",
+            "onSelection": "#DBC3F9",
+            "islandOutline": "#A0A4B7"
           },
           "syntax": {
             "foreground": "#CCD5F5",
@@ -2558,7 +2630,10 @@
             "titleBar": "#242535",
             "dialog": "#2B2B3D",
             "frame": "#181825",
-            "island": "#313244"
+            "island": "#313244",
+            "selection": "#2D293E",
+            "onSelection": "#CBA6F7",
+            "islandOutline": "#313244"
           },
           "syntax": {
             "foreground": "#CDD6F4",
@@ -2651,7 +2726,10 @@
             "titleBar": "#242535",
             "dialog": "#2B2B3D",
             "frame": "#181825",
-            "island": "#313244"
+            "island": "#313244",
+            "selection": "#2F2B3E",
+            "onSelection": "#D5B6F8",
+            "islandOutline": "#979AAB"
           },
           "syntax": {
             "foreground": "#CDD6F4",

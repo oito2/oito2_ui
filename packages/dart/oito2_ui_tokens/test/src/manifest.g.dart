@@ -142,6 +142,7 @@ const Map<String, Object> tokenManifest = <String, Object>{
   'layout.railWidthExpanded': Oito2LayoutTokens.railWidthExpanded,
   'layout.sidebarWidth': Oito2LayoutTokens.sidebarWidth,
   'layout.sidebarWidthCollapsed': Oito2LayoutTokens.sidebarWidthCollapsed,
+  'layout.sidebarItemHeight': Oito2LayoutTokens.sidebarItemHeight,
   'layout.masterDetailBreakpoint': Oito2LayoutTokens.masterDetailBreakpoint,
   'layout.masterPaneSize': Oito2LayoutTokens.masterPaneSize,
   'layout.minPaneSize': Oito2LayoutTokens.minPaneSize,

@@ -21,13 +21,13 @@ export declare const color: {
   readonly accentBlue: string;
   /** Cyan, the brand's secondary blue. Value: #12C6EE. */
   readonly accentCyan: string;
-  /** Green, a brand area color. Value: #0FA358. */
+  /** Green, the brand color of the EDU area. Value: #0FA358. */
   readonly accentGreen: string;
-  /** Orange, a brand area color. Value: #F2780F. */
+  /** Orange, the brand color of the LABS area. Value: #F2780F. */
   readonly accentOrange: string;
-  /** Purple, a brand area color. Value: #6A3DF0. */
+  /** Purple, the brand color of the GAMES area. Value: #6A3DF0. */
   readonly accentPurple: string;
-  /** Pink, a brand area color. Value: #EC2777. */
+  /** Pink, the brand color of the APPS area. Value: #EC2777. */
   readonly accentPink: string;
   /** The default surface for content. Value: #FFFFFF. */
   readonly neutralLightSurface: string;
@@ -35,22 +35,28 @@ export declare const color: {
   readonly neutralLightSurfaceContainerLowest: string;
   /** A low-emphasis container surface. Value: #FAFBFB. */
   readonly neutralLightSurfaceContainerLow: string;
-  /** The default container surface. Value: #F5F7F8. */
+  /**
+   * The default container surface; the brand color Off (#F5F7F8). Value:
+   * #F5F7F8.
+   */
   readonly neutralLightSurfaceContainer: string;
   /** A high-emphasis container surface. Value: #F1F3F4. */
   readonly neutralLightSurfaceContainerHigh: string;
   /** The highest-emphasis container surface. Value: #EBEEF0. */
   readonly neutralLightSurfaceContainerHighest: string;
-  /** The window title bar background. Value: #F5F7F8. */
+  /**
+   * The window title bar background; the brand color Off (#F5F7F8). Value:
+   * #F5F7F8.
+   */
   readonly neutralLightTitleBar: string;
   /**
    * Primary text and icons on any surface; 4.5:1 on every surface of the
-   * palette. Value: #0B1520.
+   * palette; the brand color Noite (#0B1520). Value: #0B1520.
    */
   readonly neutralLightOnSurface: string;
   /**
    * Secondary text and icons on any surface; 4.5:1 on every surface of the
-   * palette. Value: #3B5466.
+   * palette; the brand color Ardósia (#3B5466). Value: #3B5466.
    */
   readonly neutralLightOnSurfaceVariant: string;
   /**
@@ -60,7 +66,10 @@ export declare const color: {
   readonly neutralLightOutline: string;
   /** Decorative borders and dividers. Value: #E4E7EA. */
   readonly neutralLightOutlineVariant: string;
-  /** The default surface for content. Value: #202428. */
+  /**
+   * The default surface for content; the brand color Grafite (#202428). Value:
+   * #202428.
+   */
   readonly neutralDarkSurface: string;
   /** The lowest-emphasis container surface. Value: #171D24. */
   readonly neutralDarkSurfaceContainerLowest: string;
@@ -76,17 +85,17 @@ export declare const color: {
   readonly neutralDarkTitleBar: string;
   /**
    * Primary text and icons on any surface; 4.5:1 on every surface of the
-   * palette. Value: #F5F7F8.
+   * palette; the brand color Off (#F5F7F8). Value: #F5F7F8.
    */
   readonly neutralDarkOnSurface: string;
   /**
    * Secondary text and icons on any surface; 4.5:1 on every surface of the
-   * palette. Value: #B9C4CE.
+   * palette; the brand neutral b (#B9C4CE). Value: #B9C4CE.
    */
   readonly neutralDarkOnSurfaceVariant: string;
   /**
    * Borders of interactive components, such as input fields; 3:1 on every
-   * surface of the palette. Value: #8796A4.
+   * surface of the palette; the brand neutral a (#8796A4). Value: #8796A4.
    */
   readonly neutralDarkOutline: string;
   /** Decorative borders and dividers. Value: #2B3842. */
@@ -103,7 +112,9 @@ export declare const color: {
    */
   readonly statusLightInfo: string;
   /**
-   * Links; the same color as info. Same as `color.status.light.info`: #006CC4.
+   * Link color where no accent applies; with an accent, links use the scheme's
+   * accent text color (semantic.link). Same as `color.status.light.info`:
+   * #006CC4.
    */
   readonly statusLightLink: string;
   /** Success messages and badges (base hue #18A267). Value: #1AB271. */
@@ -118,28 +129,30 @@ export declare const color: {
    */
   readonly statusDarkInfo: string;
   /**
-   * Links; the same color as info. Same as `color.status.dark.info`: #2BA0FF.
+   * Link color where no accent applies; with an accent, links use the scheme's
+   * accent text color (semantic.link). Same as `color.status.dark.info`:
+   * #2BA0FF.
    */
   readonly statusDarkLink: string;
   /** Plain code text. Value: #202020. */
   readonly syntaxLightForeground: string;
   /** Comments. Value: #77767B. */
   readonly syntaxLightComment: string;
-  /** Keywords. Value: #9141AC. */
+  /** Keywords: the brand purple of the GAMES area. Value: #6A3DF0. */
   readonly syntaxLightKeyword: string;
-  /** String literals. Value: #26A269. */
+  /** String literals: the brand green of the EDU area. Value: #0FA358. */
   readonly syntaxLightString: string;
-  /** Number literals. Value: #C64600. */
+  /** Number literals: the brand orange of the LABS area. Value: #F2780F. */
   readonly syntaxLightNumber: string;
-  /** Function names. Value: #1C71D8. */
+  /** Function names: the brand action blue. Value: #008CFF. */
   readonly syntaxLightFunction: string;
-  /** Type names. Value: #2190A4. */
+  /** Type names: the brand cyan. Value: #12C6EE. */
   readonly syntaxLightType: string;
   /** Markup tags. Value: #C01C28. */
   readonly syntaxLightTag: string;
   /** Markup attributes. Value: #986A44. */
   readonly syntaxLightAttribute: string;
-  /** Constants. Value: #D56199. */
+  /** Constants: the brand pink of the APPS area. Value: #EC2777. */
   readonly syntaxLightConstant: string;
   /** Invalid code. Value: #E01B24. */
   readonly syntaxLightInvalid: string;
@@ -147,21 +160,21 @@ export declare const color: {
   readonly syntaxDarkForeground: string;
   /** Comments. Value: #9A9996. */
   readonly syntaxDarkComment: string;
-  /** Keywords. Value: #DC8ADD. */
+  /** Keywords: the brand purple of the GAMES area. Value: #A983FF. */
   readonly syntaxDarkKeyword: string;
-  /** String literals. Value: #8FF0A4. */
+  /** String literals: the brand green of the EDU area. Value: #6ED66B. */
   readonly syntaxDarkString: string;
-  /** Number literals. Value: #FFA348. */
+  /** Number literals: the brand orange of the LABS area. Value: #FFB547. */
   readonly syntaxDarkNumber: string;
-  /** Function names. Value: #99C1F1. */
+  /** Function names: the brand action blue. Value: #008CFF. */
   readonly syntaxDarkFunction: string;
-  /** Type names. Value: #93DDC2. */
+  /** Type names: the brand cyan. Value: #12C6EE. */
   readonly syntaxDarkType: string;
   /** Markup tags. Value: #F66151. */
   readonly syntaxDarkTag: string;
   /** Markup attributes. Value: #F9F06B. */
   readonly syntaxDarkAttribute: string;
-  /** Constants. Value: #F49AC1. */
+  /** Constants: the brand pink of the APPS area. Value: #FF73A6. */
   readonly syntaxDarkConstant: string;
   /** Invalid code. Value: #FF7B63. */
   readonly syntaxDarkInvalid: string;
@@ -183,8 +196,8 @@ export declare const radius: {
   /** Large app surfaces. Value: 32 px. */
   readonly roundL: number;
   /**
-   * Buttons, the search field and badges: a pill at the round level. Value:
-   * 9999 px.
+   * Buttons, the command search button and badges: a pill at the round level.
+   * Value: 9999 px.
    */
   readonly roundFull: number;
   /**
@@ -201,8 +214,8 @@ export declare const radius: {
   /** Large app surfaces. Value: 8 px. */
   readonly slightlyRoundL: number;
   /**
-   * Buttons, the search field and badges: a pill at the round level. Value: 8
-   * px.
+   * Buttons, the command search button and badges: a pill at the round level.
+   * Value: 8 px.
    */
   readonly slightlyRoundFull: number;
   /**
@@ -219,8 +232,8 @@ export declare const radius: {
   /** Large app surfaces. Value: 2 px. */
   readonly squareL: number;
   /**
-   * Buttons, the search field and badges: a pill at the round level. Value: 2
-   * px.
+   * Buttons, the command search button and badges: a pill at the round level.
+   * Value: 2 px.
    */
   readonly squareFull: number;
 };
@@ -367,6 +380,11 @@ export declare const layout: {
   /** Width of a collapsed sidebar, with icons only. Value: 56 px. */
   readonly sidebarWidthCollapsed: number;
   /**
+   * Height of a sidebar item on pointer platforms; on touch platforms it is
+   * size.minTouchTarget. Value: 36 px.
+   */
+  readonly sidebarItemHeight: number;
+  /**
    * Window width from which a master-detail layout shows both panes side by
    * side. Value: 620 px.
    */
@@ -443,17 +461,17 @@ export declare const typography: {
    * Ubuntu, Cantarell, Roboto, Segoe UI, SF Pro Text, Noto Sans.
    */
   readonly fontFamilyFallback: readonly string[];
-  /** Page title (titleLarge). Value: 22 px. */
+  /** Page title; the size of the titleLarge style. Value: 22 px. */
   readonly fontSizePageTitle: number;
-  /** Section title (titleMedium). Value: 15 px. */
+  /** Section title; the size of the titleMedium style. Value: 15 px. */
   readonly fontSizeSectionTitle: number;
-  /** Large body text. Value: 16 px. */
+  /** Large body text; the size of the bodyLarge style. Value: 16 px. */
   readonly fontSizeBodyLarge: number;
-  /** Body text. Value: 14 px. */
+  /** Body text; the size of the bodyMedium style. Value: 14 px. */
   readonly fontSizeBodyMedium: number;
-  /** Small body text. Value: 13 px. */
+  /** Small body text; the size of the bodySmall style. Value: 13 px. */
   readonly fontSizeBodySmall: number;
-  /** Caption (labelSmall). Value: 12 px. */
+  /** Caption; the size of the labelSmall style. Value: 12 px. */
   readonly fontSizeCaption: number;
   /** Monospace text, such as code. Value: 12 px. */
   readonly fontSizeMono: number;

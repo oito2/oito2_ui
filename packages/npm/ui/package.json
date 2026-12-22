@@ -1,6 +1,6 @@
 {
   "name": "@oito2/ui",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "OITO2 UI design tokens as CSS custom properties and an ES module, with the widget texts (en, pt-BR) and the password word lists.",
   "keywords": [
     "design-system",

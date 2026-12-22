@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Visual identity: the README header (light and dark), the social preview, the OITO2 UI icon and the guide illustrations (layout, color, shape and spacing, typography, in English and Portuguese) in `docs/img/`. The illustrations replace the text diagram of the frame and islands layout. The `oito2_ui` crate shows the icon as its docs.rs logo and favicon.
+- Color schemes: three `chrome` members, `selection` and `onSelection` (the selected item of a sidebar, navigation bar or rail, with its text at the text target, 7:1 in high contrast) and `islandOutline` (a 1 px island border in high contrast); rules 33 to 35 of `spec/schemes.md`, with the expected values in `schemes/base` and `schemes/presets`.
+- Tokens: `layout.sidebarItemHeight` (36 px); the spacing guidelines name the sidebar as the exception to the control-height rows.
+- Guidelines: the brand logo, wordmark and diagonal stripes only as images on brand screens (About, welcome, splash); status told apart by icon and word with the green, pink and orange accents; the neutrals named after the brand colors.
+
+### Changed
+
+- **Breaking:** the base syntax colors (`color.syntax.*`) use the brand palette: keywords purple `#6A3DF0`/`#A983FF`, strings green `#0FA358`/`#6ED66B`, numbers orange `#F2780F`/`#FFB547`, functions blue `#008CFF`, types cyan `#12C6EE`, constants pink `#EC2777`/`#FF73A6` (light/dark); comments, tags, attributes, invalid code and plain text keep their colors. The expected syntax colors of `schemes/base` change.
+- The scale styles `titleLarge`, `titleMedium`, `bodyLarge`, `bodyMedium`, `bodySmall` and `labelSmall` take their size from `typography.fontSize.*` by reference; the values do not change.
+- Version policy: before 1.0.0, a patch release MAY add a rule or conformance cases that fix a defect of the current minor, when no existing expected value changes.
+- The README and the license section: the guide illustrations are CC BY-SA 4.0; the names and logos OITO2, OITO2 LABS and OITO2 UI are not licensed under either license.
+
+### Fixed
+
+- The `color.status.*.link` token and the color guidelines said links always take the info color; links follow the accent (`semantic.link`, as the specification already says), and the token is the link color where no accent applies.
+- The description of `radius.*.full` named the search field, which takes the `s` radius; it names the command search button.
+
 ## [0.6.0] - 2026-12-21
 
 ### Added

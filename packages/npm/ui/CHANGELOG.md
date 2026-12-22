@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `layout.sidebarItemHeight` and `--oito2-layout-sidebar-item-height` (36 px), the height of a sidebar item on pointer platforms.
+
+### Changed
+
+- **Breaking:** the `syntax` colors use the brand palette: keywords purple `#6A3DF0`/`#A983FF`, strings green `#0FA358`/`#6ED66B`, numbers orange `#F2780F`/`#FFB547`, functions blue `#008CFF`, types cyan `#12C6EE`, constants pink `#EC2777`/`#FF73A6` (light/dark); comments, tags, attributes, invalid code and plain text keep their colors.
+- Token descriptions name the brand colors of the neutrals and accents; the link token is described as the link color where no accent applies.
+
 ## [0.6.0] - 2026-12-21
 
 ### Added

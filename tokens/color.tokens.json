@@ -38,7 +38,7 @@
           ],
           "hex": "#0fa358"
         },
-        "$description": "Green, a brand area color."
+        "$description": "Green, the brand color of the EDU area."
       },
       "orange": {
         "$value": {
@@ -50,7 +50,7 @@
           ],
           "hex": "#f2780f"
         },
-        "$description": "Orange, a brand area color."
+        "$description": "Orange, the brand color of the LABS area."
       },
       "purple": {
         "$value": {
@@ -62,7 +62,7 @@
           ],
           "hex": "#6a3df0"
         },
-        "$description": "Purple, a brand area color."
+        "$description": "Purple, the brand color of the GAMES area."
       },
       "pink": {
         "$value": {
@@ -74,7 +74,7 @@
           ],
           "hex": "#ec2777"
         },
-        "$description": "Pink, a brand area color."
+        "$description": "Pink, the brand color of the APPS area."
       }
     },
     "neutral": {
@@ -126,7 +126,7 @@
             ],
             "hex": "#f5f7f8"
           },
-          "$description": "The default container surface."
+          "$description": "The default container surface; the brand color Off (#F5F7F8)."
         },
         "surfaceContainerHigh": {
           "$value": {
@@ -162,7 +162,7 @@
             ],
             "hex": "#f5f7f8"
           },
-          "$description": "The window title bar background."
+          "$description": "The window title bar background; the brand color Off (#F5F7F8)."
         },
         "onSurface": {
           "$value": {
@@ -174,7 +174,7 @@
             ],
             "hex": "#0b1520"
           },
-          "$description": "Primary text and icons on any surface; 4.5:1 on every surface of the palette."
+          "$description": "Primary text and icons on any surface; 4.5:1 on every surface of the palette; the brand color Noite (#0B1520)."
         },
         "onSurfaceVariant": {
           "$value": {
@@ -186,7 +186,7 @@
             ],
             "hex": "#3b5466"
           },
-          "$description": "Secondary text and icons on any surface; 4.5:1 on every surface of the palette."
+          "$description": "Secondary text and icons on any surface; 4.5:1 on every surface of the palette; the brand color Ardósia (#3B5466)."
         },
         "outline": {
           "$value": {
@@ -224,7 +224,7 @@
             ],
             "hex": "#202428"
           },
-          "$description": "The default surface for content."
+          "$description": "The default surface for content; the brand color Grafite (#202428)."
         },
         "surfaceContainerLowest": {
           "$value": {
@@ -308,7 +308,7 @@
             ],
             "hex": "#f5f7f8"
           },
-          "$description": "Primary text and icons on any surface; 4.5:1 on every surface of the palette."
+          "$description": "Primary text and icons on any surface; 4.5:1 on every surface of the palette; the brand color Off (#F5F7F8)."
         },
         "onSurfaceVariant": {
           "$value": {
@@ -320,7 +320,7 @@
             ],
             "hex": "#b9c4ce"
           },
-          "$description": "Secondary text and icons on any surface; 4.5:1 on every surface of the palette."
+          "$description": "Secondary text and icons on any surface; 4.5:1 on every surface of the palette; the brand neutral b (#B9C4CE)."
         },
         "outline": {
           "$value": {
@@ -332,7 +332,7 @@
             ],
             "hex": "#8796a4"
           },
-          "$description": "Borders of interactive components, such as input fields; 3:1 on every surface of the palette."
+          "$description": "Borders of interactive components, such as input fields; 3:1 on every surface of the palette; the brand neutral a (#8796A4)."
         },
         "outlineVariant": {
           "$value": {
@@ -401,7 +401,7 @@
         },
         "link": {
           "$value": "{color.status.light.info}",
-          "$description": "Links; the same color as info."
+          "$description": "Link color where no accent applies; with an accent, links use the scheme's accent text color (semantic.link)."
         }
       },
       "dark": {
@@ -455,12 +455,12 @@
         },
         "link": {
           "$value": "{color.status.dark.info}",
-          "$description": "Links; the same color as info."
+          "$description": "Link color where no accent applies; with an accent, links use the scheme's accent text color (semantic.link)."
         }
       }
     },
     "syntax": {
-      "$description": "Base syntax highlighting colors per brightness, before the contrast adjustment against the code surface.",
+      "$description": "Base syntax highlighting colors per brightness, before the contrast adjustment against the code surface. Keywords, strings, numbers, functions, types and constants use the brand colors; the other roles keep neutral and warm hues.",
       "light": {
         "foreground": {
           "$value": {
@@ -490,61 +490,61 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.5686,
-              0.2549,
-              0.6745
+              0.4157,
+              0.2392,
+              0.9412
             ],
-            "hex": "#9141ac"
+            "hex": "#6a3df0"
           },
-          "$description": "Keywords."
+          "$description": "Keywords: the brand purple of the GAMES area."
         },
         "string": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.149,
-              0.6353,
-              0.4118
+              0.0588,
+              0.6392,
+              0.3451
             ],
-            "hex": "#26a269"
+            "hex": "#0fa358"
           },
-          "$description": "String literals."
+          "$description": "String literals: the brand green of the EDU area."
         },
         "number": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.7765,
-              0.2745,
-              0.0
+              0.949,
+              0.4706,
+              0.0588
             ],
-            "hex": "#c64600"
+            "hex": "#f2780f"
           },
-          "$description": "Number literals."
+          "$description": "Number literals: the brand orange of the LABS area."
         },
         "function": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.1098,
-              0.4431,
-              0.8471
+              0.0,
+              0.549,
+              1.0
             ],
-            "hex": "#1c71d8"
+            "hex": "#008cff"
           },
-          "$description": "Function names."
+          "$description": "Function names: the brand action blue."
         },
         "type": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.1294,
-              0.5647,
-              0.6431
+              0.0706,
+              0.7765,
+              0.9333
             ],
-            "hex": "#2190a4"
+            "hex": "#12c6ee"
           },
-          "$description": "Type names."
+          "$description": "Type names: the brand cyan."
         },
         "tag": {
           "$value": {
@@ -574,13 +574,13 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.8353,
-              0.3804,
-              0.6
+              0.9255,
+              0.1529,
+              0.4667
             ],
-            "hex": "#d56199"
+            "hex": "#ec2777"
           },
-          "$description": "Constants."
+          "$description": "Constants: the brand pink of the APPS area."
         },
         "invalid": {
           "$value": {
@@ -624,61 +624,61 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.8627,
-              0.5412,
-              0.8667
+              0.6627,
+              0.5137,
+              1.0
             ],
-            "hex": "#dc8add"
+            "hex": "#a983ff"
           },
-          "$description": "Keywords."
+          "$description": "Keywords: the brand purple of the GAMES area."
         },
         "string": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.5608,
-              0.9412,
-              0.6431
+              0.4314,
+              0.8392,
+              0.4196
             ],
-            "hex": "#8ff0a4"
+            "hex": "#6ed66b"
           },
-          "$description": "String literals."
+          "$description": "String literals: the brand green of the EDU area."
         },
         "number": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
               1.0,
-              0.6392,
-              0.2824
+              0.7098,
+              0.2784
             ],
-            "hex": "#ffa348"
+            "hex": "#ffb547"
           },
-          "$description": "Number literals."
+          "$description": "Number literals: the brand orange of the LABS area."
         },
         "function": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.6,
-              0.7569,
-              0.9451
+              0.0,
+              0.549,
+              1.0
             ],
-            "hex": "#99c1f1"
+            "hex": "#008cff"
           },
-          "$description": "Function names."
+          "$description": "Function names: the brand action blue."
         },
         "type": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.5765,
-              0.8667,
-              0.7608
+              0.0706,
+              0.7765,
+              0.9333
             ],
-            "hex": "#93ddc2"
+            "hex": "#12c6ee"
           },
-          "$description": "Type names."
+          "$description": "Type names: the brand cyan."
         },
         "tag": {
           "$value": {
@@ -708,13 +708,13 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.9569,
-              0.6039,
-              0.7569
+              1.0,
+              0.451,
+              0.651
             ],
-            "hex": "#f49ac1"
+            "hex": "#ff73a6"
           },
-          "$description": "Constants."
+          "$description": "Constants: the brand pink of the APPS area."
         },
         "invalid": {
           "$value": {

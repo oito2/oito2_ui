@@ -6,6 +6,11 @@ Color in OITO2 UI is cool and quiet: slate-tinted neutrals carry the interface, 
 
 Values: [`color` tokens](tokens.md#color). Rules for building a full scheme: [Color schemes](../../spec/schemes.md) and [Color and contrast](../../spec/color.md).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/guide-color-dark.svg">
+  <img alt="The theme colors: the six accents, the neutral surfaces and text colors, and the status colors" src="../img/guide-color-light.svg" width="100%">
+</picture>
+
 ## Accents
 
 The accent is the only interaction color: the primary button, the selection, the focus ring, links and active states.
@@ -19,6 +24,7 @@ The accent is the only interaction color: the primary button, the selection, the
 - The user MAY pick any of the six accents; an app SHOULD offer them in its appearance settings.
 - An app MAY follow the system accent color (portal, KDE, GNOME, Windows, macOS, Android). It is off by default: the brand blue is the default.
 - An accent never reports state: a green accent does not mean success.
+- With the green, pink or orange accent, the accent comes close to the success, error or warning color (green and success are almost the same color). A status MUST then be told apart by its icon and its word, never by its color, as [Accessibility](accessibility.md) already requires.
 
 The raw accent is not used as is. Filled with white text, the brand blue `#008CFF` gives only 3.39:1, so the fill (`primary`) is darkened until white text reaches the text target, and text in the accent color (`primaryText`) is adjusted against every surface. Both adjustments only move the lightness and keep the hue, so the accent stays recognizable.
 
@@ -31,11 +37,18 @@ Neutral surfaces are tinted with slate, never pure gray. Each style has its own 
 | Light | White surfaces, containers getting slightly darker with emphasis | Night blue `onSurface`, slate `onSurfaceVariant` |
 | Dark | Graphite surfaces, containers getting lighter with emphasis | Off-white `onSurface`, light slate `onSurfaceVariant` |
 
+The neutrals are the brand colors: Noite `#0B1520` (light `onSurface`), Ardósia `#3B5466` (light `onSurfaceVariant`), Off `#F5F7F8` (light `surfaceContainer` and title bar, dark `onSurface`), Grafite `#202428` (dark `surface`) and the brand neutrals `#8796A4` and `#B9C4CE` (dark `outline` and `onSurfaceVariant`). The token descriptions name them.
+
 Use the container steps for layering: a container one step higher sits visually above the one below it. Use `outlineVariant` for thin dividers and `outline` for borders that must be seen, such as a field border.
 
 ## Window surfaces
 
 Besides the neutral steps, a scheme has the surfaces of the window, the `chrome` colors: `background`, `sidebar`, `mainbar`, `titleBar`, `dialog`, and the two colors of the [frame and islands layout](layout.md#frame-and-islands), `frame` and `island`. The frame is always the darker of the two in a dark scheme and the grayer one in a light scheme, so islands stand out in both.
+
+- **Selection:** the selected item of a sidebar, a navigation bar or a rail sits on `chrome.selection`, the accent text color at `opacity.selected` over the frame, and its text and icon use `chrome.onSelection`, which reaches the text target on it (7:1 in high contrast).
+- **Island outline:** in high contrast, islands get a 1 px border in `chrome.islandOutline`, the scheme's `outline`, because the frame and the islands are too close in lightness to be told apart (about 1.1:1). At the normal level `chrome.islandOutline` is the island color itself and no border shows.
+
+The exact rules: [Color schemes](../../spec/schemes.md#assembly-selection-and-island-outline).
 
 ## States and opacity
 
@@ -62,7 +75,10 @@ Controls show their state with a layer of their content color over their backgro
 | Warning | `color.status.<style>.warning` | Something needs attention but nothing failed |
 | Error | `color.status.<style>.error` | Something failed or a value is invalid |
 | Info | `color.status.<style>.info` | Neutral information |
-| Link | `color.status.<style>.link` | Links; the same color as info |
+| Link | `color.status.<style>.link` | Links where no accent applies |
+
+- Links follow the accent: in a scheme they use `semantic.link`, the accent text color. The `link` token is the link color only where there is no accent, and it equals info.
+- With the default blue accent, info, links and the accent share one hue; an info message is told apart by its icon and its word.
 
 - Status colors are text-safe on the surfaces of their style. Use them for text and icons, and as a soft tint behind an inline message (alert, info box, status pill).
 - Never use a status color only for decoration, and never rely on color alone: pair it with an icon or a word (see [Accessibility](accessibility.md)).
@@ -81,7 +97,7 @@ Every scheme exists in four variants: light and dark, each at the normal and the
 
 ## Syntax colors
 
-Code is highlighted with eleven roles (`foreground`, `comment`, `keyword`, `string`, `number`, `function`, `type`, `tag`, `attribute`, `constant`, `invalid`), from the `color.syntax.<style>.*` tokens and checked for contrast like text. See [Syntax highlighting](../../spec/syntax.md).
+Code is highlighted with eleven roles (`foreground`, `comment`, `keyword`, `string`, `number`, `function`, `type`, `tag`, `attribute`, `constant`, `invalid`), from the `color.syntax.<style>.*` tokens and checked for contrast like text. Keywords, strings, numbers, functions, types and constants use the brand colors (purple, green, orange, blue, cyan and pink); comments, tags, attributes and invalid code keep their own hues. See [Syntax highlighting](../../spec/syntax.md).
 
 ## Theme presets
 

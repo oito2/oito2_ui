@@ -6,27 +6,17 @@
 
 The recommended layout of an OITO2 app puts the content on **islands over a frame**. It is not mandatory, and the components work in any layout, but apps that use it look like one family. The SDKs give the pieces; the app arranges them. A ready-made app skeleton is a separate project, planned after OITO2 UI 1.0.
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│ ☰  File Edit View      [ Search or run a command  Ctrl+K ]  ⋯ │  bar (frame color)
-├────────────┬───────────────────────────────┬─────────────────┤
-│ Sidebar    │ ╭───────────────────────────╮ │ ╭─────────────╮ │
-│ (frame)    │ │ Page header               │ │ │ Context     │ │
-│            │ │                           │ │ │ panel       │ │
-│ Section  + │ │ Content island            │ │ │ (island)    │ │
-│  • Item    │ │                           │ │ │             │ │
-│  • Item    │ ╰───────────────────────────╯ │ ╰─────────────╯ │
-├────────────┴───────────────────────────────┴─────────────────┤
-│ status bar (frame color)                                     │
-└──────────────────────────────────────────────────────────────┘
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/guide-layout-dark.svg">
+  <img alt="The frame and islands layout: bar, sidebar, content island, context panel and status bar" src="../img/guide-layout-light.svg" width="100%">
+</picture>
 
 | Piece | Rules |
 |---|---|
 | **Frame** | The window background behind everything, in the scheme's `frame` color: grayer than the islands in a light scheme, darker than them in a dark one |
 | **Bar** | Full width, on the frame color, 40 px high (`size.titleBarHeight`). From the start side: the button that collapses the sidebar, the classic text menu (File, Edit, View…), the search field in the middle that opens the command palette (with the Ctrl+K hint), then actions and the window buttons as icons. No window title |
-| **Sidebar** | On the frame, with no card and no transparency. 220 px wide (`layout.sidebarWidth`), 56 px collapsed (`layout.sidebarWidthCollapsed`). Top: the brand or workspace; actions as items (search, new); sections with a small title, collapsible and with an optional "+"; optional counters and badges; the selected item as a soft accent background with accent text; dividers between groups; a fixed footer (settings, trash) |
-| **Content island** | A card with the `island` color and the `s` radius, apart from the frame by the `density.*.sm` gap |
+| **Sidebar** | On the frame, with no card and no transparency. 220 px wide (`layout.sidebarWidth`), 56 px collapsed (`layout.sidebarWidthCollapsed`). Top: the brand or workspace; actions as items (search, new); sections with a small title, collapsible and with an optional "+"; optional counters and badges; items 36 px high with a pointer (`layout.sidebarItemHeight`) and 48 px with touch; the selected item on `chrome.selection` with `chrome.onSelection` text (see [Color](color.md#window-surfaces)); dividers between groups; a fixed footer (settings, trash) |
+| **Content island** | A card with the `island` color and the `s` radius, apart from the frame by the `density.*.sm` gap. In high contrast it has a 1 px border in `chrome.islandOutline` |
 | **Page header** | Inside the island: a large title with a subtitle (a date, a count); on the end side, pill controls (today, ‹ ›, filter, view switch). Back and forward buttons and the breadcrumb, when there are any, also go inside the island |
 | **Context panel** | Optional, on the end side, 260 to 280 px, also an island; collapsible |
 | **Status bar** | Optional, along the bottom, 26 px high (`size.statusBarHeight`), on the frame color: state on the start side, details (position, counts) on the end side |

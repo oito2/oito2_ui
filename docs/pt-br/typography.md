@@ -4,6 +4,11 @@
 
 Valores: [tokens de `typography`](../en/tokens.md#typography).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/guide-typography-dark-pt-br.svg">
+  <img alt="A escala tipográfica em Inter, de displayLarge a labelSmall, e o código em JetBrains Mono" src="../img/guide-typography-light-pt-br.svg" width="100%">
+</picture>
+
 ## Fontes
 
 | Fonte | Token | Uso |
@@ -33,6 +38,7 @@ Os estilos display e headline são para os poucos lugares que precisam de texto 
 - Use o peso 600 (`typography.fontWeight.emphasis`) para títulos e ênfase; não use corpo de texto em negrito para estruturar, use um estilo de título.
 - O corpo de texto não tem espaçamento extra entre letras.
 - Mantenha um título de página por página.
+- Os tokens `typography.fontSize.*` são atalhos para os tamanhos da escala: `pageTitle` é o tamanho de `titleLarge`, `sectionTitle` o de `titleMedium`, `bodyLarge`, `bodyMedium` e `bodySmall` os dos estilos de mesmo nome, e `caption` o de `labelSmall`. A escala se refere a eles, então cada tamanho tem um valor só. `mono` é o tamanho do código.
 
 ## Números
 

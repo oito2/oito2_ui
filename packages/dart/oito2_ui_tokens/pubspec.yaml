@@ -3,7 +3,7 @@ description: >-
   Design tokens of OITO2 UI (colors, dimensions, typography and motion),
   widget texts (en, pt-BR) and password word lists as pure Dart, generated
   from the design system's sources.
-version: 0.6.0
+version: 0.7.0
 homepage: https://github.com/oito2/oito2_ui
 repository: https://github.com/oito2/oito2_ui/tree/main/packages/dart/oito2_ui_tokens
 issue_tracker: https://github.com/oito2/oito2_ui/issues

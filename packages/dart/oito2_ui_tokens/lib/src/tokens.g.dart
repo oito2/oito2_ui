@@ -11,16 +11,16 @@ abstract final class Oito2ColorTokens {
   /// Cyan, the brand's secondary blue. Value: #12C6EE.
   static const int accentCyan = 0xFF12C6EE;
 
-  /// Green, a brand area color. Value: #0FA358.
+  /// Green, the brand color of the EDU area. Value: #0FA358.
   static const int accentGreen = 0xFF0FA358;
 
-  /// Orange, a brand area color. Value: #F2780F.
+  /// Orange, the brand color of the LABS area. Value: #F2780F.
   static const int accentOrange = 0xFFF2780F;
 
-  /// Purple, a brand area color. Value: #6A3DF0.
+  /// Purple, the brand color of the GAMES area. Value: #6A3DF0.
   static const int accentPurple = 0xFF6A3DF0;
 
-  /// Pink, a brand area color. Value: #EC2777.
+  /// Pink, the brand color of the APPS area. Value: #EC2777.
   static const int accentPink = 0xFFEC2777;
 
   /// The default surface for content. Value: #FFFFFF.
@@ -32,7 +32,8 @@ abstract final class Oito2ColorTokens {
   /// A low-emphasis container surface. Value: #FAFBFB.
   static const int neutralLightSurfaceContainerLow = 0xFFFAFBFB;
 
-  /// The default container surface. Value: #F5F7F8.
+  /// The default container surface; the brand color Off (#F5F7F8). Value:
+  /// #F5F7F8.
   static const int neutralLightSurfaceContainer = 0xFFF5F7F8;
 
   /// A high-emphasis container surface. Value: #F1F3F4.
@@ -41,15 +42,16 @@ abstract final class Oito2ColorTokens {
   /// The highest-emphasis container surface. Value: #EBEEF0.
   static const int neutralLightSurfaceContainerHighest = 0xFFEBEEF0;
 
-  /// The window title bar background. Value: #F5F7F8.
+  /// The window title bar background; the brand color Off (#F5F7F8). Value:
+  /// #F5F7F8.
   static const int neutralLightTitleBar = 0xFFF5F7F8;
 
   /// Primary text and icons on any surface; 4.5:1 on every surface of the
-  /// palette. Value: #0B1520.
+  /// palette; the brand color Noite (#0B1520). Value: #0B1520.
   static const int neutralLightOnSurface = 0xFF0B1520;
 
   /// Secondary text and icons on any surface; 4.5:1 on every surface of the
-  /// palette. Value: #3B5466.
+  /// palette; the brand color Ardósia (#3B5466). Value: #3B5466.
   static const int neutralLightOnSurfaceVariant = 0xFF3B5466;
 
   /// Borders of interactive components, such as input fields; 3:1 on every
@@ -59,7 +61,8 @@ abstract final class Oito2ColorTokens {
   /// Decorative borders and dividers. Value: #E4E7EA.
   static const int neutralLightOutlineVariant = 0xFFE4E7EA;
 
-  /// The default surface for content. Value: #202428.
+  /// The default surface for content; the brand color Grafite (#202428). Value:
+  /// #202428.
   static const int neutralDarkSurface = 0xFF202428;
 
   /// The lowest-emphasis container surface. Value: #171D24.
@@ -81,15 +84,15 @@ abstract final class Oito2ColorTokens {
   static const int neutralDarkTitleBar = 0xFF22282D;
 
   /// Primary text and icons on any surface; 4.5:1 on every surface of the
-  /// palette. Value: #F5F7F8.
+  /// palette; the brand color Off (#F5F7F8). Value: #F5F7F8.
   static const int neutralDarkOnSurface = 0xFFF5F7F8;
 
   /// Secondary text and icons on any surface; 4.5:1 on every surface of the
-  /// palette. Value: #B9C4CE.
+  /// palette; the brand neutral b (#B9C4CE). Value: #B9C4CE.
   static const int neutralDarkOnSurfaceVariant = 0xFFB9C4CE;
 
   /// Borders of interactive components, such as input fields; 3:1 on every
-  /// surface of the palette. Value: #8796A4.
+  /// surface of the palette; the brand neutral a (#8796A4). Value: #8796A4.
   static const int neutralDarkOutline = 0xFF8796A4;
 
   /// Decorative borders and dividers. Value: #2B3842.
@@ -108,7 +111,9 @@ abstract final class Oito2ColorTokens {
   /// #008CFF). Value: #006CC4.
   static const int statusLightInfo = 0xFF006CC4;
 
-  /// Links; the same color as info. Same as `color.status.light.info`: #006CC4.
+  /// Link color where no accent applies; with an accent, links use the scheme's
+  /// accent text color (semantic.link). Same as `color.status.light.info`:
+  /// #006CC4.
   static const int statusLightLink = statusLightInfo;
 
   /// Success messages and badges (base hue #18A267). Value: #1AB271.
@@ -124,7 +129,9 @@ abstract final class Oito2ColorTokens {
   /// #008CFF). Value: #2BA0FF.
   static const int statusDarkInfo = 0xFF2BA0FF;
 
-  /// Links; the same color as info. Same as `color.status.dark.info`: #2BA0FF.
+  /// Link color where no accent applies; with an accent, links use the scheme's
+  /// accent text color (semantic.link). Same as `color.status.dark.info`:
+  /// #2BA0FF.
   static const int statusDarkLink = statusDarkInfo;
 
   /// Plain code text. Value: #202020.
@@ -133,20 +140,20 @@ abstract final class Oito2ColorTokens {
   /// Comments. Value: #77767B.
   static const int syntaxLightComment = 0xFF77767B;
 
-  /// Keywords. Value: #9141AC.
-  static const int syntaxLightKeyword = 0xFF9141AC;
+  /// Keywords: the brand purple of the GAMES area. Value: #6A3DF0.
+  static const int syntaxLightKeyword = 0xFF6A3DF0;
 
-  /// String literals. Value: #26A269.
-  static const int syntaxLightString = 0xFF26A269;
+  /// String literals: the brand green of the EDU area. Value: #0FA358.
+  static const int syntaxLightString = 0xFF0FA358;
 
-  /// Number literals. Value: #C64600.
-  static const int syntaxLightNumber = 0xFFC64600;
+  /// Number literals: the brand orange of the LABS area. Value: #F2780F.
+  static const int syntaxLightNumber = 0xFFF2780F;
 
-  /// Function names. Value: #1C71D8.
-  static const int syntaxLightFunction = 0xFF1C71D8;
+  /// Function names: the brand action blue. Value: #008CFF.
+  static const int syntaxLightFunction = 0xFF008CFF;
 
-  /// Type names. Value: #2190A4.
-  static const int syntaxLightType = 0xFF2190A4;
+  /// Type names: the brand cyan. Value: #12C6EE.
+  static const int syntaxLightType = 0xFF12C6EE;
 
   /// Markup tags. Value: #C01C28.
   static const int syntaxLightTag = 0xFFC01C28;
@@ -154,8 +161,8 @@ abstract final class Oito2ColorTokens {
   /// Markup attributes. Value: #986A44.
   static const int syntaxLightAttribute = 0xFF986A44;
 
-  /// Constants. Value: #D56199.
-  static const int syntaxLightConstant = 0xFFD56199;
+  /// Constants: the brand pink of the APPS area. Value: #EC2777.
+  static const int syntaxLightConstant = 0xFFEC2777;
 
   /// Invalid code. Value: #E01B24.
   static const int syntaxLightInvalid = 0xFFE01B24;
@@ -166,20 +173,20 @@ abstract final class Oito2ColorTokens {
   /// Comments. Value: #9A9996.
   static const int syntaxDarkComment = 0xFF9A9996;
 
-  /// Keywords. Value: #DC8ADD.
-  static const int syntaxDarkKeyword = 0xFFDC8ADD;
+  /// Keywords: the brand purple of the GAMES area. Value: #A983FF.
+  static const int syntaxDarkKeyword = 0xFFA983FF;
 
-  /// String literals. Value: #8FF0A4.
-  static const int syntaxDarkString = 0xFF8FF0A4;
+  /// String literals: the brand green of the EDU area. Value: #6ED66B.
+  static const int syntaxDarkString = 0xFF6ED66B;
 
-  /// Number literals. Value: #FFA348.
-  static const int syntaxDarkNumber = 0xFFFFA348;
+  /// Number literals: the brand orange of the LABS area. Value: #FFB547.
+  static const int syntaxDarkNumber = 0xFFFFB547;
 
-  /// Function names. Value: #99C1F1.
-  static const int syntaxDarkFunction = 0xFF99C1F1;
+  /// Function names: the brand action blue. Value: #008CFF.
+  static const int syntaxDarkFunction = 0xFF008CFF;
 
-  /// Type names. Value: #93DDC2.
-  static const int syntaxDarkType = 0xFF93DDC2;
+  /// Type names: the brand cyan. Value: #12C6EE.
+  static const int syntaxDarkType = 0xFF12C6EE;
 
   /// Markup tags. Value: #F66151.
   static const int syntaxDarkTag = 0xFFF66151;
@@ -187,8 +194,8 @@ abstract final class Oito2ColorTokens {
   /// Markup attributes. Value: #F9F06B.
   static const int syntaxDarkAttribute = 0xFFF9F06B;
 
-  /// Constants. Value: #F49AC1.
-  static const int syntaxDarkConstant = 0xFFF49AC1;
+  /// Constants: the brand pink of the APPS area. Value: #FF73A6.
+  static const int syntaxDarkConstant = 0xFFFF73A6;
 
   /// Invalid code. Value: #FF7B63.
   static const int syntaxDarkInvalid = 0xFFFF7B63;
@@ -209,8 +216,8 @@ abstract final class Oito2RadiusTokens {
   /// Large app surfaces. Value: 32 px.
   static const double roundL = 32.0;
 
-  /// Buttons, the search field and badges: a pill at the round level. Value:
-  /// 9999 px.
+  /// Buttons, the command search button and badges: a pill at the round level.
+  /// Value: 9999 px.
   static const double roundFull = 9999.0;
 
   /// Check boxes, and menus and dropdown lists with their items. Value: 2 px.
@@ -226,8 +233,8 @@ abstract final class Oito2RadiusTokens {
   /// Large app surfaces. Value: 8 px.
   static const double slightlyRoundL = 8.0;
 
-  /// Buttons, the search field and badges: a pill at the round level. Value: 8
-  /// px.
+  /// Buttons, the command search button and badges: a pill at the round level.
+  /// Value: 8 px.
   static const double slightlyRoundFull = 8.0;
 
   /// Check boxes, and menus and dropdown lists with their items. Value: 2 px.
@@ -243,8 +250,8 @@ abstract final class Oito2RadiusTokens {
   /// Large app surfaces. Value: 2 px.
   static const double squareL = 2.0;
 
-  /// Buttons, the search field and badges: a pill at the round level. Value: 2
-  /// px.
+  /// Buttons, the command search button and badges: a pill at the round level.
+  /// Value: 2 px.
   static const double squareFull = 2.0;
 }
 
@@ -414,6 +421,10 @@ abstract final class Oito2LayoutTokens {
   /// Width of a collapsed sidebar, with icons only. Value: 56 px.
   static const double sidebarWidthCollapsed = 56.0;
 
+  /// Height of a sidebar item on pointer platforms; on touch platforms it is
+  /// size.minTouchTarget. Value: 36 px.
+  static const double sidebarItemHeight = 36.0;
+
   /// Window width from which a master-detail layout shows both panes side by
   /// side. Value: 620 px.
   static const double masterDetailBreakpoint = 620.0;
@@ -508,22 +519,22 @@ abstract final class Oito2TypographyTokens {
     'Noto Sans',
   ];
 
-  /// Page title (titleLarge). Value: 22 px.
+  /// Page title; the size of the titleLarge style. Value: 22 px.
   static const double fontSizePageTitle = 22.0;
 
-  /// Section title (titleMedium). Value: 15 px.
+  /// Section title; the size of the titleMedium style. Value: 15 px.
   static const double fontSizeSectionTitle = 15.0;
 
-  /// Large body text. Value: 16 px.
+  /// Large body text; the size of the bodyLarge style. Value: 16 px.
   static const double fontSizeBodyLarge = 16.0;
 
-  /// Body text. Value: 14 px.
+  /// Body text; the size of the bodyMedium style. Value: 14 px.
   static const double fontSizeBodyMedium = 14.0;
 
-  /// Small body text. Value: 13 px.
+  /// Small body text; the size of the bodySmall style. Value: 13 px.
   static const double fontSizeBodySmall = 13.0;
 
-  /// Caption (labelSmall). Value: 12 px.
+  /// Caption; the size of the labelSmall style. Value: 12 px.
   static const double fontSizeCaption = 12.0;
 
   /// Monospace text, such as code. Value: 12 px.

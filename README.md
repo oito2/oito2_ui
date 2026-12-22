@@ -1,6 +1,7 @@
-# OITO2 UI
-
-The OITO2 UI design system: the guidelines, the design tokens, the text catalog and the behavior specification that the OITO2 UI SDKs share, and the generator that turns them into token packages.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/github-header-dark.svg">
+  <img alt="OITO2 UI by OITO2 Labs — Design system for desktop, mobile and web apps" src="docs/img/github-header-light.svg" width="100%">
+</picture>
 
 [![CI](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml/badge.svg)](https://github.com/oito2/oito2_ui/actions/workflows/ci.yml)
 [![Code: GPL-3.0](https://img.shields.io/badge/code-GPL--3.0-blue.svg)](LICENSE)
@@ -25,7 +26,7 @@ OITO2 UI is a design system for desktop, mobile and web applications. This repos
 What is here today:
 
 - **Guidelines** (`docs/en/`, with a Portuguese mirror in `docs/pt-br/`): principles, foundations (color, typography, shape, spacing, elevation and motion, icons), user workflow, layout, adaptation, accessibility and keyboard shortcuts, feedback and dialogs, choosing controls, content, the component catalog with its status in each SDK, names and versions with the stability policy, and the token reference generated from the tokens. Start at [`docs/en/README.md`](docs/en/README.md).
-- **Design tokens** (`tokens/`): colors (brand accents, neutral palettes, status colors and base syntax colors for light and dark), corner radii per roundness, spacing per density, component sizes, layout widths, opacities, typography and motion, written in the [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) (DTCG).
+- **Design tokens** (`tokens/`): colors (brand accents, neutral palettes, status colors and base syntax colors for light and dark), corner radii per roundness, spacing per density, component sizes, layout sizes, opacities, typography and motion, written in the [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) (DTCG).
 - **Text catalog** (`l10n/`): the texts the widgets show by themselves, in English and Brazilian Portuguese, as ARB files with ICU messages; and the **password word lists** (`data/password/`) of the password strength estimate.
 - **Behavior specification** (`spec/`) and **conformance vectors** (`conformance/`): the rules every SDK follows — contrast, color schemes and theme presets, desktop and platform detection, window buttons, formatting, password strength, QR codes, gitignore matching, MIME icons, syntax roles, layout, keyboard shortcuts, widget rules and texts — each with input and expected-output cases that an SDK runs as tests. See [`spec/README.md`](spec/README.md).
 - **Generator** (`generator/`): the `oito2-ui-gen` command-line tool, in Rust. It validates the token files (types, units, color values, references), the text catalog, the word lists and the conformance vectors, and writes the token packages; `--check` fails when a generated file is out of date or left over, or when a package version differs from the spec version.
@@ -74,4 +75,5 @@ cargo test --manifest-path generator/Cargo.toml
 ## License
 
 Code (generator and token packages) and the data they are built from (`tokens/`, `data/`, `conformance/`): GPL-3.0-or-later — see [LICENSE](LICENSE).
-Guidelines (`docs/`), the specification (`spec/`) and the text catalog (`l10n/`): CC BY-SA 4.0 — see [docs/LICENSE](docs/LICENSE).
+Guidelines (`docs/`, the guide illustrations in `docs/img/` included), the specification (`spec/`) and the text catalog (`l10n/`): CC BY-SA 4.0 — see [docs/LICENSE](docs/LICENSE).
+The names and logos OITO2, OITO2 LABS and OITO2 UI (the README header, the social preview and the icons in `docs/img/`) are brand marks of OITO2 and are not licensed under either license.

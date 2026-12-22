@@ -4,6 +4,11 @@
 
 Values: [`spacing`, `density` and `size` tokens](tokens.md#spacing).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/guide-shape-spacing-dark.svg">
+  <img alt="Corner radius of each step at the three roundness levels, and spacing of each step at the three densities" src="../img/guide-shape-spacing-light.svg" width="100%">
+</picture>
+
 ## Grid
 
 Spacing and positions sit on a **4 px grid**: they are multiples of 4, with 2 px as the only finer step (hairline gaps, the focus ring). Most sizes are multiples of 4 too. The exceptions come from the platforms and from type: the status bar (26 px), the linear progress bar (6 px), the Windows window buttons (46 px wide), font sizes and line heights (such as 13, 15, 18 and 22 px) and 1 px dividers and outlines.
@@ -49,9 +54,10 @@ The user picks one of three densities, from the COSMIC desktop:
 | Minimum target | `size.minPointerTarget`, `size.minTouchTarget` | 24 px with pointer, 48 × 48 px with touch |
 | Navigation rail | `layout.railWidth`, `layout.railWidthLabelled`, `layout.railWidthExpanded` | 64 px with icons only, 88 px with labels below, 240 px extended |
 | Sidebar | `layout.sidebarWidth`, `layout.sidebarWidthCollapsed` | 220 px, 56 px collapsed |
+| Sidebar item | `layout.sidebarItemHeight`, `size.minTouchTarget` | 36 px with pointer, 48 px with touch |
 | Master and detail | `layout.masterDetailBreakpoint`, `layout.masterPaneSize`, `layout.minPaneSize`, `layout.minPageSize` | Side by side from 620 px; list 280 px, at least 180 px, page at least 320 px |
 | Pane divider moved with the keyboard | `layout.paneResizeStep` | 16 px per arrow key press |
 
 - Every single-line field has the control height, including the tags field.
 - A field's label sits **above the field, outside its border**, in the `labelLarge` style with a gap of the density's `xs` spacing (4 px at the standard density); it never floats on the border.
-- Rows of lists, trees and tables take the control height unless a component needs more, so a list keeps the rhythm of the buttons around it.
+- Rows of lists, trees and tables take the control height unless a component needs more, so a list keeps the rhythm of the buttons around it. The sidebar is the exception: its items are 36 px high with a pointer (`layout.sidebarItemHeight`), so a long navigation fits without scrolling.

@@ -6,6 +6,11 @@ A cor no OITO2 UI é fria e discreta: neutros com tom de ardósia sustentam a in
 
 Valores: [tokens de `color`](../en/tokens.md#color). Regras para montar um esquema completo: [Esquemas de cores](../../spec/schemes.md) e [Cor e contraste](../../spec/color.md).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/guide-color-dark-pt-br.svg">
+  <img alt="As cores do tema: os seis acentos, as superfícies e textos neutros e as cores de status" src="../img/guide-color-light-pt-br.svg" width="100%">
+</picture>
+
 ## Acentos
 
 O acento é a única cor de interação: o botão primário, a seleção, o anel de foco, os links e os estados ativos.
@@ -19,6 +24,7 @@ O acento é a única cor de interação: o botão primário, a seleção, o anel
 - O usuário PODE escolher qualquer um dos seis acentos; um app DEVERIA oferecê-los nas configurações de aparência.
 - Um app PODE seguir a cor de acento do sistema (portal, KDE, GNOME, Windows, macOS, Android). Isso vem desativado: o azul da marca é o padrão.
 - Um acento nunca reporta estado: um acento verde não significa sucesso.
+- Com o acento verde, rosa ou laranja, o acento fica perto da cor de sucesso, de erro ou de aviso (verde e sucesso são quase a mesma cor). Um status DEVE então ser reconhecido pelo ícone e pela palavra, nunca pela cor, como [Acessibilidade](accessibility.md) já exige.
 
 O acento bruto não é usado como está. Preenchido com texto branco, o azul da marca `#008CFF` dá apenas 3,39:1, então o preenchimento (`primary`) é escurecido até que o texto branco atinja a meta de texto, e o texto na cor de acento (`primaryText`) é ajustado contra cada superfície. Os dois ajustes só mudam a luminosidade e mantêm o matiz, então o acento continua reconhecível.
 
@@ -31,11 +37,18 @@ As superfícies neutras têm tom de ardósia, nunca cinza puro. Cada estilo tem 
 | Claro | Superfícies brancas, com contêineres ficando um pouco mais escuros conforme a ênfase | `onSurface` azul-noite, `onSurfaceVariant` ardósia |
 | Escuro | Superfícies grafite, com contêineres ficando mais claros conforme a ênfase | `onSurface` quase branco, `onSurfaceVariant` ardósia clara |
 
+Os neutros são as cores da marca: Noite `#0B1520` (`onSurface` claro), Ardósia `#3B5466` (`onSurfaceVariant` claro), Off `#F5F7F8` (`surfaceContainer` e barra de título claros, `onSurface` escuro), Grafite `#202428` (`surface` escuro) e as neutras da marca `#8796A4` e `#B9C4CE` (`outline` e `onSurfaceVariant` escuros). As descrições dos tokens dizem o nome de cada uma.
+
 Use os degraus de contêiner para criar camadas: um contêiner um degrau acima fica visualmente sobre o que está abaixo dele. Use `outlineVariant` para divisores finos e `outline` para bordas que precisam ser vistas, como a borda de um campo.
 
 ## Superfícies da janela
 
 Além dos degraus neutros, um esquema tem as superfícies da janela, as cores `chrome`: `background`, `sidebar`, `mainbar`, `titleBar`, `dialog` e as duas cores do [layout moldura e ilhas](layout.md#moldura-e-ilhas), `frame` e `island`. A moldura é sempre a mais escura das duas em um esquema escuro e a mais acinzentada em um esquema claro, para que as ilhas se destaquem nos dois.
+
+- **Seleção:** o item selecionado de uma barra lateral, de uma barra de navegação ou de um trilho fica sobre `chrome.selection`, a cor de texto do acento a `opacity.selected` sobre a moldura, e seu texto e seu ícone usam `chrome.onSelection`, que atinge a meta de texto sobre ela (7:1 no alto contraste).
+- **Contorno da ilha:** no alto contraste, as ilhas ganham uma borda de 1 px em `chrome.islandOutline`, o `outline` do esquema, porque a moldura e as ilhas são próximas demais em luminosidade para serem distinguidas (cerca de 1,1:1). No nível normal, `chrome.islandOutline` é a própria cor da ilha e nenhuma borda aparece.
+
+As regras exatas: [Esquemas de cores](../../spec/schemes.md#assembly-selection-and-island-outline) (em inglês).
 
 ## Estados e opacidade
 
@@ -62,7 +75,10 @@ Os controles mostram seu estado com uma camada da cor do conteúdo sobre o fundo
 | Aviso | `color.status.<style>.warning` | Algo precisa de atenção, mas nada falhou |
 | Erro | `color.status.<style>.error` | Algo falhou ou um valor é inválido |
 | Informação | `color.status.<style>.info` | Informação neutra |
-| Link | `color.status.<style>.link` | Links; a mesma cor da informação |
+| Link | `color.status.<style>.link` | Links onde não há acento |
+
+- Os links seguem o acento: num esquema, usam `semantic.link`, a cor de texto do acento. O token `link` é a cor do link só onde não há acento, e é igual à informação.
+- Com o acento azul padrão, informação, links e acento têm o mesmo matiz; uma mensagem de informação se distingue pelo ícone e pela palavra.
 
 - As cores de status são seguras para texto nas superfícies do seu estilo. Use-as em texto e ícones, e como um tom suave atrás de uma mensagem em linha (alerta, caixa de informação, pílula de status).
 - Nunca use uma cor de status só como decoração, e nunca dependa só da cor: combine-a com um ícone ou uma palavra (veja [Acessibilidade](accessibility.md)).
@@ -81,7 +97,7 @@ Todo esquema existe em quatro variantes: claro e escuro, cada um no nível norma
 
 ## Cores de sintaxe
 
-O código é destacado com onze papéis (`foreground`, `comment`, `keyword`, `string`, `number`, `function`, `type`, `tag`, `attribute`, `constant`, `invalid`), a partir dos tokens `color.syntax.<style>.*` e verificados quanto ao contraste como texto. Veja [Destaque de sintaxe](../../spec/syntax.md).
+O código é destacado com onze papéis (`foreground`, `comment`, `keyword`, `string`, `number`, `function`, `type`, `tag`, `attribute`, `constant`, `invalid`), a partir dos tokens `color.syntax.<style>.*` e verificados quanto ao contraste como texto. Palavras-chave, strings, números, funções, tipos e constantes usam as cores da marca (roxo, verde, laranja, azul, ciano e rosa); comentários, tags, atributos e código inválido mantêm seus próprios matizes. Veja [Destaque de sintaxe](../../spec/syntax.md).
 
 ## Predefinições de tema
 

@@ -9,13 +9,13 @@ export const color = Object.freeze({
   accentBlue: "#008cff",
   /** Cyan, the brand's secondary blue. Value: #12C6EE. */
   accentCyan: "#12c6ee",
-  /** Green, a brand area color. Value: #0FA358. */
+  /** Green, the brand color of the EDU area. Value: #0FA358. */
   accentGreen: "#0fa358",
-  /** Orange, a brand area color. Value: #F2780F. */
+  /** Orange, the brand color of the LABS area. Value: #F2780F. */
   accentOrange: "#f2780f",
-  /** Purple, a brand area color. Value: #6A3DF0. */
+  /** Purple, the brand color of the GAMES area. Value: #6A3DF0. */
   accentPurple: "#6a3df0",
-  /** Pink, a brand area color. Value: #EC2777. */
+  /** Pink, the brand color of the APPS area. Value: #EC2777. */
   accentPink: "#ec2777",
   /** The default surface for content. Value: #FFFFFF. */
   neutralLightSurface: "#ffffff",
@@ -23,22 +23,28 @@ export const color = Object.freeze({
   neutralLightSurfaceContainerLowest: "#ffffff",
   /** A low-emphasis container surface. Value: #FAFBFB. */
   neutralLightSurfaceContainerLow: "#fafbfb",
-  /** The default container surface. Value: #F5F7F8. */
+  /**
+   * The default container surface; the brand color Off (#F5F7F8). Value:
+   * #F5F7F8.
+   */
   neutralLightSurfaceContainer: "#f5f7f8",
   /** A high-emphasis container surface. Value: #F1F3F4. */
   neutralLightSurfaceContainerHigh: "#f1f3f4",
   /** The highest-emphasis container surface. Value: #EBEEF0. */
   neutralLightSurfaceContainerHighest: "#ebeef0",
-  /** The window title bar background. Value: #F5F7F8. */
+  /**
+   * The window title bar background; the brand color Off (#F5F7F8). Value:
+   * #F5F7F8.
+   */
   neutralLightTitleBar: "#f5f7f8",
   /**
    * Primary text and icons on any surface; 4.5:1 on every surface of the
-   * palette. Value: #0B1520.
+   * palette; the brand color Noite (#0B1520). Value: #0B1520.
    */
   neutralLightOnSurface: "#0b1520",
   /**
    * Secondary text and icons on any surface; 4.5:1 on every surface of the
-   * palette. Value: #3B5466.
+   * palette; the brand color Ardósia (#3B5466). Value: #3B5466.
    */
   neutralLightOnSurfaceVariant: "#3b5466",
   /**
@@ -48,7 +54,10 @@ export const color = Object.freeze({
   neutralLightOutline: "#7a8b9a",
   /** Decorative borders and dividers. Value: #E4E7EA. */
   neutralLightOutlineVariant: "#e4e7ea",
-  /** The default surface for content. Value: #202428. */
+  /**
+   * The default surface for content; the brand color Grafite (#202428). Value:
+   * #202428.
+   */
   neutralDarkSurface: "#202428",
   /** The lowest-emphasis container surface. Value: #171D24. */
   neutralDarkSurfaceContainerLowest: "#171d24",
@@ -64,17 +73,17 @@ export const color = Object.freeze({
   neutralDarkTitleBar: "#22282d",
   /**
    * Primary text and icons on any surface; 4.5:1 on every surface of the
-   * palette. Value: #F5F7F8.
+   * palette; the brand color Off (#F5F7F8). Value: #F5F7F8.
    */
   neutralDarkOnSurface: "#f5f7f8",
   /**
    * Secondary text and icons on any surface; 4.5:1 on every surface of the
-   * palette. Value: #B9C4CE.
+   * palette; the brand neutral b (#B9C4CE). Value: #B9C4CE.
    */
   neutralDarkOnSurfaceVariant: "#b9c4ce",
   /**
    * Borders of interactive components, such as input fields; 3:1 on every
-   * surface of the palette. Value: #8796A4.
+   * surface of the palette; the brand neutral a (#8796A4). Value: #8796A4.
    */
   neutralDarkOutline: "#8796a4",
   /** Decorative borders and dividers. Value: #2B3842. */
@@ -91,7 +100,9 @@ export const color = Object.freeze({
    */
   statusLightInfo: "#006cc4",
   /**
-   * Links; the same color as info. Same as `color.status.light.info`: #006CC4.
+   * Link color where no accent applies; with an accent, links use the scheme's
+   * accent text color (semantic.link). Same as `color.status.light.info`:
+   * #006CC4.
    */
   statusLightLink: "#006cc4",
   /** Success messages and badges (base hue #18A267). Value: #1AB271. */
@@ -106,51 +117,53 @@ export const color = Object.freeze({
    */
   statusDarkInfo: "#2ba0ff",
   /**
-   * Links; the same color as info. Same as `color.status.dark.info`: #2BA0FF.
+   * Link color where no accent applies; with an accent, links use the scheme's
+   * accent text color (semantic.link). Same as `color.status.dark.info`:
+   * #2BA0FF.
    */
   statusDarkLink: "#2ba0ff",
   /** Plain code text. Value: #202020. */
   syntaxLightForeground: "#202020",
   /** Comments. Value: #77767B. */
   syntaxLightComment: "#77767b",
-  /** Keywords. Value: #9141AC. */
-  syntaxLightKeyword: "#9141ac",
-  /** String literals. Value: #26A269. */
-  syntaxLightString: "#26a269",
-  /** Number literals. Value: #C64600. */
-  syntaxLightNumber: "#c64600",
-  /** Function names. Value: #1C71D8. */
-  syntaxLightFunction: "#1c71d8",
-  /** Type names. Value: #2190A4. */
-  syntaxLightType: "#2190a4",
+  /** Keywords: the brand purple of the GAMES area. Value: #6A3DF0. */
+  syntaxLightKeyword: "#6a3df0",
+  /** String literals: the brand green of the EDU area. Value: #0FA358. */
+  syntaxLightString: "#0fa358",
+  /** Number literals: the brand orange of the LABS area. Value: #F2780F. */
+  syntaxLightNumber: "#f2780f",
+  /** Function names: the brand action blue. Value: #008CFF. */
+  syntaxLightFunction: "#008cff",
+  /** Type names: the brand cyan. Value: #12C6EE. */
+  syntaxLightType: "#12c6ee",
   /** Markup tags. Value: #C01C28. */
   syntaxLightTag: "#c01c28",
   /** Markup attributes. Value: #986A44. */
   syntaxLightAttribute: "#986a44",
-  /** Constants. Value: #D56199. */
-  syntaxLightConstant: "#d56199",
+  /** Constants: the brand pink of the APPS area. Value: #EC2777. */
+  syntaxLightConstant: "#ec2777",
   /** Invalid code. Value: #E01B24. */
   syntaxLightInvalid: "#e01b24",
   /** Plain code text. Value: #F7F7F7. */
   syntaxDarkForeground: "#f7f7f7",
   /** Comments. Value: #9A9996. */
   syntaxDarkComment: "#9a9996",
-  /** Keywords. Value: #DC8ADD. */
-  syntaxDarkKeyword: "#dc8add",
-  /** String literals. Value: #8FF0A4. */
-  syntaxDarkString: "#8ff0a4",
-  /** Number literals. Value: #FFA348. */
-  syntaxDarkNumber: "#ffa348",
-  /** Function names. Value: #99C1F1. */
-  syntaxDarkFunction: "#99c1f1",
-  /** Type names. Value: #93DDC2. */
-  syntaxDarkType: "#93ddc2",
+  /** Keywords: the brand purple of the GAMES area. Value: #A983FF. */
+  syntaxDarkKeyword: "#a983ff",
+  /** String literals: the brand green of the EDU area. Value: #6ED66B. */
+  syntaxDarkString: "#6ed66b",
+  /** Number literals: the brand orange of the LABS area. Value: #FFB547. */
+  syntaxDarkNumber: "#ffb547",
+  /** Function names: the brand action blue. Value: #008CFF. */
+  syntaxDarkFunction: "#008cff",
+  /** Type names: the brand cyan. Value: #12C6EE. */
+  syntaxDarkType: "#12c6ee",
   /** Markup tags. Value: #F66151. */
   syntaxDarkTag: "#f66151",
   /** Markup attributes. Value: #F9F06B. */
   syntaxDarkAttribute: "#f9f06b",
-  /** Constants. Value: #F49AC1. */
-  syntaxDarkConstant: "#f49ac1",
+  /** Constants: the brand pink of the APPS area. Value: #FF73A6. */
+  syntaxDarkConstant: "#ff73a6",
   /** Invalid code. Value: #FF7B63. */
   syntaxDarkInvalid: "#ff7b63",
 });
@@ -171,8 +184,8 @@ export const radius = Object.freeze({
   /** Large app surfaces. Value: 32 px. */
   roundL: 32,
   /**
-   * Buttons, the search field and badges: a pill at the round level. Value:
-   * 9999 px.
+   * Buttons, the command search button and badges: a pill at the round level.
+   * Value: 9999 px.
    */
   roundFull: 9999,
   /**
@@ -189,8 +202,8 @@ export const radius = Object.freeze({
   /** Large app surfaces. Value: 8 px. */
   slightlyRoundL: 8,
   /**
-   * Buttons, the search field and badges: a pill at the round level. Value: 8
-   * px.
+   * Buttons, the command search button and badges: a pill at the round level.
+   * Value: 8 px.
    */
   slightlyRoundFull: 8,
   /**
@@ -207,8 +220,8 @@ export const radius = Object.freeze({
   /** Large app surfaces. Value: 2 px. */
   squareL: 2,
   /**
-   * Buttons, the search field and badges: a pill at the round level. Value: 2
-   * px.
+   * Buttons, the command search button and badges: a pill at the round level.
+   * Value: 2 px.
    */
   squareFull: 2,
 });
@@ -355,6 +368,11 @@ export const layout = Object.freeze({
   /** Width of a collapsed sidebar, with icons only. Value: 56 px. */
   sidebarWidthCollapsed: 56,
   /**
+   * Height of a sidebar item on pointer platforms; on touch platforms it is
+   * size.minTouchTarget. Value: 36 px.
+   */
+  sidebarItemHeight: 36,
+  /**
    * Window width from which a master-detail layout shows both panes side by
    * side. Value: 620 px.
    */
@@ -431,17 +449,17 @@ export const typography = Object.freeze({
    * Ubuntu, Cantarell, Roboto, Segoe UI, SF Pro Text, Noto Sans.
    */
   fontFamilyFallback: Object.freeze(["Ubuntu", "Cantarell", "Roboto", "Segoe UI", "SF Pro Text", "Noto Sans"]),
-  /** Page title (titleLarge). Value: 22 px. */
+  /** Page title; the size of the titleLarge style. Value: 22 px. */
   fontSizePageTitle: 22,
-  /** Section title (titleMedium). Value: 15 px. */
+  /** Section title; the size of the titleMedium style. Value: 15 px. */
   fontSizeSectionTitle: 15,
-  /** Large body text. Value: 16 px. */
+  /** Large body text; the size of the bodyLarge style. Value: 16 px. */
   fontSizeBodyLarge: 16,
-  /** Body text. Value: 14 px. */
+  /** Body text; the size of the bodyMedium style. Value: 14 px. */
   fontSizeBodyMedium: 14,
-  /** Small body text. Value: 13 px. */
+  /** Small body text; the size of the bodySmall style. Value: 13 px. */
   fontSizeBodySmall: 13,
-  /** Caption (labelSmall). Value: 12 px. */
+  /** Caption; the size of the labelSmall style. Value: 12 px. */
   fontSizeCaption: 12,
   /** Monospace text, such as code. Value: 12 px. */
   fontSizeMono: 12,

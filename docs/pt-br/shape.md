@@ -6,6 +6,11 @@ Os cantos são generosos por padrão, seguindo a escala de raios do desktop COSM
 
 Valores: [tokens de `radius`](../en/tokens.md#radius).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/guide-shape-spacing-dark-pt-br.svg">
+  <img alt="Raio de canto de cada passo nos três arredondamentos e espaço de cada passo nas três densidades" src="../img/guide-shape-spacing-light-pt-br.svg" width="100%">
+</picture>
+
 ## Degraus de raio
 
 | Degrau | Usado por | Arredondado (padrão) | Levemente arredondado | Quadrado |

@@ -31,6 +31,12 @@
 //! assert_eq!(texts.time_ago(3, TimeUnit::Minute), "há 3 minutos");
 //! ```
 
+#![doc(
+    html_logo_url = "https://raw.githubusercontent.com/oito2/oito2_ui/main/docs/img/icon-oito2_ui-256.png"
+)]
+#![doc(
+    html_favicon_url = "https://raw.githubusercontent.com/oito2/oito2_ui/main/docs/img/icon-oito2_ui-32.png"
+)]
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 

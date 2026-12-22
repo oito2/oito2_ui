@@ -6,6 +6,11 @@ Corners are generous by default, following the radius scale of the COSMIC deskto
 
 Values: [`radius` tokens](tokens.md#radius).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/guide-shape-spacing-dark.svg">
+  <img alt="Corner radius of each step at the three roundness levels, and spacing of each step at the three densities" src="../img/guide-shape-spacing-light.svg" width="100%">
+</picture>
+
 ## Radius steps
 
 | Step | Used by | Round (default) | Slightly round | Square |

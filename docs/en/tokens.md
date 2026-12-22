@@ -33,63 +33,63 @@ Colors: the brand accents, and the neutral, status and base syntax colors for li
 |---|---|---|
 | `color.accent.blue` | #008CFF | Blue, the brand action color and the default accent. |
 | `color.accent.cyan` | #12C6EE | Cyan, the brand's secondary blue. |
-| `color.accent.green` | #0FA358 | Green, a brand area color. |
-| `color.accent.orange` | #F2780F | Orange, a brand area color. |
-| `color.accent.purple` | #6A3DF0 | Purple, a brand area color. |
-| `color.accent.pink` | #EC2777 | Pink, a brand area color. |
+| `color.accent.green` | #0FA358 | Green, the brand color of the EDU area. |
+| `color.accent.orange` | #F2780F | Orange, the brand color of the LABS area. |
+| `color.accent.purple` | #6A3DF0 | Purple, the brand color of the GAMES area. |
+| `color.accent.pink` | #EC2777 | Pink, the brand color of the APPS area. |
 | `color.neutral.light.surface` | #FFFFFF | The default surface for content. |
 | `color.neutral.light.surfaceContainerLowest` | #FFFFFF | The lowest-emphasis container surface. |
 | `color.neutral.light.surfaceContainerLow` | #FAFBFB | A low-emphasis container surface. |
-| `color.neutral.light.surfaceContainer` | #F5F7F8 | The default container surface. |
+| `color.neutral.light.surfaceContainer` | #F5F7F8 | The default container surface; the brand color Off (#F5F7F8). |
 | `color.neutral.light.surfaceContainerHigh` | #F1F3F4 | A high-emphasis container surface. |
 | `color.neutral.light.surfaceContainerHighest` | #EBEEF0 | The highest-emphasis container surface. |
-| `color.neutral.light.titleBar` | #F5F7F8 | The window title bar background. |
-| `color.neutral.light.onSurface` | #0B1520 | Primary text and icons on any surface; 4.5:1 on every surface of the palette. |
-| `color.neutral.light.onSurfaceVariant` | #3B5466 | Secondary text and icons on any surface; 4.5:1 on every surface of the palette. |
+| `color.neutral.light.titleBar` | #F5F7F8 | The window title bar background; the brand color Off (#F5F7F8). |
+| `color.neutral.light.onSurface` | #0B1520 | Primary text and icons on any surface; 4.5:1 on every surface of the palette; the brand color Noite (#0B1520). |
+| `color.neutral.light.onSurfaceVariant` | #3B5466 | Secondary text and icons on any surface; 4.5:1 on every surface of the palette; the brand color Ardósia (#3B5466). |
 | `color.neutral.light.outline` | #7A8B9A | Borders of interactive components, such as input fields; 3:1 on every surface of the palette. |
 | `color.neutral.light.outlineVariant` | #E4E7EA | Decorative borders and dividers. |
-| `color.neutral.dark.surface` | #202428 | The default surface for content. |
+| `color.neutral.dark.surface` | #202428 | The default surface for content; the brand color Grafite (#202428). |
 | `color.neutral.dark.surfaceContainerLowest` | #171D24 | The lowest-emphasis container surface. |
 | `color.neutral.dark.surfaceContainerLow` | #22282D | A low-emphasis container surface. |
 | `color.neutral.dark.surfaceContainer` | #242C32 | The default container surface. |
 | `color.neutral.dark.surfaceContainerHigh` | #263037 | A high-emphasis container surface. |
 | `color.neutral.dark.surfaceContainerHighest` | #29343D | The highest-emphasis container surface. |
 | `color.neutral.dark.titleBar` | #22282D | The window title bar background. |
-| `color.neutral.dark.onSurface` | #F5F7F8 | Primary text and icons on any surface; 4.5:1 on every surface of the palette. |
-| `color.neutral.dark.onSurfaceVariant` | #B9C4CE | Secondary text and icons on any surface; 4.5:1 on every surface of the palette. |
-| `color.neutral.dark.outline` | #8796A4 | Borders of interactive components, such as input fields; 3:1 on every surface of the palette. |
+| `color.neutral.dark.onSurface` | #F5F7F8 | Primary text and icons on any surface; 4.5:1 on every surface of the palette; the brand color Off (#F5F7F8). |
+| `color.neutral.dark.onSurfaceVariant` | #B9C4CE | Secondary text and icons on any surface; 4.5:1 on every surface of the palette; the brand neutral b (#B9C4CE). |
+| `color.neutral.dark.outline` | #8796A4 | Borders of interactive components, such as input fields; 3:1 on every surface of the palette; the brand neutral a (#8796A4). |
 | `color.neutral.dark.outlineVariant` | #2B3842 | Decorative borders and dividers. |
 | `color.status.light.success` | #127A4E | Success messages and badges (base hue #18A267). |
 | `color.status.light.warning` | #90630C | Warning messages and badges (base hue #E09A12). |
 | `color.status.light.error` | #D21E24 | Error messages and badges (base hue #E5484D). |
 | `color.status.light.info` | #006CC4 | Information messages and badges (base hue: the brand action color #008CFF). |
-| `color.status.light.link` | `{color.status.light.info}`: #006CC4 | Links; the same color as info. |
+| `color.status.light.link` | `{color.status.light.info}`: #006CC4 | Link color where no accent applies; with an accent, links use the scheme's accent text color (semantic.link). |
 | `color.status.dark.success` | #1AB271 | Success messages and badges (base hue #18A267). |
 | `color.status.dark.warning` | #E09A12 | Warning messages and badges (base hue #E09A12). |
 | `color.status.dark.error` | #EC777B | Error messages and badges (base hue #E5484D). |
 | `color.status.dark.info` | #2BA0FF | Information messages and badges (base hue: the brand action color #008CFF). |
-| `color.status.dark.link` | `{color.status.dark.info}`: #2BA0FF | Links; the same color as info. |
+| `color.status.dark.link` | `{color.status.dark.info}`: #2BA0FF | Link color where no accent applies; with an accent, links use the scheme's accent text color (semantic.link). |
 | `color.syntax.light.foreground` | #202020 | Plain code text. |
 | `color.syntax.light.comment` | #77767B | Comments. |
-| `color.syntax.light.keyword` | #9141AC | Keywords. |
-| `color.syntax.light.string` | #26A269 | String literals. |
-| `color.syntax.light.number` | #C64600 | Number literals. |
-| `color.syntax.light.function` | #1C71D8 | Function names. |
-| `color.syntax.light.type` | #2190A4 | Type names. |
+| `color.syntax.light.keyword` | #6A3DF0 | Keywords: the brand purple of the GAMES area. |
+| `color.syntax.light.string` | #0FA358 | String literals: the brand green of the EDU area. |
+| `color.syntax.light.number` | #F2780F | Number literals: the brand orange of the LABS area. |
+| `color.syntax.light.function` | #008CFF | Function names: the brand action blue. |
+| `color.syntax.light.type` | #12C6EE | Type names: the brand cyan. |
 | `color.syntax.light.tag` | #C01C28 | Markup tags. |
 | `color.syntax.light.attribute` | #986A44 | Markup attributes. |
-| `color.syntax.light.constant` | #D56199 | Constants. |
+| `color.syntax.light.constant` | #EC2777 | Constants: the brand pink of the APPS area. |
 | `color.syntax.light.invalid` | #E01B24 | Invalid code. |
 | `color.syntax.dark.foreground` | #F7F7F7 | Plain code text. |
 | `color.syntax.dark.comment` | #9A9996 | Comments. |
-| `color.syntax.dark.keyword` | #DC8ADD | Keywords. |
-| `color.syntax.dark.string` | #8FF0A4 | String literals. |
-| `color.syntax.dark.number` | #FFA348 | Number literals. |
-| `color.syntax.dark.function` | #99C1F1 | Function names. |
-| `color.syntax.dark.type` | #93DDC2 | Type names. |
+| `color.syntax.dark.keyword` | #A983FF | Keywords: the brand purple of the GAMES area. |
+| `color.syntax.dark.string` | #6ED66B | String literals: the brand green of the EDU area. |
+| `color.syntax.dark.number` | #FFB547 | Number literals: the brand orange of the LABS area. |
+| `color.syntax.dark.function` | #008CFF | Function names: the brand action blue. |
+| `color.syntax.dark.type` | #12C6EE | Type names: the brand cyan. |
 | `color.syntax.dark.tag` | #F66151 | Markup tags. |
 | `color.syntax.dark.attribute` | #F9F06B | Markup attributes. |
-| `color.syntax.dark.constant` | #F49AC1 | Constants. |
+| `color.syntax.dark.constant` | #FF73A6 | Constants: the brand pink of the APPS area. |
 | `color.syntax.dark.invalid` | #FF7B63 | Invalid code. |
 
 ## radius
@@ -102,17 +102,17 @@ Corner radii per roundness profile (the COSMIC Roundness scale).
 | `radius.round.s` | 8 px | Text fields, navigation and sidebar items, chips, tooltips and islands. |
 | `radius.round.m` | 16 px | Cards, popovers, dialogs and sheets. |
 | `radius.round.l` | 32 px | Large app surfaces. |
-| `radius.round.full` | 9999 px | Buttons, the search field and badges: a pill at the round level. |
+| `radius.round.full` | 9999 px | Buttons, the command search button and badges: a pill at the round level. |
 | `radius.slightlyRound.xs` | 2 px | Check boxes, and menus and dropdown lists with their items. |
 | `radius.slightlyRound.s` | 8 px | Text fields, navigation and sidebar items, chips, tooltips and islands. |
 | `radius.slightlyRound.m` | 8 px | Cards, popovers, dialogs and sheets. |
 | `radius.slightlyRound.l` | 8 px | Large app surfaces. |
-| `radius.slightlyRound.full` | 8 px | Buttons, the search field and badges: a pill at the round level. |
+| `radius.slightlyRound.full` | 8 px | Buttons, the command search button and badges: a pill at the round level. |
 | `radius.square.xs` | 2 px | Check boxes, and menus and dropdown lists with their items. |
 | `radius.square.s` | 2 px | Text fields, navigation and sidebar items, chips, tooltips and islands. |
 | `radius.square.m` | 2 px | Cards, popovers, dialogs and sheets. |
 | `radius.square.l` | 2 px | Large app surfaces. |
-| `radius.square.full` | 2 px | Buttons, the search field and badges: a pill at the round level. |
+| `radius.square.full` | 2 px | Buttons, the command search button and badges: a pill at the round level. |
 
 ## spacing
 
@@ -190,6 +190,7 @@ Widths and breakpoints of the app layout: navigation rail, sidebar and master-de
 | `layout.railWidthExpanded` | 240 px | Width of an expanded navigation rail, with labels beside the icons. |
 | `layout.sidebarWidth` | 220 px | Default width of the sidebar. |
 | `layout.sidebarWidthCollapsed` | 56 px | Width of a collapsed sidebar, with icons only. |
+| `layout.sidebarItemHeight` | 36 px | Height of a sidebar item on pointer platforms; on touch platforms it is size.minTouchTarget. |
 | `layout.masterDetailBreakpoint` | 620 px | Window width from which a master-detail layout shows both panes side by side. |
 | `layout.masterPaneSize` | 280 px | Default width of the master pane. |
 | `layout.minPaneSize` | 180 px | Smallest width a resizable pane can take. |
@@ -233,12 +234,12 @@ Font families, sizes and weights, and the text style scale.
 | `typography.fontFamily.ui` | Inter | Interface font, bundled by the SDKs. |
 | `typography.fontFamily.mono` | JetBrains Mono | Monospace font for code, bundled by the SDKs. |
 | `typography.fontFamily.fallback` | Ubuntu, Cantarell, Roboto, Segoe UI, SF Pro Text, Noto Sans | System families used for glyphs the interface font lacks, in order. |
-| `typography.fontSize.pageTitle` | 22 px | Page title (titleLarge). |
-| `typography.fontSize.sectionTitle` | 15 px | Section title (titleMedium). |
-| `typography.fontSize.bodyLarge` | 16 px | Large body text. |
-| `typography.fontSize.bodyMedium` | 14 px | Body text. |
-| `typography.fontSize.bodySmall` | 13 px | Small body text. |
-| `typography.fontSize.caption` | 12 px | Caption (labelSmall). |
+| `typography.fontSize.pageTitle` | 22 px | Page title; the size of the titleLarge style. |
+| `typography.fontSize.sectionTitle` | 15 px | Section title; the size of the titleMedium style. |
+| `typography.fontSize.bodyLarge` | 16 px | Large body text; the size of the bodyLarge style. |
+| `typography.fontSize.bodyMedium` | 14 px | Body text; the size of the bodyMedium style. |
+| `typography.fontSize.bodySmall` | 13 px | Small body text; the size of the bodySmall style. |
+| `typography.fontSize.caption` | 12 px | Caption; the size of the labelSmall style. |
 | `typography.fontSize.mono` | 12 px | Monospace text, such as code. |
 | `typography.fontWeight.emphasis` | 600 | Weight of headlines, titles and labelLarge. |
 | `typography.scale.displayLarge` | Inter 400, 57 px, line height 1.12, letter spacing -0.25 px | The largest display text. |

@@ -32,7 +32,7 @@
         }
       },
       "full": {
-        "$description": "Buttons, the search field and badges: a pill at the round level.",
+        "$description": "Buttons, the command search button and badges: a pill at the round level.",
         "$value": {
           "value": 9999,
           "unit": "px"
@@ -69,7 +69,7 @@
         }
       },
       "full": {
-        "$description": "Buttons, the search field and badges: a pill at the round level.",
+        "$description": "Buttons, the command search button and badges: a pill at the round level.",
         "$value": {
           "value": 8,
           "unit": "px"
@@ -106,7 +106,7 @@
         }
       },
       "full": {
-        "$description": "Buttons, the search field and badges: a pill at the round level.",
+        "$description": "Buttons, the command search button and badges: a pill at the round level.",
         "$value": {
           "value": 2,
           "unit": "px"
@@ -477,6 +477,13 @@
         "unit": "px"
       },
       "$description": "Width of a collapsed sidebar, with icons only."
+    },
+    "sidebarItemHeight": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Height of a sidebar item on pointer platforms; on touch platforms it is size.minTouchTarget."
     },
     "masterDetailBreakpoint": {
       "$value": {

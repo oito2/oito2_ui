@@ -8,7 +8,7 @@ The visual values (colors, sizes, typography, motion) are not defined here: they
 
 ## Versions
 
-The specification has its own version, written in [`conformance/index.json`](../conformance/index.json) (`spec`). Until 1.0.0, an SDK whose minor version is 0.6 implements spec 0.6. Adding a rule, a suite or a case is a minor change, before and after 1.0.0; changing an expected value is a minor change before 1.0.0 and a major one after it.
+The specification has its own version, written in [`conformance/index.json`](../conformance/index.json) (`spec`). Until 1.0.0, an SDK whose minor version is 0.7 implements spec 0.7. Adding a rule, a suite or a case is a minor change, before and after 1.0.0, except that before 1.0.0 a patch MAY add a rule or cases that fix a defect of the current minor when no existing expected value changes; changing an expected value is a minor change before 1.0.0 and a major one after it.
 
 `index.json` also records where the vectors came from (`source`): they were first exported from the Flutter SDK, the validated reference implementation, with the versions of the libraries it used then.
 
@@ -82,6 +82,7 @@ These conventions hold in every rule unless the rule says otherwise:
 
 - The suites of spec 0.4.0 were exported from the Flutter SDK at the commit in `source` of `conformance/index.json`, with the dependency versions listed there; the color schemes depend on `material_color_utilities` 0.13.0.
 - `layout/*`, `shortcuts/parse`, `shortcuts/match`, `shortcuts/label` and `shortcuts/event-key` (spec 0.5.0) were exported from the Flutter SDK `main` branch of December 2026.
+- Written from this specification and checked with an independent reimplementation that reproduces every earlier expected value, to be confirmed by the Flutter SDK 0.7.0: the `chrome.selection`, `chrome.onSelection` and `chrome.islandOutline` members of `schemes/base` and `schemes/presets`, and the base syntax colors of `schemes/base` (spec 0.7.0).
 - Written from this specification and checked with independent reimplementations, to be confirmed by the Flutter SDK 0.6.0: `shortcuts/dispatch` (spec 0.6.0); the `password/strength` cases for passwords longer than 128 characters, for totals that reach a limit and for `Σ` and `İ`; the `shortcuts/event-key` cases for digit keys; the `shortcuts/label` cases for `windows`; and the `shortcuts/parse` cases for non-ASCII letters.
 
 ## Differences from the reference implementation
@@ -96,6 +97,11 @@ The Flutter SDK 0.3.1 differs from this specification in the points below. Its `
 - Week schedule: a locale without week data, such as `xx`, is refused instead of taking Monday.
 - `.gitignore` matching: `ignoreCase` compares with the case rules of regular expressions instead of ASCII case only.
 - Keyboard shortcuts: chords with Alt or Control and Alt are considered in text fields; Shift with a digit key is read as the character Linux reports; Meta is labelled `Super` on Windows.
+
+New in spec 0.7.0, coming with the Flutter SDK 0.7.0:
+
+- Color schemes: the selected sidebar item measures its text against the 4.5 target even in high contrast, and the navigation bar and rail tint their selection from `primary` instead of `primaryText`; there is no `chrome.selection`, `chrome.onSelection` or `chrome.islandOutline`, and islands have no border in high contrast.
+- Color schemes: the base syntax colors are the GNOME palette of spec 0.6.
 
 ## License
 
