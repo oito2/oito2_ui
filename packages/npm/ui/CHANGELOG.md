@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The version follows the OITO2 UI specification 0.8, which adds the focus rules and the selection colors over any background; the API is unchanged.
+
 ## [0.7.0] - 2026-12-22
 
 ### Added

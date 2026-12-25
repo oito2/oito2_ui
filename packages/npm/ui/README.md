@@ -38,7 +38,7 @@ console.log(forLocale("pt-BR").timeAgo(3, "minute")); // "há 3 minutos"
 
 ## Versions
 
-The version follows the OITO2 UI specification it implements: 0.7.x holds the tokens, texts and lists of spec 0.7.
+The version follows the OITO2 UI specification it implements: 0.8.x holds the tokens, texts and lists of spec 0.8.
 
 ## License
 

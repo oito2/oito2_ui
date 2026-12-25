@@ -51,7 +51,7 @@ In Flutter, wrap a color in `Color(Oito2ColorTokens.accentBlue)`.
 
 ## Versions
 
-The version follows the OITO2 UI specification it implements: 0.7.x holds the tokens, texts and lists of spec 0.7.
+The version follows the OITO2 UI specification it implements: 0.8.x holds the tokens, texts and lists of spec 0.8.
 
 ## License
 

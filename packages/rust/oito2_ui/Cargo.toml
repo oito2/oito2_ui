@@ -1,6 +1,6 @@
 [package]
 name = "oito2_ui"
-version = "0.7.0"
+version = "0.8.0"
 edition = "2024"
 rust-version = "1.85"
 description = "OITO2 UI design tokens, widget texts (en, pt-BR) and password word lists as Rust constants."

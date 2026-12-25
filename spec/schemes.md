@@ -171,7 +171,7 @@ The base scheme feeds the assembly (rules 12 to 35) with these values, where `<b
 
 ### Assembly: selection and island outline
 
-33. `chrome.selection`, the background of the selected item of a sidebar or of a navigation bar or rail, MUST be the blend (rule 5) of `semantic.primaryText` at opacity 0.12 (the token `opacity.selected`) over `chrome.frame`, quantized to 8 bits. It is measured quantized in rule 34.
+33. `chrome.selection`, the background of the selected item of a sidebar or of a navigation bar or rail ([Selection](#selection) gives it over other backgrounds), MUST be the blend (rule 5) of `semantic.primaryText` at opacity 0.12 (the token `opacity.selected`) over `chrome.frame`, quantized to 8 bits. It is measured quantized in rule 34.
 34. `chrome.onSelection`, the text and icon color of the selected item, MUST be ensure(`semantic.primaryText`, [`chrome.selection`], text target). With `highContrast` it reaches 7:1 on the selection.
 35. `chrome.islandOutline`, the 1 px border of an island against the frame, MUST be the resolved `colorScheme.outline` when `highContrast` is true, and `chrome.island` otherwise, so that the border disappears at the normal contrast level.
 
@@ -284,3 +284,41 @@ Vectors: [conformance/schemes/presets.json](../conformance/schemes/presets.json)
 8. Mixed colors (`secondary` and `border` of Dracula and Alucard, the surface ladder, `outline`) MUST stay unquantized through the assembly, as [Base schemes](#base-schemes) rule 1 requires; they are quantized only when written out.
 
 Reference implementation: oito2_ui_flutter, packages/oito2_ui_themes/lib/src/preset_roles.dart, `presetRoles`; packages/oito2_ui_themes/lib/src/theme_preset.dart, `Oito2ThemePreset`; packages/oito2_ui/lib/src/theme/color_theme.dart, `Oito2ColorTheme.fromRoles` and `Oito2ColorTheme._fromRoles`; packages/oito2_ui/lib/src/theme/color_roles.dart, `Oito2ColorRoles`.
+
+## Selection
+
+The selected item of a collection (a list, a tree, a table, the options of a select or an autocomplete field, the results of the command palette) and of a sidebar or a navigation bar or rail sits on a selection color drawn over the background it is on, and the keyboard focus adds a focus layer of the same color. This section gives those colors over any background of a scheme; over `chrome.frame` they are `chrome.selection` and `chrome.onSelection` ([Base schemes](#base-schemes) rules 33 and 34). A menu item has no selection color: its checked state is a check mark or a radio mark. Which items also draw a focus ring is in [focus.md](focus.md).
+
+Vectors: [conformance/schemes/selection.json](../conformance/schemes/selection.json)
+
+**Input**
+
+| Field | Format | Meaning |
+|---|---|---|
+| `scheme` | object | The scheme: the input of a [Base schemes](#base-schemes) case (`brightness`, `accent`, `highContrast`) or of a [Theme presets](#theme-presets) case (`preset`, `highContrast`) |
+| `background` | string | The scheme member the item is drawn on, as `<group>.<member>`. The vectors use `chrome.frame`, `chrome.island`, `colorScheme.surface`, `colorScheme.surfaceContainer` (the background of menus and popups) and `chrome.dialog` |
+
+**Output**
+
+An object with these members; every color is a string as defined in [Base schemes](#base-schemes) rule 3.
+
+| Member | Content |
+|---|---|
+| `background` | The background, the scheme member named by the input |
+| `selection` | The background of a selected item, and of a focused item that is not selected |
+| `onSelection` | The text and icon color on `selection` |
+| `focusedSelection` | The background of a selected item that has the keyboard focus |
+| `onFocusedSelection` | The text and icon color on `focusedSelection` |
+
+**Rules**
+
+1. `background` MUST be the resolved scheme member, with the unquantized channels that [Base schemes](#base-schemes) rule 1 keeps; it is quantized only when written out.
+2. `selection` MUST be the blend ([Base schemes](#base-schemes) rule 5) of `semantic.primaryText` at opacity 0.12 (the token `opacity.selected`) over `background`, quantized to 8 bits.
+3. The focus layer is `semantic.primaryText` at opacity 0.12 (the token `opacity.focus`). A focused item that is not selected MUST be the blend of the focus layer over `background`, quantized to 8 bits; since the two opacities are equal, it is `selection`, and its text uses `onSelection`.
+4. `focusedSelection` MUST be the blend of the focus layer over `selection`, the quantized color of rule 2, quantized to 8 bits. It is the color an SDK paints when it draws the focus layer over the selected item.
+5. `onSelection` MUST be ensure(`semantic.primaryText`, [`selection`], text target), and `onFocusedSelection` MUST be ensure(`semantic.primaryText`, [`focusedSelection`], text target), with the text target of [Base schemes](#base-schemes) rule 6 for the scheme's `highContrast`.
+6. When no color reaches the target, ensure returns black or white ([color.md](color.md#ensuring-a-contrast-target) rule 8). In some dark presets with `highContrast`, where `semantic.primaryText` is already white, the text then stays below 7:1 on the lighter backgrounds.
+7. With `background` `chrome.frame`, `selection` and `onSelection` MUST equal `chrome.selection` and `chrome.onSelection`.
+8. A selected item MUST also set its label in `typography.fontWeight.emphasis`, so that the selection does not rely on color alone; a focused item that is not selected keeps the regular weight.
+
+Reference implementation: none yet.

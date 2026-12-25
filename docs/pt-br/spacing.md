@@ -37,6 +37,7 @@ O usuário escolhe uma de três densidades, vindas do desktop COSMIC:
 - A densidade muda **apenas o espaçamento**: nunca raios, tamanhos de fonte ou alturas de controles.
 - O padrão é **padrão** (standard); no COSMIC a densidade segue o sistema, e em plataformas de toque é sempre padrão.
 - Um preenchimento de componente dado explicitamente pelo app continua fixo; caso contrário, segue a densidade.
+- Itens em diálogos, sheets e menus recuam com espaçamento fixo, `spacing.md` e `spacing.xs`; veja [Diálogos e sheets](layout.md#diálogos-e-sheets).
 
 ## Tamanhos
 

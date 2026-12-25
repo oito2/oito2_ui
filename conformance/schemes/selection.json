@@ -1,0 +1,4127 @@
+{
+  "suite": "schemes/selection",
+  "spec": "spec/schemes.md#selection",
+  "description": "The selected, focused and selected-and-focused item colors over the usual backgrounds of the base schemes and the theme presets.",
+  "cases": [
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "blue",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#22282D",
+        "selection": "#233646",
+        "onSelection": "#2EA1FF",
+        "focusedSelection": "#24435C",
+        "onFocusedSelection": "#54B2FF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "blue",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#29343D",
+        "selection": "#294154",
+        "onSelection": "#4FB0FF",
+        "focusedSelection": "#294C69",
+        "onFocusedSelection": "#70BFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "blue",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#202428",
+        "selection": "#213342",
+        "onSelection": "#2BA0FF",
+        "focusedSelection": "#224059",
+        "onFocusedSelection": "#4AAEFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "blue",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#242C32",
+        "selection": "#253A4B",
+        "onSelection": "#38A6FF",
+        "focusedSelection": "#264661",
+        "onFocusedSelection": "#5EB7FF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "blue",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#263037",
+        "selection": "#273D4F",
+        "onSelection": "#42AAFF",
+        "focusedSelection": "#274964",
+        "onFocusedSelection": "#66BAFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "blue",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#22282D",
+        "selection": "#2E3B46",
+        "onSelection": "#99D1FF",
+        "focusedSelection": "#384C5C",
+        "onFocusedSelection": "#CCE8FF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "blue",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#29343D",
+        "selection": "#344654",
+        "onSelection": "#BBE0FF",
+        "focusedSelection": "#3E5669",
+        "onFocusedSelection": "#EEF7FF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "blue",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#202428",
+        "selection": "#2C3842",
+        "onSelection": "#8FCDFF",
+        "focusedSelection": "#374959",
+        "onFocusedSelection": "#C2E4FF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "blue",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#242C32",
+        "selection": "#303F4B",
+        "onSelection": "#A4D6FF",
+        "focusedSelection": "#3A4F61",
+        "onFocusedSelection": "#D7EDFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "blue",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#263037",
+        "selection": "#31424F",
+        "onSelection": "#AEDAFF",
+        "focusedSelection": "#3B5264",
+        "onFocusedSelection": "#E1F1FF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "cyan",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#22282D",
+        "selection": "#203B44",
+        "onSelection": "#12C6EE",
+        "focusedSelection": "#1E4C58",
+        "onFocusedSelection": "#12C6EE"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "cyan",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#29343D",
+        "selection": "#264652",
+        "onSelection": "#12C6EE",
+        "focusedSelection": "#245565",
+        "onFocusedSelection": "#3FD1F1"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "cyan",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#202428",
+        "selection": "#1E3740",
+        "onSelection": "#12C6EE",
+        "focusedSelection": "#1D4855",
+        "onFocusedSelection": "#12C6EE"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "cyan",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#242C32",
+        "selection": "#223E49",
+        "onSelection": "#12C6EE",
+        "focusedSelection": "#204E5D",
+        "onFocusedSelection": "#14C7EE"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "cyan",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#263037",
+        "selection": "#24424D",
+        "onSelection": "#12C6EE",
+        "focusedSelection": "#225260",
+        "onFocusedSelection": "#2CCCF0"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "cyan",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#22282D",
+        "selection": "#253C45",
+        "onSelection": "#60D9F3",
+        "focusedSelection": "#284E5A",
+        "onFocusedSelection": "#B3EDF9"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "cyan",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#29343D",
+        "selection": "#2C4753",
+        "onSelection": "#97E6F7",
+        "focusedSelection": "#2E5866",
+        "onFocusedSelection": "#E1F8FD"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "cyan",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#202428",
+        "selection": "#243940",
+        "onSelection": "#50D5F2",
+        "focusedSelection": "#274B55",
+        "onFocusedSelection": "#A3E9F8"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "cyan",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#242C32",
+        "selection": "#274049",
+        "onSelection": "#73DEF5",
+        "focusedSelection": "#2A515D",
+        "onFocusedSelection": "#BFF0FA"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "cyan",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#263037",
+        "selection": "#29434D",
+        "onSelection": "#82E1F6",
+        "focusedSelection": "#2C5461",
+        "onFocusedSelection": "#CEF3FB"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "green",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#22282D",
+        "selection": "#203833",
+        "onSelection": "#10B361",
+        "focusedSelection": "#1E4738",
+        "onFocusedSelection": "#12C46A"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "green",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#29343D",
+        "selection": "#264341",
+        "onSelection": "#11C169",
+        "focusedSelection": "#235045",
+        "onFocusedSelection": "#13D272"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "green",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#202428",
+        "selection": "#1E352F",
+        "onSelection": "#10B160",
+        "focusedSelection": "#1C4435",
+        "onFocusedSelection": "#11BF68"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "green",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#242C32",
+        "selection": "#223C38",
+        "onSelection": "#11B864",
+        "focusedSelection": "#204A3D",
+        "onFocusedSelection": "#12C86D"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "green",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#263037",
+        "selection": "#233F3C",
+        "onSelection": "#11BD66",
+        "focusedSelection": "#214D40",
+        "onFocusedSelection": "#13CD6F"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "green",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#22282D",
+        "selection": "#203E36",
+        "onSelection": "#15E67D",
+        "focusedSelection": "#1F513E",
+        "onFocusedSelection": "#95F5C5"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "green",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#29343D",
+        "selection": "#264844",
+        "onSelection": "#61F1A9",
+        "focusedSelection": "#245A4A",
+        "onFocusedSelection": "#CFFBE5"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "green",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#202428",
+        "selection": "#1F3A32",
+        "onSelection": "#14E27B",
+        "focusedSelection": "#1E4E3A",
+        "onFocusedSelection": "#82F4BB"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "green",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#242C32",
+        "selection": "#22413A",
+        "onSelection": "#1DEB83",
+        "focusedSelection": "#205441",
+        "onFocusedSelection": "#A7F7CF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "green",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#263037",
+        "selection": "#24453F",
+        "onSelection": "#4AEF9C",
+        "focusedSelection": "#225746",
+        "onFocusedSelection": "#BAF9D9"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "orange",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#22282D",
+        "selection": "#3B3229",
+        "onSelection": "#F27B14",
+        "focusedSelection": "#513A26",
+        "onFocusedSelection": "#F4923D"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "orange",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#29343D",
+        "selection": "#413C37",
+        "onSelection": "#F48E36",
+        "focusedSelection": "#564332",
+        "onFocusedSelection": "#F6A158"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "orange",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#202428",
+        "selection": "#392E25",
+        "onSelection": "#F2780F",
+        "focusedSelection": "#4F3722",
+        "onFocusedSelection": "#F48B31"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "orange",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#242C32",
+        "selection": "#3D352E",
+        "onSelection": "#F37F1B",
+        "focusedSelection": "#533D2A",
+        "onFocusedSelection": "#F59644"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "orange",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#263037",
+        "selection": "#3E3932",
+        "onSelection": "#F3872A",
+        "focusedSelection": "#54412E",
+        "onFocusedSelection": "#F69D50"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "orange",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#22282D",
+        "selection": "#3C3936",
+        "onSelection": "#F9BF8D",
+        "focusedSelection": "#53483E",
+        "onFocusedSelection": "#FCE0C7"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "orange",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#29343D",
+        "selection": "#424344",
+        "onSelection": "#FBD2AF",
+        "focusedSelection": "#58504A",
+        "onFocusedSelection": "#FEF0E4"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "orange",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#202428",
+        "selection": "#3A3531",
+        "onSelection": "#F8B881",
+        "focusedSelection": "#514439",
+        "onFocusedSelection": "#FBD9BB"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "orange",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#242C32",
+        "selection": "#3D3C3A",
+        "onSelection": "#FAC597",
+        "focusedSelection": "#534A41",
+        "onFocusedSelection": "#FCE4CE"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "orange",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#263037",
+        "selection": "#3F403F",
+        "onSelection": "#FACBA3",
+        "focusedSelection": "#554E46",
+        "onFocusedSelection": "#FDEBDA"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "purple",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#22282D",
+        "selection": "#323445",
+        "onSelection": "#A88EF6",
+        "focusedSelection": "#403E5A",
+        "onFocusedSelection": "#B6A1F8"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "purple",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#29343D",
+        "selection": "#383E53",
+        "onSelection": "#B39CF7",
+        "focusedSelection": "#454767",
+        "onFocusedSelection": "#C1AFF9"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "purple",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#202428",
+        "selection": "#303041",
+        "onSelection": "#A489F6",
+        "focusedSelection": "#3E3B57",
+        "onFocusedSelection": "#B39CF7"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "purple",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#242C32",
+        "selection": "#33374A",
+        "onSelection": "#AB92F7",
+        "focusedSelection": "#41415F",
+        "onFocusedSelection": "#BAA5F8"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "purple",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#263037",
+        "selection": "#353B4E",
+        "onSelection": "#AF97F7",
+        "focusedSelection": "#424462",
+        "onFocusedSelection": "#BCA8F8"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "purple",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#22282D",
+        "selection": "#363946",
+        "onSelection": "#D2C4FB",
+        "focusedSelection": "#48485C",
+        "onFocusedSelection": "#E8E0FD"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "purple",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#29343D",
+        "selection": "#3C4454",
+        "onSelection": "#DFD5FC",
+        "focusedSelection": "#4D5268",
+        "onFocusedSelection": "#F6F4FE"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "purple",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#202428",
+        "selection": "#343641",
+        "onSelection": "#CDBDFA",
+        "focusedSelection": "#464657",
+        "onFocusedSelection": "#E4DCFD"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "purple",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#242C32",
+        "selection": "#383D4A",
+        "onSelection": "#D6C9FB",
+        "focusedSelection": "#494C5F",
+        "onFocusedSelection": "#EDE8FD"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "purple",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#263037",
+        "selection": "#3A404E",
+        "onSelection": "#DBD0FC",
+        "focusedSelection": "#4B4E63",
+        "onFocusedSelection": "#F1ECFE"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "pink",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#22282D",
+        "selection": "#3B303B",
+        "onSelection": "#F26FA4",
+        "focusedSelection": "#513747",
+        "onFocusedSelection": "#F487B3"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "pink",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#29343D",
+        "selection": "#413B49",
+        "onSelection": "#F484B2",
+        "focusedSelection": "#564154",
+        "onFocusedSelection": "#F69CC1"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "pink",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#202428",
+        "selection": "#392D37",
+        "onSelection": "#F26DA3",
+        "focusedSelection": "#4F3544",
+        "onFocusedSelection": "#F482B0"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "pink",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#242C32",
+        "selection": "#3D3440",
+        "onSelection": "#F376A9",
+        "focusedSelection": "#533B4C",
+        "onFocusedSelection": "#F58EB8"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "pink",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#263037",
+        "selection": "#3E3744",
+        "onSelection": "#F37DAD",
+        "focusedSelection": "#543D4F",
+        "onFocusedSelection": "#F592BB"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "pink",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#22282D",
+        "selection": "#3C3840",
+        "onSelection": "#F9B8D3",
+        "focusedSelection": "#534651",
+        "onFocusedSelection": "#FCDEEA"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "pink",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#29343D",
+        "selection": "#42424E",
+        "onSelection": "#FBCDE0",
+        "focusedSelection": "#584E5D",
+        "onFocusedSelection": "#FEEEF5"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "pink",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#202428",
+        "selection": "#3A343B",
+        "onSelection": "#F9B1CE",
+        "focusedSelection": "#51424C",
+        "onFocusedSelection": "#FBD4E4"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "pink",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#242C32",
+        "selection": "#3D3B44",
+        "onSelection": "#FABFD7",
+        "focusedSelection": "#534854",
+        "onFocusedSelection": "#FCE0EC"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "dark",
+          "accent": "pink",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#263037",
+        "selection": "#3F3F49",
+        "onSelection": "#FAC6DC",
+        "focusedSelection": "#554C58",
+        "onFocusedSelection": "#FDEAF2"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "blue",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#EBEEF0",
+        "selection": "#CFDEEB",
+        "onSelection": "#0062B2",
+        "focusedSelection": "#B6D0E6",
+        "onFocusedSelection": "#0058A0"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "blue",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FAFBFB",
+        "selection": "#DCEAF4",
+        "onSelection": "#0069BF",
+        "focusedSelection": "#C2DBEE",
+        "onFocusedSelection": "#005FAD"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "blue",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#E0EDF8",
+        "onSelection": "#006BC1",
+        "focusedSelection": "#C5DEF2",
+        "onFocusedSelection": "#0061B0"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "blue",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#F5F7F8",
+        "selection": "#D8E6F2",
+        "onSelection": "#0066BA",
+        "focusedSelection": "#BED7EC",
+        "onFocusedSelection": "#005DA8"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "blue",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#E0EDF8",
+        "onSelection": "#006BC1",
+        "focusedSelection": "#C5DEF2",
+        "onFocusedSelection": "#0061B0"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "blue",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#EBEEF0",
+        "selection": "#CFDBE5",
+        "onSelection": "#00437A",
+        "focusedSelection": "#B6CADB",
+        "onFocusedSelection": "#003866"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "blue",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FAFBFB",
+        "selection": "#DCE6EE",
+        "onSelection": "#004A87",
+        "focusedSelection": "#C2D4E3",
+        "onFocusedSelection": "#003F72"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "blue",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#E0EAF2",
+        "onSelection": "#004D8C",
+        "focusedSelection": "#C5D8E6",
+        "onFocusedSelection": "#004175"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "blue",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#F5F7F8",
+        "selection": "#D8E3EC",
+        "onSelection": "#004984",
+        "focusedSelection": "#BED1E1",
+        "onFocusedSelection": "#003C6D"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "blue",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#E0EAF2",
+        "onSelection": "#004D8C",
+        "focusedSelection": "#C5D8E6",
+        "onFocusedSelection": "#004175"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "cyan",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#EBEEF0",
+        "selection": "#D0DFE4",
+        "onSelection": "#09697F",
+        "focusedSelection": "#B8D2DA",
+        "onFocusedSelection": "#085F73"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "cyan",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FAFBFB",
+        "selection": "#DDEBEE",
+        "onSelection": "#0A7188",
+        "focusedSelection": "#C4DDE2",
+        "onFocusedSelection": "#09677C"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "cyan",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#E2EEF1",
+        "onSelection": "#0A738B",
+        "focusedSelection": "#C8DFE5",
+        "onFocusedSelection": "#09697F"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "cyan",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#F5F7F8",
+        "selection": "#D9E7EB",
+        "onSelection": "#096F86",
+        "focusedSelection": "#C0D9E0",
+        "onFocusedSelection": "#09657A"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "cyan",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#E2EEF1",
+        "onSelection": "#0A738B",
+        "focusedSelection": "#C8DFE5",
+        "onFocusedSelection": "#09697F"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "cyan",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#EBEEF0",
+        "selection": "#D0DCE0",
+        "onSelection": "#064A59",
+        "focusedSelection": "#B8CCD1",
+        "onFocusedSelection": "#053E4A"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "cyan",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FAFBFB",
+        "selection": "#DDE7E9",
+        "onSelection": "#075060",
+        "focusedSelection": "#C3D6D9",
+        "onFocusedSelection": "#064452"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "cyan",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#E1EBED",
+        "onSelection": "#075465",
+        "focusedSelection": "#C7D9DD",
+        "onFocusedSelection": "#064654"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "cyan",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#F5F7F8",
+        "selection": "#D8E4E7",
+        "onSelection": "#064E5D",
+        "focusedSelection": "#BFD3D8",
+        "onFocusedSelection": "#05424F"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "cyan",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#E1EBED",
+        "onSelection": "#075465",
+        "focusedSelection": "#C7D9DD",
+        "onFocusedSelection": "#064654"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "green",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#EBEEF0",
+        "selection": "#D0E0DB",
+        "onSelection": "#0A6F3D",
+        "focusedSelection": "#B8D4C9",
+        "onFocusedSelection": "#096436"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "green",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FAFBFB",
+        "selection": "#DDECE5",
+        "onSelection": "#0B7640",
+        "focusedSelection": "#C4DED2",
+        "onFocusedSelection": "#0A6D3B"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "green",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#E2EFE8",
+        "onSelection": "#0B7B43",
+        "focusedSelection": "#C8E1D4",
+        "onFocusedSelection": "#0A6F3D"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "green",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#F5F7F8",
+        "selection": "#D9E8E2",
+        "onSelection": "#0B7640",
+        "focusedSelection": "#C0DBCF",
+        "onFocusedSelection": "#096839"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "green",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#E2EFE8",
+        "onSelection": "#0B7B43",
+        "focusedSelection": "#C8E1D4",
+        "onFocusedSelection": "#0A6F3D"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "green",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#EBEEF0",
+        "selection": "#D0DCD9",
+        "onSelection": "#074D29",
+        "focusedSelection": "#B8CDC5",
+        "onFocusedSelection": "#064123"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "green",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FAFBFB",
+        "selection": "#DDE8E3",
+        "onSelection": "#08562E",
+        "focusedSelection": "#C3D7CE",
+        "onFocusedSelection": "#064827"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "green",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#E1EBE6",
+        "onSelection": "#08562E",
+        "focusedSelection": "#C7DAD0",
+        "onFocusedSelection": "#074B28"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "green",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#F5F7F8",
+        "selection": "#D9E4E0",
+        "onSelection": "#07522C",
+        "focusedSelection": "#C0D4CB",
+        "onFocusedSelection": "#064626"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "green",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#E1EBE6",
+        "onSelection": "#08562E",
+        "focusedSelection": "#C7DAD0",
+        "onFocusedSelection": "#074B28"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "orange",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#EBEEF0",
+        "selection": "#E3DCD4",
+        "onSelection": "#9A4C08",
+        "focusedSelection": "#DCCCBC",
+        "onFocusedSelection": "#8C4507"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "orange",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FAFBFB",
+        "selection": "#F1E7DE",
+        "onSelection": "#A45009",
+        "focusedSelection": "#E9D5C4",
+        "onFocusedSelection": "#954908"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "orange",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#F5EAE1",
+        "onSelection": "#A95309",
+        "focusedSelection": "#ECD8C7",
+        "onFocusedSelection": "#984A08"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "orange",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#F5F7F8",
+        "selection": "#ECE3DB",
+        "onSelection": "#A14F08",
+        "focusedSelection": "#E4D2C2",
+        "onFocusedSelection": "#934808"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "orange",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#F5EAE1",
+        "onSelection": "#A95309",
+        "focusedSelection": "#ECD8C7",
+        "onFocusedSelection": "#984A08"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "orange",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#EBEEF0",
+        "selection": "#DED9D4",
+        "onSelection": "#6A3406",
+        "focusedSelection": "#D2C6BB",
+        "onFocusedSelection": "#592C05"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "orange",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FAFBFB",
+        "selection": "#EBE4DE",
+        "onSelection": "#763A07",
+        "focusedSelection": "#DED0C4",
+        "onFocusedSelection": "#623106"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "orange",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#EFE8E1",
+        "onSelection": "#783C07",
+        "focusedSelection": "#E1D4C7",
+        "onFocusedSelection": "#673306"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "orange",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#F5F7F8",
+        "selection": "#E7E1DB",
+        "onSelection": "#713806",
+        "focusedSelection": "#DACDC2",
+        "onFocusedSelection": "#603005"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "orange",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#EFE8E1",
+        "onSelection": "#783C07",
+        "focusedSelection": "#E1D4C7",
+        "onFocusedSelection": "#673306"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "purple",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#EBEEF0",
+        "selection": "#DCD9F0",
+        "onSelection": "#6536EF",
+        "focusedSelection": "#CEC6F0",
+        "onFocusedSelection": "#5623EE"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "purple",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FAFBFB",
+        "selection": "#E9E4FA",
+        "onSelection": "#6A3DF0",
+        "focusedSelection": "#DAD0F9",
+        "onFocusedSelection": "#5F2FEF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "purple",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#EDE8FD",
+        "onSelection": "#6A3DF0",
+        "focusedSelection": "#DDD3FB",
+        "onFocusedSelection": "#6334EF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "purple",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#F5F7F8",
+        "selection": "#E4E1F7",
+        "onSelection": "#6A3DF0",
+        "focusedSelection": "#D5CDF6",
+        "onFocusedSelection": "#5D2CEF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "purple",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#EDE8FD",
+        "onSelection": "#6A3DF0",
+        "focusedSelection": "#DDD3FB",
+        "onFocusedSelection": "#6334EF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "purple",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#EBEEF0",
+        "selection": "#D8D4EF",
+        "onSelection": "#3D0FC4",
+        "focusedSelection": "#C7BDEE",
+        "onFocusedSelection": "#320CA1"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "purple",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FAFBFB",
+        "selection": "#E5DFF9",
+        "onSelection": "#4311D7",
+        "focusedSelection": "#D2C6F7",
+        "onFocusedSelection": "#370EB1"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "purple",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#E9E3FC",
+        "onSelection": "#4511DE",
+        "focusedSelection": "#D6CAFA",
+        "onFocusedSelection": "#390EB8"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "purple",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#F5F7F8",
+        "selection": "#E0DCF6",
+        "onSelection": "#4210D2",
+        "focusedSelection": "#CEC4F5",
+        "onFocusedSelection": "#360DAC"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "purple",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#E9E3FC",
+        "onSelection": "#4511DE",
+        "focusedSelection": "#D6CAFA",
+        "onFocusedSelection": "#390EB8"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "pink",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#EBEEF0",
+        "selection": "#E8D4DF",
+        "onSelection": "#B91054",
+        "focusedSelection": "#E5BDD0",
+        "onFocusedSelection": "#A30E4B"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "pink",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FAFBFB",
+        "selection": "#F5DFE8",
+        "onSelection": "#C7115B",
+        "focusedSelection": "#F1C6D8",
+        "onFocusedSelection": "#B10F51"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "pink",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#F9E3EC",
+        "onSelection": "#CB125D",
+        "focusedSelection": "#F4CADB",
+        "onFocusedSelection": "#B41052"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "pink",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#F5F7F8",
+        "selection": "#F1DCE6",
+        "onSelection": "#C4115A",
+        "focusedSelection": "#EDC4D6",
+        "onFocusedSelection": "#AD0F4F"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "pink",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#F9E3EC",
+        "onSelection": "#CB125D",
+        "focusedSelection": "#F4CADB",
+        "onFocusedSelection": "#B41052"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "pink",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#EBEEF0",
+        "selection": "#E1D3DC",
+        "onSelection": "#800C3B",
+        "focusedSelection": "#D8BBCA",
+        "onFocusedSelection": "#690A30"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "pink",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FAFBFB",
+        "selection": "#EEDFE5",
+        "onSelection": "#8E0D42",
+        "focusedSelection": "#E4C6D2",
+        "onFocusedSelection": "#770B37"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "pink",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#F3E2E9",
+        "onSelection": "#930D44",
+        "focusedSelection": "#E8C9D6",
+        "onFocusedSelection": "#7C0B39"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "pink",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#F5F7F8",
+        "selection": "#EADBE3",
+        "onSelection": "#8A0D3F",
+        "focusedSelection": "#E0C2D0",
+        "onFocusedSelection": "#720A35"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "brightness": "light",
+          "accent": "pink",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFFFF",
+        "selection": "#F3E2E9",
+        "onSelection": "#930D44",
+        "focusedSelection": "#E8C9D6",
+        "onFocusedSelection": "#7C0B39"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestLight",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#EFEBD4",
+        "selection": "#DEDCBB",
+        "onSelection": "#5A6601",
+        "focusedSelection": "#CFCFA5",
+        "onFocusedSelection": "#515C01"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestLight",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#F4F0D9",
+        "selection": "#E2E0BF",
+        "onSelection": "#5A6601",
+        "focusedSelection": "#D3D2A8",
+        "onFocusedSelection": "#515C01"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestLight",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FDF6E3",
+        "selection": "#EAE6C8",
+        "onSelection": "#5F6B01",
+        "focusedSelection": "#DAD8B0",
+        "onFocusedSelection": "#566101"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestLight",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#FAF4E0",
+        "selection": "#E8E4C5",
+        "onSelection": "#5F6B01",
+        "focusedSelection": "#D8D6AD",
+        "onFocusedSelection": "#566101"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestLight",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FDF6E3",
+        "selection": "#EAE6C8",
+        "onSelection": "#5F6B01",
+        "focusedSelection": "#DAD8B0",
+        "onFocusedSelection": "#566101"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestLight",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#EFEBD4",
+        "selection": "#DBD9BB",
+        "onSelection": "#3D4501",
+        "focusedSelection": "#C9C9A5",
+        "onFocusedSelection": "#323901"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestLight",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#F4F0D9",
+        "selection": "#DFDDBF",
+        "onSelection": "#3F4801",
+        "focusedSelection": "#CDCCA8",
+        "onFocusedSelection": "#343B01"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestLight",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FDF6E3",
+        "selection": "#E7E2C8",
+        "onSelection": "#414A01",
+        "focusedSelection": "#D4D1B0",
+        "onFocusedSelection": "#394001"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestLight",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#FAF4E0",
+        "selection": "#E5E1C5",
+        "onSelection": "#414A01",
+        "focusedSelection": "#D2D0AD",
+        "onFocusedSelection": "#394001"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestLight",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FDF6E3",
+        "selection": "#E7E2C8",
+        "onSelection": "#414A01",
+        "focusedSelection": "#D4D1B0",
+        "onFocusedSelection": "#394001"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestDark",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#232A2E",
+        "selection": "#333C38",
+        "onSelection": "#A7C080",
+        "focusedSelection": "#414C41",
+        "onFocusedSelection": "#A8C182"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestDark",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#343F44",
+        "selection": "#424E4B",
+        "onSelection": "#ACC387",
+        "focusedSelection": "#4E5C51",
+        "onFocusedSelection": "#C5D5AB"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestDark",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#2D353B",
+        "selection": "#3C4643",
+        "onSelection": "#A7C080",
+        "focusedSelection": "#49554A",
+        "onFocusedSelection": "#B8CC98"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestDark",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#2F383E",
+        "selection": "#3E4946",
+        "onSelection": "#A7C080",
+        "focusedSelection": "#4B574D",
+        "onFocusedSelection": "#BCCF9F"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestDark",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#323C41",
+        "selection": "#404C49",
+        "onSelection": "#A8C182",
+        "focusedSelection": "#4C5A50",
+        "onFocusedSelection": "#C0D2A4"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestDark",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#232A2E",
+        "selection": "#373F3D",
+        "onSelection": "#C6D6AC",
+        "focusedSelection": "#48514A",
+        "onFocusedSelection": "#E9EFDF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestDark",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#343F44",
+        "selection": "#465150",
+        "onSelection": "#E9EFDF",
+        "focusedSelection": "#55615B",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestDark",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#2D353B",
+        "selection": "#3F4849",
+        "onSelection": "#D8E3C6",
+        "focusedSelection": "#4F5955",
+        "onFocusedSelection": "#FBFCF9"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestDark",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#2F383E",
+        "selection": "#414B4B",
+        "onSelection": "#DDE7CE",
+        "focusedSelection": "#515C57",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "everforestDark",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#323C41",
+        "selection": "#434E4E",
+        "onSelection": "#E3EBD7",
+        "focusedSelection": "#535E59",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePine",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#191724",
+        "selection": "#1E2636",
+        "onSelection": "#3F96B9",
+        "focusedSelection": "#223346",
+        "onFocusedSelection": "#50A3C4"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePine",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#26233A",
+        "selection": "#293149",
+        "onSelection": "#50A3C4",
+        "focusedSelection": "#2C3D56",
+        "onFocusedSelection": "#69B0CC"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePine",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#1F1D2E",
+        "selection": "#232C3F",
+        "onSelection": "#459DC0",
+        "focusedSelection": "#26394E",
+        "onFocusedSelection": "#5EAAC8"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePine",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#211F32",
+        "selection": "#252D42",
+        "onSelection": "#479EC0",
+        "focusedSelection": "#283A50",
+        "onFocusedSelection": "#60ABC9"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePine",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#242136",
+        "selection": "#272F46",
+        "onSelection": "#4DA1C2",
+        "focusedSelection": "#2A3B54",
+        "onFocusedSelection": "#64ADCA"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePine",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#191724",
+        "selection": "#252A39",
+        "onSelection": "#85BED5",
+        "focusedSelection": "#2F3B4B",
+        "onFocusedSelection": "#ABD2E2"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePine",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#26233A",
+        "selection": "#30354C",
+        "onSelection": "#A1CDDF",
+        "focusedSelection": "#39455C",
+        "onFocusedSelection": "#C7E1EC"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePine",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#1F1D2E",
+        "selection": "#2A3042",
+        "onSelection": "#92C5DA",
+        "focusedSelection": "#344053",
+        "onFocusedSelection": "#B8D9E7"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePine",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#211F32",
+        "selection": "#2C3145",
+        "onSelection": "#96C7DB",
+        "focusedSelection": "#354156",
+        "onFocusedSelection": "#BCDBE8"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePine",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#242136",
+        "selection": "#2E3349",
+        "onSelection": "#9BCADD",
+        "focusedSelection": "#374359",
+        "onFocusedSelection": "#C1DEEA"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineMoon",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#232136",
+        "selection": "#2B3248",
+        "onSelection": "#63ABC8",
+        "focusedSelection": "#324157",
+        "onFocusedSelection": "#74B4CE"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineMoon",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#393552",
+        "selection": "#3E4360",
+        "onSelection": "#7FBAD2",
+        "focusedSelection": "#424F6C",
+        "onFocusedSelection": "#9AC8DB"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineMoon",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#2A273F",
+        "selection": "#31374F",
+        "onSelection": "#63ABC8",
+        "focusedSelection": "#37455E",
+        "onFocusedSelection": "#7FBAD2"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineMoon",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#2F2C45",
+        "selection": "#353B55",
+        "onSelection": "#6BAFCB",
+        "focusedSelection": "#3B4863",
+        "onFocusedSelection": "#87BED5"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineMoon",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#34304C",
+        "selection": "#3A3F5B",
+        "onSelection": "#76B5CF",
+        "focusedSelection": "#3F4C68",
+        "onFocusedSelection": "#92C4D9"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineMoon",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#232136",
+        "selection": "#33364A",
+        "onSelection": "#A7CFE0",
+        "focusedSelection": "#41485C",
+        "onFocusedSelection": "#D0E6EF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineMoon",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#393552",
+        "selection": "#464763",
+        "onSelection": "#D2E7EF",
+        "focusedSelection": "#525772",
+        "onFocusedSelection": "#FEFEFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineMoon",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#2A273F",
+        "selection": "#393B52",
+        "onSelection": "#B2D5E4",
+        "focusedSelection": "#464D63",
+        "onFocusedSelection": "#E0EEF4"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineMoon",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#2F2C45",
+        "selection": "#3D3F58",
+        "onSelection": "#BEDBE8",
+        "focusedSelection": "#4A5068",
+        "onFocusedSelection": "#E9F3F7"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineMoon",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#34304C",
+        "selection": "#42435D",
+        "onSelection": "#C9E2EC",
+        "focusedSelection": "#4E546D",
+        "onFocusedSelection": "#F4F9FB"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineDawn",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#F2E9E1",
+        "selection": "#DADAD6",
+        "onSelection": "#27667F",
+        "focusedSelection": "#C5CCCC",
+        "onFocusedSelection": "#235C73"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineDawn",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FAF4ED",
+        "selection": "#E1E3E0",
+        "onSelection": "#286983",
+        "focusedSelection": "#CBD4D5",
+        "onFocusedSelection": "#256179"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineDawn",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFAF3",
+        "selection": "#E5E9E6",
+        "onSelection": "#286983",
+        "focusedSelection": "#CEDADA",
+        "onFocusedSelection": "#26647D"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineDawn",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#FBF4ED",
+        "selection": "#E1E4E0",
+        "onSelection": "#286983",
+        "focusedSelection": "#CBD5D5",
+        "onFocusedSelection": "#256179"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineDawn",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFAF3",
+        "selection": "#E5E9E6",
+        "onSelection": "#286983",
+        "focusedSelection": "#CEDADA",
+        "onFocusedSelection": "#26647D"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineDawn",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#F2E9E1",
+        "selection": "#D9D7D2",
+        "onSelection": "#1B4556",
+        "focusedSelection": "#C3C7C5",
+        "onFocusedSelection": "#163A49"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineDawn",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FAF4ED",
+        "selection": "#E0E1DD",
+        "onSelection": "#1D4B5E",
+        "focusedSelection": "#C9D0CF",
+        "onFocusedSelection": "#194051"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineDawn",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFAF3",
+        "selection": "#E4E6E2",
+        "onSelection": "#1E4E62",
+        "focusedSelection": "#CCD4D3",
+        "onFocusedSelection": "#1A4355"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineDawn",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#FBF4ED",
+        "selection": "#E0E1DD",
+        "onSelection": "#1D4B5E",
+        "focusedSelection": "#C9D0CF",
+        "onFocusedSelection": "#194051"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "rosePineDawn",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFAF3",
+        "selection": "#E4E6E2",
+        "onSelection": "#1E4E62",
+        "focusedSelection": "#CCD4D3",
+        "onFocusedSelection": "#1A4355"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordDark",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#2E3440",
+        "selection": "#3A4552",
+        "onSelection": "#8FC4D3",
+        "focusedSelection": "#445461",
+        "onFocusedSelection": "#9ECCD9"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordDark",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#434C5E",
+        "selection": "#4C5A6C",
+        "onSelection": "#B0D5E0",
+        "focusedSelection": "#546778",
+        "onFocusedSelection": "#CFE6EC"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordDark",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#3B4252",
+        "selection": "#455261",
+        "onSelection": "#9CCBD8",
+        "focusedSelection": "#4E606F",
+        "onFocusedSelection": "#BDDCE5"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordDark",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#3E4556",
+        "selection": "#475565",
+        "onSelection": "#A3CFDB",
+        "focusedSelection": "#506272",
+        "onFocusedSelection": "#C2DFE7"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordDark",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#40495A",
+        "selection": "#4A5769",
+        "onSelection": "#A9D2DD",
+        "focusedSelection": "#526476",
+        "onFocusedSelection": "#C8E2E9"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordDark",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#2E3440",
+        "selection": "#424A55",
+        "onSelection": "#D8EBF0",
+        "focusedSelection": "#545D68",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordDark",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#434C5E",
+        "selection": "#555F70",
+        "onSelection": "#FFFFFF",
+        "focusedSelection": "#65707F",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordDark",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#3B4252",
+        "selection": "#4E5665",
+        "onSelection": "#F5FAFB",
+        "focusedSelection": "#5F6876",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordDark",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#3E4556",
+        "selection": "#505968",
+        "onSelection": "#FFFFFF",
+        "focusedSelection": "#606B78",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordDark",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#40495A",
+        "selection": "#535C6C",
+        "onSelection": "#FFFFFF",
+        "focusedSelection": "#636D7C",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordLight",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#D8DEE9",
+        "selection": "#C7CFDD",
+        "onSelection": "#405A7C",
+        "focusedSelection": "#B8C2D3",
+        "onFocusedSelection": "#39506E"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordLight",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#ECEFF4",
+        "selection": "#D8DEE7",
+        "onSelection": "#466387",
+        "focusedSelection": "#C7CFDC",
+        "onFocusedSelection": "#405A7C"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordLight",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#E5E9F0",
+        "selection": "#D2D9E4",
+        "onSelection": "#446084",
+        "focusedSelection": "#C1CBD9",
+        "onFocusedSelection": "#3D5777"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordLight",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#E1E5EE",
+        "selection": "#CED6E2",
+        "onSelection": "#435E81",
+        "focusedSelection": "#BEC8D7",
+        "onFocusedSelection": "#3D5575"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordLight",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#E5E9F0",
+        "selection": "#D2D9E4",
+        "onSelection": "#446084",
+        "focusedSelection": "#C1CBD9",
+        "onFocusedSelection": "#3D5777"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordLight",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#D8DEE9",
+        "selection": "#C4CCD9",
+        "onSelection": "#293B4F",
+        "focusedSelection": "#B2BCCA",
+        "onFocusedSelection": "#212F40"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordLight",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#ECEFF4",
+        "selection": "#D6DBE2",
+        "onSelection": "#30455D",
+        "focusedSelection": "#C2C9D2",
+        "onFocusedSelection": "#28394E"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordLight",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#E5E9F0",
+        "selection": "#D0D6DF",
+        "onSelection": "#2F4259",
+        "focusedSelection": "#BDC5D0",
+        "onFocusedSelection": "#263649"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordLight",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#E1E5EE",
+        "selection": "#CCD2DD",
+        "onSelection": "#2C3E54",
+        "focusedSelection": "#BAC1CE",
+        "onFocusedSelection": "#243345"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "nordLight",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#E5E9F0",
+        "selection": "#D0D6DF",
+        "onSelection": "#2F4259",
+        "focusedSelection": "#BDC5D0",
+        "onFocusedSelection": "#263649"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "dracula",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#282A36",
+        "selection": "#3E3E4E",
+        "onSelection": "#E2CFFC",
+        "focusedSelection": "#524F63",
+        "onFocusedSelection": "#E2CFFC"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "dracula",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#5A5C6C",
+        "selection": "#6A6A7D",
+        "onSelection": "#F3ECFE",
+        "focusedSelection": "#78768C",
+        "onFocusedSelection": "#100224"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "dracula",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#44475A",
+        "selection": "#57576D",
+        "onSelection": "#E2CFFC",
+        "focusedSelection": "#68657E",
+        "onFocusedSelection": "#EEE2FD"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "dracula",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#4B4E60",
+        "selection": "#5D5E73",
+        "onSelection": "#E5D4FC",
+        "focusedSelection": "#6D6C83",
+        "onFocusedSelection": "#F6F1FE"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "dracula",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#525566",
+        "selection": "#646478",
+        "onSelection": "#ECE0FD",
+        "focusedSelection": "#737188",
+        "onFocusedSelection": "#FCFAFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "dracula",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#282A36",
+        "selection": "#42444E",
+        "onSelection": "#FFFFFF",
+        "focusedSelection": "#595A63",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "dracula",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#5A5C6C",
+        "selection": "#6D707E",
+        "onSelection": "#FFFFFF",
+        "focusedSelection": "#7F818D",
+        "onFocusedSelection": "#000000"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "dracula",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#44475A",
+        "selection": "#5A5D6E",
+        "onSelection": "#FFFFFF",
+        "focusedSelection": "#6E707F",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "dracula",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#4B4E60",
+        "selection": "#616373",
+        "onSelection": "#FFFFFF",
+        "focusedSelection": "#747684",
+        "onFocusedSelection": "#000000"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "dracula",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#525566",
+        "selection": "#676A79",
+        "onSelection": "#FFFFFF",
+        "focusedSelection": "#797C89",
+        "onFocusedSelection": "#000000"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "alucard",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#F2EEDF",
+        "selection": "#E1DADC",
+        "onSelection": "#644AC9",
+        "focusedSelection": "#D2C9DA",
+        "onFocusedSelection": "#583CC5"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "alucard",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FFFBEB",
+        "selection": "#ECE6E7",
+        "onSelection": "#644AC9",
+        "focusedSelection": "#DCD3E3",
+        "onFocusedSelection": "#5F44C7"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "alucard",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFBEB",
+        "selection": "#ECE6E7",
+        "onSelection": "#644AC9",
+        "focusedSelection": "#DCD3E3",
+        "onFocusedSelection": "#5F44C7"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "alucard",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#FBF7E7",
+        "selection": "#E8E2E3",
+        "onSelection": "#644AC9",
+        "focusedSelection": "#D8D0E0",
+        "onFocusedSelection": "#5D42C7"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "alucard",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFBEB",
+        "selection": "#ECE6E7",
+        "onSelection": "#644AC9",
+        "focusedSelection": "#DCD3E3",
+        "onFocusedSelection": "#5F44C7"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "alucard",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#F2EEDF",
+        "selection": "#DED8DA",
+        "onSelection": "#462E9C",
+        "focusedSelection": "#CDC5D6",
+        "onFocusedSelection": "#392681"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "alucard",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#FFFBEB",
+        "selection": "#EAE3E5",
+        "onSelection": "#4C32AA",
+        "focusedSelection": "#D8CEDF",
+        "onFocusedSelection": "#402B91"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "alucard",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#FFFBEB",
+        "selection": "#EAE3E5",
+        "onSelection": "#4C32AA",
+        "focusedSelection": "#D8CEDF",
+        "onFocusedSelection": "#402B91"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "alucard",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#FBF7E7",
+        "selection": "#E6DFE1",
+        "onSelection": "#4A31A6",
+        "focusedSelection": "#D4CBDC",
+        "onFocusedSelection": "#3E298B"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "alucard",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#FFFBEB",
+        "selection": "#EAE3E5",
+        "onSelection": "#4C32AA",
+        "focusedSelection": "#D8CEDF",
+        "onFocusedSelection": "#402B91"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinLatte",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#CCD0DA",
+        "selection": "#C1B9DC",
+        "onSelection": "#6211CD",
+        "focusedSelection": "#B7A5DE",
+        "onFocusedSelection": "#550EB1"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinLatte",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#E6E9EF",
+        "selection": "#D8CFEF",
+        "onSelection": "#7113EC",
+        "focusedSelection": "#CCB8EF",
+        "onFocusedSelection": "#6511D2"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinLatte",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#EFF1F5",
+        "selection": "#E0D6F4",
+        "onSelection": "#7113EC",
+        "focusedSelection": "#D3BFF3",
+        "onFocusedSelection": "#6A12DE"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinLatte",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#E3E6EC",
+        "selection": "#D6CDEC",
+        "onSelection": "#7113EC",
+        "focusedSelection": "#CAB7EC",
+        "onFocusedSelection": "#6311D0"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinLatte",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#EFF1F5",
+        "selection": "#E0D6F4",
+        "onSelection": "#7113EC",
+        "focusedSelection": "#D3BFF3",
+        "onFocusedSelection": "#6A12DE"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinLatte",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#CCD0DA",
+        "selection": "#BDB9D4",
+        "onSelection": "#3E0A82",
+        "focusedSelection": "#B0A4CE",
+        "onFocusedSelection": "#2C075C"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinLatte",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#E6E9EF",
+        "selection": "#D4CFE6",
+        "onSelection": "#4F0DA5",
+        "focusedSelection": "#C4B8DE",
+        "onFocusedSelection": "#3F0A84"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinLatte",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#EFF1F5",
+        "selection": "#DCD6EB",
+        "onSelection": "#4F0DA5",
+        "focusedSelection": "#CBBEE3",
+        "onFocusedSelection": "#450B90"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinLatte",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#E3E6EC",
+        "selection": "#D2CCE3",
+        "onSelection": "#4E0DA3",
+        "focusedSelection": "#C2B5DC",
+        "onFocusedSelection": "#3D0A7F"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinLatte",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#EFF1F5",
+        "selection": "#DCD6EB",
+        "onSelection": "#4F0DA5",
+        "focusedSelection": "#CBBEE3",
+        "onFocusedSelection": "#450B90"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinFrappe",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#292C3C",
+        "selection": "#3D3A51",
+        "onSelection": "#CDA4E8",
+        "focusedSelection": "#4E4763",
+        "onFocusedSelection": "#D3AEEB"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinFrappe",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#414559",
+        "selection": "#52506A",
+        "onSelection": "#DABCEE",
+        "focusedSelection": "#615A79",
+        "onFocusedSelection": "#E6D1F3"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinFrappe",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#303446",
+        "selection": "#434159",
+        "onSelection": "#CDA4E8",
+        "focusedSelection": "#544D6A",
+        "onFocusedSelection": "#D8B8ED"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinFrappe",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#363A4C",
+        "selection": "#48465F",
+        "onSelection": "#CFA8E9",
+        "focusedSelection": "#58516F",
+        "onFocusedSelection": "#DDC0EF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinFrappe",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#3B3F53",
+        "selection": "#4D4B65",
+        "onSelection": "#D5B2EC",
+        "focusedSelection": "#5C5675",
+        "onFocusedSelection": "#E1C9F1"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinFrappe",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#292C3C",
+        "selection": "#404152",
+        "onSelection": "#EAD9F5",
+        "focusedSelection": "#545366",
+        "onFocusedSelection": "#FBF7FD"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinFrappe",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#414559",
+        "selection": "#55576C",
+        "onSelection": "#FFFFFF",
+        "focusedSelection": "#67677C",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinFrappe",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#303446",
+        "selection": "#46485B",
+        "onSelection": "#EDDFF7",
+        "focusedSelection": "#5A596D",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinFrappe",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#363A4C",
+        "selection": "#4B4D61",
+        "onSelection": "#F3E9F9",
+        "focusedSelection": "#5E5E73",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinFrappe",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#3B3F53",
+        "selection": "#505266",
+        "onSelection": "#F9F3FC",
+        "focusedSelection": "#626277",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMacchiato",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#1E2030",
+        "selection": "#322F48",
+        "onSelection": "#C6A0F6",
+        "focusedSelection": "#443D5D",
+        "onFocusedSelection": "#C6A0F6"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMacchiato",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#363A4F",
+        "selection": "#474663",
+        "onSelection": "#CCA9F7",
+        "focusedSelection": "#565175",
+        "onFocusedSelection": "#DAC1F9"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMacchiato",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#24273A",
+        "selection": "#373651",
+        "onSelection": "#C6A0F6",
+        "focusedSelection": "#484365",
+        "onFocusedSelection": "#CAA7F7"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMacchiato",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#2A2D41",
+        "selection": "#3D3B57",
+        "onSelection": "#C6A0F6",
+        "focusedSelection": "#4D476A",
+        "onFocusedSelection": "#CEAEF7"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMacchiato",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#303448",
+        "selection": "#42415D",
+        "onSelection": "#C6A0F6",
+        "focusedSelection": "#524C6F",
+        "onFocusedSelection": "#D4B7F8"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMacchiato",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#1E2030",
+        "selection": "#353448",
+        "onSelection": "#DBC3F9",
+        "focusedSelection": "#49455D",
+        "onFocusedSelection": "#EADDFC"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMacchiato",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#363A4F",
+        "selection": "#4A4A63",
+        "onSelection": "#F0E6FC",
+        "focusedSelection": "#5B5975",
+        "onFocusedSelection": "#FFFFFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMacchiato",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#24273A",
+        "selection": "#3A3A51",
+        "onSelection": "#DCC5F9",
+        "focusedSelection": "#4D4A65",
+        "onFocusedSelection": "#F0E6FC"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMacchiato",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#2A2D41",
+        "selection": "#3F3F57",
+        "onSelection": "#E2CFFA",
+        "focusedSelection": "#524F6A",
+        "onFocusedSelection": "#F7F1FE"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMacchiato",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#303448",
+        "selection": "#45455D",
+        "onSelection": "#E9DAFB",
+        "focusedSelection": "#575470",
+        "onFocusedSelection": "#FCFBFF"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMocha",
+          "highContrast": false
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#181825",
+        "selection": "#2D293E",
+        "onSelection": "#CBA6F7",
+        "focusedSelection": "#403854",
+        "onFocusedSelection": "#CBA6F7"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMocha",
+          "highContrast": false
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#313244",
+        "selection": "#434059",
+        "onSelection": "#CBA6F7",
+        "focusedSelection": "#534C6C",
+        "onFocusedSelection": "#D5B6F8"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMocha",
+          "highContrast": false
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#1E1E2E",
+        "selection": "#332E46",
+        "onSelection": "#CBA6F7",
+        "focusedSelection": "#453C5B",
+        "onFocusedSelection": "#CBA6F7"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMocha",
+          "highContrast": false
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#242535",
+        "selection": "#38344D",
+        "onSelection": "#CBA6F7",
+        "focusedSelection": "#4A4261",
+        "onFocusedSelection": "#CBA6F7"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMocha",
+          "highContrast": false
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#2B2B3D",
+        "selection": "#3E3A53",
+        "onSelection": "#CBA6F7",
+        "focusedSelection": "#4F4767",
+        "onFocusedSelection": "#CFADF8"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMocha",
+          "highContrast": true
+        },
+        "background": "chrome.frame"
+      },
+      "expected": {
+        "background": "#181825",
+        "selection": "#2F2B3E",
+        "onSelection": "#D5B6F8",
+        "focusedSelection": "#433C54",
+        "onFocusedSelection": "#E1CBFA"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMocha",
+          "highContrast": true
+        },
+        "background": "chrome.island"
+      },
+      "expected": {
+        "background": "#313244",
+        "selection": "#45425A",
+        "onSelection": "#E8D7FB",
+        "focusedSelection": "#56506D",
+        "onFocusedSelection": "#F9F5FE"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMocha",
+          "highContrast": true
+        },
+        "background": "colorScheme.surface"
+      },
+      "expected": {
+        "background": "#1E1E2E",
+        "selection": "#343046",
+        "onSelection": "#D5B6F8",
+        "focusedSelection": "#47405B",
+        "onFocusedSelection": "#E6D4FB"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMocha",
+          "highContrast": true
+        },
+        "background": "colorScheme.surfaceContainer"
+      },
+      "expected": {
+        "background": "#242535",
+        "selection": "#3A364D",
+        "onSelection": "#DABFF9",
+        "focusedSelection": "#4D4562",
+        "onFocusedSelection": "#ECDEFC"
+      }
+    },
+    {
+      "input": {
+        "scheme": {
+          "preset": "catppuccinMocha",
+          "highContrast": true
+        },
+        "background": "chrome.dialog"
+      },
+      "expected": {
+        "background": "#2B2B3D",
+        "selection": "#3F3C53",
+        "onSelection": "#E0C9FA",
+        "focusedSelection": "#514B67",
+        "onFocusedSelection": "#F4ECFD"
+      }
+    }
+  ]
+}

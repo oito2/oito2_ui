@@ -62,9 +62,13 @@ Quando um app tem estas ações, DEVERIA usar estes atalhos:
 
 ## Foco
 
-- O controle em foco mostra um **anel de 2 px** (`size.focusBorderWidth`) no tom de acento seguro para texto do esquema, apenas enquanto o teclado é usado.
+- O controle em foco mostra um **anel de 2 px** (`size.focusBorderWidth`) no tom de acento seguro para texto do esquema, apenas enquanto o teclado é usado: uma tecla de navegação (Tab, as setas, Home, End, Page Up, Page Down) liga o anel, e um clique ou um toque o desliga; mover o mouse não.
+- Um campo de texto mostra sua borda de foco também quando foi focado por um clique, porque é onde está o cursor.
+- **Itens de coleção** (itens de menu, opções de um select, resultados da paleta de comandos, itens de listas e árvores, linhas de tabela) mostram o foco só pela camada de foco, sem o anel. Controles e navegação (botões, grupos de alternância e de segmentos, abas, barra lateral, rail, chips, dias do calendário) mantêm o anel. No alto contraste, os itens de coleção também desenham o anel.
 - O foco NÃO DEVE ser perdido: abrir uma sobreposição o move para dentro dela; fechá-la o devolve ao controle que a abriu.
 - Diálogos e sheets modais mantêm o foco dentro deles enquanto estão abertos.
+
+As regras exatas: [Focus](../../spec/focus.md) (em inglês).
 
 ## Tecnologias assistivas
 

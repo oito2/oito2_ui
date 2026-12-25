@@ -45,10 +45,11 @@ Use os degraus de contêiner para criar camadas: um contêiner um degrau acima f
 
 Além dos degraus neutros, um esquema tem as superfícies da janela, as cores `chrome`: `background`, `sidebar`, `mainbar`, `titleBar`, `dialog` e as duas cores do [layout moldura e ilhas](layout.md#moldura-e-ilhas), `frame` e `island`. A moldura é sempre a mais escura das duas em um esquema escuro e a mais acinzentada em um esquema claro, para que as ilhas se destaquem nos dois.
 
-- **Seleção:** o item selecionado de uma barra lateral, de uma barra de navegação ou de um trilho fica sobre `chrome.selection`, a cor de texto do acento a `opacity.selected` sobre a moldura, e seu texto e seu ícone usam `chrome.onSelection`, que atinge a meta de texto sobre ela (7:1 no alto contraste).
+- **Seleção:** o item selecionado de uma barra lateral, de uma barra de navegação ou de um trilho fica sobre `chrome.selection`, a cor de texto do acento a `opacity.selected` sobre a moldura, e seu texto e seu ícone usam `chrome.onSelection`, que atinge a meta de texto sobre ela (7:1 no alto contraste). Listas, árvores, tabelas, opções de select e resultados da paleta de comandos selecionam do mesmo jeito sobre o próprio fundo (uma ilha, uma superfície, um diálogo ou um menu), com o rótulo no peso de ênfase. Um item de menu não tem cor de seleção: um check ou uma marca de rádio mostra que ele está marcado.
+- **Foco sobre a seleção:** a camada de foco é a mesma cor de texto do acento a `opacity.focus`, então um item selecionado com o foco do teclado fica sobre as duas camadas, cerca de 23% do acento, e seu texto ganha uma cor própria, que atinge a meta de texto ali.
 - **Contorno da ilha:** no alto contraste, as ilhas ganham uma borda de 1 px em `chrome.islandOutline`, o `outline` do esquema, porque a moldura e as ilhas são próximas demais em luminosidade para serem distinguidas (cerca de 1,1:1). No nível normal, `chrome.islandOutline` é a própria cor da ilha e nenhuma borda aparece.
 
-As regras exatas: [Esquemas de cores](../../spec/schemes.md#assembly-selection-and-island-outline) (em inglês).
+As regras exatas: [Esquemas de cores](../../spec/schemes.md#assembly-selection-and-island-outline) e [Selection](../../spec/schemes.md#selection) (em inglês).
 
 ## Estados e opacidade
 
@@ -57,7 +58,7 @@ Os controles mostram seu estado com uma camada da cor do conteúdo sobre o fundo
 | Estado | Token | Valor |
 |---|---|---|
 | Sob o ponteiro | `opacity.hover` | 0,08 |
-| Foco do teclado | `opacity.focus` | 0,12, mais o anel de foco |
+| Foco do teclado | `opacity.focus` | 0,12, mais o anel de foco nos controles; itens de coleção mostram só a camada, e também o anel no alto contraste ([Focus](../../spec/focus.md), em inglês) |
 | Pressionado | `opacity.pressed` | 0,12 |
 | Selecionado | `opacity.selected` | 0,12 |
 | Texto e ícones desabilitados | `opacity.disabledContent` | 0,38 da cor do conteúdo |

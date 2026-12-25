@@ -45,10 +45,11 @@ Use the container steps for layering: a container one step higher sits visually 
 
 Besides the neutral steps, a scheme has the surfaces of the window, the `chrome` colors: `background`, `sidebar`, `mainbar`, `titleBar`, `dialog`, and the two colors of the [frame and islands layout](layout.md#frame-and-islands), `frame` and `island`. The frame is always the darker of the two in a dark scheme and the grayer one in a light scheme, so islands stand out in both.
 
-- **Selection:** the selected item of a sidebar, a navigation bar or a rail sits on `chrome.selection`, the accent text color at `opacity.selected` over the frame, and its text and icon use `chrome.onSelection`, which reaches the text target on it (7:1 in high contrast).
+- **Selection:** the selected item of a sidebar, a navigation bar or a rail sits on `chrome.selection`, the accent text color at `opacity.selected` over the frame, and its text and icon use `chrome.onSelection`, which reaches the text target on it (7:1 in high contrast). Lists, trees, tables, select options and command palette results select the same way over their own background (an island, a surface, a dialog or a menu), with the label in the emphasis weight. A menu item has no selection color: a check or a radio mark shows that it is checked.
+- **Focus over selection:** the focus layer is the same accent text color at `opacity.focus`, so a selected item with the keyboard focus sits on both layers, about 23% of the accent, and its text gets its own color that reaches the text target there.
 - **Island outline:** in high contrast, islands get a 1 px border in `chrome.islandOutline`, the scheme's `outline`, because the frame and the islands are too close in lightness to be told apart (about 1.1:1). At the normal level `chrome.islandOutline` is the island color itself and no border shows.
 
-The exact rules: [Color schemes](../../spec/schemes.md#assembly-selection-and-island-outline).
+The exact rules: [Color schemes](../../spec/schemes.md#assembly-selection-and-island-outline) and [Selection](../../spec/schemes.md#selection).
 
 ## States and opacity
 
@@ -57,7 +58,7 @@ Controls show their state with a layer of their content color over their backgro
 | State | Token | Value |
 |---|---|---|
 | Under the pointer | `opacity.hover` | 0.08 |
-| Keyboard focus | `opacity.focus` | 0.12, plus the focus ring |
+| Keyboard focus | `opacity.focus` | 0.12, plus the focus ring on controls; collection items show only the layer, and the ring too in high contrast ([Focus](../../spec/focus.md)) |
 | Pressed | `opacity.pressed` | 0.12 |
 | Selected | `opacity.selected` | 0.12 |
 | Disabled text and icons | `opacity.disabledContent` | 0.38 of the content color |

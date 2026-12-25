@@ -31,9 +31,9 @@ Os nomes dos plugins Tauri serão definidos com o SDK Svelte. Os pacotes que ain
 
 ## Números de versão
 
-- A **especificação tem sua própria versão**, em [`conformance/index.json`](../../conformance/index.json). A atual é a 0.7.
-- Os **pacotes de tokens** (`oito2_ui_tokens`, o crate `oito2_ui`, `@oito2/ui`) sempre levam a versão da especificação: a 0.7.x contém os tokens, textos e listas da especificação 0.7. Uma tag deste repositório publica os três.
-- **Até a 1.0.0, a versão minor de um SDK é a versão minor da especificação que ele implementa**: Flutter 0.7.x, Iced 0.7.x e Svelte 0.7.x implementam a especificação 0.7. Cada SDK avança sua versão patch por conta própria, para suas próprias correções. Um SDK lançado antes desta regra pula, na versão seguinte, para a minor da especificação que implementa: o Flutter passa da 0.3.1 para a 0.6.0.
+- A **especificação tem sua própria versão**, em [`conformance/index.json`](../../conformance/index.json). A atual é a 0.8.
+- Os **pacotes de tokens** (`oito2_ui_tokens`, o crate `oito2_ui`, `@oito2/ui`) sempre levam a versão da especificação: a 0.8.x contém os tokens, textos e listas da especificação 0.8. Uma tag deste repositório publica os três.
+- **Até a 1.0.0, a versão minor de um SDK é a versão minor da especificação que ele implementa**: Flutter 0.8.x, Iced 0.8.x e Svelte 0.8.x implementam a especificação 0.8. Cada SDK avança sua versão patch por conta própria, para suas próprias correções. Um SDK lançado antes desta regra pula, na versão seguinte, para a minor da especificação que implementa: o Flutter passa da 0.3.1 para a 0.6.0.
 - **A 1.0.0 é uma versão conjunta**: a especificação e os SDKs chegam a ela juntos, quando todo SDK implementa a especificação inteira.
 
 Um SDK declara no seu README a versão da especificação que implementa e executa os vetores de conformidade dessa versão, copiados da tag correspondente deste repositório.

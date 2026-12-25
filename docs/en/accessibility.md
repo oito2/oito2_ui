@@ -62,9 +62,13 @@ When an app has these actions, it SHOULD use these shortcuts:
 
 ## Focus
 
-- The focused control shows a **2 px ring** (`size.focusBorderWidth`) in the scheme's text-safe accent tone, only while the keyboard is used.
+- The focused control shows a **2 px ring** (`size.focusBorderWidth`) in the scheme's text-safe accent tone, only while the keyboard is used: a navigation key (Tab, the arrows, Home, End, Page Up, Page Down) turns the ring on and a click or a touch turns it off; moving the mouse does not.
+- A text field shows its focus border also when it was focused with a click, because it holds the caret.
+- **Collection items** (menu items, options of a select, results of the command palette, items of lists and trees, table rows) show the focus only with the focus layer, without the ring. Controls and navigation (buttons, toggle and segment groups, tabs, sidebar, rail, chips, calendar days) keep the ring. In high contrast, collection items draw the ring too.
 - The focus MUST NOT be lost: opening an overlay moves it inside; closing it brings it back to the control that opened it.
 - Dialogs and modal sheets keep the focus inside them while open.
+
+The exact rules: [Focus](../../spec/focus.md).
 
 ## Assistive technologies
 

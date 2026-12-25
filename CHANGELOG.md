@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Focus rules in the specification (`spec/focus.md`, without vectors): the keyboard modality (a navigation key turns the focus ring on, a pointer press turns it off, moving the pointer does not), text fields that show their focus border after a click, collection items (menu items, select and autocomplete options, command palette results, list, tree and virtual list items, table rows) that show the focus with the focus layer only and draw the ring only in high contrast, and controls and navigation items that keep the ring.
+- Selection over any background (`spec/schemes.md`, Selection), with the `schemes/selection` suite: the selection, the selection with the keyboard focus (the focus layer composed over the quantized selection) and a text color for each, over the frame, the island, `colorScheme.surface`, `colorScheme.surfaceContainer` and the dialog of every base scheme and preset. A selected item also sets its label in the emphasis weight; a menu item has no selection color.
+- Guidelines: item insets in dialogs and sheets (`spacing.md`, `s` radius) and in menus (`spacing.xs`, `s` radius), with the hover, focus and selection backgrounds clear of the surface edge.
+
+### Changed
+
+- Guidelines: accessibility and color describe when the focus ring shows, which items show only the focus layer, the selection of collections and the focus over the selection.
+
 ## [0.7.0] - 2026-12-22
 
 ### Added

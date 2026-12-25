@@ -8,7 +8,7 @@ The visual values (colors, sizes, typography, motion) are not defined here: they
 
 ## Versions
 
-The specification has its own version, written in [`conformance/index.json`](../conformance/index.json) (`spec`). Until 1.0.0, an SDK whose minor version is 0.7 implements spec 0.7. Adding a rule, a suite or a case is a minor change, before and after 1.0.0, except that before 1.0.0 a patch MAY add a rule or cases that fix a defect of the current minor when no existing expected value changes; changing an expected value is a minor change before 1.0.0 and a major one after it.
+The specification has its own version, written in [`conformance/index.json`](../conformance/index.json) (`spec`). Until 1.0.0, an SDK whose minor version is 0.8 implements spec 0.8. Adding a rule, a suite or a case is a minor change, before and after 1.0.0, except that before 1.0.0 a patch MAY add a rule or cases that fix a defect of the current minor when no existing expected value changes; changing an expected value is a minor change before 1.0.0 and a major one after it.
 
 `index.json` also records where the vectors came from (`source`): they were first exported from the Flutter SDK, the validated reference implementation, with the versions of the libraries it used then.
 
@@ -65,7 +65,7 @@ These conventions hold in every rule unless the rule says otherwise:
 | Document | Suites |
 |---|---|
 | [Color and contrast](color.md) | `color/contrast-ratio`, `color/foreground-for`, `color/contrast-ensure` |
-| [Color schemes](schemes.md) | `schemes/base`, `schemes/presets` |
+| [Color schemes](schemes.md) | `schemes/base`, `schemes/presets`, `schemes/selection` |
 | [Platform and system settings](platform.md) | `platform/desktop-environment`, `platform/platform-flags`, `platform/system-settings-fallback` |
 | [Window](window.md) | `window/button-layout-gnome`, `window/button-layout-kde`, `window/button-layout-xfwm`, `window/button-layout-default`, `window/control-style` |
 | [Formatting](format.md) | `format/bytes`, `format/compact-number`, `format/relative-time` |
@@ -74,6 +74,7 @@ These conventions hold in every rule unless the rule says otherwise:
 | [Files](files.md) | `files/mime-icon`, `files/gitignore-trim`, `files/gitignore-match` |
 | [Syntax highlighting](syntax.md) | `syntax/scope-roles` |
 | [Texts](l10n.md) | `l10n/messages`, `l10n/locale-fallback` |
+| [Focus](focus.md) | None: input handling, checked by each SDK's widget tests |
 | [Layout](layout.md) | `layout/tap-target`, `layout/navigation-style`, `layout/master-detail`, `layout/pane-size` |
 | [Keyboard shortcuts](shortcuts.md) | `shortcuts/parse`, `shortcuts/match`, `shortcuts/dispatch`, `shortcuts/label`, `shortcuts/event-key` |
 | [Widget rules](widgets.md) | `widgets/info-severity`, `widgets/alert-stack`, `widgets/sort-cycle`, `widgets/usage-bar`, `widgets/column-widths`, `widgets/breadcrumb`, `widgets/week-schedule-index`, `widgets/week-schedule-day-order`, `widgets/sparkline` |
@@ -82,6 +83,7 @@ These conventions hold in every rule unless the rule says otherwise:
 
 - The suites of spec 0.4.0 were exported from the Flutter SDK at the commit in `source` of `conformance/index.json`, with the dependency versions listed there; the color schemes depend on `material_color_utilities` 0.13.0.
 - `layout/*`, `shortcuts/parse`, `shortcuts/match`, `shortcuts/label` and `shortcuts/event-key` (spec 0.5.0) were exported from the Flutter SDK `main` branch of December 2026.
+- Written from this specification with the independent reimplementation that reproduces every expected value of `schemes/base` and `schemes/presets`, to be confirmed by the Flutter SDK 0.8.0: `schemes/selection` (spec 0.8.0).
 - Written from this specification and checked with an independent reimplementation that reproduces every earlier expected value, to be confirmed by the Flutter SDK 0.7.0: the `chrome.selection`, `chrome.onSelection` and `chrome.islandOutline` members of `schemes/base` and `schemes/presets`, and the base syntax colors of `schemes/base` (spec 0.7.0).
 - Written from this specification and checked with independent reimplementations, to be confirmed by the Flutter SDK 0.6.0: `shortcuts/dispatch` (spec 0.6.0); the `password/strength` cases for passwords longer than 128 characters, for totals that reach a limit and for `Σ` and `İ`; the `shortcuts/event-key` cases for digit keys; the `shortcuts/label` cases for `windows`; and the `shortcuts/parse` cases for non-ASCII letters.
 
@@ -102,6 +104,11 @@ New in spec 0.7.0, coming with the Flutter SDK 0.7.0:
 
 - Color schemes: the selected sidebar item measures its text against the 4.5 target even in high contrast, and the navigation bar and rail tint their selection from `primary` instead of `primaryText`; there is no `chrome.selection`, `chrome.onSelection` or `chrome.islandOutline`, and islands have no border in high contrast.
 - Color schemes: the base syntax colors are the GNOME palette of spec 0.6.
+
+New in spec 0.8.0, coming with the Flutter SDK 0.8.0:
+
+- Focus: on desktop platforms the mouse counts as the keyboard, so a click or a hover leaves the focus ring on menu items, list, tree and table rows and toggle group segments; collection items draw the ring at the normal contrast level.
+- Selection: lists, trees and tables select with `secondaryContainer` and a focus ring instead of the `schemes/selection` colors; the focus layer is not composed over the selection.
 
 ## License
 

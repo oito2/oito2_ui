@@ -37,6 +37,7 @@ The user picks one of three densities, from the COSMIC desktop:
 - The density changes **only spacing**: never radii, font sizes or control heights.
 - The default is **standard**; on COSMIC the density follows the system, and on touch platforms it is always standard.
 - A component padding given explicitly by the app stays fixed; otherwise it follows the density.
+- Items in dialogs, sheets and menus are inset with fixed spacing, `spacing.md` and `spacing.xs`; see [Dialogs and sheets](layout.md#dialogs-and-sheets).
 
 ## Sizes
 

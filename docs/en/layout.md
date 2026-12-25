@@ -50,3 +50,4 @@ The exact rules are in [Window](../../spec/window.md).
 - A dialog is centered, with the `m` radius, and its actions at the bottom end: the primary action last. It MAY have a dialog title bar with a close button; a confirmation, such as the unsaved changes dialog, has only its title and message.
 - A sheet slides in from the start, end or bottom edge for a task that needs more room than a dialog, or for a panel that stays beside the page.
 - Use a popover, not a dialog, for a short form or a picker anchored to a control.
+- **Item insets:** items listed in a dialog or a sheet, such as the results of the command palette, are inset `spacing.md` (12 px) from both sides and use the `s` radius, aligned with the search field above them. Menu items are inset `spacing.xs` (4 px) with the `s` radius, so that the menu does not get too wide. The hover, focus and selection backgrounds never touch the edge of the surface.
