@@ -285,6 +285,9 @@ export const stringsEn = Object.freeze({
   hueShort: "H",
   saturationShort: "S",
   lightnessShort: "L",
+  labelledValue: (label, value) => `${label}: ${value}`,
+  valueRange: (start, end) => `${start} – ${end}`,
+  zoom: "Zoom",
 });
 
 /** The texts of the locale `pt-BR`. */
@@ -572,6 +575,9 @@ export const stringsPtBr = Object.freeze({
   hueShort: "H",
   saturationShort: "S",
   lightnessShort: "L",
+  labelledValue: (label, value) => `${label}: ${value}`,
+  valueRange: (start, end) => `${start} – ${end}`,
+  zoom: "Zoom",
 });
 
 /**

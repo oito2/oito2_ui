@@ -2026,4 +2026,28 @@ impl Strings {
             Locale::PtBr => "L",
         }
     }
+
+    /// A value read or shown with its name: the [label], then the [value], such as 'Size: 12 MB'.
+    pub fn labelled_value(&self, label: &str, value: &str) -> String {
+        match self.locale {
+            Locale::En => format!("{label}: {value}"),
+            Locale::PtBr => format!("{label}: {value}"),
+        }
+    }
+
+    /// A range of two formatted values, such as the two ends of a range slider: '20 – 80'.
+    pub fn value_range(&self, start: &str, end: &str) -> String {
+        match self.locale {
+            Locale::En => format!("{start} – {end}"),
+            Locale::PtBr => format!("{start} – {end}"),
+        }
+    }
+
+    /// The name of a control that sets the zoom level of a view, such as a zoom slider.
+    pub fn zoom(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Zoom",
+            Locale::PtBr => "Zoom",
+        }
+    }
 }

@@ -769,6 +769,18 @@ abstract class Oito2Strings {
 
   /// The one-letter label of the lightness of a color.
   String get lightnessShort;
+
+  /// A value read or shown with its name: the [label], then the [value], such
+  /// as 'Size: 12 MB'.
+  String labelledValue(String label, String value);
+
+  /// A range of two formatted values, such as the two ends of a range slider:
+  /// '20 – 80'.
+  String valueRange(String start, String end);
+
+  /// The name of a control that sets the zoom level of a view, such as a zoom
+  /// slider.
+  String get zoom;
 }
 
 /// Implements [Oito2Strings] by forwarding every member to [strings]. A class
@@ -1455,6 +1467,16 @@ abstract mixin class Oito2StringsForwarder implements Oito2Strings {
 
   @override
   String get lightnessShort => strings.lightnessShort;
+
+  @override
+  String labelledValue(String label, String value) =>
+      strings.labelledValue(label, value);
+
+  @override
+  String valueRange(String start, String end) => strings.valueRange(start, end);
+
+  @override
+  String get zoom => strings.zoom;
 }
 
 /// The texts of the locale `en`.
@@ -2189,6 +2211,15 @@ final class Oito2StringsEn extends Oito2Strings {
 
   @override
   String get lightnessShort => 'L';
+
+  @override
+  String labelledValue(String label, String value) => '$label: $value';
+
+  @override
+  String valueRange(String start, String end) => '$start – $end';
+
+  @override
+  String get zoom => 'Zoom';
 }
 
 /// The texts of the locale `pt-BR`.
@@ -2927,4 +2958,13 @@ final class Oito2StringsPtBr extends Oito2Strings {
 
   @override
   String get lightnessShort => 'L';
+
+  @override
+  String labelledValue(String label, String value) => '$label: $value';
+
+  @override
+  String valueRange(String start, String end) => '$start – $end';
+
+  @override
+  String get zoom => 'Zoom';
 }

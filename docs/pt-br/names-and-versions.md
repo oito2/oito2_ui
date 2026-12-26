@@ -43,7 +43,7 @@ Um SDK declara no seu README a versão da especificação que implementa e execu
 ### Antes da 1.0.0
 
 - Uma versão **minor** (0.4 → 0.5) adiciona tokens, textos, componentes, regras, suítes ou casos de conformidade, e PODE quebrar a compatibilidade: renomear ou remover um token, um texto ou um componente, ou mudar um valor esperado dos vetores de conformidade. Toda mudança que quebra é listada no changelog da versão, sob um título próprio, com o que fazer no lugar.
-- Uma versão **patch** (0.4.0 → 0.4.1) nunca quebra a compatibilidade: corrige um valor ou um comportamento para coincidir com o que a especificação já diz, ou corrige a redação de um texto. Também PODE acrescentar uma regra, ou casos de conformidade, que corrigem um defeito da minor atual, desde que nenhum valor esperado existente mude.
+- Uma versão **patch** (0.4.0 → 0.4.1) nunca quebra a compatibilidade: corrige um valor ou um comportamento para coincidir com o que a especificação já diz, ou corrige a redação de um texto. Também PODE acrescentar uma regra, ou casos de conformidade, que corrigem um defeito da minor atual, e textos que substituem um texto que um SDK monta à mão, com seus casos de conformidade, desde que nenhum valor esperado existente mude.
 - **As correções vão apenas para a última minor.** Quando a 0.5 sai, a 0.4 não recebe mais versões; atualize para a última minor para obter correções, inclusive as de segurança.
 
 ### A partir da 1.0.0

@@ -4620,6 +4620,66 @@
         "args": {}
       },
       "expected": "L"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "labelledValue",
+        "args": {
+          "label": "Size",
+          "value": "12 MB"
+        }
+      },
+      "expected": "Size: 12 MB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "labelledValue",
+        "args": {
+          "label": "Size",
+          "value": "12 MB"
+        }
+      },
+      "expected": "Size: 12 MB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "valueRange",
+        "args": {
+          "start": "20",
+          "end": "80"
+        }
+      },
+      "expected": "20 – 80"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "valueRange",
+        "args": {
+          "start": "20",
+          "end": "80"
+        }
+      },
+      "expected": "20 – 80"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "zoom",
+        "args": {}
+      },
+      "expected": "Zoom"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "zoom",
+        "args": {}
+      },
+      "expected": "Zoom"
     }
   ]
 }

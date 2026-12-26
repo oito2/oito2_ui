@@ -545,6 +545,21 @@ export interface Strings {
   readonly saturationShort: string;
   /** The one-letter label of the lightness of a color. */
   readonly lightnessShort: string;
+  /**
+   * A value read or shown with its name: the [label], then the [value], such as
+   * 'Size: 12 MB'.
+   */
+  labelledValue(label: string, value: string): string;
+  /**
+   * A range of two formatted values, such as the two ends of a range slider:
+   * '20 – 80'.
+   */
+  valueRange(start: string, end: string): string;
+  /**
+   * The name of a control that sets the zoom level of a view, such as a zoom
+   * slider.
+   */
+  readonly zoom: string;
 }
 
 /** The locales of the catalog; the first is the fallback. */

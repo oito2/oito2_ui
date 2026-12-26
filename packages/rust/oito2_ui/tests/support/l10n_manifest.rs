@@ -241,6 +241,9 @@ pub fn call(s: &Strings, name: &str, a: &Map<String, Value>) -> Option<String> {
         "hueShort" => s.hue_short().to_string(),
         "saturationShort" => s.saturation_short().to_string(),
         "lightnessShort" => s.lightness_short().to_string(),
+        "labelledValue" => s.labelled_value(text(a, "label"), text(a, "value")),
+        "valueRange" => s.value_range(text(a, "start"), text(a, "end")),
+        "zoom" => s.zoom().to_string(),
         _ => return None,
     })
 }

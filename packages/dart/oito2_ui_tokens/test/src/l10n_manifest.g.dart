@@ -272,4 +272,9 @@ final Map<String, MessageCall> messageManifest = {
   'hueShort': (s, a) => s.hueShort,
   'saturationShort': (s, a) => s.saturationShort,
   'lightnessShort': (s, a) => s.lightnessShort,
+  'labelledValue': (s, a) =>
+      s.labelledValue(a['label']! as String, a['value']! as String),
+  'valueRange': (s, a) =>
+      s.valueRange(a['start']! as String, a['end']! as String),
+  'zoom': (s, a) => s.zoom,
 };

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-26
+
+### Added
+
+- Texts of the OITO2 UI specification 0.8.1: `Oito2Strings.labelledValue`, `Oito2Strings.valueRange` and `Oito2Strings.zoom` (a value with its name, a range of two values and the name of a zoom control), in English and Portuguese.
+
 ## [0.8.0] - 2026-12-25
 
 ### Changed

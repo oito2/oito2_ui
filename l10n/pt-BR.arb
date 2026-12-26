@@ -220,5 +220,8 @@
   "blueShort": "B",
   "hueShort": "H",
   "saturationShort": "S",
-  "lightnessShort": "L"
+  "lightnessShort": "L",
+  "labelledValue": "{label}: {value}",
+  "valueRange": "{start} – {end}",
+  "zoom": "Zoom"
 }

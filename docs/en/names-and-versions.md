@@ -43,7 +43,7 @@ An SDK states the specification version it implements in its README and runs the
 ### Before 1.0.0
 
 - A **minor** release (0.4 → 0.5) adds tokens, texts, components, rules, conformance suites or cases, and MAY break compatibility: rename or remove a token, a text or a component, or change an expected value of the conformance vectors. Every breaking change is listed in the release's changelog, under its own heading, with what to do instead.
-- A **patch** release (0.4.0 → 0.4.1) never breaks compatibility: it fixes a value or a behavior to match what the specification already says, or fixes the wording of a text. It MAY also add a rule, or conformance cases, that fix a defect of the current minor, as long as no existing expected value changes.
+- A **patch** release (0.4.0 → 0.4.1) never breaks compatibility: it fixes a value or a behavior to match what the specification already says, or fixes the wording of a text. It MAY also add a rule, or conformance cases, that fix a defect of the current minor, and texts that replace a text an SDK builds by hand, with their conformance cases, as long as no existing expected value changes.
 - **Fixes go to the latest minor only.** When 0.5 is out, 0.4 gets no more releases; update to the latest minor to get fixes, security fixes included.
 
 ### From 1.0.0
