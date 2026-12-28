@@ -1,0 +1,163 @@
+{
+  "suite": "color/parse-hex",
+  "spec": "spec/color.md#reading-a-color",
+  "description": "Colors read from hexadecimal text.",
+  "cases": [
+    {
+      "input": {
+        "text": "#008CFF"
+      },
+      "expected": "#008CFF"
+    },
+    {
+      "input": {
+        "text": "008CFF"
+      },
+      "expected": "#008CFF"
+    },
+    {
+      "input": {
+        "text": "#008cff"
+      },
+      "expected": "#008CFF"
+    },
+    {
+      "input": {
+        "text": "  #008CFF "
+      },
+      "expected": "#008CFF"
+    },
+    {
+      "input": {
+        "text": "#08F"
+      },
+      "expected": "#0088FF"
+    },
+    {
+      "input": {
+        "text": "08f"
+      },
+      "expected": "#0088FF"
+    },
+    {
+      "input": {
+        "text": "#008CFF80"
+      },
+      "expected": "#008CFF80"
+    },
+    {
+      "input": {
+        "text": "008cff80"
+      },
+      "expected": "#008CFF80"
+    },
+    {
+      "input": {
+        "text": "#008CFFFF"
+      },
+      "expected": "#008CFF"
+    },
+    {
+      "input": {
+        "text": "#00000000"
+      },
+      "expected": "#00000000"
+    },
+    {
+      "input": {
+        "text": ""
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "#"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "##08F"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "#0"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "#08"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "#08F8"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "#008CF"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "#008CFF8"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "#008CFF8000"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "#00GG00"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "rgb(0,0,0)"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "0x008CFF"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "# 08F"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "#00 8CFF"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "-08F"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "text": "blue"
+      },
+      "expected": null
+    }
+  ]
+}

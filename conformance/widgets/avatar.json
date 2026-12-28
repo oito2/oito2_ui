@@ -1,0 +1,269 @@
+{
+  "suite": "widgets/avatar",
+  "spec": "spec/widgets.md#avatar-fallback",
+  "description": "Initials and accent color of an avatar without a picture.",
+  "constants": {
+    "accents": [
+      "blue",
+      "cyan",
+      "green",
+      "orange",
+      "purple",
+      "pink"
+    ]
+  },
+  "cases": [
+    {
+      "input": {
+        "name": "Ana Maria Souza"
+      },
+      "expected": {
+        "initials": "AS",
+        "color": "blue"
+      }
+    },
+    {
+      "input": {
+        "name": "  joão "
+      },
+      "expected": {
+        "initials": "J",
+        "color": "cyan"
+      }
+    },
+    {
+      "input": {
+        "name": ""
+      },
+      "expected": {
+        "initials": "",
+        "color": null
+      }
+    },
+    {
+      "input": {
+        "name": "   "
+      },
+      "expected": {
+        "initials": "",
+        "color": null
+      }
+    },
+    {
+      "input": {
+        "name": "élise"
+      },
+      "expected": {
+        "initials": "É",
+        "color": "cyan"
+      }
+    },
+    {
+      "input": {
+        "name": "Élise"
+      },
+      "expected": {
+        "initials": "É",
+        "color": "blue"
+      }
+    },
+    {
+      "input": {
+        "name": "👩‍💻 dev"
+      },
+      "expected": {
+        "initials": "👩‍💻D",
+        "color": "blue"
+      }
+    },
+    {
+      "input": {
+        "name": "🇧🇷 Brasil"
+      },
+      "expected": {
+        "initials": "🇧🇷B",
+        "color": "orange"
+      }
+    },
+    {
+      "input": {
+        "name": "Ada Lovelace"
+      },
+      "expected": {
+        "initials": "AL",
+        "color": "orange"
+      }
+    },
+    {
+      "input": {
+        "name": "Ada\tLovelace"
+      },
+      "expected": {
+        "initials": "AL",
+        "color": "purple"
+      }
+    },
+    {
+      "input": {
+        "name": "ana souza"
+      },
+      "expected": {
+        "initials": "AS",
+        "color": "blue"
+      }
+    },
+    {
+      "input": {
+        "name": "Ana Souza"
+      },
+      "expected": {
+        "initials": "AS",
+        "color": "purple"
+      }
+    },
+    {
+      "input": {
+        "name": "Souza, Ana"
+      },
+      "expected": {
+        "initials": "SA",
+        "color": "green"
+      }
+    },
+    {
+      "input": {
+        "name": "Jean-Luc Picard"
+      },
+      "expected": {
+        "initials": "JP",
+        "color": "blue"
+      }
+    },
+    {
+      "input": {
+        "name": "3M"
+      },
+      "expected": {
+        "initials": "3",
+        "color": "green"
+      }
+    },
+    {
+      "input": {
+        "name": "(OITO2) Labs"
+      },
+      "expected": {
+        "initials": "(L",
+        "color": "purple"
+      }
+    },
+    {
+      "input": {
+        "name": "李小龙"
+      },
+      "expected": {
+        "initials": "李",
+        "color": "blue"
+      }
+    },
+    {
+      "input": {
+        "name": "ßeta"
+      },
+      "expected": {
+        "initials": "ß",
+        "color": "orange"
+      }
+    },
+    {
+      "input": {
+        "name": "Grace Hopper"
+      },
+      "expected": {
+        "initials": "GH",
+        "color": "green"
+      }
+    },
+    {
+      "input": {
+        "name": "Alan Turing"
+      },
+      "expected": {
+        "initials": "AT",
+        "color": "cyan"
+      }
+    },
+    {
+      "input": {
+        "name": "Linus Torvalds"
+      },
+      "expected": {
+        "initials": "LT",
+        "color": "green"
+      }
+    },
+    {
+      "input": {
+        "name": "Katherine Johnson"
+      },
+      "expected": {
+        "initials": "KJ",
+        "color": "green"
+      }
+    },
+    {
+      "input": {
+        "name": "Margaret Hamilton"
+      },
+      "expected": {
+        "initials": "MH",
+        "color": "orange"
+      }
+    },
+    {
+      "input": {
+        "name": "Barbara Liskov"
+      },
+      "expected": {
+        "initials": "BL",
+        "color": "cyan"
+      }
+    },
+    {
+      "input": {
+        "name": "Donald Knuth"
+      },
+      "expected": {
+        "initials": "DK",
+        "color": "purple"
+      }
+    },
+    {
+      "input": {
+        "name": "Tim Berners-Lee"
+      },
+      "expected": {
+        "initials": "TB",
+        "color": "purple"
+      }
+    },
+    {
+      "input": {
+        "name": "Edsger Dijkstra"
+      },
+      "expected": {
+        "initials": "ED",
+        "color": "blue"
+      }
+    },
+    {
+      "input": {
+        "name": "Ana Hugo"
+      },
+      "expected": {
+        "initials": "AH",
+        "color": "pink"
+      }
+    }
+  ]
+}

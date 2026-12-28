@@ -407,6 +407,27 @@ export const motion = Object.freeze({
    * ms.
    */
   delayTooltip: 500,
+  /**
+   * Time the pointer rests on an element before its hover card opens. Value:
+   * 500 ms.
+   */
+  delayHoverCardOpen: 500,
+  /**
+   * Time a hover card stays open after the pointer leaves it and its element.
+   * Value: 300 ms.
+   */
+  delayHoverCardClose: 300,
+  /**
+   * Time a toast stays on screen before it closes by itself. Value: 4000 ms.
+   */
+  delayToast: 4000,
+  /** Time a copy button shows that the text was copied. Value: 1500 ms. */
+  delayCopied: 1500,
+  /**
+   * Pause after which the next key typed in a list or a tree starts a new
+   * search. Value: 600 ms.
+   */
+  delayTypeAhead: 600,
 });
 
 /**

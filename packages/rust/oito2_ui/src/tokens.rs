@@ -445,6 +445,21 @@ pub mod motion {
 
     /// Time the pointer rests on a control before its tooltip appears. Value: 500 ms.
     pub const DELAY_TOOLTIP: Duration = Duration::from_millis(500);
+
+    /// Time the pointer rests on an element before its hover card opens. Value: 500 ms.
+    pub const DELAY_HOVER_CARD_OPEN: Duration = Duration::from_millis(500);
+
+    /// Time a hover card stays open after the pointer leaves it and its element. Value: 300 ms.
+    pub const DELAY_HOVER_CARD_CLOSE: Duration = Duration::from_millis(300);
+
+    /// Time a toast stays on screen before it closes by itself. Value: 4000 ms.
+    pub const DELAY_TOAST: Duration = Duration::from_millis(4000);
+
+    /// Time a copy button shows that the text was copied. Value: 1500 ms.
+    pub const DELAY_COPIED: Duration = Duration::from_millis(1500);
+
+    /// Pause after which the next key typed in a list or a tree starts a new search. Value: 600 ms.
+    pub const DELAY_TYPE_AHEAD: Duration = Duration::from_millis(600);
 }
 
 /// Opacities, from 0 (transparent) to 1 (opaque): disabled controls, state layers and scrims.

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-28
+
+### Added
+
+- Tokens for the waits of components: `tokens::motion::DELAY_HOVER_CARD_OPEN`, `tokens::motion::DELAY_HOVER_CARD_CLOSE`, `tokens::motion::DELAY_TOAST`, `tokens::motion::DELAY_COPIED` and `tokens::motion::DELAY_TYPE_AHEAD`.
+- Texts of the OITO2 UI specification 0.9.0: the labels of search, copy, confirmation, page, calendar, date and time controls (such as `Strings::search`, `Strings::enter_date` and `Strings::select_time`), the names of months and days, and the formats of a whole date and of a month and year.
+- `Month` and `Weekday`, the enums the names of months and days choose on.
+
+### Fixed
+
+- The documentation of the texts writes their arguments as code instead of broken links.
+
 ## [0.8.1] - 2026-12-26
 
 ### Added

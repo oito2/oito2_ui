@@ -1,0 +1,497 @@
+{
+  "suite": "dates/parse-time",
+  "spec": "spec/dates.md#reading-a-time",
+  "description": "Times read from the text of a time field.",
+  "cases": [
+    {
+      "input": {
+        "locale": "en",
+        "text": "9:30"
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "09:30"
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": " 9:30 "
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9.30"
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9h30"
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "21H05"
+      },
+      "expected": "21:05"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9 : 30"
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "0:00"
+      },
+      "expected": "00:00"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "23:59"
+      },
+      "expected": "23:59"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "24:00"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9:60"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9:5"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9:305"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "930"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9:30:00"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9:30 PM"
+      },
+      "expected": "21:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9:30pm"
+      },
+      "expected": "21:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9:30 p.m."
+      },
+      "expected": "21:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9:30 p m"
+      },
+      "expected": "21:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9:30 P"
+      },
+      "expected": "21:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9:30 a"
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "PM 9:30"
+      },
+      "expected": "21:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "a 9:30"
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "am 9:30 pm"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "12:00 AM"
+      },
+      "expected": "00:00"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "12:00 PM"
+      },
+      "expected": "12:00"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "12:30 a.m."
+      },
+      "expected": "00:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "0:30 AM"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "13:00 PM"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9:30."
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "9:30 x"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "-9:30"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": ""
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "noon"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9:30"
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "09:30"
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": " 9:30 "
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9.30"
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9h30"
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "21H05"
+      },
+      "expected": "21:05"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9 : 30"
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "0:00"
+      },
+      "expected": "00:00"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "23:59"
+      },
+      "expected": "23:59"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "24:00"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9:60"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9:5"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9:305"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "930"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9:30:00"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9:30 PM"
+      },
+      "expected": "21:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9:30pm"
+      },
+      "expected": "21:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9:30 p.m."
+      },
+      "expected": "21:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9:30 p m"
+      },
+      "expected": "21:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9:30 P"
+      },
+      "expected": "21:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9:30 a"
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "PM 9:30"
+      },
+      "expected": "21:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "a 9:30"
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "am 9:30 pm"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "12:00 AM"
+      },
+      "expected": "00:00"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "12:00 PM"
+      },
+      "expected": "12:00"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "12:30 a.m."
+      },
+      "expected": "00:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "0:30 AM"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "13:00 PM"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9:30."
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "9:30 x"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "-9:30"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": ""
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "noon"
+      },
+      "expected": null
+    }
+  ]
+}

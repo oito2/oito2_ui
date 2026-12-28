@@ -8,7 +8,7 @@ Um app diz ao usuário o que aconteceu, o que está acontecendo e o que precisa 
 
 | Canal | Use para | Comportamento |
 |---|---|---|
-| **Toast** | O resultado de uma ação que o usuário acabou de fazer, com uma ação opcional como Desfazer | Flutua sobre o conteúdo, fecha sozinho após alguns segundos (o temporizador para enquanto o ponteiro ou o foco está sobre ele) e pode ser dispensado; um toast de carregamento permanece até ser atualizado |
+| **Toast** | O resultado de uma ação que o usuário acabou de fazer, com uma ação opcional como Desfazer | Flutua sobre o conteúdo, fecha sozinho após 4 segundos (`motion.delay.toast`; o temporizador para enquanto o ponteiro ou o foco está sobre ele) e pode ser dispensado; um toast de carregamento permanece até ser atualizado |
 | **Alerta** | Um estado da página ou da tarefa que dura: offline, um conflito de sincronização, um período de teste que termina | Embutido no topo da página ou do painel, colorido pelo tipo (informação, sucesso, aviso, perigo); permanece até o estado mudar ou o usuário dispensar; avisos e perigos são anunciados |
 | **Diálogo** | Uma decisão que o usuário precisa tomar antes de continuar, como uma ação que não pode ser desfeita | Modal; veja [Diálogos](#diálogos) |
 | **Página de status** | Uma página ou painel sem nada para mostrar: vazio, sem resultados, falha ao carregar | Ocupa a área, com o que aconteceu e o que fazer a seguir |

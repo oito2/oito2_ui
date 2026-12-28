@@ -45,6 +45,69 @@ enum Oito2AccentColor {
   pink,
 }
 
+/// The months of the year, from January to December.
+enum Oito2Month {
+  /// January.
+  january,
+
+  /// February.
+  february,
+
+  /// March.
+  march,
+
+  /// April.
+  april,
+
+  /// May.
+  may,
+
+  /// June.
+  june,
+
+  /// July.
+  july,
+
+  /// August.
+  august,
+
+  /// September.
+  september,
+
+  /// October.
+  october,
+
+  /// November.
+  november,
+
+  /// December.
+  december,
+}
+
+/// The days of the week, from Sunday to Saturday.
+enum Oito2Weekday {
+  /// Sunday.
+  sunday,
+
+  /// Monday.
+  monday,
+
+  /// Tuesday.
+  tuesday,
+
+  /// Wednesday.
+  wednesday,
+
+  /// Thursday.
+  thursday,
+
+  /// Friday.
+  friday,
+
+  /// Saturday.
+  saturday,
+}
+
 /// The texts of the OITO2 UI widgets in one locale, generated from the text
 /// catalog.
 ///
@@ -385,7 +448,7 @@ abstract class Oito2Strings {
   /// The prefix of the hexadecimal color field.
   String get hexColor;
 
-  /// A range of two formatted dates, such as '3/1/2026 – 3/7/2026'.
+  /// A range of two formatted dates, such as '03/01/2026 – 03/07/2026'.
   String dateRange(String start, String end);
 
   /// Label of an information message for assistive technologies.
@@ -781,6 +844,96 @@ abstract class Oito2Strings {
   /// The name of a control that sets the zoom level of a view, such as a zoom
   /// slider.
   String get zoom;
+
+  /// The label of a button that goes back to the previous page.
+  String get back;
+
+  /// The hint of a search field and the label of a button that opens a search.
+  String get search;
+
+  /// The label of the button that empties a text field.
+  String get clearText;
+
+  /// The label of a button that copies a text to the clipboard.
+  String get copy;
+
+  /// The label of the button that confirms a picker or a message with nothing
+  /// else to name.
+  String get ok;
+
+  /// The label of the button that closes a dialog or a picker without applying
+  /// it.
+  String get cancel;
+
+  /// The label of the button that goes to the previous page of a list or a
+  /// carousel.
+  String get previousPage;
+
+  /// The label of the button that goes to the next page of a list or a
+  /// carousel.
+  String get nextPage;
+
+  /// The label of the button that shows the previous month of a calendar.
+  String get previousMonth;
+
+  /// The label of the button that shows the next month of a calendar.
+  String get nextMonth;
+
+  /// Announced with the current day of a calendar.
+  String get today;
+
+  /// The default label of a date field.
+  String get enterDate;
+
+  /// The hint of an empty date field: the order of the parts of a date in the
+  /// locale's compact format.
+  String get dateHint;
+
+  /// The error of a date field whose text is not a date.
+  String get invalidDate;
+
+  /// The error of a date field whose date is before the first or after the last
+  /// date it accepts.
+  String get dateOutOfRange;
+
+  /// The label of the button that opens a calendar, and of that calendar.
+  String get selectDate;
+
+  /// The default label of a time field.
+  String get enterTime;
+
+  /// The error of a time field whose text is not a time.
+  String get invalidTime;
+
+  /// The label of the button that opens a time picker, and of that picker.
+  String get selectTime;
+
+  /// The marker of the hours before noon on the 12-hour clock.
+  String get timeAm;
+
+  /// The marker of the hours from noon on the 12-hour clock.
+  String get timePm;
+
+  /// The name of a [month], written as inside a date.
+  String monthName(Oito2Month month);
+
+  /// The name of a [weekday], written as inside a date.
+  String weekdayName(Oito2Weekday weekday);
+
+  /// The short name of a [weekday], such as the row headings of a week
+  /// schedule.
+  String weekdayShort(Oito2Weekday weekday);
+
+  /// The one-letter name of a [weekday], the column headings of a calendar.
+  String weekdayNarrow(Oito2Weekday weekday);
+
+  /// The heading of a calendar: the [month], as [monthName] writes it, and the
+  /// [year].
+  String monthYear(String month, int year);
+
+  /// A whole date: the [weekday], as [weekdayName] writes it, the [day] of the
+  /// [month], as [monthName] writes it, and the [year].
+  String fullDate(String weekday, int day, String month, int year);
 }
 
 /// Implements [Oito2Strings] by forwarding every member to [strings]. A class
@@ -1477,6 +1630,88 @@ abstract mixin class Oito2StringsForwarder implements Oito2Strings {
 
   @override
   String get zoom => strings.zoom;
+
+  @override
+  String get back => strings.back;
+
+  @override
+  String get search => strings.search;
+
+  @override
+  String get clearText => strings.clearText;
+
+  @override
+  String get copy => strings.copy;
+
+  @override
+  String get ok => strings.ok;
+
+  @override
+  String get cancel => strings.cancel;
+
+  @override
+  String get previousPage => strings.previousPage;
+
+  @override
+  String get nextPage => strings.nextPage;
+
+  @override
+  String get previousMonth => strings.previousMonth;
+
+  @override
+  String get nextMonth => strings.nextMonth;
+
+  @override
+  String get today => strings.today;
+
+  @override
+  String get enterDate => strings.enterDate;
+
+  @override
+  String get dateHint => strings.dateHint;
+
+  @override
+  String get invalidDate => strings.invalidDate;
+
+  @override
+  String get dateOutOfRange => strings.dateOutOfRange;
+
+  @override
+  String get selectDate => strings.selectDate;
+
+  @override
+  String get enterTime => strings.enterTime;
+
+  @override
+  String get invalidTime => strings.invalidTime;
+
+  @override
+  String get selectTime => strings.selectTime;
+
+  @override
+  String get timeAm => strings.timeAm;
+
+  @override
+  String get timePm => strings.timePm;
+
+  @override
+  String monthName(Oito2Month month) => strings.monthName(month);
+
+  @override
+  String weekdayName(Oito2Weekday weekday) => strings.weekdayName(weekday);
+
+  @override
+  String weekdayShort(Oito2Weekday weekday) => strings.weekdayShort(weekday);
+
+  @override
+  String weekdayNarrow(Oito2Weekday weekday) => strings.weekdayNarrow(weekday);
+
+  @override
+  String monthYear(String month, int year) => strings.monthYear(month, year);
+
+  @override
+  String fullDate(String weekday, int day, String month, int year) =>
+      strings.fullDate(weekday, day, month, year);
 }
 
 /// The texts of the locale `en`.
@@ -2220,6 +2455,125 @@ final class Oito2StringsEn extends Oito2Strings {
 
   @override
   String get zoom => 'Zoom';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get clearText => 'Clear text';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get previousPage => 'Previous page';
+
+  @override
+  String get nextPage => 'Next page';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get enterDate => 'Enter date';
+
+  @override
+  String get dateHint => 'mm/dd/yyyy';
+
+  @override
+  String get invalidDate => 'Enter a valid date';
+
+  @override
+  String get dateOutOfRange => 'Outside the allowed range';
+
+  @override
+  String get selectDate => 'Select date';
+
+  @override
+  String get enterTime => 'Enter time';
+
+  @override
+  String get invalidTime => 'Enter a valid time';
+
+  @override
+  String get selectTime => 'Select time';
+
+  @override
+  String get timeAm => 'AM';
+
+  @override
+  String get timePm => 'PM';
+
+  @override
+  String monthName(Oito2Month month) => switch (month) {
+    Oito2Month.january => 'January',
+    Oito2Month.february => 'February',
+    Oito2Month.march => 'March',
+    Oito2Month.april => 'April',
+    Oito2Month.may => 'May',
+    Oito2Month.june => 'June',
+    Oito2Month.july => 'July',
+    Oito2Month.august => 'August',
+    Oito2Month.september => 'September',
+    Oito2Month.october => 'October',
+    Oito2Month.november => 'November',
+    Oito2Month.december => 'December',
+  };
+
+  @override
+  String weekdayName(Oito2Weekday weekday) => switch (weekday) {
+    Oito2Weekday.sunday => 'Sunday',
+    Oito2Weekday.monday => 'Monday',
+    Oito2Weekday.tuesday => 'Tuesday',
+    Oito2Weekday.wednesday => 'Wednesday',
+    Oito2Weekday.thursday => 'Thursday',
+    Oito2Weekday.friday => 'Friday',
+    Oito2Weekday.saturday => 'Saturday',
+  };
+
+  @override
+  String weekdayShort(Oito2Weekday weekday) => switch (weekday) {
+    Oito2Weekday.sunday => 'Sun',
+    Oito2Weekday.monday => 'Mon',
+    Oito2Weekday.tuesday => 'Tue',
+    Oito2Weekday.wednesday => 'Wed',
+    Oito2Weekday.thursday => 'Thu',
+    Oito2Weekday.friday => 'Fri',
+    Oito2Weekday.saturday => 'Sat',
+  };
+
+  @override
+  String weekdayNarrow(Oito2Weekday weekday) => switch (weekday) {
+    Oito2Weekday.sunday => 'S',
+    Oito2Weekday.monday => 'M',
+    Oito2Weekday.tuesday => 'T',
+    Oito2Weekday.wednesday => 'W',
+    Oito2Weekday.thursday => 'T',
+    Oito2Weekday.friday => 'F',
+    Oito2Weekday.saturday => 'S',
+  };
+
+  @override
+  String monthYear(String month, int year) => '$month $year';
+
+  @override
+  String fullDate(String weekday, int day, String month, int year) =>
+      '$weekday, $month $day, $year';
 }
 
 /// The texts of the locale `pt-BR`.
@@ -2967,4 +3321,123 @@ final class Oito2StringsPtBr extends Oito2Strings {
 
   @override
   String get zoom => 'Zoom';
+
+  @override
+  String get back => 'Voltar';
+
+  @override
+  String get search => 'Pesquisar';
+
+  @override
+  String get clearText => 'Limpar texto';
+
+  @override
+  String get copy => 'Copiar';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get previousPage => 'Página anterior';
+
+  @override
+  String get nextPage => 'Próxima página';
+
+  @override
+  String get previousMonth => 'Mês anterior';
+
+  @override
+  String get nextMonth => 'Próximo mês';
+
+  @override
+  String get today => 'Hoje';
+
+  @override
+  String get enterDate => 'Inserir data';
+
+  @override
+  String get dateHint => 'dd/mm/aaaa';
+
+  @override
+  String get invalidDate => 'Insira uma data válida';
+
+  @override
+  String get dateOutOfRange => 'Fora do intervalo permitido';
+
+  @override
+  String get selectDate => 'Selecionar data';
+
+  @override
+  String get enterTime => 'Inserir horário';
+
+  @override
+  String get invalidTime => 'Insira um horário válido';
+
+  @override
+  String get selectTime => 'Selecionar horário';
+
+  @override
+  String get timeAm => 'AM';
+
+  @override
+  String get timePm => 'PM';
+
+  @override
+  String monthName(Oito2Month month) => switch (month) {
+    Oito2Month.january => 'janeiro',
+    Oito2Month.february => 'fevereiro',
+    Oito2Month.march => 'março',
+    Oito2Month.april => 'abril',
+    Oito2Month.may => 'maio',
+    Oito2Month.june => 'junho',
+    Oito2Month.july => 'julho',
+    Oito2Month.august => 'agosto',
+    Oito2Month.september => 'setembro',
+    Oito2Month.october => 'outubro',
+    Oito2Month.november => 'novembro',
+    Oito2Month.december => 'dezembro',
+  };
+
+  @override
+  String weekdayName(Oito2Weekday weekday) => switch (weekday) {
+    Oito2Weekday.sunday => 'domingo',
+    Oito2Weekday.monday => 'segunda-feira',
+    Oito2Weekday.tuesday => 'terça-feira',
+    Oito2Weekday.wednesday => 'quarta-feira',
+    Oito2Weekday.thursday => 'quinta-feira',
+    Oito2Weekday.friday => 'sexta-feira',
+    Oito2Weekday.saturday => 'sábado',
+  };
+
+  @override
+  String weekdayShort(Oito2Weekday weekday) => switch (weekday) {
+    Oito2Weekday.sunday => 'dom.',
+    Oito2Weekday.monday => 'seg.',
+    Oito2Weekday.tuesday => 'ter.',
+    Oito2Weekday.wednesday => 'qua.',
+    Oito2Weekday.thursday => 'qui.',
+    Oito2Weekday.friday => 'sex.',
+    Oito2Weekday.saturday => 'sáb.',
+  };
+
+  @override
+  String weekdayNarrow(Oito2Weekday weekday) => switch (weekday) {
+    Oito2Weekday.sunday => 'D',
+    Oito2Weekday.monday => 'S',
+    Oito2Weekday.tuesday => 'T',
+    Oito2Weekday.wednesday => 'Q',
+    Oito2Weekday.thursday => 'Q',
+    Oito2Weekday.friday => 'S',
+    Oito2Weekday.saturday => 'S',
+  };
+
+  @override
+  String monthYear(String month, int year) => '$month de $year';
+
+  @override
+  String fullDate(String weekday, int day, String month, int year) =>
+      '$weekday, $day de $month de $year';
 }

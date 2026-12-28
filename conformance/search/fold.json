@@ -1,0 +1,151 @@
+{
+  "suite": "search/fold",
+  "spec": "spec/search.md#folded-text",
+  "description": "Texts in lower case and without accents, as searches compare them.",
+  "cases": [
+    {
+      "input": {
+        "text": ""
+      },
+      "expected": ""
+    },
+    {
+      "input": {
+        "text": "Search"
+      },
+      "expected": "search"
+    },
+    {
+      "input": {
+        "text": "Ação"
+      },
+      "expected": "acao"
+    },
+    {
+      "input": {
+        "text": "PÊRA"
+      },
+      "expected": "pera"
+    },
+    {
+      "input": {
+        "text": "Straße"
+      },
+      "expected": "strasse"
+    },
+    {
+      "input": {
+        "text": "ẞ"
+      },
+      "expected": "ss"
+    },
+    {
+      "input": {
+        "text": "æon ŒUVRE"
+      },
+      "expected": "aeon oeuvre"
+    },
+    {
+      "input": {
+        "text": "Łódź ı"
+      },
+      "expected": "lodz i"
+    },
+    {
+      "input": {
+        "text": "İstanbul"
+      },
+      "expected": "istanbul"
+    },
+    {
+      "input": {
+        "text": "ΣΟΦΟΣ"
+      },
+      "expected": "σοφοσ"
+    },
+    {
+      "input": {
+        "text": "Ёлка"
+      },
+      "expected": "ёлка"
+    },
+    {
+      "input": {
+        "text": "éã"
+      },
+      "expected": "ea"
+    },
+    {
+      "input": {
+        "text": "Å"
+      },
+      "expected": "a"
+    },
+    {
+      "input": {
+        "text": "ḉ"
+      },
+      "expected": "c"
+    },
+    {
+      "input": {
+        "text": "ệ"
+      },
+      "expected": "ệ"
+    },
+    {
+      "input": {
+        "text": "ệ"
+      },
+      "expected": "e"
+    },
+    {
+      "input": {
+        "text": "日本語"
+      },
+      "expected": "日本語"
+    },
+    {
+      "input": {
+        "text": "naïve café"
+      },
+      "expected": "naive cafe"
+    },
+    {
+      "input": {
+        "text": " two  spaces "
+      },
+      "expected": " two  spaces "
+    },
+    {
+      "input": {
+        "text": "C++ 100%"
+      },
+      "expected": "c++ 100%"
+    },
+    {
+      "input": {
+        "text": "😀 Olá"
+      },
+      "expected": "😀 ola"
+    },
+    {
+      "input": {
+        "text": "Đà Nẵng"
+      },
+      "expected": "da nẵng"
+    },
+    {
+      "input": {
+        "text": "àáâãäåāăąçćčďđèéêëēęěğìíîïīıĺľłñńňòóôõöøōőŕřśšşșťţțùúûüūůűýÿźżžßæœ"
+      },
+      "expected": "aaaaaaaaacccddeeeeeeegiiiiiilllnnnoooooooorrsssstttuuuuuuuyyzzzssaeoe"
+    },
+    {
+      "input": {
+        "text": "ÀÁÂÃÄÅĀĂĄÇĆČĎĐÈÉÊËĒĘĚĞÌÍÎÏĪIĹĽŁÑŃŇÒÓÔÕÖØŌŐŔŘŚŠŞȘŤŢȚÙÚÛÜŪŮŰÝŸŹŻŽÆŒ"
+      },
+      "expected": "aaaaaaaaacccddeeeeeeegiiiiiilllnnnoooooooorrsssstttuuuuuuuyyzzzaeoe"
+    }
+  ]
+}

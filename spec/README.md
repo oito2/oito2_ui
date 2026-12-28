@@ -8,7 +8,7 @@ The visual values (colors, sizes, typography, motion) are not defined here: they
 
 ## Versions
 
-The specification has its own version, written in [`conformance/index.json`](../conformance/index.json) (`spec`). Until 1.0.0, an SDK whose minor version is 0.8 implements spec 0.8. Adding a rule, a suite or a case is a minor change, before and after 1.0.0, except that before 1.0.0 a patch MAY add a rule or cases that fix a defect of the current minor when no existing expected value changes; changing an expected value is a minor change before 1.0.0 and a major one after it.
+The specification has its own version, written in [`conformance/index.json`](../conformance/index.json) (`spec`). Until 1.0.0, an SDK whose minor version is 0.9 implements spec 0.9. Adding a rule, a suite or a case is a minor change, before and after 1.0.0, except that before 1.0.0 a patch MAY add a rule or cases that fix a defect of the current minor when no existing expected value changes; changing an expected value is a minor change before 1.0.0 and a major one after it.
 
 `index.json` also records where the vectors came from (`source`): they were first exported from the Flutter SDK, the validated reference implementation, with the versions of the libraries it used then.
 
@@ -64,51 +64,44 @@ These conventions hold in every rule unless the rule says otherwise:
 
 | Document | Suites |
 |---|---|
-| [Color and contrast](color.md) | `color/contrast-ratio`, `color/foreground-for`, `color/contrast-ensure` |
+| [Color and contrast](color.md) | `color/contrast-ratio`, `color/foreground-for`, `color/contrast-ensure`, `color/format-hex`, `color/parse-hex` |
 | [Color schemes](schemes.md) | `schemes/base`, `schemes/presets`, `schemes/selection` |
-| [Platform and system settings](platform.md) | `platform/desktop-environment`, `platform/platform-flags`, `platform/system-settings-fallback` |
+| [Platform and system settings](platform.md) | `platform/desktop-environment`, `platform/platform-flags`, `platform/system-settings-fallback`, `platform/system-settings` |
 | [Window](window.md) | `window/button-layout-gnome`, `window/button-layout-kde`, `window/button-layout-xfwm`, `window/button-layout-default`, `window/control-style` |
-| [Formatting](format.md) | `format/bytes`, `format/compact-number`, `format/relative-time` |
+| [Formatting](format.md) | `format/bytes`, `format/compact-number`, `format/relative-time`, `format/duration`, `format/number`, `format/parse-number` |
+| [Dates and times](dates.md) | `dates/format-date`, `dates/parse-date`, `dates/format-time`, `dates/parse-time`, `dates/week-number` |
 | [Password strength](password.md) | `password/strength` |
 | [QR codes](qr.md) | `qr/encode` |
-| [Files](files.md) | `files/mime-icon`, `files/gitignore-trim`, `files/gitignore-match` |
+| [Files](files.md) | `files/mime-icon`, `files/gitignore-trim`, `files/gitignore-match`, `files/accept` |
 | [Syntax highlighting](syntax.md) | `syntax/scope-roles` |
 | [Texts](l10n.md) | `l10n/messages`, `l10n/locale-fallback` |
 | [Focus](focus.md) | None: input handling, checked by each SDK's widget tests |
 | [Layout](layout.md) | `layout/tap-target`, `layout/navigation-style`, `layout/master-detail`, `layout/pane-size` |
 | [Keyboard shortcuts](shortcuts.md) | `shortcuts/parse`, `shortcuts/match`, `shortcuts/dispatch`, `shortcuts/label`, `shortcuts/event-key` |
-| [Widget rules](widgets.md) | `widgets/info-severity`, `widgets/alert-stack`, `widgets/sort-cycle`, `widgets/usage-bar`, `widgets/column-widths`, `widgets/breadcrumb`, `widgets/week-schedule-index`, `widgets/week-schedule-day-order`, `widgets/sparkline` |
+| [Widget rules](widgets.md) | `widgets/info-severity`, `widgets/alert-stack`, `widgets/sort-cycle`, `widgets/usage-bar`, `widgets/column-widths`, `widgets/breadcrumb`, `widgets/week-schedule-index`, `widgets/week-schedule-day-order`, `widgets/sparkline`, `widgets/pagination`, `widgets/avatar` |
+| [Search](search.md) | `search/fold`, `search/highlight`, `search/rank-commands` |
 
 ## Sources of the vectors
 
 - The suites of spec 0.4.0 were exported from the Flutter SDK at the commit in `source` of `conformance/index.json`, with the dependency versions listed there; the color schemes depend on `material_color_utilities` 0.13.0.
 - `layout/*`, `shortcuts/parse`, `shortcuts/match`, `shortcuts/label` and `shortcuts/event-key` (spec 0.5.0) were exported from the Flutter SDK `main` branch of December 2026.
-- Written from this specification with the independent reimplementation that reproduces every expected value of `schemes/base` and `schemes/presets`, to be confirmed by the Flutter SDK 0.8.0: `schemes/selection` (spec 0.8.0).
-- Written from this specification and checked with an independent reimplementation that reproduces every earlier expected value, to be confirmed by the Flutter SDK 0.7.0: the `chrome.selection`, `chrome.onSelection` and `chrome.islandOutline` members of `schemes/base` and `schemes/presets`, and the base syntax colors of `schemes/base` (spec 0.7.0).
-- Written from this specification and checked with independent reimplementations, to be confirmed by the Flutter SDK 0.6.0: `shortcuts/dispatch` (spec 0.6.0); the `password/strength` cases for passwords longer than 128 characters, for totals that reach a limit and for `Σ` and `İ`; the `shortcuts/event-key` cases for digit keys; the `shortcuts/label` cases for `windows`; and the `shortcuts/parse` cases for non-ASCII letters.
+- Written from this specification and checked with an independent reimplementation, to be confirmed by the Flutter SDK 0.9.0: the other `dates/*` suites, the `shortcuts/dispatch` cases for repeated ids and disabled commands, and the `format/bytes` cases for 1150 and 1045 bytes (spec 0.9.0). The Flutter SDK 0.8.1 already gives these expected values, except in the date cases of [Differences from the reference implementation](#differences-from-the-reference-implementation).
+- Written from this specification with an independent implementation, for behavior the Flutter SDK 0.8.1 already has, and compared with it: `platform/system-settings`, `search/*`, `widgets/pagination`, `widgets/avatar`, `format/duration`, `format/number`, `format/parse-number`, `color/format-hex`, `color/parse-hex`, `files/accept` and `dates/week-number` (spec 0.9.0). It gives every expected value, except in the number cases of [Differences from the reference implementation](#differences-from-the-reference-implementation).
+- Written from this specification with the independent reimplementation that reproduces every expected value of `schemes/base` and `schemes/presets`, and confirmed by the Flutter SDK 0.8.1: `schemes/selection` (spec 0.8.0).
+- Written from this specification and checked with an independent reimplementation that reproduces every earlier expected value, and confirmed by the Flutter SDK 0.8.1: the `chrome.selection`, `chrome.onSelection` and `chrome.islandOutline` members of `schemes/base` and `schemes/presets`, and the base syntax colors of `schemes/base` (spec 0.7.0).
+- Written from this specification and checked with independent reimplementations, and confirmed by the Flutter SDK 0.8.1: `shortcuts/dispatch` (spec 0.6.0); the `password/strength` cases for passwords longer than 128 characters, for totals that reach a limit and for `Σ` and `İ`; the `shortcuts/event-key` cases for digit keys; the `shortcuts/label` cases for `windows`; and the `shortcuts/parse` cases for non-ASCII letters.
 
 ## Differences from the reference implementation
 
-The Flutter SDK 0.3.1 differs from this specification in the points below. Its `main` branch already follows the specification in the first three; the others are new in spec 0.6.0 and come with the Flutter SDK 0.6.0.
+The Flutter SDK 0.8.1 implements spec 0.8. It differs from this specification in the points below, new in spec 0.9.0, which come with the Flutter SDK 0.9.0:
 
-- Password strength: candidates of equal length are not kept in a stable order, so `aaaaaaaaaaaaaaaa` scores level 2 instead of 0.
-- Password strength: user inputs are not accent-folded, so the name `José` does not match `jose` in a password.
-- System settings on COSMIC: changes to the `v1` corner radii files are not watched.
-- Password strength: every character is estimated, not only the first 128; user inputs are lowercased as a whole string.
-- Formatting: a formatter created for `pt-BR` uses the English words unless the Portuguese ones are passed; a negative byte count of -2^63 overflows; NaN and infinities throw in compact numbers; negative zero, and a negative number that rounds to zero, keep the sign (`-0`).
-- Week schedule: a locale without week data, such as `xx`, is refused instead of taking Monday.
-- `.gitignore` matching: `ignoreCase` compares with the case rules of regular expressions instead of ASCII case only.
-- Keyboard shortcuts: chords with Alt or Control and Alt are considered in text fields; Shift with a digit key is read as the character Linux reports; Meta is labelled `Super` on Windows.
-
-New in spec 0.7.0, coming with the Flutter SDK 0.7.0:
-
-- Color schemes: the selected sidebar item measures its text against the 4.5 target even in high contrast, and the navigation bar and rail tint their selection from `primary` instead of `primaryText`; there is no `chrome.selection`, `chrome.onSelection` or `chrome.islandOutline`, and islands have no border in high contrast.
-- Color schemes: the base syntax colors are the GNOME palette of spec 0.6.
-
-New in spec 0.8.0, coming with the Flutter SDK 0.8.0:
-
-- Focus: on desktop platforms the mouse counts as the keyboard, so a click or a hover leaves the focus ring on menu items, list, tree and table rows and toggle group segments; collection items draw the ring at the normal contrast level.
-- Selection: lists, trees and tables select with `secondaryContainer` and a focus ring instead of the `schemes/selection` colors; the focus layer is not composed over the selection.
+- Texts: the labels of search, copy, page, calendar, date and time controls come from the framework (`MaterialLocalizations`) instead of the catalog, and some are worded differently.
+- Dates: with the framework's global localizations, `en` writes the compact format without leading zeros (`11/9/2026`), and the year has as many digits as it needs.
+- Dates: a date field accepts the year 0 and years above 9999.
+- Numbers in a field: a negative number that rounds to zero keeps its sign (`-0`), and a value the app sets is rounded after a multiplication, so 1.115 with 2 places reads `1.12`.
+- Reading a number: the minus sign U+2212 and the narrow no-break space U+202F are not read. (The parser also reads `%`, `NaN` and `∞`, which the field does not let the user type.)
+- System settings: a relative `XDG_CONFIG_HOME` is used as it is.
+- Keyboard shortcuts: when a disabled inner command replaces an outer one, the command palette still lists the outer one.
 
 ## License
 

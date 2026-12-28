@@ -8,7 +8,7 @@ An app tells the user what happened, what is happening and what needs their atte
 
 | Channel | Use it for | Behavior |
 |---|---|---|
-| **Toast** | The result of an action the user just took, with an optional action such as Undo | Floats over the content, closes on its own after a few seconds (the timer pauses while the pointer or the focus is on it), and can be dismissed; a loading toast stays until it is updated |
+| **Toast** | The result of an action the user just took, with an optional action such as Undo | Floats over the content, closes on its own after 4 seconds (`motion.delay.toast`; the timer pauses while the pointer or the focus is on it), and can be dismissed; a loading toast stays until it is updated |
 | **Alert** | A state of the page or the task that lasts: offline, a sync conflict, a trial that ends | Inline at the top of the page or pane, tinted by its type (information, success, warning, danger); stays until the state changes or the user dismisses it; warnings and dangers are announced |
 | **Dialog** | A decision the user must make before going on, such as an action that cannot be undone | Modal; see [Dialogs](#dialogs) |
 | **Status page** | A page or pane with nothing to show: empty, no results, failed to load | Fills the area, with what happened and what to do next |

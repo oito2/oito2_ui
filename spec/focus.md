@@ -30,4 +30,4 @@ The focus ring is a border of `size.focusBorderWidth` (2 px) in `semantic.primar
 9. When the scheme's `highContrast` is true, a collection item MUST draw the focus ring while the keyboard modality is on, as in rule 7, because the focus layer alone stays close to the background (about 1.2:1).
 10. While the keyboard modality is on, a focused collection item MUST be drawn with the focus layer of [Selection](schemes.md#selection) (rule 3 there): on `selection` when it is not selected, and on `focusedSelection` when it is selected. While the modality is off, it MUST be drawn as an item without the focus.
 
-Reference implementation: none yet.
+Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/foundation/focus_visibility.dart`, `Oito2FocusVisibility`

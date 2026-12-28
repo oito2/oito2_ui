@@ -4680,6 +4680,1050 @@
         "args": {}
       },
       "expected": "Zoom"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "back",
+        "args": {}
+      },
+      "expected": "Back"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "back",
+        "args": {}
+      },
+      "expected": "Voltar"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "search",
+        "args": {}
+      },
+      "expected": "Search"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "search",
+        "args": {}
+      },
+      "expected": "Pesquisar"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "clearText",
+        "args": {}
+      },
+      "expected": "Clear text"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "clearText",
+        "args": {}
+      },
+      "expected": "Limpar texto"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "copy",
+        "args": {}
+      },
+      "expected": "Copy"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "copy",
+        "args": {}
+      },
+      "expected": "Copiar"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "ok",
+        "args": {}
+      },
+      "expected": "OK"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "ok",
+        "args": {}
+      },
+      "expected": "OK"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "cancel",
+        "args": {}
+      },
+      "expected": "Cancel"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "cancel",
+        "args": {}
+      },
+      "expected": "Cancelar"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "previousPage",
+        "args": {}
+      },
+      "expected": "Previous page"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "previousPage",
+        "args": {}
+      },
+      "expected": "Página anterior"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "nextPage",
+        "args": {}
+      },
+      "expected": "Next page"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "nextPage",
+        "args": {}
+      },
+      "expected": "Próxima página"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "previousMonth",
+        "args": {}
+      },
+      "expected": "Previous month"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "previousMonth",
+        "args": {}
+      },
+      "expected": "Mês anterior"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "nextMonth",
+        "args": {}
+      },
+      "expected": "Next month"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "nextMonth",
+        "args": {}
+      },
+      "expected": "Próximo mês"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "today",
+        "args": {}
+      },
+      "expected": "Today"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "today",
+        "args": {}
+      },
+      "expected": "Hoje"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "enterDate",
+        "args": {}
+      },
+      "expected": "Enter date"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "enterDate",
+        "args": {}
+      },
+      "expected": "Inserir data"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "dateHint",
+        "args": {}
+      },
+      "expected": "mm/dd/yyyy"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "dateHint",
+        "args": {}
+      },
+      "expected": "dd/mm/aaaa"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "invalidDate",
+        "args": {}
+      },
+      "expected": "Enter a valid date"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "invalidDate",
+        "args": {}
+      },
+      "expected": "Insira uma data válida"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "dateOutOfRange",
+        "args": {}
+      },
+      "expected": "Outside the allowed range"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "dateOutOfRange",
+        "args": {}
+      },
+      "expected": "Fora do intervalo permitido"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "selectDate",
+        "args": {}
+      },
+      "expected": "Select date"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "selectDate",
+        "args": {}
+      },
+      "expected": "Selecionar data"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "enterTime",
+        "args": {}
+      },
+      "expected": "Enter time"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "enterTime",
+        "args": {}
+      },
+      "expected": "Inserir horário"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "invalidTime",
+        "args": {}
+      },
+      "expected": "Enter a valid time"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "invalidTime",
+        "args": {}
+      },
+      "expected": "Insira um horário válido"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "selectTime",
+        "args": {}
+      },
+      "expected": "Select time"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "selectTime",
+        "args": {}
+      },
+      "expected": "Selecionar horário"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timeAm",
+        "args": {}
+      },
+      "expected": "AM"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timeAm",
+        "args": {}
+      },
+      "expected": "AM"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "timePm",
+        "args": {}
+      },
+      "expected": "PM"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "timePm",
+        "args": {}
+      },
+      "expected": "PM"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "monthName",
+        "args": {
+          "month": "january"
+        }
+      },
+      "expected": "January"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "monthName",
+        "args": {
+          "month": "february"
+        }
+      },
+      "expected": "February"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "monthName",
+        "args": {
+          "month": "march"
+        }
+      },
+      "expected": "March"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "monthName",
+        "args": {
+          "month": "april"
+        }
+      },
+      "expected": "April"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "monthName",
+        "args": {
+          "month": "may"
+        }
+      },
+      "expected": "May"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "monthName",
+        "args": {
+          "month": "june"
+        }
+      },
+      "expected": "June"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "monthName",
+        "args": {
+          "month": "july"
+        }
+      },
+      "expected": "July"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "monthName",
+        "args": {
+          "month": "august"
+        }
+      },
+      "expected": "August"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "monthName",
+        "args": {
+          "month": "september"
+        }
+      },
+      "expected": "September"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "monthName",
+        "args": {
+          "month": "october"
+        }
+      },
+      "expected": "October"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "monthName",
+        "args": {
+          "month": "november"
+        }
+      },
+      "expected": "November"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "monthName",
+        "args": {
+          "month": "december"
+        }
+      },
+      "expected": "December"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "monthName",
+        "args": {
+          "month": "january"
+        }
+      },
+      "expected": "janeiro"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "monthName",
+        "args": {
+          "month": "february"
+        }
+      },
+      "expected": "fevereiro"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "monthName",
+        "args": {
+          "month": "march"
+        }
+      },
+      "expected": "março"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "monthName",
+        "args": {
+          "month": "april"
+        }
+      },
+      "expected": "abril"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "monthName",
+        "args": {
+          "month": "may"
+        }
+      },
+      "expected": "maio"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "monthName",
+        "args": {
+          "month": "june"
+        }
+      },
+      "expected": "junho"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "monthName",
+        "args": {
+          "month": "july"
+        }
+      },
+      "expected": "julho"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "monthName",
+        "args": {
+          "month": "august"
+        }
+      },
+      "expected": "agosto"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "monthName",
+        "args": {
+          "month": "september"
+        }
+      },
+      "expected": "setembro"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "monthName",
+        "args": {
+          "month": "october"
+        }
+      },
+      "expected": "outubro"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "monthName",
+        "args": {
+          "month": "november"
+        }
+      },
+      "expected": "novembro"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "monthName",
+        "args": {
+          "month": "december"
+        }
+      },
+      "expected": "dezembro"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayName",
+        "args": {
+          "weekday": "sunday"
+        }
+      },
+      "expected": "Sunday"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayName",
+        "args": {
+          "weekday": "monday"
+        }
+      },
+      "expected": "Monday"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayName",
+        "args": {
+          "weekday": "tuesday"
+        }
+      },
+      "expected": "Tuesday"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayName",
+        "args": {
+          "weekday": "wednesday"
+        }
+      },
+      "expected": "Wednesday"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayName",
+        "args": {
+          "weekday": "thursday"
+        }
+      },
+      "expected": "Thursday"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayName",
+        "args": {
+          "weekday": "friday"
+        }
+      },
+      "expected": "Friday"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayName",
+        "args": {
+          "weekday": "saturday"
+        }
+      },
+      "expected": "Saturday"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayName",
+        "args": {
+          "weekday": "sunday"
+        }
+      },
+      "expected": "domingo"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayName",
+        "args": {
+          "weekday": "monday"
+        }
+      },
+      "expected": "segunda-feira"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayName",
+        "args": {
+          "weekday": "tuesday"
+        }
+      },
+      "expected": "terça-feira"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayName",
+        "args": {
+          "weekday": "wednesday"
+        }
+      },
+      "expected": "quarta-feira"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayName",
+        "args": {
+          "weekday": "thursday"
+        }
+      },
+      "expected": "quinta-feira"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayName",
+        "args": {
+          "weekday": "friday"
+        }
+      },
+      "expected": "sexta-feira"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayName",
+        "args": {
+          "weekday": "saturday"
+        }
+      },
+      "expected": "sábado"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayShort",
+        "args": {
+          "weekday": "sunday"
+        }
+      },
+      "expected": "Sun"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayShort",
+        "args": {
+          "weekday": "monday"
+        }
+      },
+      "expected": "Mon"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayShort",
+        "args": {
+          "weekday": "tuesday"
+        }
+      },
+      "expected": "Tue"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayShort",
+        "args": {
+          "weekday": "wednesday"
+        }
+      },
+      "expected": "Wed"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayShort",
+        "args": {
+          "weekday": "thursday"
+        }
+      },
+      "expected": "Thu"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayShort",
+        "args": {
+          "weekday": "friday"
+        }
+      },
+      "expected": "Fri"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayShort",
+        "args": {
+          "weekday": "saturday"
+        }
+      },
+      "expected": "Sat"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayShort",
+        "args": {
+          "weekday": "sunday"
+        }
+      },
+      "expected": "dom."
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayShort",
+        "args": {
+          "weekday": "monday"
+        }
+      },
+      "expected": "seg."
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayShort",
+        "args": {
+          "weekday": "tuesday"
+        }
+      },
+      "expected": "ter."
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayShort",
+        "args": {
+          "weekday": "wednesday"
+        }
+      },
+      "expected": "qua."
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayShort",
+        "args": {
+          "weekday": "thursday"
+        }
+      },
+      "expected": "qui."
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayShort",
+        "args": {
+          "weekday": "friday"
+        }
+      },
+      "expected": "sex."
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayShort",
+        "args": {
+          "weekday": "saturday"
+        }
+      },
+      "expected": "sáb."
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayNarrow",
+        "args": {
+          "weekday": "sunday"
+        }
+      },
+      "expected": "S"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayNarrow",
+        "args": {
+          "weekday": "monday"
+        }
+      },
+      "expected": "M"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayNarrow",
+        "args": {
+          "weekday": "tuesday"
+        }
+      },
+      "expected": "T"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayNarrow",
+        "args": {
+          "weekday": "wednesday"
+        }
+      },
+      "expected": "W"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayNarrow",
+        "args": {
+          "weekday": "thursday"
+        }
+      },
+      "expected": "T"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayNarrow",
+        "args": {
+          "weekday": "friday"
+        }
+      },
+      "expected": "F"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "weekdayNarrow",
+        "args": {
+          "weekday": "saturday"
+        }
+      },
+      "expected": "S"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayNarrow",
+        "args": {
+          "weekday": "sunday"
+        }
+      },
+      "expected": "D"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayNarrow",
+        "args": {
+          "weekday": "monday"
+        }
+      },
+      "expected": "S"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayNarrow",
+        "args": {
+          "weekday": "tuesday"
+        }
+      },
+      "expected": "T"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayNarrow",
+        "args": {
+          "weekday": "wednesday"
+        }
+      },
+      "expected": "Q"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayNarrow",
+        "args": {
+          "weekday": "thursday"
+        }
+      },
+      "expected": "Q"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayNarrow",
+        "args": {
+          "weekday": "friday"
+        }
+      },
+      "expected": "S"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "weekdayNarrow",
+        "args": {
+          "weekday": "saturday"
+        }
+      },
+      "expected": "S"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "monthYear",
+        "args": {
+          "month": "November",
+          "year": 2026
+        }
+      },
+      "expected": "November 2026"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "monthYear",
+        "args": {
+          "month": "novembro",
+          "year": 2026
+        }
+      },
+      "expected": "novembro de 2026"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "fullDate",
+        "args": {
+          "weekday": "Monday",
+          "day": 9,
+          "month": "November",
+          "year": 2026
+        }
+      },
+      "expected": "Monday, November 9, 2026"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "fullDate",
+        "args": {
+          "weekday": "segunda-feira",
+          "day": 9,
+          "month": "novembro",
+          "year": 2026
+        }
+      },
+      "expected": "segunda-feira, 9 de novembro de 2026"
     }
   ]
 }

@@ -1,0 +1,167 @@
+{
+  "suite": "color/format-hex",
+  "spec": "spec/color.md#writing-a-color",
+  "description": "Colors written as hexadecimal text.",
+  "cases": [
+    {
+      "input": {
+        "red": 0,
+        "green": 0,
+        "blue": 0,
+        "alpha": 1,
+        "withAlpha": true
+      },
+      "expected": "#000000"
+    },
+    {
+      "input": {
+        "red": 0,
+        "green": 0,
+        "blue": 0,
+        "alpha": 1,
+        "withAlpha": false
+      },
+      "expected": "#000000"
+    },
+    {
+      "input": {
+        "red": 1,
+        "green": 1,
+        "blue": 1,
+        "alpha": 1,
+        "withAlpha": true
+      },
+      "expected": "#FFFFFF"
+    },
+    {
+      "input": {
+        "red": 1,
+        "green": 1,
+        "blue": 1,
+        "alpha": 1,
+        "withAlpha": false
+      },
+      "expected": "#FFFFFF"
+    },
+    {
+      "input": {
+        "red": 0,
+        "green": 0.5490196078431373,
+        "blue": 1,
+        "alpha": 1,
+        "withAlpha": true
+      },
+      "expected": "#008CFF"
+    },
+    {
+      "input": {
+        "red": 0,
+        "green": 0.5490196078431373,
+        "blue": 1,
+        "alpha": 1,
+        "withAlpha": false
+      },
+      "expected": "#008CFF"
+    },
+    {
+      "input": {
+        "red": 0.5,
+        "green": 0.5,
+        "blue": 0.5,
+        "alpha": 1,
+        "withAlpha": true
+      },
+      "expected": "#808080"
+    },
+    {
+      "input": {
+        "red": 0.5,
+        "green": 0.5,
+        "blue": 0.5,
+        "alpha": 1,
+        "withAlpha": false
+      },
+      "expected": "#808080"
+    },
+    {
+      "input": {
+        "red": 0,
+        "green": 0.5490196078431373,
+        "blue": 1,
+        "alpha": 0.5,
+        "withAlpha": true
+      },
+      "expected": "#008CFF80"
+    },
+    {
+      "input": {
+        "red": 0,
+        "green": 0.5490196078431373,
+        "blue": 1,
+        "alpha": 0.5,
+        "withAlpha": false
+      },
+      "expected": "#008CFF"
+    },
+    {
+      "input": {
+        "red": 0,
+        "green": 0,
+        "blue": 0,
+        "alpha": 0,
+        "withAlpha": true
+      },
+      "expected": "#00000000"
+    },
+    {
+      "input": {
+        "red": 0,
+        "green": 0,
+        "blue": 0,
+        "alpha": 0,
+        "withAlpha": false
+      },
+      "expected": "#000000"
+    },
+    {
+      "input": {
+        "red": 1,
+        "green": 0,
+        "blue": 0,
+        "alpha": 0.999,
+        "withAlpha": true
+      },
+      "expected": "#FF0000FF"
+    },
+    {
+      "input": {
+        "red": 1,
+        "green": 0,
+        "blue": 0,
+        "alpha": 0.999,
+        "withAlpha": false
+      },
+      "expected": "#FF0000"
+    },
+    {
+      "input": {
+        "red": 0.1,
+        "green": 0.2,
+        "blue": 0.3,
+        "alpha": 0.4,
+        "withAlpha": true
+      },
+      "expected": "#1A334D66"
+    },
+    {
+      "input": {
+        "red": 0.1,
+        "green": 0.2,
+        "blue": 0.3,
+        "alpha": 0.4,
+        "withAlpha": false
+      },
+      "expected": "#1A334D"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "suite": "dates/week-number",
+  "spec": "spec/dates.md#week-numbers",
+  "description": "ISO 8601 week numbers of dates.",
+  "cases": [
+    {
+      "input": {
+        "date": "2026-01-01"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "date": "2026-01-04"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "date": "2026-01-05"
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "date": "2026-06-15"
+      },
+      "expected": 25
+    },
+    {
+      "input": {
+        "date": "2026-11-09"
+      },
+      "expected": 46
+    },
+    {
+      "input": {
+        "date": "2026-12-27"
+      },
+      "expected": 52
+    },
+    {
+      "input": {
+        "date": "2026-12-28"
+      },
+      "expected": 53
+    },
+    {
+      "input": {
+        "date": "2026-12-31"
+      },
+      "expected": 53
+    },
+    {
+      "input": {
+        "date": "2027-01-01"
+      },
+      "expected": 53
+    },
+    {
+      "input": {
+        "date": "2027-01-03"
+      },
+      "expected": 53
+    },
+    {
+      "input": {
+        "date": "2027-01-04"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "date": "2020-12-31"
+      },
+      "expected": 53
+    },
+    {
+      "input": {
+        "date": "2021-01-01"
+      },
+      "expected": 53
+    },
+    {
+      "input": {
+        "date": "2021-01-03"
+      },
+      "expected": 53
+    },
+    {
+      "input": {
+        "date": "2021-01-04"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "date": "2024-02-29"
+      },
+      "expected": 9
+    },
+    {
+      "input": {
+        "date": "2024-12-29"
+      },
+      "expected": 52
+    },
+    {
+      "input": {
+        "date": "2024-12-30"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "date": "2025-12-28"
+      },
+      "expected": 52
+    },
+    {
+      "input": {
+        "date": "2025-12-29"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "date": "2015-12-31"
+      },
+      "expected": 53
+    },
+    {
+      "input": {
+        "date": "2016-01-03"
+      },
+      "expected": 53
+    },
+    {
+      "input": {
+        "date": "2016-01-04"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "date": "2008-12-28"
+      },
+      "expected": 52
+    },
+    {
+      "input": {
+        "date": "2008-12-29"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "date": "2026-03-29"
+      },
+      "expected": 13
+    },
+    {
+      "input": {
+        "date": "2026-10-25"
+      },
+      "expected": 43
+    },
+    {
+      "input": {
+        "date": "2000-01-01"
+      },
+      "expected": 52
+    },
+    {
+      "input": {
+        "date": "2000-01-03"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "date": "1900-01-01"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "date": "0001-01-01"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "date": "0001-12-31"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "date": "9999-12-31"
+      },
+      "expected": 52
+    }
+  ]
+}

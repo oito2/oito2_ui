@@ -35,7 +35,10 @@ Numbers, sizes and times are formatted by the SDKs with specified rules, so they
 | Byte sizes | [Byte sizes](../../spec/format.md#byte-sizes) | 1.2 GB |
 | Compact numbers | [Compact numbers](../../spec/format.md#compact-numbers) | 12.3K |
 | Relative times | [Relative times](../../spec/format.md#relative-times) | 3 minutes ago |
-| Dates and times | The locale's format, from the platform | |
+| Numbers in a field | [Numbers in a field](../../spec/format.md#numbers-in-a-field) | 1,234.50 |
+| Durations | [Durations](../../spec/format.md#durations) | 1:05 |
+| Dates | [Date formats](../../spec/dates.md#date-formats) | 11/09/2026 |
+| Times | [Time format](../../spec/dates.md#time-format), on the clock the system asks for | 9:30 PM |
 
 ## Languages
 
@@ -52,7 +55,7 @@ Use the real characters, not their keyboard stand-ins:
 |---|---|---|
 | … (ellipsis, U+2026) | A command that needs more input before it acts, such as "Open…", "Export…", "Rename…"; a state in progress, such as "Loading more…"; text cut short | `...` |
 | “ ” and ‘ ’ (curly quotes) | Quoting names and words in messages; ’ as the apostrophe | `"` and `'` |
-| – (en dash, U+2013) | Ranges, without spaces: "2020–2026", "pages 3–8" | `-` |
+| – (en dash, U+2013) | Ranges. Without spaces between plain numbers and between times: "2020–2026", "pages 3–8", "9:00–10:30"; with spaces between two values that have their own format, such as dates or the ends of a slider: "11/09/2026 – 11/20/2026", "20% – 80%" | `-` |
 | — (em dash, U+2014) | A break in a sentence, and between parts of a window title | `--` |
 | × (U+00D7) | Dimensions and multiplication: "1280 × 800" | `x` |
 | − (minus, U+2212) | Negative numbers in tables and charts | `-` |

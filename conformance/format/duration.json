@@ -1,0 +1,631 @@
+{
+  "suite": "format/duration",
+  "spec": "spec/format.md#durations",
+  "description": "Times of a stopwatch or a countdown.",
+  "cases": [
+    {
+      "input": {
+        "milliseconds": 0,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "0:00"
+    },
+    {
+      "input": {
+        "milliseconds": 0,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "0:00"
+    },
+    {
+      "input": {
+        "milliseconds": 0,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "0:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 0,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "0:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 1,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "0:00"
+    },
+    {
+      "input": {
+        "milliseconds": 1,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "0:01"
+    },
+    {
+      "input": {
+        "milliseconds": 1,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "0:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 1,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "0:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 99,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "0:00"
+    },
+    {
+      "input": {
+        "milliseconds": 99,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "0:01"
+    },
+    {
+      "input": {
+        "milliseconds": 99,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "0:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 99,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "0:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 100,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "0:00"
+    },
+    {
+      "input": {
+        "milliseconds": 100,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "0:01"
+    },
+    {
+      "input": {
+        "milliseconds": 100,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "0:00.1"
+    },
+    {
+      "input": {
+        "milliseconds": 100,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "0:00.1"
+    },
+    {
+      "input": {
+        "milliseconds": 999,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "0:00"
+    },
+    {
+      "input": {
+        "milliseconds": 999,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "0:01"
+    },
+    {
+      "input": {
+        "milliseconds": 999,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "0:00.9"
+    },
+    {
+      "input": {
+        "milliseconds": 999,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "0:00.9"
+    },
+    {
+      "input": {
+        "milliseconds": 1000,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "0:01"
+    },
+    {
+      "input": {
+        "milliseconds": 1000,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "0:01"
+    },
+    {
+      "input": {
+        "milliseconds": 1000,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "0:01.0"
+    },
+    {
+      "input": {
+        "milliseconds": 1000,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "0:01.0"
+    },
+    {
+      "input": {
+        "milliseconds": 1500,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "0:01"
+    },
+    {
+      "input": {
+        "milliseconds": 1500,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "0:02"
+    },
+    {
+      "input": {
+        "milliseconds": 1500,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "0:01.5"
+    },
+    {
+      "input": {
+        "milliseconds": 1500,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "0:01.5"
+    },
+    {
+      "input": {
+        "milliseconds": 59999,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "0:59"
+    },
+    {
+      "input": {
+        "milliseconds": 59999,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "1:00"
+    },
+    {
+      "input": {
+        "milliseconds": 59999,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "0:59.9"
+    },
+    {
+      "input": {
+        "milliseconds": 59999,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "0:59.9"
+    },
+    {
+      "input": {
+        "milliseconds": 60000,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "1:00"
+    },
+    {
+      "input": {
+        "milliseconds": 60000,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "1:00"
+    },
+    {
+      "input": {
+        "milliseconds": 60000,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "1:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 60000,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "1:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 61000,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "1:01"
+    },
+    {
+      "input": {
+        "milliseconds": 61000,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "1:01"
+    },
+    {
+      "input": {
+        "milliseconds": 61000,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "1:01.0"
+    },
+    {
+      "input": {
+        "milliseconds": 61000,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "1:01.0"
+    },
+    {
+      "input": {
+        "milliseconds": 600000,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "10:00"
+    },
+    {
+      "input": {
+        "milliseconds": 600000,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "10:00"
+    },
+    {
+      "input": {
+        "milliseconds": 600000,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "10:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 600000,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "10:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 3599999,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "59:59"
+    },
+    {
+      "input": {
+        "milliseconds": 3599999,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "1:00:00"
+    },
+    {
+      "input": {
+        "milliseconds": 3599999,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "59:59.9"
+    },
+    {
+      "input": {
+        "milliseconds": 3599999,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "59:59.9"
+    },
+    {
+      "input": {
+        "milliseconds": 3600000,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "1:00:00"
+    },
+    {
+      "input": {
+        "milliseconds": 3600000,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "1:00:00"
+    },
+    {
+      "input": {
+        "milliseconds": 3600000,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "1:00:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 3600000,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "1:00:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 3661000,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "1:01:01"
+    },
+    {
+      "input": {
+        "milliseconds": 3661000,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "1:01:01"
+    },
+    {
+      "input": {
+        "milliseconds": 3661000,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "1:01:01.0"
+    },
+    {
+      "input": {
+        "milliseconds": 3661000,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "1:01:01.0"
+    },
+    {
+      "input": {
+        "milliseconds": 36000000,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "10:00:00"
+    },
+    {
+      "input": {
+        "milliseconds": 36000000,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "10:00:00"
+    },
+    {
+      "input": {
+        "milliseconds": 36000000,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "10:00:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 36000000,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "10:00:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 86400000,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "24:00:00"
+    },
+    {
+      "input": {
+        "milliseconds": 86400000,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "24:00:00"
+    },
+    {
+      "input": {
+        "milliseconds": 86400000,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "24:00:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 86400000,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "24:00:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 360000000,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "100:00:00"
+    },
+    {
+      "input": {
+        "milliseconds": 360000000,
+        "tenths": false,
+        "countdown": true
+      },
+      "expected": "100:00:00"
+    },
+    {
+      "input": {
+        "milliseconds": 360000000,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "100:00:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": 360000000,
+        "tenths": true,
+        "countdown": true
+      },
+      "expected": "100:00:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": -1,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "-0:00"
+    },
+    {
+      "input": {
+        "milliseconds": -1,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "-0:00.0"
+    },
+    {
+      "input": {
+        "milliseconds": -500,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "-0:00"
+    },
+    {
+      "input": {
+        "milliseconds": -500,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "-0:00.5"
+    },
+    {
+      "input": {
+        "milliseconds": -1500,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "-0:01"
+    },
+    {
+      "input": {
+        "milliseconds": -1500,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "-0:01.5"
+    },
+    {
+      "input": {
+        "milliseconds": -61000,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "-1:01"
+    },
+    {
+      "input": {
+        "milliseconds": -61000,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "-1:01.0"
+    },
+    {
+      "input": {
+        "milliseconds": -3600000,
+        "tenths": false,
+        "countdown": false
+      },
+      "expected": "-1:00:00"
+    },
+    {
+      "input": {
+        "milliseconds": -3600000,
+        "tenths": true,
+        "countdown": false
+      },
+      "expected": "-1:00:00.0"
+    }
+  ]
+}

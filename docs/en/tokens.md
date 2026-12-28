@@ -209,6 +209,11 @@ Animation durations and easing; every animation is skipped when the system asks 
 | `motion.duration.emphasis` | 360 ms | Emphasized transitions. |
 | `motion.easing.standard` | cubic-bezier(0.2, 0, 0, 1) | Standard easing curve. |
 | `motion.delay.tooltip` | 500 ms | Time the pointer rests on a control before its tooltip appears. |
+| `motion.delay.hoverCardOpen` | 500 ms | Time the pointer rests on an element before its hover card opens. |
+| `motion.delay.hoverCardClose` | 300 ms | Time a hover card stays open after the pointer leaves it and its element. |
+| `motion.delay.toast` | 4000 ms | Time a toast stays on screen before it closes by itself. |
+| `motion.delay.copied` | 1500 ms | Time a copy button shows that the text was copied. |
+| `motion.delay.typeAhead` | 600 ms | Pause after which the next key typed in a list or a tree starts a new search. |
 
 ## opacity
 

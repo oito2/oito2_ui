@@ -17,6 +17,7 @@ O controle certo torna uma escolha óbvia antes de o usuário tocar nele. Estas 
 | Um número em um intervalo | **Controle deslizante** quando o valor exato importa pouco, uma **entrada numérica** quando importa |
 | Um comando | **Botão**; um **botão de menu** quando há vários comandos relacionados |
 
+- Um **botão de menu** é um botão comum, ou um botão de ícone com tooltip, que abre um menu de comandos. Quando um dos comandos é o principal, use um **botão dividido**: a ação principal no botão, as outras no menu. Um **botão de menu suspenso** tem aparência de campo e escolhe um valor, não um comando.
 - Um interruptor nunca fica dentro de um item de lista que abre outra coisa, e nunca precisa de um botão Salvar: ele age de imediato.
 - Em um grupo de segmentos, use só ícones ou só texto em todas as opções, sem misturar; opções só com ícone têm tooltips.
 - Clicar ou tocar no rótulo de uma caixa de seleção, de um botão de opção única ou de um interruptor o alterna.

@@ -24,7 +24,8 @@ Valores: [tokens de `motion`](../en/tokens.md#motion).
 | 240 ms | `motion.duration.slow` | Painéis, sheets e gavetas entrando e saindo |
 | 360 ms | `motion.duration.emphasis` | Ênfase rara em uma grande mudança da tela |
 
-- Um tooltip aparece depois que o ponteiro para sobre seu controle por 500 ms (`motion.delay.tooltip`).
+- Um tooltip aparece depois que o ponteiro para sobre seu controle por 500 ms (`motion.delay.tooltip`), e um hover card depois do mesmo tempo (`motion.delay.hoverCardOpen`); o hover card fecha 300 ms depois que o ponteiro sai (`motion.delay.hoverCardClose`), para que o ponteiro consiga alcançá-lo.
+- Um toast fecha depois de 4 s (`motion.delay.toast`), um botão de copiar mostra a confirmação por 1,5 s (`motion.delay.copied`), e uma pausa de 600 ms (`motion.delay.typeAhead`) começa uma nova busca quando o usuário digita em uma lista. Essas esperas não mudam com o movimento reduzido.
 - Use a curva padrão, `motion.easing.standard` (`cubic-bezier(0.2, 0, 0, 1)`): rápida no começo, suave no fim.
 - **Movimento reduzido:** quando o sistema ou o app pede movimento reduzido, todo componente DEVE mudar de estado de uma vez, sem animação. Animações personalizadas DEVEM seguir a mesma configuração.
 - As transições de página seguem a plataforma: no Linux e no Windows a nova página surge em fade enquanto desliza uma curta distância; as outras plataformas mantêm sua transição nativa.

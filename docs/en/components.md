@@ -26,7 +26,7 @@ OITO2 UI SDKs for Iced and Svelte will be built on this product; their component
 | Busy button | Shows a busy state on any button without changing its size |  | ✓ | — | — |
 | Copy button | Copies a text to the clipboard |  | ✓ | — | — |
 | Toggle group | A joined row of buttons that turn on and off, such as text formatting |  | ✓ | — | — |
-| Command palette | Searches and runs the app's commands, with their shortcuts | [Shortcut dispatch](../../spec/shortcuts.md#shortcut-dispatch) | ✓ | — | — |
+| Command palette | Searches and runs the app's commands, with their shortcuts | [Shortcut dispatch](../../spec/shortcuts.md#shortcut-dispatch), [Command search](../../spec/search.md#command-search) | ✓ | — | — |
 | Shortcuts help | Lists and searches the app's keyboard shortcuts, by group | [Shortcut labels](../../spec/shortcuts.md#shortcut-labels) | ✓ | — | — |
 | Command search button | The search field look-alike that opens the command palette | [Shortcut labels](../../spec/shortcuts.md#shortcut-labels) | ✓ | — | — |
 | Shortcut label | Shows a shortcut as key caps, in the platform's notation | [Shortcut labels](../../spec/shortcuts.md#shortcut-labels) | ✓ | — | — |
@@ -46,11 +46,11 @@ OITO2 UI SDKs for Iced and Svelte will be built on this product; their component
 | Slider, angle slider | A value on a track; an angle on a dial |  | ✓ | — | — |
 | Range slider | A range between two values on a track, with optional marks |  | ✓ | — | — |
 | Rating | A row of stars |  | ✓ | — | — |
-| Color disk, color picker | A selectable swatch; a full color picker |  | ✓ | — | — |
-| Calendar | A month grid that picks a date or a range |  | ✓ | — | — |
-| Date picker | A field-like button that shows a date or a range and opens a calendar |  | ✓ | — | — |
-| Date and time entry | A date and a time field that give one value |  | ✓ | — | — |
-| Number entry | A number field with decrease and increase buttons |  | ✓ | — | — |
+| Color disk, color picker | A selectable swatch; a full color picker | [Writing a color](../../spec/color.md#writing-a-color), [Reading a color](../../spec/color.md#reading-a-color) | ✓ | — | — |
+| Calendar | A month grid that picks a date or a range | [Date formats](../../spec/dates.md#date-formats), [Week numbers](../../spec/dates.md#week-numbers) | ✓ | — | — |
+| Date picker | A field-like button that shows a date or a range and opens a calendar | [Date formats](../../spec/dates.md#date-formats) | ✓ | — | — |
+| Date and time entry | A date and a time field that give one value | [Reading a date](../../spec/dates.md#reading-a-date), [reading a time](../../spec/dates.md#reading-a-time) | ✓ | — | — |
+| Number entry | A number field with decrease and increase buttons | [Numbers in a field](../../spec/format.md#numbers-in-a-field), [Reading a number](../../spec/format.md#reading-a-number) | ✓ | — | — |
 | PIN entry | A code in one-character cells |  | ✓ | — | — |
 | Segmented entry | Short fields joined by a delimiter, such as an IP address |  | ✓ | — | — |
 | Password field | Shows or hides the text and warns about Caps Lock; with the [password strength](../../spec/password.md) estimate | [Password strength](../../spec/password.md#password-strength) | ✓ | — | — |
@@ -64,7 +64,7 @@ OITO2 UI SDKs for Iced and Svelte will be built on this product; their component
 | Form | Groups fields, validates them and reports the errors |  | ✓ | — | — |
 | Field label | The label of a field, above it and outside its border |  | ✓ | — | — |
 | Unsaved changes guard | Asks before leaving a page with unsaved changes; its scope tracks them for the page switchers | [Unsaved changes](user-workflow.md#unsaved-changes) | ✓ | — | — |
-| File upload | A drop zone and the list of accepted and refused files | [Byte sizes](../../spec/format.md#byte-sizes) | ✓ `oito2_ui_files` | — | — |
+| File upload | A drop zone and the list of accepted and refused files | [Accepted types](../../spec/files.md#accepted-types), [Byte sizes](../../spec/format.md#byte-sizes) | ✓ `oito2_ui_files` | — | — |
 | Signature pad | An area to sign with a pointer, finger or pen |  | ✓ `oito2_ui_extras` | — | — |
 | Image cropper | Zooms, pans, rotates and crops an image |  | ✓ `oito2_ui_extras` | — | — |
 
@@ -82,7 +82,7 @@ OITO2 UI SDKs for Iced and Svelte will be built on this product; their component
 | Context menu | A menu on a secondary click, long press, Shift+F10 or the menu key |  | ✓ | — | — |
 | Tab bar, vertical tabs | Tabs with a rounded marker; tabs beside their content |  | ✓ | — | — |
 | Breadcrumb | A path from the root to the current location | [Breadcrumb collapse](../../spec/widgets.md#breadcrumb-collapse) | ✓ | — | — |
-| Pagination | Previous, next and page number buttons |  | ✓ | — | — |
+| Pagination | Previous, next and page number buttons | [Pagination items](../../spec/widgets.md#pagination-items) | ✓ | — | — |
 | Page indicator | Dots for the current page of a carousel |  | ✓ | — | — |
 | Steps | A step indicator with the current step's content |  | ✓ | — | — |
 | Table of contents | The sections of a page, following the scroll |  | ✓ | — | — |
@@ -163,13 +163,13 @@ OITO2 UI SDKs for Iced and Svelte will be built on this product; their component
 
 | Component | Purpose | Rules | Flutter | Iced | Svelte |
 |---|---|---|---|---|---|
-| Highlighted text | Text with the matches of a search emphasized |  | ✓ | — | — |
+| Highlighted text | Text with the matches of a search emphasized | [Matches in a text](../../spec/search.md#matches-in-a-text) | ✓ | — | — |
 | Marquee | Scrolls text that does not fit |  | ✓ | — | — |
-| Timer text | A countdown or stopwatch in tabular figures |  | ✓ | — | — |
+| Timer text | A countdown or stopwatch in tabular figures | [Durations](../../spec/format.md#durations) | ✓ | — | — |
 | Code block | Read-only highlighted code with a copy button | [Syntax highlighting](../../spec/syntax.md) | ✓ `oito2_ui_syntax` | — | — |
 | Code editor | An editable code field with line numbers and markers |  | ✓ `oito2_ui_code_editor` | — | — |
 | QR code | A QR code with the standard quiet zone | [QR codes](../../spec/qr.md) | ✓ | — | — |
-| Avatar | A picture, initials or an icon for a person or thing |  | ✓ | — | — |
+| Avatar | A picture, initials or an icon for a person or thing | [Avatar fallback](../../spec/widgets.md#avatar-fallback) | ✓ | — | — |
 | Avatar group | Overlapping avatars, with a "+N" bubble for the rest |  | ✓ | — | — |
 | Placeholder icon | A decorative square for a missing picture |  | ✓ | — | — |
 | Animated icon, swap | A drawn animated icon; an animated switch between two states |  | ✓ | — | — |

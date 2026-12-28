@@ -756,6 +756,209 @@
       "expected": [
         "save"
       ]
+    },
+    {
+      "name": "an inner command replaces the outer one with its id, and the outer shortcut stops running",
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "save",
+              "shortcuts": [
+                "Mod+S"
+              ]
+            }
+          ],
+          [
+            {
+              "command": "save",
+              "shortcuts": [
+                "Mod+Shift+S"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Ctrl+Shift+S"
+          },
+          {
+            "chord": "Ctrl+S"
+          }
+        ]
+      },
+      "expected": [
+        "save"
+      ]
+    },
+    {
+      "name": "an inner command without shortcuts still replaces the outer one with its id",
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "save",
+              "shortcuts": []
+            }
+          ],
+          [
+            {
+              "command": "save",
+              "shortcuts": [
+                "Mod+S"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Ctrl+S"
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "a disabled inner command lets its shortcut through to the outer scope",
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "inner",
+              "shortcuts": [
+                "Mod+S"
+              ],
+              "enabled": false
+            }
+          ],
+          [
+            {
+              "command": "outer",
+              "shortcuts": [
+                "Mod+S"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Ctrl+S"
+          }
+        ]
+      },
+      "expected": [
+        "outer"
+      ]
+    },
+    {
+      "name": "a disabled inner command still replaces the outer one with its id",
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "save",
+              "shortcuts": [
+                "Mod+S"
+              ],
+              "enabled": false
+            }
+          ],
+          [
+            {
+              "command": "save",
+              "shortcuts": [
+                "Mod+S",
+                "Mod+Shift+S"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Ctrl+S"
+          },
+          {
+            "chord": "Ctrl+Shift+S"
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "a disabled command lets its shortcut through to the next command of its scope",
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "first",
+              "shortcuts": [
+                "Mod+S"
+              ],
+              "enabled": false
+            },
+            {
+              "command": "second",
+              "shortcuts": [
+                "Mod+S"
+              ],
+              "enabled": true
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "Ctrl+S"
+          }
+        ]
+      },
+      "expected": [
+        "second"
+      ]
+    },
+    {
+      "name": "a disabled command does not end a sequence",
+      "input": {
+        "os": "linux",
+        "textField": false,
+        "scopes": [
+          [
+            {
+              "command": "go",
+              "shortcuts": [
+                "G"
+              ],
+              "enabled": false
+            },
+            {
+              "command": "goHome",
+              "shortcuts": [
+                "G H"
+              ]
+            }
+          ]
+        ],
+        "presses": [
+          {
+            "chord": "G"
+          },
+          {
+            "chord": "H"
+          }
+        ]
+      },
+      "expected": [
+        "goHome"
+      ]
     }
   ]
 }

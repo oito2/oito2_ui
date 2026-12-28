@@ -321,4 +321,4 @@ An object with these members; every color is a string as defined in [Base scheme
 7. With `background` `chrome.frame`, `selection` and `onSelection` MUST equal `chrome.selection` and `chrome.onSelection`.
 8. A selected item MUST also set its label in `typography.fontWeight.emphasis`, so that the selection does not rely on color alone; a focused item that is not selected keeps the regular weight.
 
-Reference implementation: none yet.
+Reference implementation: oito2_ui_flutter, packages/oito2_ui/lib/src/theme/selection_colors.dart, `Oito2SelectionColors.over`.

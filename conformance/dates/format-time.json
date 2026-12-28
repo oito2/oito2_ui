@@ -1,0 +1,215 @@
+{
+  "suite": "dates/format-time",
+  "spec": "spec/dates.md#time-format",
+  "description": "Times of the day on the clock of the locale, or on the 24-hour clock.",
+  "cases": [
+    {
+      "input": {
+        "locale": "en",
+        "time": "00:05",
+        "use24Hour": false
+      },
+      "expected": "12:05 AM"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "time": "00:05",
+        "use24Hour": true
+      },
+      "expected": "00:05"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "time": "09:30",
+        "use24Hour": false
+      },
+      "expected": "9:30 AM"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "time": "09:30",
+        "use24Hour": true
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "time": "11:59",
+        "use24Hour": false
+      },
+      "expected": "11:59 AM"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "time": "11:59",
+        "use24Hour": true
+      },
+      "expected": "11:59"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "time": "12:00",
+        "use24Hour": false
+      },
+      "expected": "12:00 PM"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "time": "12:00",
+        "use24Hour": true
+      },
+      "expected": "12:00"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "time": "13:07",
+        "use24Hour": false
+      },
+      "expected": "1:07 PM"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "time": "13:07",
+        "use24Hour": true
+      },
+      "expected": "13:07"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "time": "23:59",
+        "use24Hour": false
+      },
+      "expected": "11:59 PM"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "time": "23:59",
+        "use24Hour": true
+      },
+      "expected": "23:59"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "time": "00:05",
+        "use24Hour": false
+      },
+      "expected": "00:05"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "time": "00:05",
+        "use24Hour": true
+      },
+      "expected": "00:05"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "time": "09:30",
+        "use24Hour": false
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "time": "09:30",
+        "use24Hour": true
+      },
+      "expected": "09:30"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "time": "11:59",
+        "use24Hour": false
+      },
+      "expected": "11:59"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "time": "11:59",
+        "use24Hour": true
+      },
+      "expected": "11:59"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "time": "12:00",
+        "use24Hour": false
+      },
+      "expected": "12:00"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "time": "12:00",
+        "use24Hour": true
+      },
+      "expected": "12:00"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "time": "13:07",
+        "use24Hour": false
+      },
+      "expected": "13:07"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "time": "13:07",
+        "use24Hour": true
+      },
+      "expected": "13:07"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "time": "23:59",
+        "use24Hour": false
+      },
+      "expected": "23:59"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "time": "23:59",
+        "use24Hour": true
+      },
+      "expected": "23:59"
+    },
+    {
+      "input": {
+        "locale": "pt",
+        "time": "21:05",
+        "use24Hour": false
+      },
+      "expected": "21:05"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "time": "21:05",
+        "use24Hour": false
+      },
+      "expected": "9:05 PM"
+    }
+  ]
+}

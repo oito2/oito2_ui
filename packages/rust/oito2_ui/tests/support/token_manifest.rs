@@ -295,6 +295,17 @@ pub fn tokens() -> Vec<(&'static str, Value)> {
         ("motion.duration.emphasis", motion::DURATION_EMPHASIS.repr()),
         ("motion.easing.standard", motion::EASING_STANDARD.repr()),
         ("motion.delay.tooltip", motion::DELAY_TOOLTIP.repr()),
+        (
+            "motion.delay.hoverCardOpen",
+            motion::DELAY_HOVER_CARD_OPEN.repr(),
+        ),
+        (
+            "motion.delay.hoverCardClose",
+            motion::DELAY_HOVER_CARD_CLOSE.repr(),
+        ),
+        ("motion.delay.toast", motion::DELAY_TOAST.repr()),
+        ("motion.delay.copied", motion::DELAY_COPIED.repr()),
+        ("motion.delay.typeAhead", motion::DELAY_TYPE_AHEAD.repr()),
         ("opacity.disabled", opacity::DISABLED.repr()),
         ("opacity.disabledContent", opacity::DISABLED_CONTENT.repr()),
         ("opacity.hover", opacity::HOVER.repr()),

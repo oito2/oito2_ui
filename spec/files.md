@@ -162,3 +162,29 @@ Matching a path:
 26. A path inside an ignored directory is therefore ignored by that directory's rule, and a later negated rule cannot re-include it: with `logs/` and `!logs/keep.log`, `logs/keep.log` is ignored by `logs/` with `match.path` `logs`. A negated rule can re-include a directory itself, as in `/*`, `!/foo`, `/foo/*`, `!/foo/bar`, where `foo/bar/file` is not ignored.
 
 Reference implementation: oito2_ui_flutter, packages/oito2_ui_syntax/lib/src/gitignore_matcher.dart, `Oito2GitignoreMatcher.parse` and `Oito2GitignoreMatcher.match`.
+
+## Accepted types
+
+Tells whether a file is one of the types a file upload or a drop zone accepts. The check helps the user pick the right files; a server that receives them checks them again.
+
+Vectors: [conformance/files/accept.json](../conformance/files/accept.json)
+
+**Input**
+
+- `name`: the name of the file, without its folder.
+- `mimeType`: its MIME type, without parameters, or null when it is not known.
+- `groups`: the accepted types, a list of groups, each with `extensions` and `mimeTypes`.
+
+**Output**
+
+- `expected`: whether the file is accepted.
+
+**Rules**
+
+1. An empty list of groups MUST accept every file. Otherwise the file is accepted when at least one group accepts it.
+2. A group with neither extensions nor MIME types MUST accept every file.
+3. An extension accepts the file when the name ends with `.` and the extension, without regard to case. One `.` at the start of the extension MUST be ignored. An extension MAY have several parts: `tar.gz` accepts `backup.tar.gz` and so does `gz`. An empty extension accepts nothing.
+4. A MIME type accepts the file when it equals the file's, without regard to case. One that ends in `/*`, such as `image/*`, accepts every type that starts with the text before the `*`. A file without a known MIME type matches no MIME type.
+5. An SDK whose file dialog also takes the type names of a platform, such as the uniform type identifiers of Apple, MUST NOT refuse a file on that platform because of a group that holds only those names; on the other platforms such a group accepts nothing.
+
+Reference implementation: oito2_ui_flutter, `packages/oito2_ui_files/lib/src/file_upload_controller.dart`, `oito2FileMatchesTypes`

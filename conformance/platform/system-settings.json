@@ -1,0 +1,3974 @@
+{
+  "suite": "platform/system-settings",
+  "spec": "spec/platform.md#system-settings-sources",
+  "description": "System settings composed from the stores of each platform and Linux desktop.",
+  "cases": [
+    {
+      "name": "windows, nothing asked",
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "environment": {},
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": null,
+        "windowControlStyle": "windows",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "windows, platform preferences",
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "environment": {},
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {
+          "accentColor": "#008CFF",
+          "highContrast": true,
+          "colorScheme": "dark",
+          "reduceMotion": true,
+          "textScaleFactor": 1.25
+        }
+      },
+      "expected": {
+        "desktopEnvironment": null,
+        "windowControlStyle": "windows",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#008CFF",
+        "colorScheme": "dark",
+        "highContrast": true,
+        "reduceMotion": true,
+        "textScaleFactor": 1.25,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "macos, nothing asked",
+      "input": {
+        "os": "macos",
+        "isWeb": false,
+        "environment": {},
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": null,
+        "windowControlStyle": "macos",
+        "windowButtonLayout": {
+          "leading": [
+            "close",
+            "minimize",
+            "maximize"
+          ],
+          "trailing": []
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "macos, platform preferences",
+      "input": {
+        "os": "macos",
+        "isWeb": false,
+        "environment": {},
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {
+          "accentColor": "#008CFF",
+          "highContrast": true,
+          "colorScheme": "dark",
+          "reduceMotion": true,
+          "textScaleFactor": 1.25
+        }
+      },
+      "expected": {
+        "desktopEnvironment": null,
+        "windowControlStyle": "macos",
+        "windowButtonLayout": {
+          "leading": [
+            "close",
+            "minimize",
+            "maximize"
+          ],
+          "trailing": []
+        },
+        "accentColor": "#008CFF",
+        "colorScheme": "dark",
+        "highContrast": true,
+        "reduceMotion": true,
+        "textScaleFactor": 1.25,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "android, nothing asked",
+      "input": {
+        "os": "android",
+        "isWeb": false,
+        "environment": {},
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": null,
+        "windowControlStyle": "none",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": []
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "android, platform preferences",
+      "input": {
+        "os": "android",
+        "isWeb": false,
+        "environment": {},
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {
+          "accentColor": "#008CFF",
+          "highContrast": true,
+          "colorScheme": "dark",
+          "reduceMotion": true,
+          "textScaleFactor": 1.25
+        }
+      },
+      "expected": {
+        "desktopEnvironment": null,
+        "windowControlStyle": "none",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": []
+        },
+        "accentColor": "#008CFF",
+        "colorScheme": "dark",
+        "highContrast": true,
+        "reduceMotion": true,
+        "textScaleFactor": 1.25,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "ios, nothing asked",
+      "input": {
+        "os": "ios",
+        "isWeb": false,
+        "environment": {},
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": null,
+        "windowControlStyle": "none",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": []
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "ios, platform preferences",
+      "input": {
+        "os": "ios",
+        "isWeb": false,
+        "environment": {},
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {
+          "accentColor": "#008CFF",
+          "highContrast": true,
+          "colorScheme": "dark",
+          "reduceMotion": true,
+          "textScaleFactor": 1.25
+        }
+      },
+      "expected": {
+        "desktopEnvironment": null,
+        "windowControlStyle": "none",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": []
+        },
+        "accentColor": "#008CFF",
+        "colorScheme": "dark",
+        "highContrast": true,
+        "reduceMotion": true,
+        "textScaleFactor": 1.25,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "windows, light, no reduced motion",
+      "input": {
+        "os": "windows",
+        "isWeb": false,
+        "environment": {},
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {
+          "colorScheme": "light",
+          "reduceMotion": false,
+          "textScaleFactor": 1.5
+        }
+      },
+      "expected": {
+        "desktopEnvironment": null,
+        "windowControlStyle": "windows",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": "light",
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": 1.5,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "linux in a browser ignores the desktop",
+      "input": {
+        "os": "linux",
+        "isWeb": true,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/color-scheme": "prefer-dark",
+          "org.gnome.desktop.interface/cursor-size": 48
+        },
+        "files": {},
+        "portal": {},
+        "platform": {
+          "colorScheme": "light",
+          "textScaleFactor": 1.0
+        }
+      },
+      "expected": {
+        "desktopEnvironment": null,
+        "windowControlStyle": "none",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": []
+        },
+        "accentColor": null,
+        "colorScheme": "light",
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome, every store empty",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde, every store empty",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "xfce, every store empty",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "XFCE"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "xfce",
+        "windowControlStyle": "xfwm",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": 1.0,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic, every store empty",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "budgie, every store empty",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "Budgie:GNOME"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "budgie",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cinnamon, every store empty",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "X-Cinnamon"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cinnamon",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "mate, every store empty",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "MATE"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "mate",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "lxqt, every store empty",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "LXQt"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "lxqt",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "pantheon, every store empty",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "Pantheon"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "pantheon",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "unity, every store empty",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "Unity"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "unity",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "unknown desktop, every store empty",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {},
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "unknown",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome, every setting",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.wm.preferences/button-layout": "close,minimize,maximize:",
+          "org.gnome.desktop.interface/accent-color": "purple",
+          "org.gnome.desktop.interface/color-scheme": "prefer-dark",
+          "org.gnome.desktop.interface/enable-animations": true,
+          "org.gnome.desktop.interface/text-scaling-factor": 1.25,
+          "org.gnome.desktop.interface/cursor-size": 32,
+          "org.gnome.desktop.a11y.interface/high-contrast": false
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [
+            "close",
+            "minimize",
+            "maximize"
+          ],
+          "trailing": []
+        },
+        "accentColor": "#9141AC",
+        "colorScheme": "dark",
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.25,
+        "cursorSize": 32,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "budgie reads the GNOME stores but not the accent",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "Budgie:GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.wm.preferences/button-layout": "close,minimize,maximize:",
+          "org.gnome.desktop.interface/accent-color": "purple",
+          "org.gnome.desktop.interface/color-scheme": "prefer-dark",
+          "org.gnome.desktop.interface/enable-animations": true,
+          "org.gnome.desktop.interface/text-scaling-factor": 1.25,
+          "org.gnome.desktop.interface/cursor-size": 32,
+          "org.gnome.desktop.a11y.interface/high-contrast": false
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "budgie",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [
+            "close",
+            "minimize",
+            "maximize"
+          ],
+          "trailing": []
+        },
+        "accentColor": null,
+        "colorScheme": "dark",
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.25,
+        "cursorSize": 32,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "unknown desktop reads the GNOME stores but not the accent",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {},
+        "gsettings": {
+          "org.gnome.desktop.wm.preferences/button-layout": "close,minimize,maximize:",
+          "org.gnome.desktop.interface/accent-color": "purple",
+          "org.gnome.desktop.interface/color-scheme": "prefer-dark",
+          "org.gnome.desktop.interface/enable-animations": true,
+          "org.gnome.desktop.interface/text-scaling-factor": 1.25,
+          "org.gnome.desktop.interface/cursor-size": 32,
+          "org.gnome.desktop.a11y.interface/high-contrast": false
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "unknown",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [
+            "close",
+            "minimize",
+            "maximize"
+          ],
+          "trailing": []
+        },
+        "accentColor": null,
+        "colorScheme": "dark",
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.25,
+        "cursorSize": 32,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome accent blue",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/accent-color": "blue"
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#3584E4",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome accent teal",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/accent-color": "teal"
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#2190A4",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome accent green",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/accent-color": "green"
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#3A944A",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome accent yellow",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/accent-color": "yellow"
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#C88800",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome accent orange",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/accent-color": "orange"
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#ED5B00",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome accent red",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/accent-color": "red"
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#E62D42",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome accent pink",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/accent-color": "pink"
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#D56199",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome accent slate",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/accent-color": "slate"
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#6F8396",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome accent, unknown name uses the toolkit",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/accent-color": "brown"
+        },
+        "files": {},
+        "portal": {},
+        "platform": {
+          "accentColor": "#123456"
+        }
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#123456",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "portal accent wins",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/accent-color": "red"
+        },
+        "files": {},
+        "portal": {
+          "accent-color": [
+            0.2,
+            0.4,
+            0.6
+          ]
+        },
+        "platform": {
+          "accentColor": "#123456"
+        }
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#336699",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "portal accent out of range is no accent",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/accent-color": "red"
+        },
+        "files": {},
+        "portal": {
+          "accent-color": [
+            -1.0,
+            -1.0,
+            -1.0
+          ]
+        },
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#E62D42",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "portal accent with two channels is no accent",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "XFCE"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {
+          "accent-color": [
+            0.2,
+            0.4
+          ]
+        },
+        "platform": {
+          "accentColor": "#123456"
+        }
+      },
+      "expected": {
+        "desktopEnvironment": "xfce",
+        "windowControlStyle": "xfwm",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#123456",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": 1.0,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "portal dark wins over the store",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/color-scheme": "prefer-light"
+        },
+        "files": {},
+        "portal": {
+          "color-scheme": 1
+        },
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": "dark",
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "portal light wins over the store",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/color-scheme": "prefer-dark"
+        },
+        "files": {},
+        "portal": {
+          "color-scheme": 2
+        },
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": "light",
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "portal without preference uses the store",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/color-scheme": "prefer-dark"
+        },
+        "files": {},
+        "portal": {
+          "color-scheme": 0
+        },
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": "dark",
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "unknown portal scheme uses the store",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/color-scheme": "prefer-light"
+        },
+        "files": {},
+        "portal": {
+          "color-scheme": 7
+        },
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": "light",
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome default scheme is no preference",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/color-scheme": "default"
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "the platform scheme and text scale do not count on linux",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {
+          "colorScheme": "dark",
+          "textScaleFactor": 2.0
+        }
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome high contrast switch",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.a11y.interface/high-contrast": true
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": true,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome high contrast theme",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/gtk-theme": "HighContrastInverse"
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": true,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "platform high contrast",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "XFCE"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {
+          "highContrast": true
+        }
+      },
+      "expected": {
+        "desktopEnvironment": "xfce",
+        "windowControlStyle": "xfwm",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": true,
+        "reduceMotion": null,
+        "textScaleFactor": 1.0,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome animations off",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/enable-animations": false
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": true,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome reduced motion",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/enable-animations": true,
+          "org.gnome.desktop.a11y.interface/reduced-motion": "reduce"
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": true,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "gnome no motion preference",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.a11y.interface/reduced-motion": "no-preference"
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "portal reduced motion",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "XFCE"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {
+          "reduced-motion": 1
+        },
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "xfce",
+        "windowControlStyle": "xfwm",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": true,
+        "textScaleFactor": 1.0,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "portal no reduced motion",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "XFCE"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {
+          "reduced-motion": 0
+        },
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "xfce",
+        "windowControlStyle": "xfwm",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "platform reduced motion wins over a false answer",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/enable-animations": true
+        },
+        "files": {},
+        "portal": {},
+        "platform": {
+          "reduceMotion": true
+        }
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": true,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "platform without reduced motion is no answer",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "XFCE"
+        },
+        "gsettings": {},
+        "files": {},
+        "portal": {},
+        "platform": {
+          "reduceMotion": false
+        }
+      },
+      "expected": {
+        "desktopEnvironment": "xfce",
+        "windowControlStyle": "xfwm",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": 1.0,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "values of the wrong type are missing",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.wm.preferences/button-layout": 3,
+          "org.gnome.desktop.interface/accent-color": true,
+          "org.gnome.desktop.interface/color-scheme": 1,
+          "org.gnome.desktop.interface/enable-animations": "false",
+          "org.gnome.desktop.interface/text-scaling-factor": "1.5",
+          "org.gnome.desktop.interface/cursor-size": "32",
+          "org.gnome.desktop.a11y.interface/high-contrast": "true"
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "text scale and cursor size of zero",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/text-scaling-factor": 0.0,
+          "org.gnome.desktop.interface/cursor-size": 0
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cursor size below zero",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/cursor-size": -1
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde on x11, every setting",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE",
+          "XDG_SESSION_TYPE": "x11"
+        },
+        "gsettings": {},
+        "files": {
+          "kwinrc": "[org.kde.kdecoration2]\nButtonsOnLeft=XIA\nButtonsOnRight=\n",
+          "kdeglobals": "[General]\nAccentColor=61,174,233\nColorScheme=BreezeDark\n\n[KDE]\nAnimationDurationFactor=0\n",
+          "kcmfonts": "[General]\nforceFontDPI=120\n",
+          "kcminputrc": "[Mouse]\ncursorSize=36\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [
+            "close",
+            "minimize",
+            "maximize"
+          ],
+          "trailing": []
+        },
+        "accentColor": "#3DAEE9",
+        "colorScheme": "dark",
+        "highContrast": false,
+        "reduceMotion": true,
+        "textScaleFactor": 1.25,
+        "cursorSize": 36,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde on wayland, every setting",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE",
+          "XDG_SESSION_TYPE": "wayland"
+        },
+        "gsettings": {},
+        "files": {
+          "kwinrc": "[org.kde.kdecoration2]\nButtonsOnLeft=XIA\nButtonsOnRight=\n",
+          "kdeglobals": "[General]\nAccentColor=61,174,233\nColorScheme=BreezeDark\n\n[KDE]\nAnimationDurationFactor=0\n",
+          "kcmfonts": "[General]\nforceFontDPI=120\n",
+          "kcminputrc": "[Mouse]\ncursorSize=36\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [
+            "close",
+            "minimize",
+            "maximize"
+          ],
+          "trailing": []
+        },
+        "accentColor": "#3DAEE9",
+        "colorScheme": "dark",
+        "highContrast": false,
+        "reduceMotion": true,
+        "textScaleFactor": 1.0,
+        "cursorSize": 36,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde high contrast scheme",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {
+          "kdeglobals": "[General]\nColorScheme=BreezeHighContrast\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": true,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde look and feel package",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {
+          "kdeglobals": "[KDE]\nLookAndFeelPackage=org.kde.breezedark.desktop\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": "dark",
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde color scheme wins over the package",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {
+          "kdeglobals": "[General]\nColorScheme=BreezeLight\n[KDE]\nLookAndFeelPackage=org.kde.breezedark.desktop\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde accent with spaces, comments and a carriage return",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {
+          "kdeglobals": "# a comment\r\n; another\r\n[General]\r\nAccentColor = 0 , 128 , 255 \r\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#0080FF",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde accent with a channel out of range",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {
+          "kdeglobals": "[General]\nAccentColor=0,128,256\n"
+        },
+        "portal": {},
+        "platform": {
+          "accentColor": "#123456"
+        }
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#123456",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde accent with four channels",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {
+          "kdeglobals": "[General]\nAccentColor=0,128,255,255\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde accent in another group",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {
+          "kdeglobals": "AccentColor=1,2,3\n[General][Sub]\nAccentColor=4,5,6\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde key with a flag suffix",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {
+          "kdeglobals": "[General]\nAccentColor[$e]=1,2,3\nAccentColor=4,5,6\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#040506",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde first key wins",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {
+          "kdeglobals": "[General]\nAccentColor=1,2,3\nAccentColor=4,5,6\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#010203",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde portal accent wins",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {
+          "kdeglobals": "[General]\nAccentColor=1,2,3\n"
+        },
+        "portal": {
+          "accent-color": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": "#FF0000",
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde animation factor as a decimal zero",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {
+          "kdeglobals": "[KDE]\nAnimationDurationFactor=0.0\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": true,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde animation factor that is not a number",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {
+          "kdeglobals": "[KDE]\nAnimationDurationFactor=fast\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde font dpi of zero",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE",
+          "XDG_SESSION_TYPE": "x11"
+        },
+        "gsettings": {},
+        "files": {
+          "kcmfonts": "[General]\nforceFontDPI=0\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde font dpi that is not a number",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE",
+          "XDG_SESSION_TYPE": "x11"
+        },
+        "gsettings": {},
+        "files": {
+          "kcmfonts": "[General]\nforceFontDPI=auto\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde font dpi without a session type",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {
+          "kcmfonts": "[General]\nforceFontDPI=192\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 2.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde cursor size of zero",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {},
+        "files": {
+          "kcminputrc": "[Mouse]\ncursorSize=0\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "kde ignores the GNOME stores",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "KDE"
+        },
+        "gsettings": {
+          "org.gnome.desktop.wm.preferences/button-layout": "close,minimize,maximize:",
+          "org.gnome.desktop.interface/accent-color": "purple",
+          "org.gnome.desktop.interface/color-scheme": "prefer-dark",
+          "org.gnome.desktop.interface/enable-animations": true,
+          "org.gnome.desktop.interface/text-scaling-factor": 1.25,
+          "org.gnome.desktop.interface/cursor-size": 32,
+          "org.gnome.desktop.a11y.interface/high-contrast": false
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "kde",
+        "windowControlStyle": "breeze",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.0,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "xfce, every setting",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "XFCE"
+        },
+        "gsettings": {},
+        "files": {
+          "xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<channel name=\"xsettings\" version=\"1.0\">\n  <property name=\"button_layout\" type=\"string\" value=\"CHMS|T\"/>\n</channel>\n",
+          "xfce4/xfconf/xfce-perchannel-xml/xsettings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<channel name=\"xsettings\" version=\"1.0\">\n  <property name=\"Xft\" type=\"empty\">\n    <property name=\"DPI\" type=\"int\" value=\"144\"/>\n  </property>\n  <property name=\"Gtk\" type=\"empty\">\n    <property name=\"CursorThemeSize\" type=\"int\" value=\"48\"/>\n  </property>\n</channel>\n"
+        },
+        "portal": {
+          "color-scheme": 1,
+          "reduced-motion": 0
+        },
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "xfce",
+        "windowControlStyle": "xfwm",
+        "windowButtonLayout": {
+          "leading": [
+            "close",
+            "minimize",
+            "maximize"
+          ],
+          "trailing": []
+        },
+        "accentColor": null,
+        "colorScheme": "dark",
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.5,
+        "cursorSize": 48,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "xfce automatic dpi",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "XFCE"
+        },
+        "gsettings": {},
+        "files": {
+          "xfce4/xfconf/xfce-perchannel-xml/xsettings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<channel name=\"xsettings\" version=\"1.0\">\n  <property name=\"DPI\" type=\"int\" value=\"-1\"/>\n  <property name=\"CursorThemeSize\" type=\"int\" value=\"0\"/>\n</channel>\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "xfce",
+        "windowControlStyle": "xfwm",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "xfce dpi that is not a number",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "XFCE"
+        },
+        "gsettings": {},
+        "files": {
+          "xfce4/xfconf/xfce-perchannel-xml/xsettings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<channel name=\"xsettings\" version=\"1.0\">\n  <property name=\"DPI\" type=\"string\" value=\"large\"/>\n</channel>\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "xfce",
+        "windowControlStyle": "xfwm",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "xfce attributes on several lines",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "XFCE"
+        },
+        "gsettings": {},
+        "files": {
+          "xfce4/xfconf/xfce-perchannel-xml/xsettings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<channel name=\"xsettings\" version=\"1.0\">\n  <property\n    name=\"DPI\"\n    type=\"int\"\n    value=\"192\"/>\n</channel>\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "xfce",
+        "windowControlStyle": "xfwm",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": 2.0,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "xfce ignores the GNOME color scheme but not its contrast",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "XFCE"
+        },
+        "gsettings": {
+          "org.gnome.desktop.interface/color-scheme": "prefer-dark",
+          "org.gnome.desktop.a11y.interface/high-contrast": true,
+          "org.gnome.desktop.interface/text-scaling-factor": 1.5,
+          "org.gnome.desktop.interface/cursor-size": 48
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "xfce",
+        "windowControlStyle": "xfwm",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": true,
+        "reduceMotion": null,
+        "textScaleFactor": 1.0,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic, every setting",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTk/v1/show_minimize": "false",
+          "cosmic/com.system76.CosmicTk/v1/show_maximize": "true\n",
+          "cosmic/com.system76.CosmicTheme.Mode/v1/is_dark": "true",
+          "cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (16.0, 16.0, 16.0, 16.0),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)",
+          "cosmic/com.system76.CosmicTheme.Light/v2/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (2.0, 2.0, 2.0, 2.0),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)",
+          "cosmic/com.system76.CosmicTk/v1/interface_density": "Compact\n",
+          "cosmic/com.system76.CosmicComp/v1/cursor_size": "Some(48)"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": "dark",
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": 48,
+        "roundness": "round",
+        "density": "compact"
+      }
+    },
+    {
+      "name": "cosmic light theme",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTheme.Mode/v1/is_dark": "false",
+          "cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (16.0, 16.0, 16.0, 16.0),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)",
+          "cosmic/com.system76.CosmicTheme.Light/v2/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (8.0, 8.0, 8.0, 8.0),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)",
+          "cosmic/com.system76.CosmicTk/v1/interface_density": "Standard"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": "light",
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": "slightlyRound",
+        "density": "standard"
+      }
+    },
+    {
+      "name": "cosmic without a mode uses the dark theme",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (2.0, 2.0, 2.0, 2.0),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)",
+          "cosmic/com.system76.CosmicTheme.Light/v2/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (16.0, 16.0, 16.0, 16.0),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)",
+          "cosmic/com.system76.CosmicTk/v1/interface_density": "Spacious"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": "square",
+        "density": "spacious"
+      }
+    },
+    {
+      "name": "cosmic flags that are not booleans",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTk/v1/show_minimize": "no",
+          "cosmic/com.system76.CosmicTk/v1/show_maximize": "False",
+          "cosmic/com.system76.CosmicTheme.Mode/v1/is_dark": "dark"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic without minimize and maximize",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTk/v1/show_minimize": " false ",
+          "cosmic/com.system76.CosmicTk/v1/show_maximize": "false"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic previous config version",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTheme.Dark/v1/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (8.0, 8.0, 8.0, 8.0),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": "slightlyRound",
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic new config version wins",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTheme.Dark/v1/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (8.0, 8.0, 8.0, 8.0),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)",
+          "cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (16.0, 16.0, 16.0, 16.0),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": "round",
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic new config version without the radius",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTheme.Dark/v1/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (8.0, 8.0, 8.0, 8.0),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)",
+          "cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii": "()"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic radius 15.6",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (15.6, 15.6, 15.6, 15.6),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": "round",
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic radius 15.5",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (15.5, 15.5, 15.5, 15.5),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": "square",
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic radius 16.5",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (16.5, 16.5, 16.5, 16.5),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": "square",
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic radius 8.4",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (8.4, 8.4, 8.4, 8.4),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": "slightlyRound",
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic radius 12",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (12, 12, 12, 12),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": "square",
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic radius 0",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (0, 0, 0, 0),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": "square",
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic radius in brackets",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii": "(radius_m : [ 16, 16, 16, 16])"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": "round",
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic unknown density",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTk/v1/interface_density": "compact"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic cursor size None",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicComp/v1/cursor_size": "None"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic cursor size 32",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicComp/v1/cursor_size": "32"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": 32,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic cursor size Some( 24 )",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicComp/v1/cursor_size": "Some( 24 )"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic cursor size Some(0)",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicComp/v1/cursor_size": "Some(0)"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cosmic cursor size big",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "COSMIC"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicComp/v1/cursor_size": "big"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cosmic",
+        "windowControlStyle": "cosmic",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "roundness and density files count on cosmic only",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "GNOME"
+        },
+        "gsettings": {},
+        "files": {
+          "cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii": "(\n    radius_0: (0.0, 0.0, 0.0, 0.0),\n    radius_m: (16.0, 16.0, 16.0, 16.0),\n    radius_l: (32.0, 32.0, 32.0, 32.0),\n)",
+          "cosmic/com.system76.CosmicTk/v1/interface_density": "Compact"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "gnome",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cinnamon, every setting",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "X-Cinnamon"
+        },
+        "gsettings": {
+          "org.cinnamon.desktop.wm.preferences/button-layout": "close,minimize,maximize:",
+          "org.cinnamon.desktop.interface/enable-animations": true,
+          "org.cinnamon/desktop-effects-workspace": true,
+          "org.cinnamon.desktop.interface/text-scaling-factor": 1.5,
+          "org.cinnamon.desktop.interface/cursor-size": 24
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cinnamon",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [
+            "close",
+            "minimize",
+            "maximize"
+          ],
+          "trailing": []
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.5,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cinnamon workspace effects off",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "X-Cinnamon"
+        },
+        "gsettings": {
+          "org.cinnamon.desktop.wm.preferences/button-layout": "close,minimize,maximize:",
+          "org.cinnamon.desktop.interface/enable-animations": true,
+          "org.cinnamon/desktop-effects-workspace": false,
+          "org.cinnamon.desktop.interface/text-scaling-factor": 1.5,
+          "org.cinnamon.desktop.interface/cursor-size": 24
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cinnamon",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [
+            "close",
+            "minimize",
+            "maximize"
+          ],
+          "trailing": []
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": true,
+        "textScaleFactor": 1.5,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "cinnamon reads the GNOME scheme and contrast, not its layout",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "X-Cinnamon"
+        },
+        "gsettings": {
+          "org.gnome.desktop.wm.preferences/button-layout": "close,minimize,maximize:",
+          "org.gnome.desktop.interface/accent-color": "purple",
+          "org.gnome.desktop.interface/color-scheme": "prefer-dark",
+          "org.gnome.desktop.interface/enable-animations": true,
+          "org.gnome.desktop.interface/text-scaling-factor": 1.25,
+          "org.gnome.desktop.interface/cursor-size": 32,
+          "org.gnome.desktop.a11y.interface/high-contrast": true
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "cinnamon",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": "dark",
+        "highContrast": true,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "mate, every setting",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "MATE"
+        },
+        "gsettings": {
+          "org.mate.Marco.general/button-layout": "close,minimize,maximize:",
+          "org.mate.interface/enable-animations": true,
+          "org.mate.interface/gtk-enable-animations": true,
+          "org.mate.font-rendering/dpi": 120.0,
+          "org.mate.peripherals-mouse/cursor-size": 24
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "mate",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [
+            "close",
+            "minimize",
+            "maximize"
+          ],
+          "trailing": []
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": false,
+        "textScaleFactor": 1.25,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "mate GTK animations off",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "MATE"
+        },
+        "gsettings": {
+          "org.mate.Marco.general/button-layout": "close,minimize,maximize:",
+          "org.mate.interface/enable-animations": true,
+          "org.mate.interface/gtk-enable-animations": false,
+          "org.mate.font-rendering/dpi": 120.0,
+          "org.mate.peripherals-mouse/cursor-size": 24
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "mate",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [
+            "close",
+            "minimize",
+            "maximize"
+          ],
+          "trailing": []
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": true,
+        "textScaleFactor": 1.25,
+        "cursorSize": 24,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "mate automatic dpi",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "MATE"
+        },
+        "gsettings": {
+          "org.mate.font-rendering/dpi": 0.0
+        },
+        "files": {},
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "mate",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [],
+          "trailing": [
+            "minimize",
+            "maximize",
+            "close"
+          ]
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": null,
+        "roundness": null,
+        "density": null
+      }
+    },
+    {
+      "name": "lxqt, every setting",
+      "input": {
+        "os": "linux",
+        "isWeb": false,
+        "environment": {
+          "XDG_CURRENT_DESKTOP": "LXQt"
+        },
+        "gsettings": {
+          "org.gnome.desktop.wm.preferences/button-layout": "close,minimize,maximize:",
+          "org.gnome.desktop.interface/color-scheme": "prefer-dark",
+          "org.gnome.desktop.interface/text-scaling-factor": 1.5
+        },
+        "files": {
+          "lxqt/session.conf": "[General]\n__userfile__=true\n\n[Mouse]\ncursor_size=32\n"
+        },
+        "portal": {},
+        "platform": {}
+      },
+      "expected": {
+        "desktopEnvironment": "lxqt",
+        "windowControlStyle": "gnome",
+        "windowButtonLayout": {
+          "leading": [
+            "close",
+            "minimize",
+            "maximize"
+          ],
+          "trailing": []
+        },
+        "accentColor": null,
+        "colorScheme": null,
+        "highContrast": false,
+        "reduceMotion": null,
+        "textScaleFactor": null,
+        "cursorSize": 32,
+        "roundness": null,
+        "density": null
+      }
+    }
+  ]
+}

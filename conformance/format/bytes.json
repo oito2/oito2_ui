@@ -3215,6 +3215,33 @@
         "fractionDigits": 1
       },
       "expected": "-9.223,4 PB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1150,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1.1 kB"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "bytes": 1150,
+        "units": "si",
+        "fractionDigits": 1
+      },
+      "expected": "1,1 kB"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "bytes": 1045,
+        "units": "si",
+        "fractionDigits": 2
+      },
+      "expected": "1.04 kB"
     }
   ]
 }

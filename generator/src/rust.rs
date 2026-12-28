@@ -488,6 +488,24 @@ fn arm(out: &mut String, indent: &str, pattern: &str, expr: &str) {
     }
 }
 
+/// Returns the description of a message for rustdoc: each `[argument]` is
+/// written as code, under its Rust name, and each `[message]` as a link to
+/// the method of that message.
+fn description(catalog: &Catalog, message: &Message) -> String {
+    let mut out = message.description.clone();
+    for p in &message.placeholders {
+        out = out.replace(&format!("[{}]", p.name), &format!("`{}`", param(&p.name)));
+    }
+    for m in &catalog.messages {
+        let name = snake(&m.name);
+        out = out.replace(
+            &format!("[{}]", m.name),
+            &format!("[`{name}`](Self::{name})"),
+        );
+    }
+    out
+}
+
 fn method(catalog: &Catalog, message: &Message) -> Result<String, String> {
     let name = snake(&message.name);
     let owned = !message.placeholders.is_empty();
@@ -497,7 +515,7 @@ fn method(catalog: &Catalog, message: &Message) -> Result<String, String> {
         .iter()
         .map(|p| format!("{}: {}", param(&p.name), arg_type(&p.ty)))
         .collect();
-    let mut out = doc(&message.description, "    ", "///");
+    let mut out = doc(&description(catalog, message), "    ", "///");
     let sig = if params.is_empty() {
         format!("    pub fn {name}(&self) -> {ret} {{")
     } else {

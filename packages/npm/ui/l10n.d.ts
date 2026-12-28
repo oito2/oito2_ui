@@ -6,6 +6,12 @@ export type TimeUnit = "second" | "minute" | "hour" | "day" | "week" | "month" |
 /** The brand accent colors, named like the color.accent tokens. */
 export type AccentColor = "blue" | "cyan" | "green" | "orange" | "purple" | "pink";
 
+/** The months of the year, from January to December. */
+export type Month = "january" | "february" | "march" | "april" | "may" | "june" | "july" | "august" | "september" | "october" | "november" | "december";
+
+/** The days of the week, from Sunday to Saturday. */
+export type Weekday = "sunday" | "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday";
+
 /**
  * The texts of the OITO2 UI widgets in one locale. A label passed explicitly to
  * a widget always wins over these texts.
@@ -244,7 +250,7 @@ export interface Strings {
   readonly removeTagHint: string;
   /** The prefix of the hexadecimal color field. */
   readonly hexColor: string;
-  /** A range of two formatted dates, such as '3/1/2026 – 3/7/2026'. */
+  /** A range of two formatted dates, such as '03/01/2026 – 03/07/2026'. */
   dateRange(start: string, end: string): string;
   /** Label of an information message for assistive technologies. */
   readonly infoInformation: string;
@@ -560,6 +566,87 @@ export interface Strings {
    * slider.
    */
   readonly zoom: string;
+  /** The label of a button that goes back to the previous page. */
+  readonly back: string;
+  /**
+   * The hint of a search field and the label of a button that opens a search.
+   */
+  readonly search: string;
+  /** The label of the button that empties a text field. */
+  readonly clearText: string;
+  /** The label of a button that copies a text to the clipboard. */
+  readonly copy: string;
+  /**
+   * The label of the button that confirms a picker or a message with nothing
+   * else to name.
+   */
+  readonly ok: string;
+  /**
+   * The label of the button that closes a dialog or a picker without applying
+   * it.
+   */
+  readonly cancel: string;
+  /**
+   * The label of the button that goes to the previous page of a list or a
+   * carousel.
+   */
+  readonly previousPage: string;
+  /**
+   * The label of the button that goes to the next page of a list or a carousel.
+   */
+  readonly nextPage: string;
+  /** The label of the button that shows the previous month of a calendar. */
+  readonly previousMonth: string;
+  /** The label of the button that shows the next month of a calendar. */
+  readonly nextMonth: string;
+  /** Announced with the current day of a calendar. */
+  readonly today: string;
+  /** The default label of a date field. */
+  readonly enterDate: string;
+  /**
+   * The hint of an empty date field: the order of the parts of a date in the
+   * locale's compact format.
+   */
+  readonly dateHint: string;
+  /** The error of a date field whose text is not a date. */
+  readonly invalidDate: string;
+  /**
+   * The error of a date field whose date is before the first or after the last
+   * date it accepts.
+   */
+  readonly dateOutOfRange: string;
+  /** The label of the button that opens a calendar, and of that calendar. */
+  readonly selectDate: string;
+  /** The default label of a time field. */
+  readonly enterTime: string;
+  /** The error of a time field whose text is not a time. */
+  readonly invalidTime: string;
+  /** The label of the button that opens a time picker, and of that picker. */
+  readonly selectTime: string;
+  /** The marker of the hours before noon on the 12-hour clock. */
+  readonly timeAm: string;
+  /** The marker of the hours from noon on the 12-hour clock. */
+  readonly timePm: string;
+  /** The name of a [month], written as inside a date. */
+  monthName(month: Month): string;
+  /** The name of a [weekday], written as inside a date. */
+  weekdayName(weekday: Weekday): string;
+  /**
+   * The short name of a [weekday], such as the row headings of a week schedule.
+   */
+  weekdayShort(weekday: Weekday): string;
+  /** The one-letter name of a [weekday], the column headings of a calendar. */
+  weekdayNarrow(weekday: Weekday): string;
+  /**
+   * The heading of a calendar: the [month], as [monthName] writes it, and the
+   * [year].
+   */
+  monthYear(month: string, year: number): string;
+  /**
+   * A whole date: the [weekday], as [weekdayName] writes it, the [day] of the
+   * [month], as [monthName] writes it, and the [year].
+   */
+  fullDate(weekday: string, day: number, month: string, year: number): string;
 }
 
 /** The locales of the catalog; the first is the fallback. */

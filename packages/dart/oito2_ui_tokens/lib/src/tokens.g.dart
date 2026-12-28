@@ -468,6 +468,24 @@ abstract final class Oito2MotionTokens {
   /// Time the pointer rests on a control before its tooltip appears. Value: 500
   /// ms.
   static const Duration delayTooltip = Duration(milliseconds: 500);
+
+  /// Time the pointer rests on an element before its hover card opens. Value:
+  /// 500 ms.
+  static const Duration delayHoverCardOpen = Duration(milliseconds: 500);
+
+  /// Time a hover card stays open after the pointer leaves it and its element.
+  /// Value: 300 ms.
+  static const Duration delayHoverCardClose = Duration(milliseconds: 300);
+
+  /// Time a toast stays on screen before it closes by itself. Value: 4000 ms.
+  static const Duration delayToast = Duration(milliseconds: 4000);
+
+  /// Time a copy button shows that the text was copied. Value: 1500 ms.
+  static const Duration delayCopied = Duration(milliseconds: 1500);
+
+  /// Pause after which the next key typed in a list or a tree starts a new
+  /// search. Value: 600 ms.
+  static const Duration delayTypeAhead = Duration(milliseconds: 600);
 }
 
 /// Opacities, from 0 (transparent) to 1 (opaque): disabled controls, state

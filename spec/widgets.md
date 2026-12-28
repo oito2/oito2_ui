@@ -296,3 +296,65 @@ Vectors: [conformance/widgets/sparkline.json](../conformance/widgets/sparkline.j
 7. Numeric fields of `stats` are compared with the file's `tolerance`; `count`, the indexes, `trend` and the summary strings are compared exactly.
 
 Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/widgets/sparkline.dart`, `Oito2SparklineStats.of`, `Oito2SparklineStats.trendOf` and `Oito2SparklineStats.describe` (strings in `packages/oito2_ui/lib/src/l10n/oito2_localizations.dart`)
+
+## Pagination items
+
+A pagination shows a button for some of its pages and an ellipsis for the ones it leaves out. The number of items does not change with the page, so the buttons stay in place while the user moves through the pages.
+
+Vectors: [conformance/widgets/pagination.json](../conformance/widgets/pagination.json)
+
+**Input**
+
+- `page`: the current page, from 1 to `count`.
+- `count`: the number of pages.
+- `siblingCount` (`s`): the pages shown on each side of the current one, 0 or more; 1 by default.
+- `boundaryCount` (`b`): the pages always shown at each end, 0 or more; 1 by default.
+
+**Output**
+
+- `expected`: the items in order, each a page number, or null for an ellipsis.
+
+**Rules**
+
+1. With a `count` of 0 or less, the list MUST be empty.
+2. When `count` is at most `2b + 2s + 3`, every page MUST show.
+3. Otherwise the list MUST have `2b + 2s + 3` items, in this order:
+   1. the pages from 1 to `b`;
+   2. null when `start` is above `b + 2`, otherwise the page `b + 1`;
+   3. the pages from `start` to `end`;
+   4. null when `end` is below `count - b - 1`, otherwise the page `count - b`;
+   5. the pages from `count - b + 1` to `count`.
+4. `start` is `page - s`, at most `count - b - 2s - 1` and then at least `b + 2`. `end` is `page + s`, at least `b + 2s + 2` and then at most `count - b - 1`.
+5. An ellipsis therefore never stands for a single page.
+
+Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/widgets/pagination.dart`, `oito2PaginationItems`
+
+## Avatar fallback
+
+What an avatar shows while it has no picture: the initials of the name over an accent color picked from the name, so a person keeps the same color in every app.
+
+Vectors: [conformance/widgets/avatar.json](../conformance/widgets/avatar.json)
+
+**Constants** (the file's `constants`)
+
+- `accents`: the names of the accents (`color.accent.*`), in the order rule 5 counts them.
+
+**Input**
+
+- `name`: the name.
+
+**Output**
+
+- `initials`: the initials, empty when the name is blank.
+- `color`: the name of the accent, or null when the name is blank.
+
+**Rules**
+
+1. The words of a name are its parts separated by white space.
+2. The initials MUST be the first character of the first word and, when there is more than one word, the first character of the last one. A character here is an extended grapheme cluster (UAX #29), so a letter keeps its combining accents and an emoji sequence stays whole. Punctuation counts as a character.
+3. The initials MUST be in upper case, with the simple Unicode uppercase mapping (`UnicodeData.txt`) of each code point: `é` becomes `É`, and `ß`, which has no such mapping, stays `ß`. This replaces the ASCII-only upper case of the [conventions](README.md#conventions).
+4. The hash of a name starts at 0. For each UTF-16 code unit `u` of the name as given, spaces included, it becomes `(hash * 31 + u)` with only its lowest 31 bits kept (`& 0x7FFFFFFF`).
+5. The color MUST be the accent at the position `hash mod 6` of `accents`, counted from 0. The initials take the [foreground](color.md#foreground-for-a-background) of that color.
+6. A blank name shows an icon over `surfaceContainerHighest` instead.
+
+Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/widgets/avatar.dart`, `oito2Initials` and `Oito2Avatar`

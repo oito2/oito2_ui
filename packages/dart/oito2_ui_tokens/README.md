@@ -23,7 +23,7 @@ Dimensions are logical pixels.
 | Class | Holds |
 |---|---|
 | `Oito2Strings` | the texts of the widgets, one member per text; `Oito2Strings.forLocale('pt-BR')` returns them for a locale (`Oito2StringsEn`, `Oito2StringsPtBr`), falling back to English |
-| `Oito2TimeUnit`, `Oito2AccentColor` | the enums some texts choose on |
+| `Oito2TimeUnit`, `Oito2AccentColor`, `Oito2Month`, `Oito2Weekday` | the enums some texts choose on |
 | `Oito2PasswordLists` | `commonPasswords` and `commonWords`, the word lists of the password strength estimate |
 
 ## Usage

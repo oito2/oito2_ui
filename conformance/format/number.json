@@ -1,0 +1,479 @@
+{
+  "suite": "format/number",
+  "spec": "spec/format.md#numbers-in-a-field",
+  "description": "Numbers written by a number field.",
+  "cases": [
+    {
+      "input": {
+        "locale": "en",
+        "value": 0,
+        "decimals": 0
+      },
+      "expected": "0"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 0,
+        "decimals": 2
+      },
+      "expected": "0.00"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 5,
+        "decimals": 0
+      },
+      "expected": "5"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 5,
+        "decimals": 2
+      },
+      "expected": "5.00"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": -5,
+        "decimals": 0
+      },
+      "expected": "-5"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 0.5,
+        "decimals": 0
+      },
+      "expected": "1"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1.5,
+        "decimals": 0
+      },
+      "expected": "2"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 2.5,
+        "decimals": 0
+      },
+      "expected": "3"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": -2.5,
+        "decimals": 0
+      },
+      "expected": "-3"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": -0.4,
+        "decimals": 0
+      },
+      "expected": "0"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": -0.004,
+        "decimals": 2
+      },
+      "expected": "0.00"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 0.05,
+        "decimals": 1
+      },
+      "expected": "0.1"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 0.25,
+        "decimals": 1
+      },
+      "expected": "0.3"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1.005,
+        "decimals": 2
+      },
+      "expected": "1.00"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1.115,
+        "decimals": 2
+      },
+      "expected": "1.11"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 2.675,
+        "decimals": 2
+      },
+      "expected": "2.67"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 0.125,
+        "decimals": 2
+      },
+      "expected": "0.13"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 999,
+        "decimals": 0
+      },
+      "expected": "999"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1000,
+        "decimals": 0
+      },
+      "expected": "1,000"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1234.5,
+        "decimals": 0
+      },
+      "expected": "1,235"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1234.5,
+        "decimals": 1
+      },
+      "expected": "1,234.5"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1234.5,
+        "decimals": 3
+      },
+      "expected": "1,234.500"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 999.995,
+        "decimals": 2
+      },
+      "expected": "1,000.00"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 999999.5,
+        "decimals": 0
+      },
+      "expected": "1,000,000"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1234567.891,
+        "decimals": 2
+      },
+      "expected": "1,234,567.89"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": -1234567.891,
+        "decimals": 2
+      },
+      "expected": "-1,234,567.89"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 0.1,
+        "decimals": 6
+      },
+      "expected": "0.100000"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 1e-06,
+        "decimals": 6
+      },
+      "expected": "0.000001"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "value": 123456789012,
+        "decimals": 0
+      },
+      "expected": "123,456,789,012"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 0,
+        "decimals": 0
+      },
+      "expected": "0"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 0,
+        "decimals": 2
+      },
+      "expected": "0,00"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 5,
+        "decimals": 0
+      },
+      "expected": "5"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 5,
+        "decimals": 2
+      },
+      "expected": "5,00"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": -5,
+        "decimals": 0
+      },
+      "expected": "-5"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 0.5,
+        "decimals": 0
+      },
+      "expected": "1"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1.5,
+        "decimals": 0
+      },
+      "expected": "2"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 2.5,
+        "decimals": 0
+      },
+      "expected": "3"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": -2.5,
+        "decimals": 0
+      },
+      "expected": "-3"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": -0.4,
+        "decimals": 0
+      },
+      "expected": "0"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": -0.004,
+        "decimals": 2
+      },
+      "expected": "0,00"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 0.05,
+        "decimals": 1
+      },
+      "expected": "0,1"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 0.25,
+        "decimals": 1
+      },
+      "expected": "0,3"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1.005,
+        "decimals": 2
+      },
+      "expected": "1,00"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1.115,
+        "decimals": 2
+      },
+      "expected": "1,11"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 2.675,
+        "decimals": 2
+      },
+      "expected": "2,67"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 0.125,
+        "decimals": 2
+      },
+      "expected": "0,13"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 999,
+        "decimals": 0
+      },
+      "expected": "999"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1000,
+        "decimals": 0
+      },
+      "expected": "1.000"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1234.5,
+        "decimals": 0
+      },
+      "expected": "1.235"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1234.5,
+        "decimals": 1
+      },
+      "expected": "1.234,5"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1234.5,
+        "decimals": 3
+      },
+      "expected": "1.234,500"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 999.995,
+        "decimals": 2
+      },
+      "expected": "1.000,00"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 999999.5,
+        "decimals": 0
+      },
+      "expected": "1.000.000"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1234567.891,
+        "decimals": 2
+      },
+      "expected": "1.234.567,89"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": -1234567.891,
+        "decimals": 2
+      },
+      "expected": "-1.234.567,89"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 0.1,
+        "decimals": 6
+      },
+      "expected": "0,100000"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 1e-06,
+        "decimals": 6
+      },
+      "expected": "0,000001"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "value": 123456789012,
+        "decimals": 0
+      },
+      "expected": "123.456.789.012"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "value": 1234.5,
+        "decimals": 2
+      },
+      "expected": "1,234.50"
+    }
+  ]
+}

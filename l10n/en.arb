@@ -23,6 +23,35 @@
         "purple": "Purple.",
         "pink": "Pink."
       }
+    },
+    "Oito2Month": {
+      "description": "The months of the year, from January to December.",
+      "values": {
+        "january": "January.",
+        "february": "February.",
+        "march": "March.",
+        "april": "April.",
+        "may": "May.",
+        "june": "June.",
+        "july": "July.",
+        "august": "August.",
+        "september": "September.",
+        "october": "October.",
+        "november": "November.",
+        "december": "December."
+      }
+    },
+    "Oito2Weekday": {
+      "description": "The days of the week, from Sunday to Saturday.",
+      "values": {
+        "sunday": "Sunday.",
+        "monday": "Monday.",
+        "tuesday": "Tuesday.",
+        "wednesday": "Wednesday.",
+        "thursday": "Thursday.",
+        "friday": "Friday.",
+        "saturday": "Saturday."
+      }
     }
   },
   "minimizeWindow": "Minimize",
@@ -523,7 +552,7 @@
   },
   "dateRange": "{start} – {end}",
   "@dateRange": {
-    "description": "A range of two formatted dates, such as '3/1/2026 – 3/7/2026'.",
+    "description": "A range of two formatted dates, such as '03/01/2026 – 03/07/2026'.",
     "placeholders": {
       "start": {
         "type": "String"
@@ -1247,5 +1276,155 @@
   "zoom": "Zoom",
   "@zoom": {
     "description": "The name of a control that sets the zoom level of a view, such as a zoom slider."
+  },
+  "back": "Back",
+  "@back": {
+    "description": "The label of a button that goes back to the previous page."
+  },
+  "search": "Search",
+  "@search": {
+    "description": "The hint of a search field and the label of a button that opens a search."
+  },
+  "clearText": "Clear text",
+  "@clearText": {
+    "description": "The label of the button that empties a text field."
+  },
+  "copy": "Copy",
+  "@copy": {
+    "description": "The label of a button that copies a text to the clipboard."
+  },
+  "ok": "OK",
+  "@ok": {
+    "description": "The label of the button that confirms a picker or a message with nothing else to name."
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "The label of the button that closes a dialog or a picker without applying it."
+  },
+  "previousPage": "Previous page",
+  "@previousPage": {
+    "description": "The label of the button that goes to the previous page of a list or a carousel."
+  },
+  "nextPage": "Next page",
+  "@nextPage": {
+    "description": "The label of the button that goes to the next page of a list or a carousel."
+  },
+  "previousMonth": "Previous month",
+  "@previousMonth": {
+    "description": "The label of the button that shows the previous month of a calendar."
+  },
+  "nextMonth": "Next month",
+  "@nextMonth": {
+    "description": "The label of the button that shows the next month of a calendar."
+  },
+  "today": "Today",
+  "@today": {
+    "description": "Announced with the current day of a calendar."
+  },
+  "enterDate": "Enter date",
+  "@enterDate": {
+    "description": "The default label of a date field."
+  },
+  "dateHint": "mm/dd/yyyy",
+  "@dateHint": {
+    "description": "The hint of an empty date field: the order of the parts of a date in the locale's compact format."
+  },
+  "invalidDate": "Enter a valid date",
+  "@invalidDate": {
+    "description": "The error of a date field whose text is not a date."
+  },
+  "dateOutOfRange": "Outside the allowed range",
+  "@dateOutOfRange": {
+    "description": "The error of a date field whose date is before the first or after the last date it accepts."
+  },
+  "selectDate": "Select date",
+  "@selectDate": {
+    "description": "The label of the button that opens a calendar, and of that calendar."
+  },
+  "enterTime": "Enter time",
+  "@enterTime": {
+    "description": "The default label of a time field."
+  },
+  "invalidTime": "Enter a valid time",
+  "@invalidTime": {
+    "description": "The error of a time field whose text is not a time."
+  },
+  "selectTime": "Select time",
+  "@selectTime": {
+    "description": "The label of the button that opens a time picker, and of that picker."
+  },
+  "timeAm": "AM",
+  "@timeAm": {
+    "description": "The marker of the hours before noon on the 12-hour clock."
+  },
+  "timePm": "PM",
+  "@timePm": {
+    "description": "The marker of the hours from noon on the 12-hour clock."
+  },
+  "monthName": "{month, select, january {January} february {February} march {March} april {April} may {May} june {June} july {July} august {August} september {September} october {October} november {November} december {December}}",
+  "@monthName": {
+    "description": "The name of a [month], written as inside a date.",
+    "placeholders": {
+      "month": {
+        "type": "Oito2Month"
+      }
+    }
+  },
+  "weekdayName": "{weekday, select, sunday {Sunday} monday {Monday} tuesday {Tuesday} wednesday {Wednesday} thursday {Thursday} friday {Friday} saturday {Saturday}}",
+  "@weekdayName": {
+    "description": "The name of a [weekday], written as inside a date.",
+    "placeholders": {
+      "weekday": {
+        "type": "Oito2Weekday"
+      }
+    }
+  },
+  "weekdayShort": "{weekday, select, sunday {Sun} monday {Mon} tuesday {Tue} wednesday {Wed} thursday {Thu} friday {Fri} saturday {Sat}}",
+  "@weekdayShort": {
+    "description": "The short name of a [weekday], such as the row headings of a week schedule.",
+    "placeholders": {
+      "weekday": {
+        "type": "Oito2Weekday"
+      }
+    }
+  },
+  "weekdayNarrow": "{weekday, select, sunday {S} monday {M} tuesday {T} wednesday {W} thursday {T} friday {F} saturday {S}}",
+  "@weekdayNarrow": {
+    "description": "The one-letter name of a [weekday], the column headings of a calendar.",
+    "placeholders": {
+      "weekday": {
+        "type": "Oito2Weekday"
+      }
+    }
+  },
+  "monthYear": "{month} {year}",
+  "@monthYear": {
+    "description": "The heading of a calendar: the [month], as [monthName] writes it, and the [year].",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "fullDate": "{weekday}, {month} {day}, {year}",
+  "@fullDate": {
+    "description": "A whole date: the [weekday], as [weekdayName] writes it, the [day] of the [month], as [monthName] writes it, and the [year].",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
   }
 }

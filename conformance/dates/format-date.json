@@ -1,0 +1,319 @@
+{
+  "suite": "dates/format-date",
+  "spec": "spec/dates.md#date-formats",
+  "description": "Dates in the compact, full and month and year formats.",
+  "cases": [
+    {
+      "input": {
+        "locale": "en",
+        "date": "2026-11-09",
+        "format": "compact"
+      },
+      "expected": "11/09/2026"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "date": "2026-11-09",
+        "format": "full"
+      },
+      "expected": "Monday, November 9, 2026"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "date": "2026-11-09",
+        "format": "monthYear"
+      },
+      "expected": "November 2026"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "date": "2026-03-01",
+        "format": "compact"
+      },
+      "expected": "03/01/2026"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "date": "2026-03-01",
+        "format": "full"
+      },
+      "expected": "Sunday, March 1, 2026"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "date": "2026-03-01",
+        "format": "monthYear"
+      },
+      "expected": "March 2026"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "date": "1999-12-31",
+        "format": "compact"
+      },
+      "expected": "12/31/1999"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "date": "1999-12-31",
+        "format": "full"
+      },
+      "expected": "Friday, December 31, 1999"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "date": "1999-12-31",
+        "format": "monthYear"
+      },
+      "expected": "December 1999"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "date": "2024-02-29",
+        "format": "compact"
+      },
+      "expected": "02/29/2024"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "date": "2024-02-29",
+        "format": "full"
+      },
+      "expected": "Thursday, February 29, 2024"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "date": "2024-02-29",
+        "format": "monthYear"
+      },
+      "expected": "February 2024"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "date": "0987-01-05",
+        "format": "compact"
+      },
+      "expected": "01/05/0987"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "date": "0987-01-05",
+        "format": "full"
+      },
+      "expected": "Friday, January 5, 987"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "date": "0987-01-05",
+        "format": "monthYear"
+      },
+      "expected": "January 987"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "2026-11-09",
+        "format": "compact"
+      },
+      "expected": "09/11/2026"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "2026-11-09",
+        "format": "full"
+      },
+      "expected": "segunda-feira, 9 de novembro de 2026"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "2026-11-09",
+        "format": "monthYear"
+      },
+      "expected": "novembro de 2026"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "2026-03-01",
+        "format": "compact"
+      },
+      "expected": "01/03/2026"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "2026-03-01",
+        "format": "full"
+      },
+      "expected": "domingo, 1 de março de 2026"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "2026-03-01",
+        "format": "monthYear"
+      },
+      "expected": "março de 2026"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "1999-12-31",
+        "format": "compact"
+      },
+      "expected": "31/12/1999"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "1999-12-31",
+        "format": "full"
+      },
+      "expected": "sexta-feira, 31 de dezembro de 1999"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "1999-12-31",
+        "format": "monthYear"
+      },
+      "expected": "dezembro de 1999"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "2024-02-29",
+        "format": "compact"
+      },
+      "expected": "29/02/2024"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "2024-02-29",
+        "format": "full"
+      },
+      "expected": "quinta-feira, 29 de fevereiro de 2024"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "2024-02-29",
+        "format": "monthYear"
+      },
+      "expected": "fevereiro de 2024"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "0987-01-05",
+        "format": "compact"
+      },
+      "expected": "05/01/0987"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "0987-01-05",
+        "format": "full"
+      },
+      "expected": "sexta-feira, 5 de janeiro de 987"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "date": "0987-01-05",
+        "format": "monthYear"
+      },
+      "expected": "janeiro de 987"
+    },
+    {
+      "input": {
+        "locale": "pt",
+        "date": "2026-11-09",
+        "format": "compact"
+      },
+      "expected": "09/11/2026"
+    },
+    {
+      "input": {
+        "locale": "pt",
+        "date": "2026-11-09",
+        "format": "full"
+      },
+      "expected": "segunda-feira, 9 de novembro de 2026"
+    },
+    {
+      "input": {
+        "locale": "pt",
+        "date": "2026-11-09",
+        "format": "monthYear"
+      },
+      "expected": "novembro de 2026"
+    },
+    {
+      "input": {
+        "locale": "PT_br",
+        "date": "2026-11-09",
+        "format": "compact"
+      },
+      "expected": "09/11/2026"
+    },
+    {
+      "input": {
+        "locale": "PT_br",
+        "date": "2026-11-09",
+        "format": "full"
+      },
+      "expected": "segunda-feira, 9 de novembro de 2026"
+    },
+    {
+      "input": {
+        "locale": "PT_br",
+        "date": "2026-11-09",
+        "format": "monthYear"
+      },
+      "expected": "novembro de 2026"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "date": "2026-11-09",
+        "format": "compact"
+      },
+      "expected": "11/09/2026"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "date": "2026-11-09",
+        "format": "full"
+      },
+      "expected": "Monday, November 9, 2026"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "date": "2026-11-09",
+        "format": "monthYear"
+      },
+      "expected": "November 2026"
+    }
+  ]
+}

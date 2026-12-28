@@ -98,6 +98,126 @@ impl AccentColor {
     }
 }
 
+/// The months of the year, from January to December.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Month {
+    /// January.
+    January,
+    /// February.
+    February,
+    /// March.
+    March,
+    /// April.
+    April,
+    /// May.
+    May,
+    /// June.
+    June,
+    /// July.
+    July,
+    /// August.
+    August,
+    /// September.
+    September,
+    /// October.
+    October,
+    /// November.
+    November,
+    /// December.
+    December,
+}
+
+impl Month {
+    /// Every value, in catalog order.
+    pub const ALL: [Self; 12] = [
+        Self::January,
+        Self::February,
+        Self::March,
+        Self::April,
+        Self::May,
+        Self::June,
+        Self::July,
+        Self::August,
+        Self::September,
+        Self::October,
+        Self::November,
+        Self::December,
+    ];
+
+    /// Returns the catalog name of the value, such as `january`.
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::January => "january",
+            Self::February => "february",
+            Self::March => "march",
+            Self::April => "april",
+            Self::May => "may",
+            Self::June => "june",
+            Self::July => "july",
+            Self::August => "august",
+            Self::September => "september",
+            Self::October => "october",
+            Self::November => "november",
+            Self::December => "december",
+        }
+    }
+
+    /// Returns the value with the catalog name `name`.
+    pub fn from_name(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|v| v.name() == name)
+    }
+}
+
+/// The days of the week, from Sunday to Saturday.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Weekday {
+    /// Sunday.
+    Sunday,
+    /// Monday.
+    Monday,
+    /// Tuesday.
+    Tuesday,
+    /// Wednesday.
+    Wednesday,
+    /// Thursday.
+    Thursday,
+    /// Friday.
+    Friday,
+    /// Saturday.
+    Saturday,
+}
+
+impl Weekday {
+    /// Every value, in catalog order.
+    pub const ALL: [Self; 7] = [
+        Self::Sunday,
+        Self::Monday,
+        Self::Tuesday,
+        Self::Wednesday,
+        Self::Thursday,
+        Self::Friday,
+        Self::Saturday,
+    ];
+
+    /// Returns the catalog name of the value, such as `sunday`.
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::Sunday => "sunday",
+            Self::Monday => "monday",
+            Self::Tuesday => "tuesday",
+            Self::Wednesday => "wednesday",
+            Self::Thursday => "thursday",
+            Self::Friday => "friday",
+            Self::Saturday => "saturday",
+        }
+    }
+
+    /// Returns the value with the catalog name `name`.
+    pub fn from_name(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|v| v.name() == name)
+    }
+}
+
 /// The locales of the catalog.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Locale {
@@ -221,7 +341,7 @@ impl Strings {
         }
     }
 
-    /// Label of a page indicator dot: page [page] of [count], counted from 1.
+    /// Label of a page indicator dot: page `page` of `count`, counted from 1.
     pub fn page_of(&self, page: i64, count: i64) -> String {
         match self.locale {
             Locale::En => format!("Page {page} of {count}"),
@@ -229,7 +349,7 @@ impl Strings {
         }
     }
 
-    /// Label of a segment of a segmented entry: part [part] of [count], counted from 1.
+    /// Label of a segment of a segmented entry: part `part` of `count`, counted from 1.
     pub fn part_of(&self, part: i64, count: i64) -> String {
         match self.locale {
             Locale::En => format!("Part {part} of {count}"),
@@ -245,7 +365,7 @@ impl Strings {
         }
     }
 
-    /// Returns a time [count] [unit]s in the past, such as "3 minutes ago".
+    /// Returns a time `count` `unit`s in the past, such as "3 minutes ago".
     pub fn time_ago(&self, count: i64, unit: TimeUnit) -> String {
         match (self.locale, count, unit) {
             (Locale::En, 1, TimeUnit::Second) => "1 second ago".to_string(),
@@ -279,7 +399,7 @@ impl Strings {
         }
     }
 
-    /// Returns a time [count] [unit]s in the future, such as "in 3 minutes".
+    /// Returns a time `count` `unit`s in the future, such as "in 3 minutes".
     pub fn time_from_now(&self, count: i64, unit: TimeUnit) -> String {
         match (self.locale, count, unit) {
             (Locale::En, 1, TimeUnit::Second) => "in 1 second".to_string(),
@@ -385,8 +505,8 @@ impl Strings {
         }
     }
 
-    /// Returns the accessibility label of a row of the keyboard shortcuts help: the command [label]
-    /// and its [shortcuts], such as "Open settings, shortcut Ctrl+,".
+    /// Returns the accessibility label of a row of the keyboard shortcuts help: the command `label`
+    /// and its `shortcuts`, such as "Open settings, shortcut Ctrl+,".
     pub fn shortcut_entry(&self, label: &str, shortcuts: &[&str]) -> String {
         match (self.locale, shortcuts.len()) {
             (Locale::En, 1) => format!(
@@ -408,7 +528,7 @@ impl Strings {
         }
     }
 
-    /// The text between the shortcuts listed by [shortcutEntry].
+    /// The text between the shortcuts listed by [`shortcut_entry`](Self::shortcut_entry).
     pub fn shortcut_list_separator(&self) -> &'static str {
         match self.locale {
             Locale::En => " or ",
@@ -546,7 +666,7 @@ impl Strings {
         }
     }
 
-    /// The accessibility label of a code entry with [length] characters.
+    /// The accessibility label of a code entry with `length` characters.
     pub fn code_entry(&self, length: i64) -> String {
         match self.locale {
             Locale::En => format!("Code of {length} characters"),
@@ -562,7 +682,7 @@ impl Strings {
         }
     }
 
-    /// The button that removes [label] from a list, such as a tag.
+    /// The button that removes `label` from a list, such as a tag.
     pub fn remove_item(&self, label: &str) -> String {
         match self.locale {
             Locale::En => format!("Remove {label}"),
@@ -722,7 +842,7 @@ impl Strings {
         }
     }
 
-    /// The tooltip of the "+" button of a sidebar section titled [section].
+    /// The tooltip of the "+" button of a sidebar section titled `section`.
     pub fn add_to(&self, section: &str) -> String {
         match self.locale {
             Locale::En => format!("Add to {section}"),
@@ -906,7 +1026,7 @@ impl Strings {
         }
     }
 
-    /// The name of [accent], such as "Blue".
+    /// The name of `accent`, such as "Blue".
     pub fn accent_name(&self, accent: AccentColor) -> String {
         match (self.locale, accent) {
             (Locale::En, AccentColor::Blue) => "Blue".to_string(),
@@ -1028,7 +1148,7 @@ impl Strings {
         }
     }
 
-    /// A range of two formatted dates, such as '3/1/2026 – 3/7/2026'.
+    /// A range of two formatted dates, such as '03/01/2026 – 03/07/2026'.
     pub fn date_range(&self, start: &str, end: &str) -> String {
         match self.locale {
             Locale::En => format!("{start} – {end}"),
@@ -1092,7 +1212,7 @@ impl Strings {
         }
     }
 
-    /// Label of the handle that resizes the table column [column].
+    /// Label of the handle that resizes the table column `column`.
     pub fn resize_column(&self, column: &str) -> String {
         match self.locale {
             Locale::En => format!("Resize column {column}"),
@@ -1156,7 +1276,7 @@ impl Strings {
         }
     }
 
-    /// The button that shows the [count] items a list keeps hidden, such as alerts beyond the
+    /// The button that shows the `count` items a list keeps hidden, such as alerts beyond the
     /// visible ones.
     pub fn show_more(&self, count: i64) -> String {
         match self.locale {
@@ -1165,7 +1285,7 @@ impl Strings {
         }
     }
 
-    /// The button that hides the items shown by [showMore] again.
+    /// The button that hides the items shown by [`show_more`](Self::show_more) again.
     pub fn show_fewer(&self) -> &'static str {
         match self.locale {
             Locale::En => "Show fewer",
@@ -1205,7 +1325,7 @@ impl Strings {
         }
     }
 
-    /// The label of a bubble standing for [count] hidden items.
+    /// The label of a bubble standing for `count` hidden items.
     pub fn more_count(&self, count: i64) -> String {
         match self.locale {
             Locale::En => format!("{count} more"),
@@ -1357,7 +1477,7 @@ impl Strings {
         }
     }
 
-    /// The file types a file upload accepts, listed in [types].
+    /// The file types a file upload accepts, listed in `types`.
     pub fn accepted_file_types(&self, types: &str) -> String {
         match self.locale {
             Locale::En => format!("Accepted: {types}"),
@@ -1365,7 +1485,7 @@ impl Strings {
         }
     }
 
-    /// The largest file a file upload accepts, as a formatted [size].
+    /// The largest file a file upload accepts, as a formatted `size`.
     pub fn max_file_size_hint(&self, size: &str) -> String {
         match self.locale {
             Locale::En => format!("Up to {size} each"),
@@ -1373,7 +1493,7 @@ impl Strings {
         }
     }
 
-    /// Why the file [name] was refused: its type isn't accepted.
+    /// Why the file `name` was refused: its type isn't accepted.
     pub fn file_type_not_accepted(&self, name: &str) -> String {
         match self.locale {
             Locale::En => format!("{name}: this file type is not accepted"),
@@ -1381,7 +1501,7 @@ impl Strings {
         }
     }
 
-    /// Why the file [name] was refused: it is larger than [size].
+    /// Why the file `name` was refused: it is larger than `size`.
     pub fn file_too_large(&self, name: &str, size: &str) -> String {
         match self.locale {
             Locale::En => format!("{name}: larger than {size}"),
@@ -1389,7 +1509,7 @@ impl Strings {
         }
     }
 
-    /// Why the file [name] was refused: the upload already holds [max] files.
+    /// Why the file `name` was refused: the upload already holds `max` files.
     pub fn too_many_files(&self, name: &str, max: i64) -> String {
         match (self.locale, max) {
             (Locale::En, 1) => format!("{name}: only 1 file can be added"),
@@ -1399,7 +1519,7 @@ impl Strings {
         }
     }
 
-    /// Why [name] was refused: it is a folder, not a file.
+    /// Why `name` was refused: it is a folder, not a file.
     pub fn folder_not_accepted(&self, name: &str) -> String {
         match self.locale {
             Locale::En => format!("{name}: folders are not accepted"),
@@ -1407,7 +1527,7 @@ impl Strings {
         }
     }
 
-    /// Why the file [name] was refused: its size couldn't be read.
+    /// Why the file `name` was refused: its size couldn't be read.
     pub fn file_unreadable(&self, name: &str) -> String {
         match self.locale {
             Locale::En => format!("{name}: the file could not be read"),
@@ -1551,8 +1671,8 @@ impl Strings {
         }
     }
 
-    /// The accessibility label of a weekly schedule cell: the [day] name, the time from [start] to
-    /// [end] and the [value] label.
+    /// The accessibility label of a weekly schedule cell: the `day` name, the time from `start` to
+    /// `end` and the `value` label.
     pub fn schedule_slot(&self, day: &str, start: &str, end: &str, value: &str) -> String {
         match self.locale {
             Locale::En => format!("{day} {start}–{end}, {value}"),
@@ -1600,7 +1720,7 @@ impl Strings {
         }
     }
 
-    /// Returns the accessibility summary of a sparkline with one [value], such as "Value 5".
+    /// Returns the accessibility summary of a sparkline with one `value`, such as "Value 5".
     pub fn sparkline_value(&self, value: &str) -> String {
         match self.locale {
             Locale::En => format!("Value {value}"),
@@ -1608,9 +1728,10 @@ impl Strings {
         }
     }
 
-    /// Returns the accessibility summary of a sparkline: its [min], [max] and [last] values and its
-    /// [trend] (one of [trendRising], [trendSteady] and [trendFalling]), such as "Minimum 3,
-    /// maximum 12, last 8, rising".
+    /// Returns the accessibility summary of a sparkline: its `min`, `max` and `last` values and its
+    /// `trend` (one of [`trend_rising`](Self::trend_rising), [`trend_steady`](Self::trend_steady)
+    /// and [`trend_falling`](Self::trend_falling)), such as "Minimum 3, maximum 12, last 8,
+    /// rising".
     pub fn sparkline_summary(&self, min: &str, max: &str, last: &str, trend: &str) -> String {
         match self.locale {
             Locale::En => format!("Minimum {min}, maximum {max}, last {last}, {trend}"),
@@ -1634,8 +1755,8 @@ impl Strings {
         }
     }
 
-    /// The accessibility label of a mark on line [line] of a code editor, counted from 1: its
-    /// [kind], such as "Error", and its [message].
+    /// The accessibility label of a mark on line `line` of a code editor, counted from 1: its
+    /// `kind`, such as "Error", and its `message`.
     pub fn line_message(&self, line: i64, kind: &str, message: &str) -> String {
         match self.locale {
             Locale::En => format!("Line {line}, {kind}: {message}"),
@@ -1675,7 +1796,7 @@ impl Strings {
         }
     }
 
-    /// The accessibility label of an account switcher whose [current] account is the one in use.
+    /// The accessibility label of an account switcher whose `current` account is the one in use.
     pub fn switch_account(&self, current: &str) -> String {
         match self.locale {
             Locale::En => format!("Switch account, current: {current}"),
@@ -1742,7 +1863,7 @@ impl Strings {
         }
     }
 
-    /// The label of a drag of [count] items at once.
+    /// The label of a drag of `count` items at once.
     pub fn drag_item_count(&self, count: i64) -> String {
         match (self.locale, count) {
             (Locale::En, 1) => "1 item".to_string(),
@@ -1752,7 +1873,7 @@ impl Strings {
         }
     }
 
-    /// Announces that [item] moved to [position] (from 1) of the [count] items of a list.
+    /// Announces that `item` moved to `position` (from 1) of the `count` items of a list.
     pub fn moved_to_position(&self, item: &str, position: i64, count: i64) -> String {
         match self.locale {
             Locale::En => format!("Moved {item} to position {position} of {count}"),
@@ -1760,7 +1881,7 @@ impl Strings {
         }
     }
 
-    /// Announces that [item] moved into the branch [parent] of a tree, at [position] (from 1) among
+    /// Announces that `item` moved into the branch `parent` of a tree, at `position` (from 1) among
     /// its children.
     pub fn moved_into(&self, item: &str, parent: &str, position: i64) -> String {
         match self.locale {
@@ -1769,7 +1890,7 @@ impl Strings {
         }
     }
 
-    /// Announces that [item] moved to the top level of a tree, at [position] (from 1).
+    /// Announces that `item` moved to the top level of a tree, at `position` (from 1).
     pub fn moved_to_top_level(&self, item: &str, position: i64) -> String {
         match self.locale {
             Locale::En => format!("Moved {item} to the top level, position {position}"),
@@ -1811,7 +1932,7 @@ impl Strings {
         }
     }
 
-    /// Announces that the table column [column] moved to [position] (from 1) of the [count] shown
+    /// Announces that the table column `column` moved to `position` (from 1) of the `count` shown
     /// columns.
     pub fn moved_column(&self, column: &str, position: i64, count: i64) -> String {
         match self.locale {
@@ -1847,7 +1968,7 @@ impl Strings {
         }
     }
 
-    /// The headline of a form error summary with [count] errors.
+    /// The headline of a form error summary with `count` errors.
     pub fn form_error_summary(&self, count: i64) -> String {
         match (self.locale, count) {
             (Locale::En, 1) => "Fix 1 error to continue".to_string(),
@@ -1857,7 +1978,7 @@ impl Strings {
         }
     }
 
-    /// Announces that a validated form has [count] errors.
+    /// Announces that a validated form has `count` errors.
     pub fn form_error_count(&self, count: i64) -> String {
         match (self.locale, count) {
             (Locale::En, 1) => "1 error in the form".to_string(),
@@ -1923,7 +2044,7 @@ impl Strings {
         }
     }
 
-    /// A compact page counter: page [page] of [count], counted from 1.
+    /// A compact page counter: page `page` of `count`, counted from 1.
     pub fn page_counter(&self, page: i64, count: i64) -> String {
         match self.locale {
             Locale::En => format!("{page} / {count}"),
@@ -1931,7 +2052,7 @@ impl Strings {
         }
     }
 
-    /// The visible text of a bubble standing for [count] hidden items.
+    /// The visible text of a bubble standing for `count` hidden items.
     pub fn more_count_short(&self, count: i64) -> String {
         match self.locale {
             Locale::En => format!("+{count}"),
@@ -1939,7 +2060,7 @@ impl Strings {
         }
     }
 
-    /// An error in a list of errors: the [label] of the field, then the error [message].
+    /// An error in a list of errors: the `label` of the field, then the error `message`.
     pub fn labelled_error(&self, label: &str, message: &str) -> String {
         match self.locale {
             Locale::En => format!("{label}: {message}"),
@@ -1947,7 +2068,7 @@ impl Strings {
         }
     }
 
-    /// The accessible label of the command search: its [hint], then the label of its [shortcut].
+    /// The accessible label of the command search: its `hint`, then the label of its `shortcut`.
     pub fn command_search_label(&self, hint: &str, shortcut: &str) -> String {
         match self.locale {
             Locale::En => format!("{hint}, {shortcut}"),
@@ -2027,7 +2148,7 @@ impl Strings {
         }
     }
 
-    /// A value read or shown with its name: the [label], then the [value], such as 'Size: 12 MB'.
+    /// A value read or shown with its name: the `label`, then the `value`, such as 'Size: 12 MB'.
     pub fn labelled_value(&self, label: &str, value: &str) -> String {
         match self.locale {
             Locale::En => format!("{label}: {value}"),
@@ -2048,6 +2169,283 @@ impl Strings {
         match self.locale {
             Locale::En => "Zoom",
             Locale::PtBr => "Zoom",
+        }
+    }
+
+    /// The label of a button that goes back to the previous page.
+    pub fn back(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Back",
+            Locale::PtBr => "Voltar",
+        }
+    }
+
+    /// The hint of a search field and the label of a button that opens a search.
+    pub fn search(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Search",
+            Locale::PtBr => "Pesquisar",
+        }
+    }
+
+    /// The label of the button that empties a text field.
+    pub fn clear_text(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Clear text",
+            Locale::PtBr => "Limpar texto",
+        }
+    }
+
+    /// The label of a button that copies a text to the clipboard.
+    pub fn copy(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Copy",
+            Locale::PtBr => "Copiar",
+        }
+    }
+
+    /// The label of the button that confirms a picker or a message with nothing else to name.
+    pub fn ok(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "OK",
+            Locale::PtBr => "OK",
+        }
+    }
+
+    /// The label of the button that closes a dialog or a picker without applying it.
+    pub fn cancel(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Cancel",
+            Locale::PtBr => "Cancelar",
+        }
+    }
+
+    /// The label of the button that goes to the previous page of a list or a carousel.
+    pub fn previous_page(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Previous page",
+            Locale::PtBr => "Página anterior",
+        }
+    }
+
+    /// The label of the button that goes to the next page of a list or a carousel.
+    pub fn next_page(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Next page",
+            Locale::PtBr => "Próxima página",
+        }
+    }
+
+    /// The label of the button that shows the previous month of a calendar.
+    pub fn previous_month(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Previous month",
+            Locale::PtBr => "Mês anterior",
+        }
+    }
+
+    /// The label of the button that shows the next month of a calendar.
+    pub fn next_month(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Next month",
+            Locale::PtBr => "Próximo mês",
+        }
+    }
+
+    /// Announced with the current day of a calendar.
+    pub fn today(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Today",
+            Locale::PtBr => "Hoje",
+        }
+    }
+
+    /// The default label of a date field.
+    pub fn enter_date(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Enter date",
+            Locale::PtBr => "Inserir data",
+        }
+    }
+
+    /// The hint of an empty date field: the order of the parts of a date in the locale's compact
+    /// format.
+    pub fn date_hint(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "mm/dd/yyyy",
+            Locale::PtBr => "dd/mm/aaaa",
+        }
+    }
+
+    /// The error of a date field whose text is not a date.
+    pub fn invalid_date(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Enter a valid date",
+            Locale::PtBr => "Insira uma data válida",
+        }
+    }
+
+    /// The error of a date field whose date is before the first or after the last date it accepts.
+    pub fn date_out_of_range(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Outside the allowed range",
+            Locale::PtBr => "Fora do intervalo permitido",
+        }
+    }
+
+    /// The label of the button that opens a calendar, and of that calendar.
+    pub fn select_date(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Select date",
+            Locale::PtBr => "Selecionar data",
+        }
+    }
+
+    /// The default label of a time field.
+    pub fn enter_time(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Enter time",
+            Locale::PtBr => "Inserir horário",
+        }
+    }
+
+    /// The error of a time field whose text is not a time.
+    pub fn invalid_time(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Enter a valid time",
+            Locale::PtBr => "Insira um horário válido",
+        }
+    }
+
+    /// The label of the button that opens a time picker, and of that picker.
+    pub fn select_time(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Select time",
+            Locale::PtBr => "Selecionar horário",
+        }
+    }
+
+    /// The marker of the hours before noon on the 12-hour clock.
+    pub fn time_am(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "AM",
+            Locale::PtBr => "AM",
+        }
+    }
+
+    /// The marker of the hours from noon on the 12-hour clock.
+    pub fn time_pm(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "PM",
+            Locale::PtBr => "PM",
+        }
+    }
+
+    /// The name of a `month`, written as inside a date.
+    pub fn month_name(&self, month: Month) -> String {
+        match (self.locale, month) {
+            (Locale::En, Month::January) => "January".to_string(),
+            (Locale::En, Month::February) => "February".to_string(),
+            (Locale::En, Month::March) => "March".to_string(),
+            (Locale::En, Month::April) => "April".to_string(),
+            (Locale::En, Month::May) => "May".to_string(),
+            (Locale::En, Month::June) => "June".to_string(),
+            (Locale::En, Month::July) => "July".to_string(),
+            (Locale::En, Month::August) => "August".to_string(),
+            (Locale::En, Month::September) => "September".to_string(),
+            (Locale::En, Month::October) => "October".to_string(),
+            (Locale::En, Month::November) => "November".to_string(),
+            (Locale::En, Month::December) => "December".to_string(),
+            (Locale::PtBr, Month::January) => "janeiro".to_string(),
+            (Locale::PtBr, Month::February) => "fevereiro".to_string(),
+            (Locale::PtBr, Month::March) => "março".to_string(),
+            (Locale::PtBr, Month::April) => "abril".to_string(),
+            (Locale::PtBr, Month::May) => "maio".to_string(),
+            (Locale::PtBr, Month::June) => "junho".to_string(),
+            (Locale::PtBr, Month::July) => "julho".to_string(),
+            (Locale::PtBr, Month::August) => "agosto".to_string(),
+            (Locale::PtBr, Month::September) => "setembro".to_string(),
+            (Locale::PtBr, Month::October) => "outubro".to_string(),
+            (Locale::PtBr, Month::November) => "novembro".to_string(),
+            (Locale::PtBr, Month::December) => "dezembro".to_string(),
+        }
+    }
+
+    /// The name of a `weekday`, written as inside a date.
+    pub fn weekday_name(&self, weekday: Weekday) -> String {
+        match (self.locale, weekday) {
+            (Locale::En, Weekday::Sunday) => "Sunday".to_string(),
+            (Locale::En, Weekday::Monday) => "Monday".to_string(),
+            (Locale::En, Weekday::Tuesday) => "Tuesday".to_string(),
+            (Locale::En, Weekday::Wednesday) => "Wednesday".to_string(),
+            (Locale::En, Weekday::Thursday) => "Thursday".to_string(),
+            (Locale::En, Weekday::Friday) => "Friday".to_string(),
+            (Locale::En, Weekday::Saturday) => "Saturday".to_string(),
+            (Locale::PtBr, Weekday::Sunday) => "domingo".to_string(),
+            (Locale::PtBr, Weekday::Monday) => "segunda-feira".to_string(),
+            (Locale::PtBr, Weekday::Tuesday) => "terça-feira".to_string(),
+            (Locale::PtBr, Weekday::Wednesday) => "quarta-feira".to_string(),
+            (Locale::PtBr, Weekday::Thursday) => "quinta-feira".to_string(),
+            (Locale::PtBr, Weekday::Friday) => "sexta-feira".to_string(),
+            (Locale::PtBr, Weekday::Saturday) => "sábado".to_string(),
+        }
+    }
+
+    /// The short name of a `weekday`, such as the row headings of a week schedule.
+    pub fn weekday_short(&self, weekday: Weekday) -> String {
+        match (self.locale, weekday) {
+            (Locale::En, Weekday::Sunday) => "Sun".to_string(),
+            (Locale::En, Weekday::Monday) => "Mon".to_string(),
+            (Locale::En, Weekday::Tuesday) => "Tue".to_string(),
+            (Locale::En, Weekday::Wednesday) => "Wed".to_string(),
+            (Locale::En, Weekday::Thursday) => "Thu".to_string(),
+            (Locale::En, Weekday::Friday) => "Fri".to_string(),
+            (Locale::En, Weekday::Saturday) => "Sat".to_string(),
+            (Locale::PtBr, Weekday::Sunday) => "dom.".to_string(),
+            (Locale::PtBr, Weekday::Monday) => "seg.".to_string(),
+            (Locale::PtBr, Weekday::Tuesday) => "ter.".to_string(),
+            (Locale::PtBr, Weekday::Wednesday) => "qua.".to_string(),
+            (Locale::PtBr, Weekday::Thursday) => "qui.".to_string(),
+            (Locale::PtBr, Weekday::Friday) => "sex.".to_string(),
+            (Locale::PtBr, Weekday::Saturday) => "sáb.".to_string(),
+        }
+    }
+
+    /// The one-letter name of a `weekday`, the column headings of a calendar.
+    pub fn weekday_narrow(&self, weekday: Weekday) -> String {
+        match (self.locale, weekday) {
+            (Locale::En, Weekday::Sunday) => "S".to_string(),
+            (Locale::En, Weekday::Monday) => "M".to_string(),
+            (Locale::En, Weekday::Tuesday) => "T".to_string(),
+            (Locale::En, Weekday::Wednesday) => "W".to_string(),
+            (Locale::En, Weekday::Thursday) => "T".to_string(),
+            (Locale::En, Weekday::Friday) => "F".to_string(),
+            (Locale::En, Weekday::Saturday) => "S".to_string(),
+            (Locale::PtBr, Weekday::Sunday) => "D".to_string(),
+            (Locale::PtBr, Weekday::Monday) => "S".to_string(),
+            (Locale::PtBr, Weekday::Tuesday) => "T".to_string(),
+            (Locale::PtBr, Weekday::Wednesday) => "Q".to_string(),
+            (Locale::PtBr, Weekday::Thursday) => "Q".to_string(),
+            (Locale::PtBr, Weekday::Friday) => "S".to_string(),
+            (Locale::PtBr, Weekday::Saturday) => "S".to_string(),
+        }
+    }
+
+    /// The heading of a calendar: the `month`, as [`month_name`](Self::month_name) writes it, and
+    /// the `year`.
+    pub fn month_year(&self, month: &str, year: i64) -> String {
+        match self.locale {
+            Locale::En => format!("{month} {year}"),
+            Locale::PtBr => format!("{month} de {year}"),
+        }
+    }
+
+    /// A whole date: the `weekday`, as [`weekday_name`](Self::weekday_name) writes it, the `day` of
+    /// the `month`, as [`month_name`](Self::month_name) writes it, and the `year`.
+    pub fn full_date(&self, weekday: &str, day: i64, month: &str, year: i64) -> String {
+        match self.locale {
+            Locale::En => format!("{weekday}, {month} {day}, {year}"),
+            Locale::PtBr => format!("{weekday}, {day} de {month} de {year}"),
         }
     }
 }

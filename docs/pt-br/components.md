@@ -26,7 +26,7 @@ SDKs do OITO2 UI para Iced e Svelte serão construídos sobre este produto; seus
 | Botão ocupado (Busy button) | Mostra um estado de ocupado em qualquer botão sem mudar seu tamanho |  | ✓ | — | — |
 | Botão de copiar (Copy button) | Copia um texto para a área de transferência |  | ✓ | — | — |
 | Grupo de alternância (Toggle group) | Uma fileira unida de botões que ligam e desligam, como a formatação de texto |  | ✓ | — | — |
-| Paleta de comandos (Command palette) | Busca e executa os comandos do app, com seus atalhos | [Shortcut dispatch](../../spec/shortcuts.md#shortcut-dispatch) | ✓ | — | — |
+| Paleta de comandos (Command palette) | Busca e executa os comandos do app, com seus atalhos | [Shortcut dispatch](../../spec/shortcuts.md#shortcut-dispatch), [Command search](../../spec/search.md#command-search) | ✓ | — | — |
 | Ajuda de atalhos (Shortcuts help) | Lista e busca os atalhos de teclado do app, por grupo | [Shortcut labels](../../spec/shortcuts.md#shortcut-labels) | ✓ | — | — |
 | Botão de busca de comandos (Command search button) | O campo que imita um campo de busca e abre a paleta de comandos | [Shortcut labels](../../spec/shortcuts.md#shortcut-labels) | ✓ | — | — |
 | Rótulo de atalho (Shortcut label) | Mostra um atalho como teclas, na notação da plataforma | [Shortcut labels](../../spec/shortcuts.md#shortcut-labels) | ✓ | — | — |
@@ -46,11 +46,11 @@ SDKs do OITO2 UI para Iced e Svelte serão construídos sobre este produto; seus
 | Controle deslizante, controle deslizante de ângulo (Slider, angle slider) | Um valor em uma trilha; um ângulo em um mostrador |  | ✓ | — | — |
 | Controle deslizante de intervalo (Range slider) | Um intervalo entre dois valores em uma trilha, com marcas opcionais |  | ✓ | — | — |
 | Avaliação (Rating) | Uma fileira de estrelas |  | ✓ | — | — |
-| Disco de cor, seletor de cor (Color disk, color picker) | Uma amostra selecionável; um seletor de cor completo |  | ✓ | — | — |
-| Calendário (Calendar) | Uma grade de mês que escolhe uma data ou um intervalo |  | ✓ | — | — |
-| Seletor de data (Date picker) | Um botão com aparência de campo que mostra uma data ou um intervalo e abre um calendário |  | ✓ | — | — |
-| Entrada de data e hora (Date and time entry) | Um campo de data e um de hora que resultam em um único valor |  | ✓ | — | — |
-| Entrada numérica (Number entry) | Um campo numérico com botões de diminuir e aumentar |  | ✓ | — | — |
+| Disco de cor, seletor de cor (Color disk, color picker) | Uma amostra selecionável; um seletor de cor completo | [Writing a color](../../spec/color.md#writing-a-color), [Reading a color](../../spec/color.md#reading-a-color) | ✓ | — | — |
+| Calendário (Calendar) | Uma grade de mês que escolhe uma data ou um intervalo | [Date formats](../../spec/dates.md#date-formats), [Week numbers](../../spec/dates.md#week-numbers) | ✓ | — | — |
+| Seletor de data (Date picker) | Um botão com aparência de campo que mostra uma data ou um intervalo e abre um calendário | [Date formats](../../spec/dates.md#date-formats) | ✓ | — | — |
+| Entrada de data e hora (Date and time entry) | Um campo de data e um de hora que resultam em um único valor | [Reading a date](../../spec/dates.md#reading-a-date), [reading a time](../../spec/dates.md#reading-a-time) | ✓ | — | — |
+| Entrada numérica (Number entry) | Um campo numérico com botões de diminuir e aumentar | [Numbers in a field](../../spec/format.md#numbers-in-a-field), [Reading a number](../../spec/format.md#reading-a-number) | ✓ | — | — |
 | Entrada de PIN (PIN entry) | Um código em células de um caractere |  | ✓ | — | — |
 | Entrada segmentada (Segmented entry) | Campos curtos unidos por um delimitador, como um endereço IP |  | ✓ | — | — |
 | Campo de senha (Password field) | Mostra ou oculta o texto e avisa sobre o Caps Lock; com a estimativa de [força da senha](../../spec/password.md) | [Password strength](../../spec/password.md#password-strength) | ✓ | — | — |
@@ -64,7 +64,7 @@ SDKs do OITO2 UI para Iced e Svelte serão construídos sobre este produto; seus
 | Formulário (Form) | Agrupa campos, valida-os e reporta os erros |  | ✓ | — | — |
 | Rótulo de campo (Field label) | O rótulo de um campo, acima dele e fora da sua borda |  | ✓ | — | — |
 | Proteção de alterações não salvas (Unsaved changes guard) | Pergunta antes de sair de uma página com alterações não salvas; seu escopo as acompanha para os trocadores de página | [Alterações não salvas](user-workflow.md#alterações-não-salvas) | ✓ | — | — |
-| Envio de arquivos (File upload) | Uma área de soltar e a lista de arquivos aceitos e recusados | [Byte sizes](../../spec/format.md#byte-sizes) | ✓ `oito2_ui_files` | — | — |
+| Envio de arquivos (File upload) | Uma área de soltar e a lista de arquivos aceitos e recusados | [Accepted types](../../spec/files.md#accepted-types), [Byte sizes](../../spec/format.md#byte-sizes) | ✓ `oito2_ui_files` | — | — |
 | Quadro de assinatura (Signature pad) | Uma área para assinar com ponteiro, dedo ou caneta |  | ✓ `oito2_ui_extras` | — | — |
 | Recortador de imagem (Image cropper) | Amplia, move, gira e recorta uma imagem |  | ✓ `oito2_ui_extras` | — | — |
 
@@ -82,7 +82,7 @@ SDKs do OITO2 UI para Iced e Svelte serão construídos sobre este produto; seus
 | Menu de contexto (Context menu) | Um menu aberto por clique secundário, toque longo, Shift+F10 ou a tecla de menu |  | ✓ | — | — |
 | Barra de abas, abas verticais (Tab bar, vertical tabs) | Abas com um marcador arredondado; abas ao lado do seu conteúdo |  | ✓ | — | — |
 | Breadcrumb | Um caminho da raiz até a localização atual | [Recolhimento do breadcrumb](../../spec/widgets.md#breadcrumb-collapse) | ✓ | — | — |
-| Paginação (Pagination) | Botões de anterior, próximo e número de página |  | ✓ | — | — |
+| Paginação (Pagination) | Botões de anterior, próximo e número de página | [Pagination items](../../spec/widgets.md#pagination-items) | ✓ | — | — |
 | Indicador de página (Page indicator) | Pontos para a página atual de um carrossel |  | ✓ | — | — |
 | Etapas (Steps) | Um indicador de etapas com o conteúdo da etapa atual |  | ✓ | — | — |
 | Índice (Table of contents) | As seções de uma página, acompanhando a rolagem |  | ✓ | — | — |
@@ -163,13 +163,13 @@ SDKs do OITO2 UI para Iced e Svelte serão construídos sobre este produto; seus
 
 | Componente | Finalidade | Regras | Flutter | Iced | Svelte |
 |---|---|---|---|---|---|
-| Texto destacado (Highlighted text) | Texto com as ocorrências de uma busca enfatizadas |  | ✓ | — | — |
+| Texto destacado (Highlighted text) | Texto com as ocorrências de uma busca enfatizadas | [Matches in a text](../../spec/search.md#matches-in-a-text) | ✓ | — | — |
 | Marquee | Rola um texto que não cabe |  | ✓ | — | — |
-| Texto de cronômetro (Timer text) | Uma contagem regressiva ou cronômetro em algarismos tabulares |  | ✓ | — | — |
+| Texto de cronômetro (Timer text) | Uma contagem regressiva ou cronômetro em algarismos tabulares | [Durations](../../spec/format.md#durations) | ✓ | — | — |
 | Bloco de código (Code block) | Código destacado somente leitura com um botão de copiar | [Destaque de sintaxe](../../spec/syntax.md) | ✓ `oito2_ui_syntax` | — | — |
 | Editor de código (Code editor) | Um campo de código editável com números de linha e marcadores |  | ✓ `oito2_ui_code_editor` | — | — |
 | Código QR (QR code) | Um código QR com a zona silenciosa padrão | [Códigos QR](../../spec/qr.md) | ✓ | — | — |
-| Avatar | Uma imagem, iniciais ou um ícone para uma pessoa ou coisa |  | ✓ | — | — |
+| Avatar | Uma imagem, iniciais ou um ícone para uma pessoa ou coisa | [Avatar fallback](../../spec/widgets.md#avatar-fallback) | ✓ | — | — |
 | Grupo de avatares (Avatar group) | Avatares sobrepostos, com uma bolha "+N" para o resto |  | ✓ | — | — |
 | Ícone provisório (Placeholder icon) | Um quadrado decorativo para uma imagem ausente |  | ✓ | — | — |
 | Ícone animado, alternância (Animated icon, swap) | Um ícone animado desenhado; uma alternância animada entre dois estados |  | ✓ | — | — |

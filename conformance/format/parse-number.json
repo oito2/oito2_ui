@@ -1,0 +1,616 @@
+{
+  "suite": "format/parse-number",
+  "spec": "spec/format.md#reading-a-number",
+  "description": "Numbers read by a number field.",
+  "cases": [
+    {
+      "input": {
+        "locale": "en",
+        "text": "0"
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "5"
+      },
+      "expected": 5
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "-5"
+      },
+      "expected": -5
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "+5"
+      },
+      "expected": 5
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "−5"
+      },
+      "expected": -5
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "12.5"
+      },
+      "expected": 12.5
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "12,5"
+      },
+      "expected": 125
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1,234.5"
+      },
+      "expected": 1234.5
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1.234,5"
+      },
+      "expected": 1.2345
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1.234"
+      },
+      "expected": 1.234
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1,234"
+      },
+      "expected": 1234
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1,2,3"
+      },
+      "expected": 123
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1.2.3"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1 234"
+      },
+      "expected": 1234
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1 234"
+      },
+      "expected": 1234
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1 234"
+      },
+      "expected": 1234
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": " 42 "
+      },
+      "expected": 42
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "- 5"
+      },
+      "expected": -5
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "--5"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "+-5"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "5-"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": ""
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "   "
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "-"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "."
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": ","
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": ".5"
+      },
+      "expected": 0.5
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": ",5"
+      },
+      "expected": 5
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "5."
+      },
+      "expected": 5
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "5,"
+      },
+      "expected": 5
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "-0"
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "007"
+      },
+      "expected": 7
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "abc"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "12a"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1e3"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "5%"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "$5"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "NaN"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "∞"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "0.1"
+      },
+      "expected": 0.1
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "0,1"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "(5)"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "0"
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "5"
+      },
+      "expected": 5
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "-5"
+      },
+      "expected": -5
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "+5"
+      },
+      "expected": 5
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "−5"
+      },
+      "expected": -5
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "12.5"
+      },
+      "expected": 125
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "12,5"
+      },
+      "expected": 12.5
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1,234.5"
+      },
+      "expected": 1.2345
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1.234,5"
+      },
+      "expected": 1234.5
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1.234"
+      },
+      "expected": 1234
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1,234"
+      },
+      "expected": 1.234
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1,2,3"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1.2.3"
+      },
+      "expected": 123
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1 234"
+      },
+      "expected": 1234
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1 234"
+      },
+      "expected": 1234
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1 234"
+      },
+      "expected": 1234
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": " 42 "
+      },
+      "expected": 42
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "- 5"
+      },
+      "expected": -5
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "--5"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "+-5"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "5-"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": ""
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "   "
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "-"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "."
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": ","
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": ".5"
+      },
+      "expected": 5
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": ",5"
+      },
+      "expected": 0.5
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "5."
+      },
+      "expected": 5
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "5,"
+      },
+      "expected": 5
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "-0"
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "007"
+      },
+      "expected": 7
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "abc"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "12a"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1e3"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "5%"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "$5"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "NaN"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "∞"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "0.1"
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "0,1"
+      },
+      "expected": 0.1
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "(5)"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "text": "1,234.5"
+      },
+      "expected": 1234.5
+    }
+  ]
+}

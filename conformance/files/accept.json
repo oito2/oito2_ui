@@ -1,0 +1,414 @@
+{
+  "suite": "files/accept",
+  "spec": "spec/files.md#accepted-types",
+  "description": "Whether a file is one of the types a file upload accepts.",
+  "cases": [
+    {
+      "input": {
+        "name": "a.png",
+        "mimeType": null,
+        "groups": []
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "name": "a.png",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "name": "a.png",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              "png"
+            ],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "name": "a.PNG",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              "png"
+            ],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "name": "a.png",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              ".PNG"
+            ],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "name": "a.jpg",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              "png"
+            ],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "name": "apng",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              "png"
+            ],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "name": "a.png.txt",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              "png"
+            ],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "name": "backup.tar.gz",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              "gz"
+            ],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "name": "backup.tar.gz",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              "tar.gz"
+            ],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "name": "backup.gz",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              "tar.gz"
+            ],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "name": "a.png",
+        "mimeType": "image/png",
+        "groups": [
+          {
+            "extensions": [],
+            "mimeTypes": [
+              "image/png"
+            ]
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "name": "a",
+        "mimeType": "IMAGE/PNG",
+        "groups": [
+          {
+            "extensions": [],
+            "mimeTypes": [
+              "image/png"
+            ]
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "name": "a",
+        "mimeType": "image/png",
+        "groups": [
+          {
+            "extensions": [],
+            "mimeTypes": [
+              "Image/*"
+            ]
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "name": "a",
+        "mimeType": "video/mp4",
+        "groups": [
+          {
+            "extensions": [],
+            "mimeTypes": [
+              "image/*"
+            ]
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "name": "a.png",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [],
+            "mimeTypes": [
+              "image/*"
+            ]
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "name": "a.png",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              "jpg"
+            ],
+            "mimeTypes": [
+              "image/*"
+            ]
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "name": "a.bin",
+        "mimeType": "image/png",
+        "groups": [
+          {
+            "extensions": [
+              "jpg"
+            ],
+            "mimeTypes": [
+              "image/*"
+            ]
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "name": "a.txt",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              "png"
+            ],
+            "mimeTypes": []
+          },
+          {
+            "extensions": [
+              "txt"
+            ],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "name": "a.txt",
+        "mimeType": "text/plain",
+        "groups": [
+          {
+            "extensions": [
+              "png"
+            ],
+            "mimeTypes": []
+          },
+          {
+            "extensions": [],
+            "mimeTypes": [
+              "text/plain"
+            ]
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "name": "a.txt",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              "png"
+            ],
+            "mimeTypes": []
+          },
+          {
+            "extensions": [],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "name": "a.txt",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              "png"
+            ],
+            "mimeTypes": []
+          },
+          {
+            "extensions": [
+              "jpg"
+            ],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "name": "a.",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              ""
+            ],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "name": "a.",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              "."
+            ],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "name": "a",
+        "mimeType": "imagex/png",
+        "groups": [
+          {
+            "extensions": [],
+            "mimeTypes": [
+              "image/*"
+            ]
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "name": "relatório.PDF",
+        "mimeType": null,
+        "groups": [
+          {
+            "extensions": [
+              "pdf"
+            ],
+            "mimeTypes": []
+          }
+        ]
+      },
+      "expected": true
+    }
+  ]
+}

@@ -288,6 +288,74 @@ export const stringsEn = Object.freeze({
   labelledValue: (label, value) => `${label}: ${value}`,
   valueRange: (start, end) => `${start} – ${end}`,
   zoom: "Zoom",
+  back: "Back",
+  search: "Search",
+  clearText: "Clear text",
+  copy: "Copy",
+  ok: "OK",
+  cancel: "Cancel",
+  previousPage: "Previous page",
+  nextPage: "Next page",
+  previousMonth: "Previous month",
+  nextMonth: "Next month",
+  today: "Today",
+  enterDate: "Enter date",
+  dateHint: "mm/dd/yyyy",
+  invalidDate: "Enter a valid date",
+  dateOutOfRange: "Outside the allowed range",
+  selectDate: "Select date",
+  enterTime: "Enter time",
+  invalidTime: "Enter a valid time",
+  selectTime: "Select time",
+  timeAm: "AM",
+  timePm: "PM",
+  monthName(month) {
+    if (month === "january") return "January";
+    if (month === "february") return "February";
+    if (month === "march") return "March";
+    if (month === "april") return "April";
+    if (month === "may") return "May";
+    if (month === "june") return "June";
+    if (month === "july") return "July";
+    if (month === "august") return "August";
+    if (month === "september") return "September";
+    if (month === "october") return "October";
+    if (month === "november") return "November";
+    if (month === "december") return "December";
+    throw new RangeError(`monthName: unexpected arguments ${[month].join(", ")}`);
+  },
+  weekdayName(weekday) {
+    if (weekday === "sunday") return "Sunday";
+    if (weekday === "monday") return "Monday";
+    if (weekday === "tuesday") return "Tuesday";
+    if (weekday === "wednesday") return "Wednesday";
+    if (weekday === "thursday") return "Thursday";
+    if (weekday === "friday") return "Friday";
+    if (weekday === "saturday") return "Saturday";
+    throw new RangeError(`weekdayName: unexpected arguments ${[weekday].join(", ")}`);
+  },
+  weekdayShort(weekday) {
+    if (weekday === "sunday") return "Sun";
+    if (weekday === "monday") return "Mon";
+    if (weekday === "tuesday") return "Tue";
+    if (weekday === "wednesday") return "Wed";
+    if (weekday === "thursday") return "Thu";
+    if (weekday === "friday") return "Fri";
+    if (weekday === "saturday") return "Sat";
+    throw new RangeError(`weekdayShort: unexpected arguments ${[weekday].join(", ")}`);
+  },
+  weekdayNarrow(weekday) {
+    if (weekday === "sunday") return "S";
+    if (weekday === "monday") return "M";
+    if (weekday === "tuesday") return "T";
+    if (weekday === "wednesday") return "W";
+    if (weekday === "thursday") return "T";
+    if (weekday === "friday") return "F";
+    if (weekday === "saturday") return "S";
+    throw new RangeError(`weekdayNarrow: unexpected arguments ${[weekday].join(", ")}`);
+  },
+  monthYear: (month, year) => `${month} ${year}`,
+  fullDate: (weekday, day, month, year) => `${weekday}, ${month} ${day}, ${year}`,
 });
 
 /** The texts of the locale `pt-BR`. */
@@ -578,6 +646,74 @@ export const stringsPtBr = Object.freeze({
   labelledValue: (label, value) => `${label}: ${value}`,
   valueRange: (start, end) => `${start} – ${end}`,
   zoom: "Zoom",
+  back: "Voltar",
+  search: "Pesquisar",
+  clearText: "Limpar texto",
+  copy: "Copiar",
+  ok: "OK",
+  cancel: "Cancelar",
+  previousPage: "Página anterior",
+  nextPage: "Próxima página",
+  previousMonth: "Mês anterior",
+  nextMonth: "Próximo mês",
+  today: "Hoje",
+  enterDate: "Inserir data",
+  dateHint: "dd/mm/aaaa",
+  invalidDate: "Insira uma data válida",
+  dateOutOfRange: "Fora do intervalo permitido",
+  selectDate: "Selecionar data",
+  enterTime: "Inserir horário",
+  invalidTime: "Insira um horário válido",
+  selectTime: "Selecionar horário",
+  timeAm: "AM",
+  timePm: "PM",
+  monthName(month) {
+    if (month === "january") return "janeiro";
+    if (month === "february") return "fevereiro";
+    if (month === "march") return "março";
+    if (month === "april") return "abril";
+    if (month === "may") return "maio";
+    if (month === "june") return "junho";
+    if (month === "july") return "julho";
+    if (month === "august") return "agosto";
+    if (month === "september") return "setembro";
+    if (month === "october") return "outubro";
+    if (month === "november") return "novembro";
+    if (month === "december") return "dezembro";
+    throw new RangeError(`monthName: unexpected arguments ${[month].join(", ")}`);
+  },
+  weekdayName(weekday) {
+    if (weekday === "sunday") return "domingo";
+    if (weekday === "monday") return "segunda-feira";
+    if (weekday === "tuesday") return "terça-feira";
+    if (weekday === "wednesday") return "quarta-feira";
+    if (weekday === "thursday") return "quinta-feira";
+    if (weekday === "friday") return "sexta-feira";
+    if (weekday === "saturday") return "sábado";
+    throw new RangeError(`weekdayName: unexpected arguments ${[weekday].join(", ")}`);
+  },
+  weekdayShort(weekday) {
+    if (weekday === "sunday") return "dom.";
+    if (weekday === "monday") return "seg.";
+    if (weekday === "tuesday") return "ter.";
+    if (weekday === "wednesday") return "qua.";
+    if (weekday === "thursday") return "qui.";
+    if (weekday === "friday") return "sex.";
+    if (weekday === "saturday") return "sáb.";
+    throw new RangeError(`weekdayShort: unexpected arguments ${[weekday].join(", ")}`);
+  },
+  weekdayNarrow(weekday) {
+    if (weekday === "sunday") return "D";
+    if (weekday === "monday") return "S";
+    if (weekday === "tuesday") return "T";
+    if (weekday === "wednesday") return "Q";
+    if (weekday === "thursday") return "Q";
+    if (weekday === "friday") return "S";
+    if (weekday === "saturday") return "S";
+    throw new RangeError(`weekdayNarrow: unexpected arguments ${[weekday].join(", ")}`);
+  },
+  monthYear: (month, year) => `${month} de ${year}`,
+  fullDate: (weekday, day, month, year) => `${weekday}, ${day} de ${month} de ${year}`,
 });
 
 /**

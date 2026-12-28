@@ -118,7 +118,9 @@ Reference implementation: oito2_ui_flutter, packages/oito2_ui/lib/src/foundation
 
 ## System settings sources
 
-This section describes how the settings reader composes the real system settings, field by field, from the stores of each platform and Linux desktop, and how it reads them again when they change. The output has the same fields as [Fallback system settings](#fallback-system-settings). There are no conformance vectors for this section yet: it depends on live system stores (D-Bus, GSettings, configuration files).
+This section describes how the settings reader composes the real system settings, field by field, from the stores of each platform and Linux desktop, and how it reads them again when they change. The output has the same fields as [Fallback system settings](#fallback-system-settings). The vectors cover rules 1 to 25 with the contents of the stores given; what depends on live stores (rules 3 and 4 on time limits and paths, and rules 26 to 30) is checked by the tests of each implementation.
+
+Vectors: [conformance/platform/system-settings.json](../conformance/platform/system-settings.json)
 
 **Input**
 
@@ -126,6 +128,17 @@ This section describes how the settings reader composes the real system settings
 - The process environment variables (`XDG_CURRENT_DESKTOP`, `DESKTOP_SESSION`, `XDG_SESSION_TYPE`, `XDG_CONFIG_HOME`, `HOME`).
 - On native Linux: the XDG desktop portal settings interface (`org.freedesktop.portal.Settings`, namespace `org.freedesktop.appearance`), the GSettings store (dconf), and the user's configuration files.
 - The toolkit or operating system accent color, and the platform accessibility and display preferences (high contrast, light or dark, reduced motion, text scale).
+
+In the vectors, a member that is left out was not found or not reported:
+
+- `os`, `isWeb`: the platform.
+- `environment`: the environment variables, by name.
+- `gsettings`: the GSettings values, by `schema/key`. A number with a decimal point is a floating-point value (type `d`), and one without it an integer.
+- `files`: the contents of the configuration files, by path relative to the configuration directory.
+- `portal`: the portal values, without their variants, by key: `accent-color` (a list of numbers), `color-scheme` and `reduced-motion` (unsigned integers).
+- `platform`: what the toolkit or the operating system reports: `accentColor`, `highContrast`, `colorScheme`, `reduceMotion` (whether it reports disabled animations or reduced motion) and `textScaleFactor`.
+
+An implementation that takes values already read from the files runs the cases through its file readers first.
 
 **Output**
 
@@ -137,15 +150,15 @@ General
 
 1. The reader MUST compute the platform flags and the fallback settings for the platform and the detected desktop. `desktopEnvironment` MUST be the result of [Desktop environment detection](#desktop-environment-detection) on `XDG_CURRENT_DESKTOP` and `DESKTOP_SESSION` on native Linux, and `null` elsewhere. `windowControlStyle` MUST always be the fallback's style; it is never read from a store.
 2. A store that fails to read, or reads a value of the wrong type, MUST count as missing; one broken store MUST NOT prevent reading the others.
-3. On native Linux, each portal setting that does not answer within 1 second MUST count as missing. A portal value MAY be wrapped in one or more variants; the reader MUST unwrap them. The portal setting is read with `ReadOne`, or with `Read` when the portal does not know `ReadOne`.
-4. Configuration file paths below are relative to `$XDG_CONFIG_HOME`, or to `$HOME/.config` when `XDG_CONFIG_HOME` is unset or empty. When neither variable is set, every file reads as missing. A path that leaves that directory MUST read as missing. Within one read, each file SHOULD be read once, however many settings use it. On native Linux the settings MAY be read concurrently.
+3. On native Linux, each portal setting that does not answer within 1 second MUST count as missing. A portal value MAY be wrapped in one or more variants; the reader MUST unwrap them. The portal setting is read with `ReadOne`, or with `Read` when the portal does not know `ReadOne`; a reader MAY instead read the whole namespace with one `ReadAll` call, under the same limit.
+4. Configuration file paths below are relative to `$XDG_CONFIG_HOME`, or to `$HOME/.config` when `XDG_CONFIG_HOME` is unset or empty. A relative `XDG_CONFIG_HOME` SHOULD count as unset, as the XDG Base Directory Specification asks. When neither variable is set, every file reads as missing. A file larger than 1 MiB, or that is not a regular file, SHOULD read as missing. A path that leaves that directory MUST read as missing. Within one read, each file SHOULD be read once, however many settings use it. On native Linux the settings MAY be read concurrently.
 5. INI files (`kwinrc`, `kdeglobals`, `kcmfonts`, `kcminputrc`, `lxqt/session.conf`) are parsed line by line: each line is trimmed; empty lines and lines starting with `#` or `;` are skipped; a line `[name]` starts the group `name` (the whole text between the outer brackets, so `[a][b]` is the group `a][b`); in other lines the key is the trimmed text before the first `=` (a line whose `=` is missing or first is skipped) and the value is the trimmed text after it. The first matching key of the requested group wins. Key and group names match exactly; a key with a suffix such as `Key[$e]` does not match `Key`. Lines before the first group header belong to no group.
 6. Xfconf channel files (`xfwm4.xml`, `xsettings.xml`) are searched for the first `<property name="NAME" ... value="...">` element whose `name` attribute is the requested name, written before its `value` attribute, anywhere in the file (nesting is ignored, so `DPI` finds the `DPI` property inside `Xft`). The entities `&lt;`, `&gt;`, `&quot;`, `&apos;` and `&amp;` in the value are decoded.
 7. COSMIC stores each setting in its own file under `cosmic/`. A boolean file is `true` or `false` after trimming; any other content is not a boolean. An optional integer file is `Some(n)` (spaces allowed inside the parentheses) or a bare integer `n`; `None` or any other content is no integer.
 
 Platforms other than native Linux
 
-8. `windowButtonLayout` MUST be the fallback's layout. `accentColor` MUST come from the toolkit or operating system accent (on Windows, macOS and Android the system accent). `highContrast` MUST be the platform's accessibility preference. `colorScheme` MUST be the platform's light or dark preference. `reduceMotion` MUST be true when the platform reports disabled animations or reduced motion; otherwise false on platforms that report the preference (touch platforms and the web) and `null` on native Windows and macOS. `textScaleFactor` MUST be the platform's text scale factor. `cursorSize`, `roundness` and `density` MUST be `null`.
+8. `windowButtonLayout` MUST be the fallback's layout. `accentColor` MUST come from the toolkit or operating system accent (on Windows, macOS and Android the system accent). `highContrast` MUST be the platform's accessibility preference. `colorScheme` MUST be the platform's light or dark preference. `reduceMotion` MUST be true when the platform reports disabled animations or reduced motion; otherwise false on platforms that report the preference (touch platforms and the web) and `null` on native Windows and macOS. `textScaleFactor` MUST be the platform's text scale factor, or `null` when the platform has no such setting (macOS) and the toolkit reports none. `cursorSize`, `roundness` and `density` MUST be `null`.
 
 Native Linux: window button layout
 
@@ -230,7 +243,7 @@ Native Linux: cursor size
 Native Linux: roundness and density
 
 23. `roundness` and `density` MUST be `null` on every desktop but `cosmic`.
-24. On `cosmic`, the active theme is the dark one unless `cosmic/com.system76.CosmicTheme.Mode/v1/is_dark` is `false` (a missing or non-boolean file selects dark). `roundness` comes from `cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii` (or `.../Light/v2/corner_radii` for the light theme), or, when that file is missing, from the same key under `v1`. The first `radius_m`, followed by optional spaces, `:`, optional spaces, `(` or `[`, optional spaces and a number, gives the value: within 0.5 of 16 is `round`, within 0.5 of 8 is `slightlyRound`, any other number is `square`. Without such a number, or without the file, `roundness` is `null`.
+24. On `cosmic`, the active theme is the dark one unless `cosmic/com.system76.CosmicTheme.Mode/v1/is_dark` is `false` (a missing or non-boolean file selects dark). `roundness` comes from `cosmic/com.system76.CosmicTheme.Dark/v2/corner_radii` (or `.../Light/v2/corner_radii` for the light theme), or, when that file is missing, from the same key under `v1`. The first `radius_m`, followed by optional spaces, `:`, optional spaces, `(` or `[`, optional spaces and a number, gives the value: less than 0.5 away from 16 is `round`, less than 0.5 away from 8 is `slightlyRound`, any other number is `square`. Without such a number, or without the file, `roundness` is `null`.
 25. On `cosmic`, `density` comes from `cosmic/com.system76.CosmicTk/v1/interface_density`, trimmed: `Compact` gives `compact`, `Standard` gives `standard`, `Spacious` gives `spacious`; anything else, or a missing file, gives `null`.
 
 Reading again on changes

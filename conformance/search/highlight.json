@@ -1,0 +1,828 @@
+{
+  "suite": "search/highlight",
+  "spec": "spec/search.md#matches-in-a-text",
+  "description": "Ranges of a text that match a search.",
+  "cases": [
+    {
+      "input": {
+        "text": "Ação rápida",
+        "query": "acao",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Ação rápida",
+        "query": "ÇÃO",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Open file",
+        "query": "file open",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Open file",
+        "query": "op le",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          2
+        ],
+        [
+          7,
+          9
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Open file",
+        "query": "xyz",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "text": "Open file",
+        "query": "",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "text": "Open file",
+        "query": "   ",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "text": "",
+        "query": "a",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "text": "aaaa",
+        "query": "aa",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "banana",
+        "query": "an",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "banana",
+        "query": "ana",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Straße",
+        "query": "stras",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Straße",
+        "query": "strasse",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Straße",
+        "query": "s",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Straße",
+        "query": "se",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          4,
+          6
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Café au lait",
+        "query": "cafe",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Café au lait",
+        "query": "cafe",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Café au lait",
+        "query": "e a",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          10,
+          11
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Cafés",
+        "query": "cafes",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Œuvre",
+        "query": "o",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Œuvre",
+        "query": "eu",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "İstanbul",
+        "query": "ist",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "😀 Olá mundo",
+        "query": "ola",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "日本語テキスト",
+        "query": "語テ",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "snake_case name",
+        "query": "case",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          6,
+          10
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Łódź",
+        "query": "lodz",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "one two three",
+        "query": "one two",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "ab",
+        "query": "a b",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "a b",
+        "query": "a b",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Open the file",
+        "query": "open",
+        "queries": [
+          "file"
+        ],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          4
+        ],
+        [
+          9,
+          13
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Open the file",
+        "query": "",
+        "queries": [
+          "the",
+          "op"
+        ],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          2
+        ],
+        [
+          5,
+          8
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Open file, open files",
+        "query": "open file",
+        "queries": [],
+        "splitWords": false,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          9
+        ],
+        [
+          11,
+          20
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Open the file",
+        "query": " the file ",
+        "queries": [],
+        "splitWords": false,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          5,
+          13
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Open  file",
+        "query": "open file",
+        "queries": [],
+        "splitWords": false,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "text": "Ação ação",
+        "query": "ação",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": false,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Ação",
+        "query": "acao",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": false,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "text": "Open open",
+        "query": "open",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": false,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Straße",
+        "query": "ß",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": false,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "Café",
+        "query": "e",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": false,
+        "wholeWords": false,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "cat concat cat's",
+        "query": "cat",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": true,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          0,
+          3
+        ],
+        [
+          11,
+          14
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "snake_case case",
+        "query": "case",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": true,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          11,
+          15
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "v2 v",
+        "query": "v",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": true,
+        "matchAll": true
+      },
+      "expected": [
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "ação acao",
+        "query": "cao",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": true,
+        "matchAll": true
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "text": "concat cat cat",
+        "query": "cat",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": true,
+        "matchAll": false
+      },
+      "expected": [
+        [
+          7,
+          10
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "banana",
+        "query": "an",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": false
+      },
+      "expected": [
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "one two one two",
+        "query": "two one",
+        "queries": [],
+        "splitWords": true,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": false
+      },
+      "expected": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ]
+      ]
+    },
+    {
+      "input": {
+        "text": "New file, new file",
+        "query": "new file",
+        "queries": [],
+        "splitWords": false,
+        "ignoreCase": true,
+        "wholeWords": false,
+        "matchAll": false
+      },
+      "expected": [
+        [
+          0,
+          8
+        ]
+      ]
+    }
+  ]
+}

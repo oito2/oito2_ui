@@ -1,0 +1,703 @@
+{
+  "suite": "dates/parse-date",
+  "spec": "spec/dates.md#reading-a-date",
+  "description": "Dates read from the text of a date field.",
+  "cases": [
+    {
+      "input": {
+        "locale": "en",
+        "text": "11/09/2026",
+        "referenceYear": 2026
+      },
+      "expected": "2026-11-09"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/2026",
+        "referenceYear": 2026
+      },
+      "expected": "2026-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "001/02/2026",
+        "referenceYear": 2026
+      },
+      "expected": "2026-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": " 1/2/2026 ",
+        "referenceYear": 2026
+      },
+      "expected": "2026-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/26",
+        "referenceYear": 2026
+      },
+      "expected": "2026-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/45",
+        "referenceYear": 2026
+      },
+      "expected": "2045-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/46",
+        "referenceYear": 2026
+      },
+      "expected": "1946-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/99",
+        "referenceYear": 2026
+      },
+      "expected": "1999-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/6",
+        "referenceYear": 2026
+      },
+      "expected": "2006-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/0",
+        "referenceYear": 2026
+      },
+      "expected": "2000-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/026",
+        "referenceYear": 2026
+      },
+      "expected": "0026-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/0026",
+        "referenceYear": 2026
+      },
+      "expected": "0026-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/0000",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/9999",
+        "referenceYear": 2026
+      },
+      "expected": "9999-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/10000",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "2/29/2024",
+        "referenceYear": 2026
+      },
+      "expected": "2024-02-29"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "29/2/2024",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "2/29/24",
+        "referenceYear": 2026
+      },
+      "expected": "2024-02-29"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "29/2/24",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "2/29/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "29/2/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "13/1/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/13/2026",
+        "referenceYear": 2026
+      },
+      "expected": "2026-01-13"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "4/31/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "31/4/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "0/1/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/0/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1 / 2 / 2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/2026/3",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1//2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1-2-2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1.2.2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "2026-11-09",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "+1/2/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/-26",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/2026x",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "١/٢/٢٠٢٦",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "today",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "11/09/2026",
+        "referenceYear": 2026
+      },
+      "expected": "2026-09-11"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/2026",
+        "referenceYear": 2026
+      },
+      "expected": "2026-02-01"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "001/02/2026",
+        "referenceYear": 2026
+      },
+      "expected": "2026-02-01"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": " 1/2/2026 ",
+        "referenceYear": 2026
+      },
+      "expected": "2026-02-01"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/26",
+        "referenceYear": 2026
+      },
+      "expected": "2026-02-01"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/45",
+        "referenceYear": 2026
+      },
+      "expected": "2045-02-01"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/46",
+        "referenceYear": 2026
+      },
+      "expected": "1946-02-01"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/99",
+        "referenceYear": 2026
+      },
+      "expected": "1999-02-01"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/6",
+        "referenceYear": 2026
+      },
+      "expected": "2006-02-01"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/0",
+        "referenceYear": 2026
+      },
+      "expected": "2000-02-01"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/026",
+        "referenceYear": 2026
+      },
+      "expected": "0026-02-01"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/0026",
+        "referenceYear": 2026
+      },
+      "expected": "0026-02-01"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/0000",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/9999",
+        "referenceYear": 2026
+      },
+      "expected": "9999-02-01"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/10000",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "2/29/2024",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "29/2/2024",
+        "referenceYear": 2026
+      },
+      "expected": "2024-02-29"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "2/29/24",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "29/2/24",
+        "referenceYear": 2026
+      },
+      "expected": "2024-02-29"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "2/29/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "29/2/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "13/1/2026",
+        "referenceYear": 2026
+      },
+      "expected": "2026-01-13"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/13/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "4/31/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "31/4/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "0/1/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/0/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1 / 2 / 2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/2026/3",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1//2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1-2-2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1.2.2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "2026-11-09",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "+1/2/2026",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/-26",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "1/2/2026x",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "١/٢/٢٠٢٦",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "text": "today",
+        "referenceYear": 2026
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/04",
+        "referenceYear": 2085
+      },
+      "expected": "2104-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/05",
+        "referenceYear": 2085
+      },
+      "expected": "2005-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "2/29/00",
+        "referenceYear": 2085
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/09",
+        "referenceYear": 1990
+      },
+      "expected": "2009-01-02"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "text": "1/2/10",
+        "referenceYear": 1990
+      },
+      "expected": "1910-01-02"
+    },
+    {
+      "input": {
+        "locale": "pt",
+        "text": "1/2/2026",
+        "referenceYear": 2026
+      },
+      "expected": "2026-02-01"
+    },
+    {
+      "input": {
+        "locale": "xx",
+        "text": "1/2/2026",
+        "referenceYear": 2026
+      },
+      "expected": "2026-01-02"
+    }
+  ]
+}

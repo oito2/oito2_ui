@@ -35,7 +35,10 @@ Números, tamanhos e horários são formatados pelos SDKs com regras especificad
 | Tamanhos em bytes | [Byte sizes](../../spec/format.md#byte-sizes) | 1,2 GB |
 | Números compactos | [Compact numbers](../../spec/format.md#compact-numbers) | 12,3 mil |
 | Horários relativos | [Relative times](../../spec/format.md#relative-times) | há 3 minutos |
-| Datas e horas | O formato da localidade, vindo da plataforma | |
+| Números em um campo | [Numbers in a field](../../spec/format.md#numbers-in-a-field) | 1.234,50 |
+| Durações | [Durations](../../spec/format.md#durations) | 1:05 |
+| Datas | [Date formats](../../spec/dates.md#date-formats) | 09/11/2026 |
+| Horas | [Time format](../../spec/dates.md#time-format), no relógio que o sistema pede | 21:30 |
 
 ## Idiomas
 
@@ -52,7 +55,7 @@ Use os caracteres de verdade, não seus substitutos de teclado:
 |---|---|---|
 | … (reticências, U+2026) | Um comando que precisa de mais informações antes de agir, como "Abrir…", "Exportar…", "Renomear…"; um estado em andamento, como "Carregando mais…"; texto cortado | `...` |
 | “ ” e ‘ ’ (aspas curvas) | Citar nomes e palavras em mensagens; ’ como apóstrofo | `"` e `'` |
-| – (travessão curto, U+2013) | Intervalos, sem espaços: "2020–2026", "páginas 3–8" | `-` |
+| – (travessão curto, U+2013) | Intervalos. Sem espaços entre números simples e entre horas: "2020–2026", "páginas 3–8", "9:00–10:30"; com espaços entre dois valores que têm formato próprio, como datas ou as pontas de um controle deslizante: "09/11/2026 – 20/11/2026", "20% – 80%" | `-` |
 | — (travessão longo, U+2014) | Uma quebra em uma frase e entre as partes do título de uma janela | `--` |
 | × (U+00D7) | Dimensões e multiplicação: "1280 × 800" | `x` |
 | − (sinal de menos, U+2212) | Números negativos em tabelas e gráficos | `-` |

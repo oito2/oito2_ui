@@ -48,13 +48,48 @@
     },
     "delay": {
       "$type": "duration",
-      "$description": "Waits before something appears.",
+      "$description": "Waits before something appears, closes or resets.",
       "tooltip": {
         "$value": {
           "value": 500,
           "unit": "ms"
         },
         "$description": "Time the pointer rests on a control before its tooltip appears."
+      },
+      "hoverCardOpen": {
+        "$value": {
+          "value": 500,
+          "unit": "ms"
+        },
+        "$description": "Time the pointer rests on an element before its hover card opens."
+      },
+      "hoverCardClose": {
+        "$value": {
+          "value": 300,
+          "unit": "ms"
+        },
+        "$description": "Time a hover card stays open after the pointer leaves it and its element."
+      },
+      "toast": {
+        "$value": {
+          "value": 4000,
+          "unit": "ms"
+        },
+        "$description": "Time a toast stays on screen before it closes by itself."
+      },
+      "copied": {
+        "$value": {
+          "value": 1500,
+          "unit": "ms"
+        },
+        "$description": "Time a copy button shows that the text was copied."
+      },
+      "typeAhead": {
+        "$value": {
+          "value": 600,
+          "unit": "ms"
+        },
+        "$description": "Pause after which the next key typed in a list or a tree starts a new search."
       }
     }
   }

@@ -81,18 +81,21 @@ Vectors: [conformance/shortcuts/dispatch.json](../conformance/shortcuts/dispatch
 
 - `os`: the operating system.
 - `textField`: whether a text field has the focus.
-- `scopes`: the scopes around the focus, innermost first; each is a list of commands in declaration order, each an object with `command` (a name) and `shortcuts` (its shortcuts, in the [shortcut syntax](#shortcut-syntax)).
+- `scopes`: the scopes around the focus, innermost first; each is a list of commands in declaration order, each an object with `command` (its id), `shortcuts` (its shortcuts, in the [shortcut syntax](#shortcut-syntax)) and, optionally, `enabled` (whether it can run now; true by default).
 - `presses`: the key presses, in order; each an object with `chord` (one chord built from a key event, as in [Keys from key events](#keys-from-key-events), so without `Mod`) and, for a key held down that repeats, `repeat: true`.
 
 **Output**
 
-- `expected`: the names of the commands that run, in order.
+- `expected`: the ids of the commands that run, in order.
 
 **Rules**
 
 1. When the chords pressed so far, with the new one, match a declared shortcut, its command MUST run at once, even when a longer shortcut begins with the same chords. Otherwise, when they are the beginning of a declared shortcut, the SDK MUST wait for the next chord, and SHOULD drop the pending chords after one second without one. Otherwise, when chords were pending, the SDK MUST drop them and match the new chord again on its own, so `G` then `K` runs `K` when `G H` and `K` are declared.
 2. When several declared shortcuts match, the command of the innermost scope around the focus MUST win, and within one scope the command declared first. A key held down that repeats MUST NOT trigger a shortcut again.
 3. While a text field has focus, only shortcuts whose first chord has `primary`, `control`, `alt` or `meta`, or whose key is a function key, MUST be considered, so typing never triggers a single-key shortcut such as `G H` or `?`. Among them, a first chord whose resolved modifiers are `alt`, or `control` and `alt`, with or without `shift`, MUST NOT be considered unless its key is a function key: Option types characters on Apple keyboards, and AltGr reaches Windows as Control and Alt.
+4. A command is known by its id, which an app MUST NOT use twice in one scope. A command of an inner scope MUST replace the commands with the same id in the scopes that enclose it: none of their shortcuts runs, even when the inner command has other shortcuts, has none or is disabled.
+5. A disabled command that is left after rule 4 MUST be ignored by rules 1 and 2: its shortcut neither runs nor waits for a next chord, and goes on to the next command that declares it, in the same scope or in an enclosing one.
+6. The command palette MUST list the commands left after rule 4 that are enabled, so it offers the same commands as the shortcuts: a disabled inner command also hides the outer one with its id. This rule has no vectors; how the palette searches them is in [Command search](search.md#command-search).
 
 Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/shortcuts/commands.dart`, `Oito2Commands`
 

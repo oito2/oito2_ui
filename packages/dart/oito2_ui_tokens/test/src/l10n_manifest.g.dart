@@ -277,4 +277,40 @@ final Map<String, MessageCall> messageManifest = {
   'valueRange': (s, a) =>
       s.valueRange(a['start']! as String, a['end']! as String),
   'zoom': (s, a) => s.zoom,
+  'back': (s, a) => s.back,
+  'search': (s, a) => s.search,
+  'clearText': (s, a) => s.clearText,
+  'copy': (s, a) => s.copy,
+  'ok': (s, a) => s.ok,
+  'cancel': (s, a) => s.cancel,
+  'previousPage': (s, a) => s.previousPage,
+  'nextPage': (s, a) => s.nextPage,
+  'previousMonth': (s, a) => s.previousMonth,
+  'nextMonth': (s, a) => s.nextMonth,
+  'today': (s, a) => s.today,
+  'enterDate': (s, a) => s.enterDate,
+  'dateHint': (s, a) => s.dateHint,
+  'invalidDate': (s, a) => s.invalidDate,
+  'dateOutOfRange': (s, a) => s.dateOutOfRange,
+  'selectDate': (s, a) => s.selectDate,
+  'enterTime': (s, a) => s.enterTime,
+  'invalidTime': (s, a) => s.invalidTime,
+  'selectTime': (s, a) => s.selectTime,
+  'timeAm': (s, a) => s.timeAm,
+  'timePm': (s, a) => s.timePm,
+  'monthName': (s, a) =>
+      s.monthName(Oito2Month.values.byName(a['month']! as String)),
+  'weekdayName': (s, a) =>
+      s.weekdayName(Oito2Weekday.values.byName(a['weekday']! as String)),
+  'weekdayShort': (s, a) =>
+      s.weekdayShort(Oito2Weekday.values.byName(a['weekday']! as String)),
+  'weekdayNarrow': (s, a) =>
+      s.weekdayNarrow(Oito2Weekday.values.byName(a['weekday']! as String)),
+  'monthYear': (s, a) => s.monthYear(a['month']! as String, a['year']! as int),
+  'fullDate': (s, a) => s.fullDate(
+    a['weekday']! as String,
+    a['day']! as int,
+    a['month']! as String,
+    a['year']! as int,
+  ),
 };

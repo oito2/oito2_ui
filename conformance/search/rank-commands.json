@@ -1,0 +1,1644 @@
+{
+  "suite": "search/rank-commands",
+  "spec": "spec/search.md#command-search",
+  "description": "Commands a search finds, best match first.",
+  "cases": [
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": ""
+      },
+      "expected": [
+        "open",
+        "openRecent",
+        "reopen",
+        "save",
+        "theme",
+        "action"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "  "
+      },
+      "expected": [
+        "open",
+        "openRecent",
+        "reopen",
+        "save",
+        "theme",
+        "action"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "open"
+      },
+      "expected": [
+        "open",
+        "openRecent",
+        "reopen",
+        "save",
+        "theme"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "OPEN"
+      },
+      "expected": [
+        "open",
+        "openRecent",
+        "reopen",
+        "save",
+        "theme"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "open file"
+      },
+      "expected": [
+        "open",
+        "openRecent",
+        "reopen",
+        "save"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "file open"
+      },
+      "expected": [
+        "open",
+        "reopen",
+        "openRecent",
+        "save"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "file"
+      },
+      "expected": [
+        "open",
+        "reopen",
+        "openRecent",
+        "save"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "recent"
+      },
+      "expected": [
+        "openRecent"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "acao"
+      },
+      "expected": [
+        "action"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "AÇÃO"
+      },
+      "expected": [
+        "action"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "rapida"
+      },
+      "expected": [
+        "action"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "quick"
+      },
+      "expected": [
+        "action"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "dark"
+      },
+      "expected": [
+        "theme"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "view"
+      },
+      "expected": [
+        "theme"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "file save"
+      },
+      "expected": [
+        "save"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "op re"
+      },
+      "expected": [
+        "openRecent",
+        "reopen"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "zzz"
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "open zzz"
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "write"
+      },
+      "expected": [
+        "save"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "colors dark"
+      },
+      "expected": [
+        "theme"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "e"
+      },
+      "expected": [
+        "open",
+        "openRecent",
+        "reopen",
+        "save",
+        "theme"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          }
+        ],
+        "query": "re"
+      },
+      "expected": [
+        "reopen",
+        "openRecent"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          }
+        ],
+        "query": ""
+      },
+      "expected": [
+        "action",
+        "theme",
+        "save",
+        "reopen",
+        "openRecent",
+        "open"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          }
+        ],
+        "query": "open"
+      },
+      "expected": [
+        "openRecent",
+        "open",
+        "reopen",
+        "theme",
+        "save"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          }
+        ],
+        "query": "file"
+      },
+      "expected": [
+        "reopen",
+        "open",
+        "save",
+        "openRecent"
+      ]
+    },
+    {
+      "input": {
+        "commands": [
+          {
+            "id": "action",
+            "label": "Ação rápida",
+            "description": null,
+            "group": null,
+            "keywords": [
+              "quick"
+            ]
+          },
+          {
+            "id": "theme",
+            "label": "Change theme",
+            "description": null,
+            "group": "View",
+            "keywords": [
+              "dark",
+              "open colors"
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Save",
+            "description": "Write the open file",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "reopen",
+            "label": "Reopen file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "restore"
+            ]
+          },
+          {
+            "id": "openRecent",
+            "label": "Open recent",
+            "description": "Files opened before",
+            "group": "File",
+            "keywords": []
+          },
+          {
+            "id": "open",
+            "label": "Open file",
+            "description": null,
+            "group": "File",
+            "keywords": [
+              "load"
+            ]
+          }
+        ],
+        "query": "open file"
+      },
+      "expected": [
+        "openRecent",
+        "open",
+        "reopen",
+        "save"
+      ]
+    },
+    {
+      "input": {
+        "commands": [],
+        "query": "open"
+      },
+      "expected": []
+    }
+  ]
+}

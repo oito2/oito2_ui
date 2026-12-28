@@ -147,6 +147,11 @@
   --oito2-motion-duration-emphasis: 360ms;
   --oito2-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --oito2-motion-delay-tooltip: 500ms;
+  --oito2-motion-delay-hover-card-open: 500ms;
+  --oito2-motion-delay-hover-card-close: 300ms;
+  --oito2-motion-delay-toast: 4000ms;
+  --oito2-motion-delay-copied: 1500ms;
+  --oito2-motion-delay-type-ahead: 600ms;
 
   --oito2-opacity-disabled: 0.5;
   --oito2-opacity-disabled-content: 0.38;

@@ -67,6 +67,11 @@ fn repository_outputs_hold_each_kind_of_value() {
         "            (Locale::PtBr, _, TimeUnit::Minute) => format!(\"há {count} minutos\"),"
     ));
     assert!(l10n.contains("            _ if language == \"pt\" => Self::PtBr,"));
+    assert!(l10n.contains(
+        "    /// Returns a time `count` `unit`s in the past, such as \"3 minutes ago\"."
+    ));
+    assert!(!l10n.contains("[count]"));
+    assert!(l10n.contains("[`show_more`](Self::show_more)"));
 
     let npm = oito2_ui_gen::npm::generate(&groups, &s.catalog, &s.words).unwrap();
     let css = file(&npm, "tokens.css");

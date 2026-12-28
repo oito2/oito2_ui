@@ -17,6 +17,7 @@ The right control makes a choice obvious before the user touches it. These rules
 | A number in a range | **Slider** when the exact value matters little, a **number entry** when it does |
 | A command | **Button**; a **menu button** when there are several related commands |
 
+- A **menu button** is a standard button, or an icon button with a tooltip, that opens a menu of commands. When one of the commands is the main one, use a **split button** instead: the main action on the button, the others in its menu. A **popup menu button** looks like a field and picks a value, not a command.
 - A switch never sits inside a list item that opens something else, and never needs a Save button: it acts at once.
 - In a segment group, use only icons or only text across its options, not a mix; icon-only options have tooltips.
 - Clicking or tapping the label of a checkbox, radio button or switch toggles it.

@@ -97,3 +97,49 @@ A color, `#RRGGBB`.
 For example, `#008CFF` against `#FFFFFF` with target 4.5 has a ratio of about 3.39. Its HSL form is H ≈ 207.06, S = 1, L = 0.5; the search darkens it until `#0077D9` (L = 0.425, step 15) reaches the target, which is the primary fill of the base scheme with the blue accent.
 
 Reference implementation: oito2_ui_flutter, packages/oito2_ui/lib/src/foundation/contrast.dart, `Oito2Contrast.ensure` (HSL conversion from the framework's `HSLColor.fromColor` and `HSLColor.toColor`).
+
+## Writing a color
+
+Writes a color as the hexadecimal text a color picker shows and copies.
+
+Vectors: [conformance/color/format-hex.json](../conformance/color/format-hex.json)
+
+**Input**
+
+- `red`, `green`, `blue`, `alpha`: the channels, from 0 to 1.
+- `withAlpha`: whether the text may hold the opacity.
+
+**Output**
+
+The text, a string.
+
+**Rules**
+
+1. Each channel `c` MUST be the integer nearest to `c * 255`, half away from zero, in two upper-case hexadecimal digits.
+2. The text MUST be `#` and the red, green and blue channels.
+3. The alpha channel MUST follow when `withAlpha` is true and `alpha` is below 1, even when it rounds to `FF`. Otherwise it is left out.
+
+Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/widgets/color_picker.dart`, `oito2ColorToHex`
+
+## Reading a color
+
+Reads the hexadecimal text of a color field.
+
+Vectors: [conformance/color/parse-hex.json](../conformance/color/parse-hex.json)
+
+**Input**
+
+- `text`: the text of the field.
+
+**Output**
+
+- `expected`: the color, or null when the text is not a color.
+
+**Rules**
+
+1. The text is trimmed, and one `#` at its start MUST be ignored.
+2. The rest MUST be 3, 6 or 8 hexadecimal digits, in any letter case; any other text gives null, 4 digits included.
+3. Three digits are red, green and blue, each digit doubled: `08F` is `#0088FF`. Six digits are red, green and blue, two digits each. Both are opaque.
+4. Eight digits are red, green, blue and alpha, with the alpha last.
+
+Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/widgets/color_picker.dart`, `oito2ColorFromHex`
