@@ -18,7 +18,7 @@ An app tells the user what happened, what is happening and what needs their atte
 
 - Use one channel per event: a toast and a notification for the same thing is noise.
 - A toast for background work shows only while the window has focus; otherwise, use a system notification.
-- A danger alert is for errors that block the user. A failed action the user can retry is a toast with a "Try again" action.
+- A danger alert is for errors that block the user. A failed action the user can retry is a toast with a "Retry" action.
 
 ## Dialogs
 

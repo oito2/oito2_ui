@@ -1,0 +1,297 @@
+{
+  "suite": "widgets/visible-columns",
+  "spec": "spec/widgets.md#table-columns",
+  "description": "Columns a table shows, in order.",
+  "cases": [
+    {
+      "name": "declared order",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "firstColumnFixed": false
+      },
+      "expected": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "name": "an order",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": [
+          "c",
+          "a",
+          "d",
+          "b"
+        ],
+        "hidden": [],
+        "firstColumnFixed": false
+      },
+      "expected": [
+        "c",
+        "a",
+        "d",
+        "b"
+      ]
+    },
+    {
+      "name": "a partial order",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": [
+          "c"
+        ],
+        "hidden": [],
+        "firstColumnFixed": false
+      },
+      "expected": [
+        "c",
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "name": "unknown ids in the order",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": [
+          "x",
+          "d",
+          "a"
+        ],
+        "hidden": [],
+        "firstColumnFixed": false
+      },
+      "expected": [
+        "d",
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "name": "a repeated id in the order",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": [
+          "b",
+          "a",
+          "b"
+        ],
+        "hidden": [],
+        "firstColumnFixed": false
+      },
+      "expected": [
+        "b",
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "name": "hidden columns",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [
+          "b",
+          "d"
+        ],
+        "firstColumnFixed": false
+      },
+      "expected": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "name": "order and hidden columns",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": [
+          "d",
+          "c",
+          "b",
+          "a"
+        ],
+        "hidden": [
+          "c"
+        ],
+        "firstColumnFixed": false
+      },
+      "expected": [
+        "d",
+        "b",
+        "a"
+      ]
+    },
+    {
+      "name": "unknown hidden ids",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [
+          "x"
+        ],
+        "firstColumnFixed": false
+      },
+      "expected": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "name": "every column hidden",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": [
+          "c",
+          "a",
+          "b",
+          "d"
+        ],
+        "hidden": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "firstColumnFixed": false
+      },
+      "expected": [
+        "c"
+      ]
+    },
+    {
+      "name": "a fixed first column",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": [
+          "c",
+          "a",
+          "b",
+          "d"
+        ],
+        "hidden": [],
+        "firstColumnFixed": true
+      },
+      "expected": [
+        "a",
+        "c",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "name": "a fixed first column cannot be hidden",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [
+          "a",
+          "b"
+        ],
+        "firstColumnFixed": true
+      },
+      "expected": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "name": "only the fixed column is left",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "firstColumnFixed": true
+      },
+      "expected": [
+        "a"
+      ]
+    },
+    {
+      "name": "no columns",
+      "input": {
+        "columns": [],
+        "order": null,
+        "hidden": [],
+        "firstColumnFixed": false
+      },
+      "expected": []
+    }
+  ]
+}

@@ -934,6 +934,9 @@ abstract class Oito2Strings {
   /// A whole date: the [weekday], as [weekdayName] writes it, the [day] of the
   /// [month], as [monthName] writes it, and the [year].
   String fullDate(String weekday, int day, String month, int year);
+
+  /// The command that pastes the clipboard in a field, in the menu of a field.
+  String get paste;
 }
 
 /// Implements [Oito2Strings] by forwarding every member to [strings]. A class
@@ -1712,6 +1715,9 @@ abstract mixin class Oito2StringsForwarder implements Oito2Strings {
   @override
   String fullDate(String weekday, int day, String month, int year) =>
       strings.fullDate(weekday, day, month, year);
+
+  @override
+  String get paste => strings.paste;
 }
 
 /// The texts of the locale `en`.
@@ -2574,6 +2580,9 @@ final class Oito2StringsEn extends Oito2Strings {
   @override
   String fullDate(String weekday, int day, String month, int year) =>
       '$weekday, $month $day, $year';
+
+  @override
+  String get paste => 'Paste';
 }
 
 /// The texts of the locale `pt-BR`.
@@ -3440,4 +3449,7 @@ final class Oito2StringsPtBr extends Oito2Strings {
   @override
   String fullDate(String weekday, int day, String month, int year) =>
       '$weekday, $day de $month de $year';
+
+  @override
+  String get paste => 'Colar';
 }

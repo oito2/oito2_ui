@@ -36,6 +36,7 @@ Where work can't be saved automatically, such as a form sent to a server, leavin
 
 - Leaving a page, picking another item in a [master-detail](../../spec/layout.md#master-detail) page or closing the window with unsaved changes asks first, with "Discard", "Keep editing" and, when the changes can be saved, "Save", in that order.
 - "Keep editing" has the initial focus, so Enter never drops the changes, and dismissing the dialog keeps editing.
+- When saving fails, the user stays on the page with the changes intact. The exact rules, also for a page with several forms: [Leaving with unsaved changes](../../spec/forms.md#leaving-with-unsaved-changes).
 
 ## Closing
 

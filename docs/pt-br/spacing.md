@@ -58,6 +58,10 @@ O usuário escolhe uma de três densidades, vindas do desktop COSMIC:
 | Item da barra lateral | `layout.sidebarItemHeight`, `size.minTouchTarget` | 36 px com ponteiro, 48 px com toque |
 | Mestre e detalhe | `layout.masterDetailBreakpoint`, `layout.masterPaneSize`, `layout.minPaneSize`, `layout.minPageSize` | Lado a lado a partir de 620 px; lista com 280 px, no mínimo 180 px, página com no mínimo 320 px |
 | Divisor de painel movido pelo teclado | `layout.paneResizeStep` | 16 px por tecla de seta |
+| Janela compacta | `layout.compactBreakpoint` | Abaixo de 600 px |
+| Barra lateral como gaveta | `layout.drawerBreakpoint`, `layout.drawerWidth` | Abaixo de 620 px e no toque; 280 px de largura |
+| Sheets | `layout.sheetWidth`, `layout.sheetMaxWidth`, `layout.sheetMinMargin` | Sheet lateral com 360 px, deixando ao menos 48 px da página; sheet inferior com até 640 px |
+| Borda de uma coluna de tabela movida pelo teclado | `layout.columnResizeStep` | 8 px por tecla de seta |
 
 - Todo campo de uma linha tem a altura de controle, inclusive o campo de tags.
 - O rótulo de um campo fica **acima do campo, fora da sua borda**, no estilo `labelLarge` com um vão igual ao espaçamento `xs` da densidade (4 px na densidade padrão); ele nunca flutua sobre a borda.

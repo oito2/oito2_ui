@@ -1,0 +1,146 @@
+{
+  "suite": "adaptation/sheet-size",
+  "spec": "spec/adaptation.md#sheet-size",
+  "description": "Size of a sheet in a window.",
+  "constants": {
+    "sheetWidth": 360,
+    "sheetMaxWidth": 640,
+    "sheetMinMargin": 48
+  },
+  "cases": [
+    {
+      "name": "side sheet in a wide window",
+      "input": {
+        "windowWidth": 1200,
+        "windowHeight": 800,
+        "side": "side"
+      },
+      "expected": {
+        "width": 360,
+        "maxHeight": 800
+      }
+    },
+    {
+      "name": "side sheet in a phone",
+      "input": {
+        "windowWidth": 360,
+        "windowHeight": 800,
+        "side": "side"
+      },
+      "expected": {
+        "width": 312,
+        "maxHeight": 800
+      }
+    },
+    {
+      "name": "exactly the room for a side sheet",
+      "input": {
+        "windowWidth": 408,
+        "windowHeight": 800,
+        "side": "side"
+      },
+      "expected": {
+        "width": 360,
+        "maxHeight": 800
+      }
+    },
+    {
+      "name": "one pixel short for a side sheet",
+      "input": {
+        "windowWidth": 407,
+        "windowHeight": 800,
+        "side": "side"
+      },
+      "expected": {
+        "width": 359,
+        "maxHeight": 800
+      }
+    },
+    {
+      "name": "side sheet with a size",
+      "input": {
+        "windowWidth": 1200,
+        "windowHeight": 800,
+        "side": "side",
+        "size": 480
+      },
+      "expected": {
+        "width": 480,
+        "maxHeight": 800
+      }
+    },
+    {
+      "name": "side sheet with a size, in a narrow window",
+      "input": {
+        "windowWidth": 500,
+        "windowHeight": 800,
+        "side": "side",
+        "size": 480
+      },
+      "expected": {
+        "width": 452,
+        "maxHeight": 800
+      }
+    },
+    {
+      "name": "side sheet in a window narrower than the margin",
+      "input": {
+        "windowWidth": 40,
+        "windowHeight": 800,
+        "side": "side"
+      },
+      "expected": {
+        "width": 0,
+        "maxHeight": 800
+      }
+    },
+    {
+      "name": "bottom sheet in a wide window",
+      "input": {
+        "windowWidth": 1200,
+        "windowHeight": 800,
+        "side": "bottom"
+      },
+      "expected": {
+        "width": 640,
+        "maxHeight": 720.0
+      }
+    },
+    {
+      "name": "bottom sheet in a phone",
+      "input": {
+        "windowWidth": 360,
+        "windowHeight": 800,
+        "side": "bottom"
+      },
+      "expected": {
+        "width": 360,
+        "maxHeight": 720.0
+      }
+    },
+    {
+      "name": "bottom sheet at its largest width",
+      "input": {
+        "windowWidth": 640,
+        "windowHeight": 500,
+        "side": "bottom"
+      },
+      "expected": {
+        "width": 640,
+        "maxHeight": 450.0
+      }
+    },
+    {
+      "name": "bottom sheet in a low window",
+      "input": {
+        "windowWidth": 900,
+        "windowHeight": 300,
+        "side": "bottom"
+      },
+      "expected": {
+        "width": 640,
+        "maxHeight": 270.0
+      }
+    }
+  ]
+}

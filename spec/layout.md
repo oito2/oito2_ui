@@ -2,7 +2,7 @@
 
 The key words MUST, MUST NOT, SHOULD and MAY in this document are to be interpreted as described in RFC 2119.
 
-These rules decide how the adaptive pieces of an app change with the window width and the input: the size of tap targets, the navigation, the master-detail page and resizable panes. Widths are logical pixels of the area the piece is laid out in, not of the screen. How to compose a whole window is in the guidelines ([Layout](../docs/en/layout.md) and [Adaptation](../docs/en/adaptation.md)).
+These rules decide how the adaptive pieces of an app change with the window width and the input: the size of tap targets, the navigation, the master-detail page, resizable panes and areas that scroll sideways. How the other components change with the width is in [Adaptive components](adaptation.md). Widths are logical pixels of the area the piece is laid out in, not of the screen. How to compose a whole window is in the guidelines ([Layout](../docs/en/layout.md) and [Adaptation](../docs/en/adaptation.md)).
 
 Whether the input is touch is the `usesTouchInput` flag of [Platform flags](platform.md#platform-flags). Numbers in these vectors are compared exactly.
 
@@ -40,7 +40,7 @@ Vectors: [conformance/layout/navigation-style.json](../conformance/layout/naviga
 - `width`: the width of the navigation page.
 - `usesTouchInput`: whether the primary input is touch.
 - `destinations`: the number of destinations, at least 1.
-- `compactBreakpoint`: optional; the width below which the navigation is compact. Without it, `compactBreakpoint` of the suite's `constants` (600).
+- `compactBreakpoint`: optional; the width below which the navigation is compact. Without it, `compactBreakpoint` of the suite's `constants`: 600, the token `layout.compactBreakpoint`.
 - `extendedBreakpoint`: optional; the width from which the rail is extended. Without it, the rail is never extended on its own.
 - `style`: optional; a style the app forces: `compact`, `labelled` or `labelledExtended`.
 
@@ -105,7 +105,42 @@ Vectors: [conformance/layout/pane-size.json](../conformance/layout/pane-size.jso
 
 1. The pane size MUST be `size` clamped between `minPaneSize` and the larger of `minPaneSize` and `available − minPageSize`. When the view is too small for both minimums, the pane keeps `minPaneSize` and the page gets what is left.
 2. The requested size MUST be kept while the window is resized, so the pane returns to it when there is room again.
-3. The divider MUST be movable with the pointer and, when focused, with the arrow keys, by 16 pixels per press, the token `layout.paneResizeStep`.
+3. The divider MUST be movable with the pointer, as in [Dragging a divider](#dragging-a-divider), and, when focused, with the arrow keys, by 16 pixels per press, the token `layout.paneResizeStep`.
 4. When the app lets the user collapse the pane, dragging the divider below half of `minPaneSize` MUST collapse it and dragging it back past that point MUST expand it; shrinking it with the arrow keys when it is already at `minPaneSize` MUST collapse it; and a double click, Enter or Space on the divider MUST collapse or expand it.
 
 Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/widgets/paned_view.dart`, `Oito2PanedView`
+
+## Dragging a divider
+
+A divider follows the pointer: when it stops at a limit and the pointer goes on, it stays there until the pointer comes back to it. This rule holds for the divider of a paned view, the dividers of a splitter and the edge of a resizable table column.
+
+Vectors: [conformance/layout/divider-drag.json](../conformance/layout/divider-drag.json)
+
+**Input**
+
+- `size`: the size of the pane or the column when the drag starts, as it is shown.
+- `min`: the smallest size.
+- `max`: the largest size, or null when there is none, as in a table column.
+- `moves`: the movements of the pointer since the last event, in order, positive when they make the pane or the column larger.
+
+**Output**
+
+- `expected`: the size after each movement.
+
+**Rules**
+
+1. The size after each movement MUST be `size` plus the sum of the movements so far, clamped between `min` and `max`. The clamped size MUST NOT be the start of the next movement.
+2. A drag therefore gives the same size however the toolkit splits the movement into events.
+3. A new drag MUST start from the size shown.
+4. In a splitter, `min` and `max` come from the limits of both panes beside the divider: the room one pane gains is the room the other loses.
+5. Where the pane can collapse, the collapse rule of [Pane size](#pane-size) uses the size before the clamp.
+
+## Sideways scrolling
+
+An area that scrolls only sideways, such as a strip of tabs or chips, may turn the vertical wheel of a mouse into sideways movement. This rule has no vectors: each SDK checks it with widget tests.
+
+**Rules**
+
+1. The area MUST take a vertical wheel movement only when it can still move in that direction. At its end, or when its content fits, it MUST leave the movement to the scrollable area around it, so the page goes on scrolling.
+2. When the movement is larger than the room left, the area MUST move to its end and take the whole movement.
+3. A movement that is mostly sideways, as from a touchpad, always scrolls the area itself.

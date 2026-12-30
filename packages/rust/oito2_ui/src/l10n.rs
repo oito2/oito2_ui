@@ -2448,4 +2448,12 @@ impl Strings {
             Locale::PtBr => format!("{weekday}, {day} de {month} de {year}"),
         }
     }
+
+    /// The command that pastes the clipboard in a field, in the menu of a field.
+    pub fn paste(&self) -> &'static str {
+        match self.locale {
+            Locale::En => "Paste",
+            Locale::PtBr => "Colar",
+        }
+    }
 }

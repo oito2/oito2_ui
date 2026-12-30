@@ -1,0 +1,458 @@
+{
+  "suite": "widgets/column-move",
+  "spec": "spec/widgets.md#table-columns",
+  "description": "Order of the columns of a table after one of them moves.",
+  "cases": [
+    {
+      "name": "to the end",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 0,
+        "firstColumnFixed": false,
+        "column": "a",
+        "gap": 4
+      },
+      "expected": [
+        "b",
+        "c",
+        "d",
+        "a"
+      ]
+    },
+    {
+      "name": "to the start",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 0,
+        "firstColumnFixed": false,
+        "column": "d",
+        "gap": 0
+      },
+      "expected": [
+        "d",
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "name": "one place on",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 0,
+        "firstColumnFixed": false,
+        "column": "b",
+        "gap": 3
+      },
+      "expected": [
+        "a",
+        "c",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "name": "one place back",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 0,
+        "firstColumnFixed": false,
+        "column": "c",
+        "gap": 1
+      },
+      "expected": [
+        "a",
+        "c",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "name": "the gap before itself",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 0,
+        "firstColumnFixed": false,
+        "column": "b",
+        "gap": 1
+      },
+      "expected": null
+    },
+    {
+      "name": "the gap after itself",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 0,
+        "firstColumnFixed": false,
+        "column": "b",
+        "gap": 2
+      },
+      "expected": null
+    },
+    {
+      "name": "from a given order",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": [
+          "d",
+          "c",
+          "b",
+          "a"
+        ],
+        "hidden": [],
+        "pinned": 0,
+        "firstColumnFixed": false,
+        "column": "a",
+        "gap": 0
+      },
+      "expected": [
+        "a",
+        "d",
+        "c",
+        "b"
+      ]
+    },
+    {
+      "name": "a hidden column keeps its place",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [
+          "b"
+        ],
+        "pinned": 0,
+        "firstColumnFixed": false,
+        "column": "d",
+        "gap": 1
+      },
+      "expected": [
+        "a",
+        "b",
+        "d",
+        "c"
+      ]
+    },
+    {
+      "name": "to the end before a hidden column",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [
+          "d"
+        ],
+        "pinned": 0,
+        "firstColumnFixed": false,
+        "column": "a",
+        "gap": 3
+      },
+      "expected": [
+        "b",
+        "c",
+        "a",
+        "d"
+      ]
+    },
+    {
+      "name": "past a hidden column",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [
+          "c"
+        ],
+        "pinned": 0,
+        "firstColumnFixed": false,
+        "column": "b",
+        "gap": 3
+      },
+      "expected": [
+        "a",
+        "c",
+        "d",
+        "b"
+      ]
+    },
+    {
+      "name": "a hidden column does not move",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [
+          "b"
+        ],
+        "pinned": 0,
+        "firstColumnFixed": false,
+        "column": "b",
+        "gap": 0
+      },
+      "expected": null
+    },
+    {
+      "name": "inside the pinned columns",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 2,
+        "firstColumnFixed": false,
+        "column": "a",
+        "gap": 2
+      },
+      "expected": [
+        "b",
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "name": "out of the pinned columns",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 2,
+        "firstColumnFixed": false,
+        "column": "a",
+        "gap": 3
+      },
+      "expected": null
+    },
+    {
+      "name": "into the pinned columns",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 2,
+        "firstColumnFixed": false,
+        "column": "d",
+        "gap": 1
+      },
+      "expected": null
+    },
+    {
+      "name": "to the first place after the pinned columns",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 2,
+        "firstColumnFixed": false,
+        "column": "d",
+        "gap": 2
+      },
+      "expected": [
+        "a",
+        "b",
+        "d",
+        "c"
+      ]
+    },
+    {
+      "name": "every column pinned leaves the last one out",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 9,
+        "firstColumnFixed": false,
+        "column": "d",
+        "gap": 0
+      },
+      "expected": null
+    },
+    {
+      "name": "the fixed first column does not move",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 0,
+        "firstColumnFixed": true,
+        "column": "a",
+        "gap": 3
+      },
+      "expected": null
+    },
+    {
+      "name": "before the fixed first column",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 0,
+        "firstColumnFixed": true,
+        "column": "c",
+        "gap": 0
+      },
+      "expected": null
+    },
+    {
+      "name": "right after the fixed first column",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 0,
+        "firstColumnFixed": true,
+        "column": "d",
+        "gap": 1
+      },
+      "expected": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "name": "pinned with a fixed first column",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 3,
+        "firstColumnFixed": true,
+        "column": "c",
+        "gap": 1
+      },
+      "expected": [
+        "a",
+        "c",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "name": "an unknown column",
+      "input": {
+        "columns": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "order": null,
+        "hidden": [],
+        "pinned": 0,
+        "firstColumnFixed": false,
+        "column": "x",
+        "gap": 0
+      },
+      "expected": null
+    }
+  ]
+}

@@ -1426,5 +1426,9 @@
         "type": "int"
       }
     }
+  },
+  "paste": "Paste",
+  "@paste": {
+    "description": "The command that pastes the clipboard in a field, in the menu of a field."
   }
 }

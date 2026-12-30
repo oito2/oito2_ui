@@ -96,6 +96,7 @@ Vectors: [conformance/shortcuts/dispatch.json](../conformance/shortcuts/dispatch
 4. A command is known by its id, which an app MUST NOT use twice in one scope. A command of an inner scope MUST replace the commands with the same id in the scopes that enclose it: none of their shortcuts runs, even when the inner command has other shortcuts, has none or is disabled.
 5. A disabled command that is left after rule 4 MUST be ignored by rules 1 and 2: its shortcut neither runs nor waits for a next chord, and goes on to the next command that declares it, in the same scope or in an enclosing one.
 6. The command palette MUST list the commands left after rule 4 that are enabled, so it offers the same commands as the shortcuts: a disabled inner command also hides the outer one with its id. This rule has no vectors; how the palette searches them is in [Command search](search.md#command-search).
+7. A key that the focused widget handles MUST NOT reach the shortcuts. Alt+Left and Alt+Right therefore [move a column](widgets.md#moving-a-column) when its header has the focus, and [change the level](collections.md#reordering) of the active item of a tree that can be reordered; anywhere else they go back and forward. This rule has no vectors.
 
 Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/shortcuts/commands.dart`, `Oito2Commands`
 

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-30
+
+### Added
+
+- Tokens: `tokens::motion::DELAY_LONG_PRESS`, the time of a long press, and `tokens::layout::COLUMN_RESIZE_STEP`, the distance the edge of a table column moves for each arrow key press.
+- Tokens: 18 layout widths, such as `tokens::layout::COMPACT_BREAKPOINT` and `tokens::layout::DRAWER_WIDTH`: the widths at which components change form, the drawer, and the largest widths of sheets, popovers, toasts and other panels.
+- Text of the OITO2 UI specification 0.10.0: `Strings::paste`, the label of the paste command.
+
 ## [0.9.0] - 2026-12-28
 
 ### Added

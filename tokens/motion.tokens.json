@@ -90,6 +90,13 @@
           "unit": "ms"
         },
         "$description": "Pause after which the next key typed in a list or a tree starts a new search."
+      },
+      "longPress": {
+        "$value": {
+          "value": 500,
+          "unit": "ms"
+        },
+        "$description": "Time a finger rests on an element before it counts as a long press."
       }
     }
   }

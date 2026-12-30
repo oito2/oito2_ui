@@ -402,8 +402,8 @@ abstract final class Oito2SizeTokens {
   static const double minTouchTarget = 48.0;
 }
 
-/// Widths and breakpoints of the app layout: navigation rail, sidebar and
-/// master-detail panes.
+/// Widths and breakpoints of the app layout: navigation, sidebar, panes, and
+/// the widths at which components change form.
 abstract final class Oito2LayoutTokens {
   /// Width of a navigation rail with icons only. Value: 64 px.
   static const double railWidth = 64.0;
@@ -440,6 +440,70 @@ abstract final class Oito2LayoutTokens {
 
   /// Distance a pane divider moves for each arrow key press. Value: 16 px.
   static const double paneResizeStep = 16.0;
+
+  /// Distance the edge of a table column moves for each arrow key press. Value:
+  /// 8 px.
+  static const double columnResizeStep = 8.0;
+
+  /// Width below which a window is compact: the navigation loses its labels and
+  /// the menu bar becomes a button. Value: 600 px.
+  static const double compactBreakpoint = 600.0;
+
+  /// Window width below which the sidebar is a drawer over the content. Value:
+  /// 620 px.
+  static const double drawerBreakpoint = 620.0;
+
+  /// Width of the sidebar in a drawer. Value: 280 px.
+  static const double drawerWidth = 280.0;
+
+  /// Width below which a pagination shows a page counter instead of page
+  /// buttons. Value: 420 px.
+  static const double paginationCompactWidth = 420.0;
+
+  /// Width below which a property list shows each label above its value. Value:
+  /// 360 px.
+  static const double propertyListStackedWidth = 360.0;
+
+  /// Smallest width of the command search field; with less room it is an icon
+  /// button. Value: 160 px.
+  static const double commandSearchMinWidth = 160.0;
+
+  /// Largest width of the command search field. Value: 420 px.
+  static const double commandSearchMaxWidth = 420.0;
+
+  /// Width below which an account switcher shows only the avatar. Value: 160
+  /// px.
+  static const double accountSwitcherCompactWidth = 160.0;
+
+  /// Default width of a side sheet. Value: 360 px.
+  static const double sheetWidth = 360.0;
+
+  /// Largest width of a bottom sheet. Value: 640 px.
+  static const double sheetMaxWidth = 640.0;
+
+  /// Smallest width of the page left beside a side sheet. Value: 48 px.
+  static const double sheetMinMargin = 48.0;
+
+  /// Default largest width of a popover. Value: 360 px.
+  static const double popoverMaxWidth = 360.0;
+
+  /// Default largest width of a hover card. Value: 320 px.
+  static const double hoverCardMaxWidth = 320.0;
+
+  /// Largest width of the card of a guided tour. Value: 320 px.
+  static const double tourCardMaxWidth = 320.0;
+
+  /// Default largest width of a toast. Value: 420 px.
+  static const double toastMaxWidth = 420.0;
+
+  /// Largest width of the command palette. Value: 560 px.
+  static const double commandPaletteMaxWidth = 560.0;
+
+  /// Largest width of the shortcuts help dialog. Value: 760 px.
+  static const double shortcutsHelpMaxWidth = 760.0;
+
+  /// Largest width of the content of a status page. Value: 480 px.
+  static const double statusPageMaxWidth = 480.0;
 }
 
 /// Animation durations and easing; every animation is skipped when the system
@@ -486,6 +550,10 @@ abstract final class Oito2MotionTokens {
   /// Pause after which the next key typed in a list or a tree starts a new
   /// search. Value: 600 ms.
   static const Duration delayTypeAhead = Duration(milliseconds: 600);
+
+  /// Time a finger rests on an element before it counts as a long press. Value:
+  /// 500 ms.
+  static const Duration delayLongPress = Duration(milliseconds: 500);
 }
 
 /// Opacities, from 0 (transparent) to 1 (opaque): disabled controls, state

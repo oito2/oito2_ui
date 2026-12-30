@@ -276,6 +276,7 @@ pub fn call(s: &Strings, name: &str, a: &Map<String, Value>) -> Option<String> {
             text(a, "month"),
             int(a, "year"),
         ),
+        "paste" => s.paste().to_string(),
         _ => return None,
     })
 }

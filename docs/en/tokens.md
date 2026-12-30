@@ -181,7 +181,7 @@ Component sizes.
 
 ## layout
 
-Widths and breakpoints of the app layout: navigation rail, sidebar and master-detail panes.
+Widths and breakpoints of the app layout: navigation, sidebar, panes, and the widths at which components change form.
 
 | Token | Value | Description |
 |---|---|---|
@@ -196,6 +196,25 @@ Widths and breakpoints of the app layout: navigation rail, sidebar and master-de
 | `layout.minPaneSize` | 180 px | Smallest width a resizable pane can take. |
 | `layout.minPageSize` | 320 px | Smallest width left to the page beside a resizable pane. |
 | `layout.paneResizeStep` | 16 px | Distance a pane divider moves for each arrow key press. |
+| `layout.columnResizeStep` | 8 px | Distance the edge of a table column moves for each arrow key press. |
+| `layout.compactBreakpoint` | 600 px | Width below which a window is compact: the navigation loses its labels and the menu bar becomes a button. |
+| `layout.drawerBreakpoint` | 620 px | Window width below which the sidebar is a drawer over the content. |
+| `layout.drawerWidth` | 280 px | Width of the sidebar in a drawer. |
+| `layout.paginationCompactWidth` | 420 px | Width below which a pagination shows a page counter instead of page buttons. |
+| `layout.propertyListStackedWidth` | 360 px | Width below which a property list shows each label above its value. |
+| `layout.commandSearchMinWidth` | 160 px | Smallest width of the command search field; with less room it is an icon button. |
+| `layout.commandSearchMaxWidth` | 420 px | Largest width of the command search field. |
+| `layout.accountSwitcherCompactWidth` | 160 px | Width below which an account switcher shows only the avatar. |
+| `layout.sheetWidth` | 360 px | Default width of a side sheet. |
+| `layout.sheetMaxWidth` | 640 px | Largest width of a bottom sheet. |
+| `layout.sheetMinMargin` | 48 px | Smallest width of the page left beside a side sheet. |
+| `layout.popoverMaxWidth` | 360 px | Default largest width of a popover. |
+| `layout.hoverCardMaxWidth` | 320 px | Default largest width of a hover card. |
+| `layout.tourCardMaxWidth` | 320 px | Largest width of the card of a guided tour. |
+| `layout.toastMaxWidth` | 420 px | Default largest width of a toast. |
+| `layout.commandPaletteMaxWidth` | 560 px | Largest width of the command palette. |
+| `layout.shortcutsHelpMaxWidth` | 760 px | Largest width of the shortcuts help dialog. |
+| `layout.statusPageMaxWidth` | 480 px | Largest width of the content of a status page. |
 
 ## motion
 
@@ -214,6 +233,7 @@ Animation durations and easing; every animation is skipped when the system asks 
 | `motion.delay.toast` | 4000 ms | Time a toast stays on screen before it closes by itself. |
 | `motion.delay.copied` | 1500 ms | Time a copy button shows that the text was copied. |
 | `motion.delay.typeAhead` | 600 ms | Pause after which the next key typed in a list or a tree starts a new search. |
+| `motion.delay.longPress` | 500 ms | Time a finger rests on an element before it counts as a long press. |
 
 ## opacity
 

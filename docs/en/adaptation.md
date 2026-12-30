@@ -31,13 +31,34 @@ In the [frame and islands layout](layout.md#frame-and-islands), narrow windows a
 
 | Piece | Narrow window or touch |
 |---|---|
-| Sidebar | A drawer over the content, opened by the sidebar button |
-| Text menu | One menu button (below 600 px and on touch) |
+| Sidebar | A drawer over the content, 280 px wide (`layout.drawerWidth`), opened by the sidebar button (below 620 px, `layout.drawerBreakpoint`, and on touch) |
+| Text menu | One menu button (below 600 px, `layout.compactBreakpoint`, and on touch) |
 | Command search | A search icon button (on touch, or when there is little room) |
 | Content island | Fills the width |
 | Context panel | A sheet, or hidden |
 | Status bar | Hidden |
 | Master and detail | Stacked below 620 px (`layout.masterDetailBreakpoint`): the list, then the item's page |
+
+A narrow window here is one below 620 px, the width at which the sidebar and the master-detail page change together.
+
+The other components change on their own:
+
+| Component | With little room |
+|---|---|
+| Header bar | On touch, below 600 px (`layout.compactBreakpoint`), the actions at the end move to a bar at the bottom, within reach of the thumb |
+| Pagination | Below 420 px (`layout.paginationCompactWidth`), or when the page buttons do not fit, "Page 3 of 10" between the previous and next buttons |
+| Property list | Below 360 px (`layout.propertyListStackedWidth`), each label above its value |
+| Account switcher | Below 160 px (`layout.accountSwitcherCompactWidth`), only the avatar |
+| Shortcuts help | Below 600 px (`layout.compactBreakpoint`), one column |
+| Command palette, shortcuts help | Below 600 px, the width of the window less 12 px on each side |
+| Side sheet | 360 px (`layout.sheetWidth`), always with at least 48 px of the page in view (`layout.sheetMinMargin`) |
+| Bottom sheet | The width of the window, up to 640 px (`layout.sheetMaxWidth`), and up to 90% of its height |
+| Tabs, chips, tables | They scroll sideways; nothing is squeezed or cut |
+
+- Changing form keeps the state: the page, the selection and the values stay, and what a form leaves out stays within reach in a menu, a tooltip or a drawer.
+- Test each page at 360, 600, 620 and 1200 px, and at the largest text scale.
+
+The exact rules, with the other components: [Adaptive components](../../spec/adaptation.md).
 
 ## Desktop integration
 

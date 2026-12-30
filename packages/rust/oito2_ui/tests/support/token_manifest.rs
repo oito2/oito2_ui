@@ -289,6 +289,58 @@ pub fn tokens() -> Vec<(&'static str, Value)> {
         ("layout.minPaneSize", layout::MIN_PANE_SIZE.repr()),
         ("layout.minPageSize", layout::MIN_PAGE_SIZE.repr()),
         ("layout.paneResizeStep", layout::PANE_RESIZE_STEP.repr()),
+        ("layout.columnResizeStep", layout::COLUMN_RESIZE_STEP.repr()),
+        (
+            "layout.compactBreakpoint",
+            layout::COMPACT_BREAKPOINT.repr(),
+        ),
+        ("layout.drawerBreakpoint", layout::DRAWER_BREAKPOINT.repr()),
+        ("layout.drawerWidth", layout::DRAWER_WIDTH.repr()),
+        (
+            "layout.paginationCompactWidth",
+            layout::PAGINATION_COMPACT_WIDTH.repr(),
+        ),
+        (
+            "layout.propertyListStackedWidth",
+            layout::PROPERTY_LIST_STACKED_WIDTH.repr(),
+        ),
+        (
+            "layout.commandSearchMinWidth",
+            layout::COMMAND_SEARCH_MIN_WIDTH.repr(),
+        ),
+        (
+            "layout.commandSearchMaxWidth",
+            layout::COMMAND_SEARCH_MAX_WIDTH.repr(),
+        ),
+        (
+            "layout.accountSwitcherCompactWidth",
+            layout::ACCOUNT_SWITCHER_COMPACT_WIDTH.repr(),
+        ),
+        ("layout.sheetWidth", layout::SHEET_WIDTH.repr()),
+        ("layout.sheetMaxWidth", layout::SHEET_MAX_WIDTH.repr()),
+        ("layout.sheetMinMargin", layout::SHEET_MIN_MARGIN.repr()),
+        ("layout.popoverMaxWidth", layout::POPOVER_MAX_WIDTH.repr()),
+        (
+            "layout.hoverCardMaxWidth",
+            layout::HOVER_CARD_MAX_WIDTH.repr(),
+        ),
+        (
+            "layout.tourCardMaxWidth",
+            layout::TOUR_CARD_MAX_WIDTH.repr(),
+        ),
+        ("layout.toastMaxWidth", layout::TOAST_MAX_WIDTH.repr()),
+        (
+            "layout.commandPaletteMaxWidth",
+            layout::COMMAND_PALETTE_MAX_WIDTH.repr(),
+        ),
+        (
+            "layout.shortcutsHelpMaxWidth",
+            layout::SHORTCUTS_HELP_MAX_WIDTH.repr(),
+        ),
+        (
+            "layout.statusPageMaxWidth",
+            layout::STATUS_PAGE_MAX_WIDTH.repr(),
+        ),
         ("motion.duration.fast", motion::DURATION_FAST.repr()),
         ("motion.duration.normal", motion::DURATION_NORMAL.repr()),
         ("motion.duration.slow", motion::DURATION_SLOW.repr()),
@@ -306,6 +358,7 @@ pub fn tokens() -> Vec<(&'static str, Value)> {
         ("motion.delay.toast", motion::DELAY_TOAST.repr()),
         ("motion.delay.copied", motion::DELAY_COPIED.repr()),
         ("motion.delay.typeAhead", motion::DELAY_TYPE_AHEAD.repr()),
+        ("motion.delay.longPress", motion::DELAY_LONG_PRESS.repr()),
         ("opacity.disabled", opacity::DISABLED.repr()),
         ("opacity.disabledContent", opacity::DISABLED_CONTENT.repr()),
         ("opacity.hover", opacity::HOVER.repr()),

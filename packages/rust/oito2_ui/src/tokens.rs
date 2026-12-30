@@ -385,7 +385,8 @@ pub mod size {
     pub const MIN_TOUCH_TARGET: f64 = 48.0;
 }
 
-/// Widths and breakpoints of the app layout: navigation rail, sidebar and master-detail panes.
+/// Widths and breakpoints of the app layout: navigation, sidebar, panes, and the widths at which
+/// components change form.
 pub mod layout {
     /// Width of a navigation rail with icons only. Value: 64 px.
     pub const RAIL_WIDTH: f64 = 64.0;
@@ -420,6 +421,65 @@ pub mod layout {
 
     /// Distance a pane divider moves for each arrow key press. Value: 16 px.
     pub const PANE_RESIZE_STEP: f64 = 16.0;
+
+    /// Distance the edge of a table column moves for each arrow key press. Value: 8 px.
+    pub const COLUMN_RESIZE_STEP: f64 = 8.0;
+
+    /// Width below which a window is compact: the navigation loses its labels and the menu bar
+    /// becomes a button. Value: 600 px.
+    pub const COMPACT_BREAKPOINT: f64 = 600.0;
+
+    /// Window width below which the sidebar is a drawer over the content. Value: 620 px.
+    pub const DRAWER_BREAKPOINT: f64 = 620.0;
+
+    /// Width of the sidebar in a drawer. Value: 280 px.
+    pub const DRAWER_WIDTH: f64 = 280.0;
+
+    /// Width below which a pagination shows a page counter instead of page buttons. Value: 420 px.
+    pub const PAGINATION_COMPACT_WIDTH: f64 = 420.0;
+
+    /// Width below which a property list shows each label above its value. Value: 360 px.
+    pub const PROPERTY_LIST_STACKED_WIDTH: f64 = 360.0;
+
+    /// Smallest width of the command search field; with less room it is an icon button. Value: 160
+    /// px.
+    pub const COMMAND_SEARCH_MIN_WIDTH: f64 = 160.0;
+
+    /// Largest width of the command search field. Value: 420 px.
+    pub const COMMAND_SEARCH_MAX_WIDTH: f64 = 420.0;
+
+    /// Width below which an account switcher shows only the avatar. Value: 160 px.
+    pub const ACCOUNT_SWITCHER_COMPACT_WIDTH: f64 = 160.0;
+
+    /// Default width of a side sheet. Value: 360 px.
+    pub const SHEET_WIDTH: f64 = 360.0;
+
+    /// Largest width of a bottom sheet. Value: 640 px.
+    pub const SHEET_MAX_WIDTH: f64 = 640.0;
+
+    /// Smallest width of the page left beside a side sheet. Value: 48 px.
+    pub const SHEET_MIN_MARGIN: f64 = 48.0;
+
+    /// Default largest width of a popover. Value: 360 px.
+    pub const POPOVER_MAX_WIDTH: f64 = 360.0;
+
+    /// Default largest width of a hover card. Value: 320 px.
+    pub const HOVER_CARD_MAX_WIDTH: f64 = 320.0;
+
+    /// Largest width of the card of a guided tour. Value: 320 px.
+    pub const TOUR_CARD_MAX_WIDTH: f64 = 320.0;
+
+    /// Default largest width of a toast. Value: 420 px.
+    pub const TOAST_MAX_WIDTH: f64 = 420.0;
+
+    /// Largest width of the command palette. Value: 560 px.
+    pub const COMMAND_PALETTE_MAX_WIDTH: f64 = 560.0;
+
+    /// Largest width of the shortcuts help dialog. Value: 760 px.
+    pub const SHORTCUTS_HELP_MAX_WIDTH: f64 = 760.0;
+
+    /// Largest width of the content of a status page. Value: 480 px.
+    pub const STATUS_PAGE_MAX_WIDTH: f64 = 480.0;
 }
 
 /// Animation durations and easing; every animation is skipped when the system asks for reduced
@@ -460,6 +520,9 @@ pub mod motion {
 
     /// Pause after which the next key typed in a list or a tree starts a new search. Value: 600 ms.
     pub const DELAY_TYPE_AHEAD: Duration = Duration::from_millis(600);
+
+    /// Time a finger rests on an element before it counts as a long press. Value: 500 ms.
+    pub const DELAY_LONG_PRESS: Duration = Duration::from_millis(500);
 }
 
 /// Opacities, from 0 (transparent) to 1 (opaque): disabled controls, state layers and scrims.

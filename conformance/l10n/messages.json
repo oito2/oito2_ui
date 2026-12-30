@@ -5724,6 +5724,22 @@
         }
       },
       "expected": "segunda-feira, 9 de novembro de 2026"
+    },
+    {
+      "input": {
+        "locale": "en",
+        "message": "paste",
+        "args": {}
+      },
+      "expected": "Paste"
+    },
+    {
+      "input": {
+        "locale": "pt-BR",
+        "message": "paste",
+        "args": {}
+      },
+      "expected": "Colar"
     }
   ]
 }

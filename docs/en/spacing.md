@@ -58,6 +58,10 @@ The user picks one of three densities, from the COSMIC desktop:
 | Sidebar item | `layout.sidebarItemHeight`, `size.minTouchTarget` | 36 px with pointer, 48 px with touch |
 | Master and detail | `layout.masterDetailBreakpoint`, `layout.masterPaneSize`, `layout.minPaneSize`, `layout.minPageSize` | Side by side from 620 px; list 280 px, at least 180 px, page at least 320 px |
 | Pane divider moved with the keyboard | `layout.paneResizeStep` | 16 px per arrow key press |
+| Compact window | `layout.compactBreakpoint` | Below 600 px |
+| Sidebar as a drawer | `layout.drawerBreakpoint`, `layout.drawerWidth` | Below 620 px and on touch; 280 px wide |
+| Sheets | `layout.sheetWidth`, `layout.sheetMaxWidth`, `layout.sheetMinMargin` | Side sheet 360 px, leaving at least 48 px of the page; bottom sheet up to 640 px |
+| Edge of a table column moved with the keyboard | `layout.columnResizeStep` | 8 px per arrow key press |
 
 - Every single-line field has the control height, including the tags field.
 - A field's label sits **above the field, outside its border**, in the `labelLarge` style with a gap of the density's `xs` spacing (4 px at the standard density); it never floats on the border.

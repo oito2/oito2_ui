@@ -53,7 +53,7 @@ Quando um app tem estas ações, DEVERIA usar estes atalhos:
 | Mod+Q | Sair (não no Windows, onde Alt+F4 fecha a janela) |
 | Mod+, | Configurações |
 | Mod+=, Mod+-, Mod+0 | Aumentar o zoom, diminuir o zoom, tamanho real |
-| Alt+Left, Alt+Right | Voltar e avançar (Mod+[ e Mod+] no macOS) |
+| Alt+Left, Alt+Right | Voltar e avançar (Mod+[ e Mod+] no macOS); com o foco em uma lista, uma árvore ou um cabeçalho de tabela que pode ser reordenado, Alt com as setas move o item ou a coluna |
 | Delete | Excluir a seleção (para a lixeira, com [Desfazer](user-workflow.md#desfazer-em-vez-de-perguntar)) |
 
 - Quando um atalho muda conforme a plataforma, o app declara um atalho para cada plataforma e registra o da plataforma atual; a sintaxe de atalhos não tem forma por plataforma.
@@ -92,4 +92,4 @@ As regras exatas: [Focus](../../spec/focus.md) (em inglês).
 
 - O texto segue a **escala de texto** do sistema; os layouts crescem em vez de cortar (veja [Tipografia](typography.md#escala-de-texto)).
 - Todo campo tem um rótulo visível acima dele; um placeholder é uma dica, nunca o rótulo.
-- Os erros dizem o que está errado e como corrigir, ao lado do campo, e são anunciados (veja [Conteúdo](content.md)).
+- Os erros dizem o que está errado e como corrigir, ao lado do campo, e são anunciados (veja [Conteúdo](content.md)). Eles aparecem quando o usuário sai do campo ou envia o formulário, nunca enquanto ele digita pela primeira vez; enviar com erros leva o foco ao primeiro deles ([Validation](../../spec/forms.md#validation)).

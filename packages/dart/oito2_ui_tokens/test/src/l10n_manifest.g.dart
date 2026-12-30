@@ -313,4 +313,5 @@ final Map<String, MessageCall> messageManifest = {
     a['month']! as String,
     a['year']! as int,
   ),
+  'paste': (s, a) => s.paste,
 };

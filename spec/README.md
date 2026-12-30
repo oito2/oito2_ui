@@ -8,7 +8,7 @@ The visual values (colors, sizes, typography, motion) are not defined here: they
 
 ## Versions
 
-The specification has its own version, written in [`conformance/index.json`](../conformance/index.json) (`spec`). Until 1.0.0, an SDK whose minor version is 0.9 implements spec 0.9. Adding a rule, a suite or a case is a minor change, before and after 1.0.0, except that before 1.0.0 a patch MAY add a rule or cases that fix a defect of the current minor when no existing expected value changes; changing an expected value is a minor change before 1.0.0 and a major one after it.
+The specification has its own version, written in [`conformance/index.json`](../conformance/index.json) (`spec`). Until 1.0.0, an SDK whose minor version is 0.10 implements spec 0.10. Adding a rule, a suite or a case is a minor change, before and after 1.0.0, except that before 1.0.0 a patch MAY add a rule or cases that fix a defect of the current minor when no existing expected value changes; changing an expected value is a minor change before 1.0.0 and a major one after it.
 
 `index.json` also records where the vectors came from (`source`): they were first exported from the Flutter SDK, the validated reference implementation, with the versions of the libraries it used then.
 
@@ -76,32 +76,38 @@ These conventions hold in every rule unless the rule says otherwise:
 | [Syntax highlighting](syntax.md) | `syntax/scope-roles` |
 | [Texts](l10n.md) | `l10n/messages`, `l10n/locale-fallback` |
 | [Focus](focus.md) | None: input handling, checked by each SDK's widget tests |
-| [Layout](layout.md) | `layout/tap-target`, `layout/navigation-style`, `layout/master-detail`, `layout/pane-size` |
+| [Layout](layout.md) | `layout/tap-target`, `layout/navigation-style`, `layout/master-detail`, `layout/pane-size`, `layout/divider-drag` |
+| [Adaptive components](adaptation.md) | `adaptation/component-form`, `adaptation/sheet-size` |
 | [Keyboard shortcuts](shortcuts.md) | `shortcuts/parse`, `shortcuts/match`, `shortcuts/dispatch`, `shortcuts/label`, `shortcuts/event-key` |
-| [Widget rules](widgets.md) | `widgets/info-severity`, `widgets/alert-stack`, `widgets/sort-cycle`, `widgets/usage-bar`, `widgets/column-widths`, `widgets/breadcrumb`, `widgets/week-schedule-index`, `widgets/week-schedule-day-order`, `widgets/sparkline`, `widgets/pagination`, `widgets/avatar` |
+| [Widget rules](widgets.md) | `widgets/info-severity`, `widgets/alert-stack`, `widgets/sort-cycle`, `widgets/usage-bar`, `widgets/column-widths`, `widgets/breadcrumb`, `widgets/week-schedule-index`, `widgets/week-schedule-day-order`, `widgets/sparkline`, `widgets/pagination`, `widgets/avatar`, `widgets/tour-placement`, `widgets/visible-columns`, `widgets/column-move` |
+| [Lists and collections](collections.md) | `collections/group-order`, `collections/page-move`, `collections/reorder` |
+| [Forms](forms.md) | None: input handling, checked by each SDK's widget tests |
 | [Search](search.md) | `search/fold`, `search/highlight`, `search/rank-commands` |
 
 ## Sources of the vectors
 
 - The suites of spec 0.4.0 were exported from the Flutter SDK at the commit in `source` of `conformance/index.json`, with the dependency versions listed there; the color schemes depend on `material_color_utilities` 0.13.0.
-- `layout/*`, `shortcuts/parse`, `shortcuts/match`, `shortcuts/label` and `shortcuts/event-key` (spec 0.5.0) were exported from the Flutter SDK `main` branch of December 2026.
-- Written from this specification and checked with an independent reimplementation, to be confirmed by the Flutter SDK 0.9.0: the other `dates/*` suites, the `shortcuts/dispatch` cases for repeated ids and disabled commands, and the `format/bytes` cases for 1150 and 1045 bytes (spec 0.9.0). The Flutter SDK 0.8.1 already gives these expected values, except in the date cases of [Differences from the reference implementation](#differences-from-the-reference-implementation).
-- Written from this specification with an independent implementation, for behavior the Flutter SDK 0.8.1 already has, and compared with it: `platform/system-settings`, `search/*`, `widgets/pagination`, `widgets/avatar`, `format/duration`, `format/number`, `format/parse-number`, `color/format-hex`, `color/parse-hex`, `files/accept` and `dates/week-number` (spec 0.9.0). It gives every expected value, except in the number cases of [Differences from the reference implementation](#differences-from-the-reference-implementation).
+- `layout/tap-target`, `layout/navigation-style`, `layout/master-detail`, `layout/pane-size`, `shortcuts/parse`, `shortcuts/match`, `shortcuts/label` and `shortcuts/event-key` (spec 0.5.0) were exported from the Flutter SDK `main` branch of December 2026.
+- Written from this specification, for the Flutter SDK 0.10.0 to confirm: `adaptation/*`, `collections/*`, `layout/divider-drag`, `widgets/tour-placement`, `widgets/visible-columns` and `widgets/column-move` (spec 0.10.0).
+- Written from this specification and checked with an independent reimplementation, and confirmed by the Flutter SDK 0.9.0: the other `dates/*` suites, the `shortcuts/dispatch` cases for repeated ids and disabled commands, and the `format/bytes` cases for 1150 and 1045 bytes (spec 0.9.0).
+- Written from this specification with an independent implementation, for behavior the Flutter SDK already had, and confirmed by the Flutter SDK 0.9.0: `platform/system-settings`, `search/*`, `widgets/pagination`, `widgets/avatar`, `format/duration`, `format/number`, `format/parse-number`, `color/format-hex`, `color/parse-hex`, `files/accept` and `dates/week-number` (spec 0.9.0).
 - Written from this specification with the independent reimplementation that reproduces every expected value of `schemes/base` and `schemes/presets`, and confirmed by the Flutter SDK 0.8.1: `schemes/selection` (spec 0.8.0).
 - Written from this specification and checked with an independent reimplementation that reproduces every earlier expected value, and confirmed by the Flutter SDK 0.8.1: the `chrome.selection`, `chrome.onSelection` and `chrome.islandOutline` members of `schemes/base` and `schemes/presets`, and the base syntax colors of `schemes/base` (spec 0.7.0).
 - Written from this specification and checked with independent reimplementations, and confirmed by the Flutter SDK 0.8.1: `shortcuts/dispatch` (spec 0.6.0); the `password/strength` cases for passwords longer than 128 characters, for totals that reach a limit and for `Σ` and `İ`; the `shortcuts/event-key` cases for digit keys; the `shortcuts/label` cases for `windows`; and the `shortcuts/parse` cases for non-ASCII letters.
 
 ## Differences from the reference implementation
 
-The Flutter SDK 0.8.1 implements spec 0.8. It differs from this specification in the points below, new in spec 0.9.0, which come with the Flutter SDK 0.9.0:
+The Flutter SDK 0.9.0 implements spec 0.9. It differs from this specification in the points below, new in spec 0.10.0, which come with the Flutter SDK 0.10.0:
 
-- Texts: the labels of search, copy, page, calendar, date and time controls come from the framework (`MaterialLocalizations`) instead of the catalog, and some are worded differently.
-- Dates: with the framework's global localizations, `en` writes the compact format without leading zeros (`11/9/2026`), and the year has as many digits as it needs.
-- Dates: a date field accepts the year 0 and years above 9999.
-- Numbers in a field: a negative number that rounds to zero keeps its sign (`-0`), and a value the app sets is rounded after a multiplication, so 1.115 with 2 places reads `1.12`.
-- Reading a number: the minus sign U+2212 and the narrow no-break space U+202F are not read. (The parser also reads `%`, `NaN` and `∞`, which the field does not let the user type.)
-- System settings: a relative `XDG_CONFIG_HOME` is used as it is.
-- Keyboard shortcuts: when a disabled inner command replaces an outer one, the command palette still lists the outer one.
+- Tour: the card tries only the side the step asks for and the opposite one, and shrinks when it fits on neither.
+- Pagination: after a page is activated, the focus stays on the position of the button, which may then show another page.
+- Double click: the second click also toggles the selection, in a list with a single selection and with a modifier key in one with a multiple selection.
+- Sideways scrolling: a strip takes the vertical wheel also when it has reached its end.
+- Dividers: in a splitter and at the edge of a table column, the divider moves away from the pointer after it reaches a limit. The paned view already follows the rule.
+- Pagination: from 420 pixels up, the page buttons overflow when they do not fit, as with touch input at 420 pixels.
+- Command palette: in a narrow window it keeps the wide margins of a dialog.
+- Sidebar: the SDK leaves the drawer, its breakpoint and its width to the app.
+- Texts: the label of the paste command comes from the framework instead of the catalog.
 
 ## License
 

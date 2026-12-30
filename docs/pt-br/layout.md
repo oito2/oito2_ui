@@ -27,7 +27,7 @@ Tags e estados dentro das ilhas são pílulas coloridas suaves. Os toasts flutua
 
 - **Mestre e detalhe:** uma lista ao lado da página do item selecionado. O painel da lista começa com 280 px (`layout.masterPaneSize`), nunca fica mais estreito que 180 px (`layout.minPaneSize`) e sempre deixa pelo menos 320 px para a página (`layout.minPageSize`). Abaixo de 620 px (`layout.masterDetailBreakpoint`) de largura disponível, a lista ocupa a área e abrir um item empilha sua página. As regras exatas são [Master-detail](../../spec/layout.md#master-detail) e [Pane size](../../spec/layout.md#pane-size).
 - **Painéis divididos:** dois ou mais painéis com um divisor de 1 px arrastável. Um divisor com foco se move com as setas (16 px por passo); Enter, Space ou um clique duplo recolhe e restaura um painel recolhível. Um painel recolhido mantém seu estado e tamanho.
-- **Tabelas:** as colunas são fixas ou flexíveis com uma largura mínima. Quando as colunas não cabem, a tabela rola para os lados em vez de espremer as células. Uma coluna redimensionável nunca fica mais estreita que 32 px.
+- **Tabelas:** as colunas são fixas ou flexíveis com uma largura mínima. Quando as colunas não cabem, a tabela rola para os lados em vez de espremer as células. Uma coluna redimensionável nunca fica mais estreita que 32 px, e sua borda com foco se move com as setas (8 px por passo). O usuário pode ocultar e mover colunas onde o app permite, pelo menu do cabeçalho ([Table columns](../../spec/widgets.md#table-columns)).
 
 ## Decorações da janela
 

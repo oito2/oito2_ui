@@ -442,7 +442,7 @@
   },
   "layout": {
     "$type": "dimension",
-    "$description": "Widths and breakpoints of the app layout: navigation rail, sidebar and master-detail panes.",
+    "$description": "Widths and breakpoints of the app layout: navigation, sidebar, panes, and the widths at which components change form.",
     "railWidth": {
       "$value": {
         "value": 64,
@@ -519,6 +519,139 @@
         "unit": "px"
       },
       "$description": "Distance a pane divider moves for each arrow key press."
+    },
+    "columnResizeStep": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Distance the edge of a table column moves for each arrow key press."
+    },
+    "compactBreakpoint": {
+      "$value": {
+        "value": 600,
+        "unit": "px"
+      },
+      "$description": "Width below which a window is compact: the navigation loses its labels and the menu bar becomes a button."
+    },
+    "drawerBreakpoint": {
+      "$value": {
+        "value": 620,
+        "unit": "px"
+      },
+      "$description": "Window width below which the sidebar is a drawer over the content."
+    },
+    "drawerWidth": {
+      "$value": {
+        "value": 280,
+        "unit": "px"
+      },
+      "$description": "Width of the sidebar in a drawer."
+    },
+    "paginationCompactWidth": {
+      "$value": {
+        "value": 420,
+        "unit": "px"
+      },
+      "$description": "Width below which a pagination shows a page counter instead of page buttons."
+    },
+    "propertyListStackedWidth": {
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      },
+      "$description": "Width below which a property list shows each label above its value."
+    },
+    "commandSearchMinWidth": {
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      },
+      "$description": "Smallest width of the command search field; with less room it is an icon button."
+    },
+    "commandSearchMaxWidth": {
+      "$value": {
+        "value": 420,
+        "unit": "px"
+      },
+      "$description": "Largest width of the command search field."
+    },
+    "accountSwitcherCompactWidth": {
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      },
+      "$description": "Width below which an account switcher shows only the avatar."
+    },
+    "sheetWidth": {
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      },
+      "$description": "Default width of a side sheet."
+    },
+    "sheetMaxWidth": {
+      "$value": {
+        "value": 640,
+        "unit": "px"
+      },
+      "$description": "Largest width of a bottom sheet."
+    },
+    "sheetMinMargin": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Smallest width of the page left beside a side sheet."
+    },
+    "popoverMaxWidth": {
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      },
+      "$description": "Default largest width of a popover."
+    },
+    "hoverCardMaxWidth": {
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Default largest width of a hover card."
+    },
+    "tourCardMaxWidth": {
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Largest width of the card of a guided tour."
+    },
+    "toastMaxWidth": {
+      "$value": {
+        "value": 420,
+        "unit": "px"
+      },
+      "$description": "Default largest width of a toast."
+    },
+    "commandPaletteMaxWidth": {
+      "$value": {
+        "value": 560,
+        "unit": "px"
+      },
+      "$description": "Largest width of the command palette."
+    },
+    "shortcutsHelpMaxWidth": {
+      "$value": {
+        "value": 760,
+        "unit": "px"
+      },
+      "$description": "Largest width of the shortcuts help dialog."
+    },
+    "statusPageMaxWidth": {
+      "$value": {
+        "value": 480,
+        "unit": "px"
+      },
+      "$description": "Largest width of the content of a status page."
     }
   }
 }

@@ -1,0 +1,205 @@
+{
+  "suite": "collections/reorder",
+  "spec": "spec/collections.md#reordering",
+  "description": "Index of an item dropped in a gap of a list.",
+  "cases": [
+    {
+      "name": "from 0 to gap 0 of 1",
+      "input": {
+        "count": 1,
+        "from": 0,
+        "gap": 0
+      },
+      "expected": null
+    },
+    {
+      "name": "from 0 to gap 1 of 1",
+      "input": {
+        "count": 1,
+        "from": 0,
+        "gap": 1
+      },
+      "expected": null
+    },
+    {
+      "name": "from 0 to gap 0 of 4",
+      "input": {
+        "count": 4,
+        "from": 0,
+        "gap": 0
+      },
+      "expected": null
+    },
+    {
+      "name": "from 0 to gap 1 of 4",
+      "input": {
+        "count": 4,
+        "from": 0,
+        "gap": 1
+      },
+      "expected": null
+    },
+    {
+      "name": "from 0 to gap 2 of 4",
+      "input": {
+        "count": 4,
+        "from": 0,
+        "gap": 2
+      },
+      "expected": 1
+    },
+    {
+      "name": "from 0 to gap 3 of 4",
+      "input": {
+        "count": 4,
+        "from": 0,
+        "gap": 3
+      },
+      "expected": 2
+    },
+    {
+      "name": "from 0 to gap 4 of 4",
+      "input": {
+        "count": 4,
+        "from": 0,
+        "gap": 4
+      },
+      "expected": 3
+    },
+    {
+      "name": "from 1 to gap 0 of 4",
+      "input": {
+        "count": 4,
+        "from": 1,
+        "gap": 0
+      },
+      "expected": 0
+    },
+    {
+      "name": "from 1 to gap 1 of 4",
+      "input": {
+        "count": 4,
+        "from": 1,
+        "gap": 1
+      },
+      "expected": null
+    },
+    {
+      "name": "from 1 to gap 2 of 4",
+      "input": {
+        "count": 4,
+        "from": 1,
+        "gap": 2
+      },
+      "expected": null
+    },
+    {
+      "name": "from 1 to gap 3 of 4",
+      "input": {
+        "count": 4,
+        "from": 1,
+        "gap": 3
+      },
+      "expected": 2
+    },
+    {
+      "name": "from 1 to gap 4 of 4",
+      "input": {
+        "count": 4,
+        "from": 1,
+        "gap": 4
+      },
+      "expected": 3
+    },
+    {
+      "name": "from 2 to gap 0 of 4",
+      "input": {
+        "count": 4,
+        "from": 2,
+        "gap": 0
+      },
+      "expected": 0
+    },
+    {
+      "name": "from 2 to gap 1 of 4",
+      "input": {
+        "count": 4,
+        "from": 2,
+        "gap": 1
+      },
+      "expected": 1
+    },
+    {
+      "name": "from 2 to gap 2 of 4",
+      "input": {
+        "count": 4,
+        "from": 2,
+        "gap": 2
+      },
+      "expected": null
+    },
+    {
+      "name": "from 2 to gap 3 of 4",
+      "input": {
+        "count": 4,
+        "from": 2,
+        "gap": 3
+      },
+      "expected": null
+    },
+    {
+      "name": "from 2 to gap 4 of 4",
+      "input": {
+        "count": 4,
+        "from": 2,
+        "gap": 4
+      },
+      "expected": 3
+    },
+    {
+      "name": "from 3 to gap 0 of 4",
+      "input": {
+        "count": 4,
+        "from": 3,
+        "gap": 0
+      },
+      "expected": 0
+    },
+    {
+      "name": "from 3 to gap 1 of 4",
+      "input": {
+        "count": 4,
+        "from": 3,
+        "gap": 1
+      },
+      "expected": 1
+    },
+    {
+      "name": "from 3 to gap 2 of 4",
+      "input": {
+        "count": 4,
+        "from": 3,
+        "gap": 2
+      },
+      "expected": 2
+    },
+    {
+      "name": "from 3 to gap 3 of 4",
+      "input": {
+        "count": 4,
+        "from": 3,
+        "gap": 3
+      },
+      "expected": null
+    },
+    {
+      "name": "from 3 to gap 4 of 4",
+      "input": {
+        "count": 4,
+        "from": 3,
+        "gap": 4
+      },
+      "expected": null
+    }
+  ]
+}

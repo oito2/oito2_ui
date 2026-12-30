@@ -1,0 +1,316 @@
+{
+  "suite": "collections/page-move",
+  "spec": "spec/collections.md#moving-by-pages",
+  "description": "Row Page Up and Page Down move to in a list.",
+  "cases": [
+    {
+      "name": "down from the first row",
+      "input": {
+        "viewport": 400,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": 0,
+        "direction": "down"
+      },
+      "expected": 9
+    },
+    {
+      "name": "up from the middle",
+      "input": {
+        "viewport": 400,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": 50,
+        "direction": "up"
+      },
+      "expected": 41
+    },
+    {
+      "name": "down from the middle",
+      "input": {
+        "viewport": 400,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": 50,
+        "direction": "down"
+      },
+      "expected": 59
+    },
+    {
+      "name": "down stops at the last row",
+      "input": {
+        "viewport": 400,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": 95,
+        "direction": "down"
+      },
+      "expected": 99
+    },
+    {
+      "name": "up stops at the first row",
+      "input": {
+        "viewport": 400,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": 5,
+        "direction": "up"
+      },
+      "expected": 0
+    },
+    {
+      "name": "down at the last row stays",
+      "input": {
+        "viewport": 400,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": 99,
+        "direction": "down"
+      },
+      "expected": 99
+    },
+    {
+      "name": "up at the first row stays",
+      "input": {
+        "viewport": 400,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": 0,
+        "direction": "up"
+      },
+      "expected": 0
+    },
+    {
+      "name": "a partial row does not count",
+      "input": {
+        "viewport": 419,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": 10,
+        "direction": "down"
+      },
+      "expected": 19
+    },
+    {
+      "name": "one more whole row",
+      "input": {
+        "viewport": 440,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": 10,
+        "direction": "down"
+      },
+      "expected": 20
+    },
+    {
+      "name": "a view of two rows moves one",
+      "input": {
+        "viewport": 80,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": 10,
+        "direction": "down"
+      },
+      "expected": 11
+    },
+    {
+      "name": "a view of one row moves one",
+      "input": {
+        "viewport": 40,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": 10,
+        "direction": "up"
+      },
+      "expected": 9
+    },
+    {
+      "name": "a view smaller than a row moves one",
+      "input": {
+        "viewport": 20,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": 10,
+        "direction": "down"
+      },
+      "expected": 11
+    },
+    {
+      "name": "a view without height moves one",
+      "input": {
+        "viewport": 0,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": 10,
+        "direction": "down"
+      },
+      "expected": 11
+    },
+    {
+      "name": "rows of a fractional height",
+      "input": {
+        "viewport": 100,
+        "rowHeight": 12.5,
+        "count": 100,
+        "disabled": [],
+        "active": 10,
+        "direction": "down"
+      },
+      "expected": 17
+    },
+    {
+      "name": "no active row, down",
+      "input": {
+        "viewport": 400,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": null,
+        "direction": "down"
+      },
+      "expected": 0
+    },
+    {
+      "name": "no active row, up",
+      "input": {
+        "viewport": 400,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [],
+        "active": null,
+        "direction": "up"
+      },
+      "expected": 0
+    },
+    {
+      "name": "no active row and the first is disabled",
+      "input": {
+        "viewport": 400,
+        "rowHeight": 40,
+        "count": 100,
+        "disabled": [
+          0,
+          1
+        ],
+        "active": null,
+        "direction": "down"
+      },
+      "expected": 2
+    },
+    {
+      "name": "disabled rows do not count",
+      "input": {
+        "viewport": 200,
+        "rowHeight": 40,
+        "count": 20,
+        "disabled": [
+          2,
+          3
+        ],
+        "active": 0,
+        "direction": "down"
+      },
+      "expected": 6
+    },
+    {
+      "name": "disabled rows do not count, up",
+      "input": {
+        "viewport": 200,
+        "rowHeight": 40,
+        "count": 20,
+        "disabled": [
+          2,
+          3
+        ],
+        "active": 6,
+        "direction": "up"
+      },
+      "expected": 0
+    },
+    {
+      "name": "stops at the last enabled row",
+      "input": {
+        "viewport": 200,
+        "rowHeight": 40,
+        "count": 10,
+        "disabled": [
+          8,
+          9
+        ],
+        "active": 6,
+        "direction": "down"
+      },
+      "expected": 7
+    },
+    {
+      "name": "stops at the first enabled row",
+      "input": {
+        "viewport": 200,
+        "rowHeight": 40,
+        "count": 10,
+        "disabled": [
+          0
+        ],
+        "active": 3,
+        "direction": "up"
+      },
+      "expected": 1
+    },
+    {
+      "name": "nothing enabled after the active row",
+      "input": {
+        "viewport": 200,
+        "rowHeight": 40,
+        "count": 10,
+        "disabled": [
+          8,
+          9
+        ],
+        "active": 7,
+        "direction": "down"
+      },
+      "expected": 7
+    },
+    {
+      "name": "every row disabled",
+      "input": {
+        "viewport": 200,
+        "rowHeight": 40,
+        "count": 3,
+        "disabled": [
+          0,
+          1,
+          2
+        ],
+        "active": null,
+        "direction": "down"
+      },
+      "expected": null
+    },
+    {
+      "name": "an empty list",
+      "input": {
+        "viewport": 200,
+        "rowHeight": 40,
+        "count": 0,
+        "disabled": [],
+        "active": null,
+        "direction": "down"
+      },
+      "expected": null
+    }
+  ]
+}

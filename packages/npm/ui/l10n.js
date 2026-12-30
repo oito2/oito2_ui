@@ -356,6 +356,7 @@ export const stringsEn = Object.freeze({
   },
   monthYear: (month, year) => `${month} ${year}`,
   fullDate: (weekday, day, month, year) => `${weekday}, ${month} ${day}, ${year}`,
+  paste: "Paste",
 });
 
 /** The texts of the locale `pt-BR`. */
@@ -714,6 +715,7 @@ export const stringsPtBr = Object.freeze({
   },
   monthYear: (month, year) => `${month} de ${year}`,
   fullDate: (weekday, day, month, year) => `${weekday}, ${day} de ${month} de ${year}`,
+  paste: "Colar",
 });
 
 /**

@@ -152,8 +152,65 @@ Vectors: [conformance/widgets/column-widths.json](../conformance/widgets/column-
 8. When `available` is 0 and there are no fixed widths, every flexible column takes its `min`.
 9. `flexTotal` is 0 only when no flexible column is left without an override; the division in rule 4 then never happens.
 10. Widths are compared with the file's `tolerance`.
+11. The user resizes a column by [dragging](layout.md#dragging-a-divider) its edge or, when the edge has the focus, with the arrow keys, by 8 pixels per press, the token `layout.columnResizeStep`. A resize MUST NOT make the column narrower than 32 pixels, or than its `min` when that is larger.
 
 Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/widgets/table_column.dart`, `Oito2TableColumn.resolveWidths`
+
+## Table columns
+
+A table may let the user hide, show and move its columns, and keep the first ones in place while the others scroll sideways. The app keeps the choices, by column id.
+
+**Input**
+
+- `columns`: the ids of the columns, as the app declares them.
+- `order`: the order of the columns the user chose, by id, or null for the declared one.
+- `hidden`: the ids of the hidden columns.
+- `firstColumnFixed`: whether the first declared column always shows first, as the names of a tree with columns.
+
+Both lists MAY hold ids that match no column.
+
+### Visible columns
+
+Vectors: [conformance/widgets/visible-columns.json](../conformance/widgets/visible-columns.json)
+
+**Output**
+
+- `expected`: the ids of the columns shown, in order.
+
+**Rules**
+
+1. The columns MUST follow `order`, and then the ones `order` leaves out, as declared. An id that matches no column, or that was already used, MUST be ignored.
+2. The columns in `hidden` MUST NOT show. When that hides every column, the first one in the order MUST show.
+3. With `firstColumnFixed`, the first declared column MUST show first, whatever `order` and `hidden` say.
+
+### Moving a column
+
+Vectors: [conformance/widgets/column-move.json](../conformance/widgets/column-move.json)
+
+More input:
+
+- `pinned`: how many of the columns shown stay in place, from the first one.
+- `column`: the id of the column that moves.
+- `gap`: the gap it goes to among the columns shown, from 0, before the first one, to their number, after the last one.
+
+**Output**
+
+- `expected`: the ids of all the columns, hidden ones included, in the new order, or null when the column does not move.
+
+**Rules**
+
+4. At least one column shown MUST NOT be pinned, so there is always something to scroll: when `pinned` is as large as their number, the last one is left out.
+5. A pinned column MUST move only among the pinned ones, and the others only after them. Nothing goes before a fixed first column, which does not move.
+6. The column MUST go right before the column shown after the gap or, in the last gap, right after the last column shown. The hidden columns keep their places among the others.
+7. Both gaps beside the column leave it in place.
+
+These rules have no vectors:
+
+8. With the focus on the header of a column, Alt+Left and Alt+Right MUST move the column one place to that side of the screen, also in a right-to-left layout. The move MUST be announced with the text `movedColumn`, with the position among the columns shown.
+9. The context menu of the header MUST offer what the app allows: a checkbox for each column, the items `moveColumnLeft` and `moveColumnRight`, disabled where the column cannot go, and `resetColumns`. The last column shown, a fixed one and one the app does not let hide have the checkbox disabled.
+10. Dragging a header with the mouse moves the column, with the line, the scrolling at the edges and Escape as in [Reordering](collections.md#reordering). With touch, the menu moves it.
+
+Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/widgets/table_columns_customization.dart`
 
 ## Breadcrumb collapse
 
@@ -326,6 +383,7 @@ Vectors: [conformance/widgets/pagination.json](../conformance/widgets/pagination
    5. the pages from `count - b + 1` to `count`.
 4. `start` is `page - s`, at most `count - b - 2s - 1` and then at least `b + 2`. `end` is `page + s`, at least `b + 2s + 2` and then at most `count - b - 1`.
 5. An ellipsis therefore never stands for a single page.
+6. After the user activates the button of a page, the focus MUST stay on the button of that page, wherever it moves to in the list, and not on the position it had. A second Enter therefore never goes to another page.
 
 Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/widgets/pagination.dart`, `oito2PaginationItems`
 
@@ -358,3 +416,31 @@ Vectors: [conformance/widgets/avatar.json](../conformance/widgets/avatar.json)
 6. A blank name shows an icon over `surfaceContainerHighest` instead.
 
 Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/widgets/avatar.dart`, `oito2Initials` and `Oito2Avatar`
+
+## Tour card
+
+A guided tour highlights a part of the window, the target, and explains it in a card beside it, with an arrow that points to the target. This rule decides on which side of the target the card opens and where.
+
+Vectors: [conformance/widgets/tour-placement.json](../conformance/widgets/tour-placement.json)
+
+**Input**
+
+- `available`: the size of the window's content, `width` and `height`.
+- `target`: the highlighted rectangle: `left`, `top`, `width` and `height`. It MAY lie partly outside the window.
+- `card`: the size of the card, `width` and `height`, measured within the available size less `margin` on each edge.
+- `placement`: the side the step asks for: `top`, `bottom`, `start` or `end`.
+- `rightToLeft`: whether the text reads from right to left, which makes `start` the right side.
+
+The `constants` of the suite are `gap`, 9, the distance between the target and the card, arrow included, and `margin`, 8, the space kept free at the edges of the window.
+
+**Output**
+
+- `expected`: `side`, the side of the target the card is on (`top`, `bottom`, `left` or `right`), or null when it is on none; and `left` and `top`, the position of the card.
+
+**Rules**
+
+1. The card fits on a side when its size along that axis is at most the room between the target and the edge of the window, less `gap` and `margin`.
+2. The card MUST open on the first side where it fits, tried in this order: the side of `placement`, the opposite one, and then the two others, `end` before `start` and `bottom` before `top`.
+3. Beside the target, the card MUST be at `gap` from it and centered on it along the other axis, then moved as little as needed to keep `margin` free at the edges.
+4. When the card fits on no side, it MUST be centered in the window, over the target, without the arrow.
+5. The card MUST NOT be made smaller to fit on a side.

@@ -36,6 +36,7 @@ Onde o trabalho não pode ser salvo automaticamente, como um formulário enviado
 
 - Sair de uma página, escolher outro item em uma página [mestre e detalhe](../../spec/layout.md#master-detail) ou fechar a janela com alterações não salvas pergunta antes, com "Descartar", "Continuar editando" e, quando as alterações podem ser salvas, "Salvar", nessa ordem.
 - "Continuar editando" recebe o foco inicial, para que Enter nunca descarte as alterações, e dispensar o diálogo mantém a edição.
+- Quando salvar falha, o usuário fica na página com as alterações intactas. As regras exatas, também para uma página com vários formulários: [Leaving with unsaved changes](../../spec/forms.md#leaving-with-unsaved-changes).
 
 ## Fechamento
 

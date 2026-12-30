@@ -1,0 +1,573 @@
+{
+  "suite": "adaptation/component-form",
+  "spec": "spec/adaptation.md#component-forms",
+  "description": "Form a component takes for its width and the input.",
+  "constants": {
+    "compactBreakpoint": 600,
+    "drawerBreakpoint": 620,
+    "paginationCompactWidth": 420,
+    "propertyListStackedWidth": 360,
+    "commandSearchMinWidth": 160,
+    "accountSwitcherCompactWidth": 160
+  },
+  "cases": [
+    {
+      "name": "menuBar, 599 px, pointer",
+      "input": {
+        "component": "menuBar",
+        "width": 599,
+        "usesTouchInput": false
+      },
+      "expected": "button"
+    },
+    {
+      "name": "menuBar, 599 px, touch",
+      "input": {
+        "component": "menuBar",
+        "width": 599,
+        "usesTouchInput": true
+      },
+      "expected": "button"
+    },
+    {
+      "name": "menuBar, 600 px, pointer",
+      "input": {
+        "component": "menuBar",
+        "width": 600,
+        "usesTouchInput": false
+      },
+      "expected": "bar"
+    },
+    {
+      "name": "menuBar, 600 px, touch",
+      "input": {
+        "component": "menuBar",
+        "width": 600,
+        "usesTouchInput": true
+      },
+      "expected": "button"
+    },
+    {
+      "name": "menuBar, 601 px, pointer",
+      "input": {
+        "component": "menuBar",
+        "width": 601,
+        "usesTouchInput": false
+      },
+      "expected": "bar"
+    },
+    {
+      "name": "menuBar, 601 px, touch",
+      "input": {
+        "component": "menuBar",
+        "width": 601,
+        "usesTouchInput": true
+      },
+      "expected": "button"
+    },
+    {
+      "name": "menuBar, 1200 px, pointer",
+      "input": {
+        "component": "menuBar",
+        "width": 1200,
+        "usesTouchInput": false
+      },
+      "expected": "bar"
+    },
+    {
+      "name": "menuBar, 1200 px, touch",
+      "input": {
+        "component": "menuBar",
+        "width": 1200,
+        "usesTouchInput": true
+      },
+      "expected": "button"
+    },
+    {
+      "name": "headerBar, 599 px, pointer",
+      "input": {
+        "component": "headerBar",
+        "width": 599,
+        "usesTouchInput": false
+      },
+      "expected": "single"
+    },
+    {
+      "name": "headerBar, 599 px, touch",
+      "input": {
+        "component": "headerBar",
+        "width": 599,
+        "usesTouchInput": true
+      },
+      "expected": "split"
+    },
+    {
+      "name": "headerBar, 600 px, pointer",
+      "input": {
+        "component": "headerBar",
+        "width": 600,
+        "usesTouchInput": false
+      },
+      "expected": "single"
+    },
+    {
+      "name": "headerBar, 600 px, touch",
+      "input": {
+        "component": "headerBar",
+        "width": 600,
+        "usesTouchInput": true
+      },
+      "expected": "single"
+    },
+    {
+      "name": "headerBar, 601 px, pointer",
+      "input": {
+        "component": "headerBar",
+        "width": 601,
+        "usesTouchInput": false
+      },
+      "expected": "single"
+    },
+    {
+      "name": "headerBar, 601 px, touch",
+      "input": {
+        "component": "headerBar",
+        "width": 601,
+        "usesTouchInput": true
+      },
+      "expected": "single"
+    },
+    {
+      "name": "headerBar, 1200 px, pointer",
+      "input": {
+        "component": "headerBar",
+        "width": 1200,
+        "usesTouchInput": false
+      },
+      "expected": "single"
+    },
+    {
+      "name": "headerBar, 1200 px, touch",
+      "input": {
+        "component": "headerBar",
+        "width": 1200,
+        "usesTouchInput": true
+      },
+      "expected": "single"
+    },
+    {
+      "name": "sidebar, 619 px, pointer",
+      "input": {
+        "component": "sidebar",
+        "width": 619,
+        "usesTouchInput": false
+      },
+      "expected": "drawer"
+    },
+    {
+      "name": "sidebar, 619 px, touch",
+      "input": {
+        "component": "sidebar",
+        "width": 619,
+        "usesTouchInput": true
+      },
+      "expected": "drawer"
+    },
+    {
+      "name": "sidebar, 620 px, pointer",
+      "input": {
+        "component": "sidebar",
+        "width": 620,
+        "usesTouchInput": false
+      },
+      "expected": "inline"
+    },
+    {
+      "name": "sidebar, 620 px, touch",
+      "input": {
+        "component": "sidebar",
+        "width": 620,
+        "usesTouchInput": true
+      },
+      "expected": "drawer"
+    },
+    {
+      "name": "sidebar, 621 px, pointer",
+      "input": {
+        "component": "sidebar",
+        "width": 621,
+        "usesTouchInput": false
+      },
+      "expected": "inline"
+    },
+    {
+      "name": "sidebar, 621 px, touch",
+      "input": {
+        "component": "sidebar",
+        "width": 621,
+        "usesTouchInput": true
+      },
+      "expected": "drawer"
+    },
+    {
+      "name": "sidebar, 1200 px, pointer",
+      "input": {
+        "component": "sidebar",
+        "width": 1200,
+        "usesTouchInput": false
+      },
+      "expected": "inline"
+    },
+    {
+      "name": "sidebar, 1200 px, touch",
+      "input": {
+        "component": "sidebar",
+        "width": 1200,
+        "usesTouchInput": true
+      },
+      "expected": "drawer"
+    },
+    {
+      "name": "shortcutsHelp, 599 px, pointer",
+      "input": {
+        "component": "shortcutsHelp",
+        "width": 599,
+        "usesTouchInput": false
+      },
+      "expected": "oneColumn"
+    },
+    {
+      "name": "shortcutsHelp, 599 px, touch",
+      "input": {
+        "component": "shortcutsHelp",
+        "width": 599,
+        "usesTouchInput": true
+      },
+      "expected": "oneColumn"
+    },
+    {
+      "name": "shortcutsHelp, 600 px, pointer",
+      "input": {
+        "component": "shortcutsHelp",
+        "width": 600,
+        "usesTouchInput": false
+      },
+      "expected": "twoColumns"
+    },
+    {
+      "name": "shortcutsHelp, 600 px, touch",
+      "input": {
+        "component": "shortcutsHelp",
+        "width": 600,
+        "usesTouchInput": true
+      },
+      "expected": "twoColumns"
+    },
+    {
+      "name": "shortcutsHelp, 601 px, pointer",
+      "input": {
+        "component": "shortcutsHelp",
+        "width": 601,
+        "usesTouchInput": false
+      },
+      "expected": "twoColumns"
+    },
+    {
+      "name": "shortcutsHelp, 601 px, touch",
+      "input": {
+        "component": "shortcutsHelp",
+        "width": 601,
+        "usesTouchInput": true
+      },
+      "expected": "twoColumns"
+    },
+    {
+      "name": "shortcutsHelp, 1200 px, pointer",
+      "input": {
+        "component": "shortcutsHelp",
+        "width": 1200,
+        "usesTouchInput": false
+      },
+      "expected": "twoColumns"
+    },
+    {
+      "name": "shortcutsHelp, 1200 px, touch",
+      "input": {
+        "component": "shortcutsHelp",
+        "width": 1200,
+        "usesTouchInput": true
+      },
+      "expected": "twoColumns"
+    },
+    {
+      "name": "pagination, 419 px, pointer",
+      "input": {
+        "component": "pagination",
+        "width": 419,
+        "usesTouchInput": false
+      },
+      "expected": "counter"
+    },
+    {
+      "name": "pagination, 419 px, touch",
+      "input": {
+        "component": "pagination",
+        "width": 419,
+        "usesTouchInput": true
+      },
+      "expected": "counter"
+    },
+    {
+      "name": "pagination, 420 px, pointer",
+      "input": {
+        "component": "pagination",
+        "width": 420,
+        "usesTouchInput": false
+      },
+      "expected": "pages"
+    },
+    {
+      "name": "pagination, 421 px, pointer",
+      "input": {
+        "component": "pagination",
+        "width": 421,
+        "usesTouchInput": false
+      },
+      "expected": "pages"
+    },
+    {
+      "name": "pagination, 1200 px, pointer",
+      "input": {
+        "component": "pagination",
+        "width": 1200,
+        "usesTouchInput": false
+      },
+      "expected": "pages"
+    },
+    {
+      "name": "pagination, 1200 px, touch",
+      "input": {
+        "component": "pagination",
+        "width": 1200,
+        "usesTouchInput": true
+      },
+      "expected": "pages"
+    },
+    {
+      "name": "propertyList, 359 px, pointer",
+      "input": {
+        "component": "propertyList",
+        "width": 359,
+        "usesTouchInput": false
+      },
+      "expected": "stacked"
+    },
+    {
+      "name": "propertyList, 359 px, touch",
+      "input": {
+        "component": "propertyList",
+        "width": 359,
+        "usesTouchInput": true
+      },
+      "expected": "stacked"
+    },
+    {
+      "name": "propertyList, 360 px, pointer",
+      "input": {
+        "component": "propertyList",
+        "width": 360,
+        "usesTouchInput": false
+      },
+      "expected": "columns"
+    },
+    {
+      "name": "propertyList, 360 px, touch",
+      "input": {
+        "component": "propertyList",
+        "width": 360,
+        "usesTouchInput": true
+      },
+      "expected": "columns"
+    },
+    {
+      "name": "propertyList, 361 px, pointer",
+      "input": {
+        "component": "propertyList",
+        "width": 361,
+        "usesTouchInput": false
+      },
+      "expected": "columns"
+    },
+    {
+      "name": "propertyList, 361 px, touch",
+      "input": {
+        "component": "propertyList",
+        "width": 361,
+        "usesTouchInput": true
+      },
+      "expected": "columns"
+    },
+    {
+      "name": "propertyList, 1200 px, pointer",
+      "input": {
+        "component": "propertyList",
+        "width": 1200,
+        "usesTouchInput": false
+      },
+      "expected": "columns"
+    },
+    {
+      "name": "propertyList, 1200 px, touch",
+      "input": {
+        "component": "propertyList",
+        "width": 1200,
+        "usesTouchInput": true
+      },
+      "expected": "columns"
+    },
+    {
+      "name": "commandSearch, 159 px, pointer",
+      "input": {
+        "component": "commandSearch",
+        "width": 159,
+        "usesTouchInput": false
+      },
+      "expected": "icon"
+    },
+    {
+      "name": "commandSearch, 159 px, touch",
+      "input": {
+        "component": "commandSearch",
+        "width": 159,
+        "usesTouchInput": true
+      },
+      "expected": "icon"
+    },
+    {
+      "name": "commandSearch, 160 px, pointer",
+      "input": {
+        "component": "commandSearch",
+        "width": 160,
+        "usesTouchInput": false
+      },
+      "expected": "field"
+    },
+    {
+      "name": "commandSearch, 160 px, touch",
+      "input": {
+        "component": "commandSearch",
+        "width": 160,
+        "usesTouchInput": true
+      },
+      "expected": "icon"
+    },
+    {
+      "name": "commandSearch, 161 px, pointer",
+      "input": {
+        "component": "commandSearch",
+        "width": 161,
+        "usesTouchInput": false
+      },
+      "expected": "field"
+    },
+    {
+      "name": "commandSearch, 161 px, touch",
+      "input": {
+        "component": "commandSearch",
+        "width": 161,
+        "usesTouchInput": true
+      },
+      "expected": "icon"
+    },
+    {
+      "name": "commandSearch, 1200 px, pointer",
+      "input": {
+        "component": "commandSearch",
+        "width": 1200,
+        "usesTouchInput": false
+      },
+      "expected": "field"
+    },
+    {
+      "name": "commandSearch, 1200 px, touch",
+      "input": {
+        "component": "commandSearch",
+        "width": 1200,
+        "usesTouchInput": true
+      },
+      "expected": "icon"
+    },
+    {
+      "name": "accountSwitcher, 159 px, pointer",
+      "input": {
+        "component": "accountSwitcher",
+        "width": 159,
+        "usesTouchInput": false
+      },
+      "expected": "avatar"
+    },
+    {
+      "name": "accountSwitcher, 159 px, touch",
+      "input": {
+        "component": "accountSwitcher",
+        "width": 159,
+        "usesTouchInput": true
+      },
+      "expected": "avatar"
+    },
+    {
+      "name": "accountSwitcher, 160 px, pointer",
+      "input": {
+        "component": "accountSwitcher",
+        "width": 160,
+        "usesTouchInput": false
+      },
+      "expected": "full"
+    },
+    {
+      "name": "accountSwitcher, 160 px, touch",
+      "input": {
+        "component": "accountSwitcher",
+        "width": 160,
+        "usesTouchInput": true
+      },
+      "expected": "full"
+    },
+    {
+      "name": "accountSwitcher, 161 px, pointer",
+      "input": {
+        "component": "accountSwitcher",
+        "width": 161,
+        "usesTouchInput": false
+      },
+      "expected": "full"
+    },
+    {
+      "name": "accountSwitcher, 161 px, touch",
+      "input": {
+        "component": "accountSwitcher",
+        "width": 161,
+        "usesTouchInput": true
+      },
+      "expected": "full"
+    },
+    {
+      "name": "accountSwitcher, 1200 px, pointer",
+      "input": {
+        "component": "accountSwitcher",
+        "width": 1200,
+        "usesTouchInput": false
+      },
+      "expected": "full"
+    },
+    {
+      "name": "accountSwitcher, 1200 px, touch",
+      "input": {
+        "component": "accountSwitcher",
+        "width": 1200,
+        "usesTouchInput": true
+      },
+      "expected": "full"
+    }
+  ]
+}

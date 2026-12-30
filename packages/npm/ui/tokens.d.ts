@@ -362,8 +362,8 @@ export declare const size: {
 };
 
 /**
- * Widths and breakpoints of the app layout: navigation rail, sidebar and
- * master-detail panes.
+ * Widths and breakpoints of the app layout: navigation, sidebar, panes, and the
+ * widths at which components change form.
  */
 export declare const layout: {
   /** Width of a navigation rail with icons only. Value: 64 px. */
@@ -397,6 +397,64 @@ export declare const layout: {
   readonly minPageSize: number;
   /** Distance a pane divider moves for each arrow key press. Value: 16 px. */
   readonly paneResizeStep: number;
+  /**
+   * Distance the edge of a table column moves for each arrow key press. Value:
+   * 8 px.
+   */
+  readonly columnResizeStep: number;
+  /**
+   * Width below which a window is compact: the navigation loses its labels and
+   * the menu bar becomes a button. Value: 600 px.
+   */
+  readonly compactBreakpoint: number;
+  /**
+   * Window width below which the sidebar is a drawer over the content. Value:
+   * 620 px.
+   */
+  readonly drawerBreakpoint: number;
+  /** Width of the sidebar in a drawer. Value: 280 px. */
+  readonly drawerWidth: number;
+  /**
+   * Width below which a pagination shows a page counter instead of page
+   * buttons. Value: 420 px.
+   */
+  readonly paginationCompactWidth: number;
+  /**
+   * Width below which a property list shows each label above its value. Value:
+   * 360 px.
+   */
+  readonly propertyListStackedWidth: number;
+  /**
+   * Smallest width of the command search field; with less room it is an icon
+   * button. Value: 160 px.
+   */
+  readonly commandSearchMinWidth: number;
+  /** Largest width of the command search field. Value: 420 px. */
+  readonly commandSearchMaxWidth: number;
+  /**
+   * Width below which an account switcher shows only the avatar. Value: 160 px.
+   */
+  readonly accountSwitcherCompactWidth: number;
+  /** Default width of a side sheet. Value: 360 px. */
+  readonly sheetWidth: number;
+  /** Largest width of a bottom sheet. Value: 640 px. */
+  readonly sheetMaxWidth: number;
+  /** Smallest width of the page left beside a side sheet. Value: 48 px. */
+  readonly sheetMinMargin: number;
+  /** Default largest width of a popover. Value: 360 px. */
+  readonly popoverMaxWidth: number;
+  /** Default largest width of a hover card. Value: 320 px. */
+  readonly hoverCardMaxWidth: number;
+  /** Largest width of the card of a guided tour. Value: 320 px. */
+  readonly tourCardMaxWidth: number;
+  /** Default largest width of a toast. Value: 420 px. */
+  readonly toastMaxWidth: number;
+  /** Largest width of the command palette. Value: 560 px. */
+  readonly commandPaletteMaxWidth: number;
+  /** Largest width of the shortcuts help dialog. Value: 760 px. */
+  readonly shortcutsHelpMaxWidth: number;
+  /** Largest width of the content of a status page. Value: 480 px. */
+  readonly statusPageMaxWidth: number;
 };
 
 /**
@@ -440,6 +498,11 @@ export declare const motion: {
    * search. Value: 600 ms.
    */
   readonly delayTypeAhead: number;
+  /**
+   * Time a finger rests on an element before it counts as a long press. Value:
+   * 500 ms.
+   */
+  readonly delayLongPress: number;
 };
 
 /**

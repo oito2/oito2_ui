@@ -1,0 +1,241 @@
+{
+  "suite": "layout/divider-drag",
+  "spec": "spec/layout.md#dragging-a-divider",
+  "description": "Sizes a divider gives to the pane or column it resizes while it is dragged.",
+  "cases": [
+    {
+      "name": "grows with the pointer",
+      "input": {
+        "size": 200,
+        "min": 100,
+        "max": 400,
+        "moves": [
+          10,
+          10,
+          20
+        ]
+      },
+      "expected": [
+        210,
+        220,
+        240
+      ]
+    },
+    {
+      "name": "shrinks with the pointer",
+      "input": {
+        "size": 200,
+        "min": 100,
+        "max": 400,
+        "moves": [
+          -10,
+          -30
+        ]
+      },
+      "expected": [
+        190,
+        160
+      ]
+    },
+    {
+      "name": "no movement",
+      "input": {
+        "size": 200,
+        "min": 100,
+        "max": 400,
+        "moves": [
+          0
+        ]
+      },
+      "expected": [
+        200
+      ]
+    },
+    {
+      "name": "stops at the minimum",
+      "input": {
+        "size": 200,
+        "min": 100,
+        "max": 400,
+        "moves": [
+          -150
+        ]
+      },
+      "expected": [
+        100
+      ]
+    },
+    {
+      "name": "stops at the maximum",
+      "input": {
+        "size": 200,
+        "min": 100,
+        "max": 400,
+        "moves": [
+          300
+        ]
+      },
+      "expected": [
+        400
+      ]
+    },
+    {
+      "name": "waits for the pointer after the minimum",
+      "input": {
+        "size": 200,
+        "min": 100,
+        "max": 400,
+        "moves": [
+          -150,
+          30,
+          20,
+          25
+        ]
+      },
+      "expected": [
+        100,
+        100,
+        100,
+        125
+      ]
+    },
+    {
+      "name": "waits for the pointer after the maximum",
+      "input": {
+        "size": 200,
+        "min": 100,
+        "max": 400,
+        "moves": [
+          300,
+          -50,
+          -50,
+          -40
+        ]
+      },
+      "expected": [
+        400,
+        400,
+        400,
+        360
+      ]
+    },
+    {
+      "name": "small moves past the minimum",
+      "input": {
+        "size": 110,
+        "min": 100,
+        "max": 400,
+        "moves": [
+          -8,
+          -8,
+          -8,
+          8,
+          8,
+          8
+        ]
+      },
+      "expected": [
+        102,
+        100,
+        100,
+        100,
+        102,
+        110
+      ]
+    },
+    {
+      "name": "both limits in one drag",
+      "input": {
+        "size": 200,
+        "min": 100,
+        "max": 400,
+        "moves": [
+          -300,
+          600,
+          -300
+        ]
+      },
+      "expected": [
+        100,
+        400,
+        200
+      ]
+    },
+    {
+      "name": "no maximum, as in a table column",
+      "input": {
+        "size": 120,
+        "min": 32,
+        "max": null,
+        "moves": [
+          500,
+          500,
+          -900
+        ]
+      },
+      "expected": [
+        620,
+        1120,
+        220
+      ]
+    },
+    {
+      "name": "a column at its smallest width",
+      "input": {
+        "size": 40,
+        "min": 32,
+        "max": null,
+        "moves": [
+          -20,
+          10,
+          10
+        ]
+      },
+      "expected": [
+        32,
+        32,
+        40
+      ]
+    },
+    {
+      "name": "fractional moves",
+      "input": {
+        "size": 200,
+        "min": 100,
+        "max": 400,
+        "moves": [
+          0.5,
+          0.25,
+          -101.5,
+          0.5,
+          0.75
+        ]
+      },
+      "expected": [
+        200.5,
+        200.75,
+        100,
+        100,
+        100.5
+      ]
+    },
+    {
+      "name": "equal limits",
+      "input": {
+        "size": 100,
+        "min": 100,
+        "max": 100,
+        "moves": [
+          50,
+          -80,
+          40
+        ]
+      },
+      "expected": [
+        100,
+        100,
+        100
+      ]
+    }
+  ]
+}

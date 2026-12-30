@@ -53,7 +53,7 @@ When an app has these actions, it SHOULD use these shortcuts:
 | Mod+Q | Quit (not on Windows, where Alt+F4 closes the window) |
 | Mod+, | Settings |
 | Mod+=, Mod+-, Mod+0 | Zoom in, zoom out, actual size |
-| Alt+Left, Alt+Right | Back and forward (Mod+[ and Mod+] on macOS) |
+| Alt+Left, Alt+Right | Back and forward (Mod+[ and Mod+] on macOS); with the focus on a list, a tree or a table header that can be reordered, Alt with the arrows moves the item or the column |
 | Delete | Delete the selection (to the trash, with [Undo](user-workflow.md#undo-instead-of-asking)) |
 
 - Where a shortcut differs by platform, the app declares one shortcut for each platform and registers the one of the current platform; the shortcut syntax has no per-platform form.
@@ -92,4 +92,4 @@ The exact rules: [Focus](../../spec/focus.md).
 
 - Text follows the system **text scale**; layouts grow instead of clipping (see [Typography](typography.md#text-scale)).
 - Every field has a visible label above it; a placeholder is a hint, never the label.
-- Errors say what is wrong and how to fix it, next to the field, and are announced (see [Content](content.md)).
+- Errors say what is wrong and how to fix it, next to the field, and are announced (see [Content](content.md)). They show when the user leaves the field or submits the form, never while the user first types; submitting with errors moves the focus to the first one ([Validation](../../spec/forms.md#validation)).

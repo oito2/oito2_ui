@@ -250,5 +250,6 @@
   "weekdayShort": "{weekday, select, sunday {dom.} monday {seg.} tuesday {ter.} wednesday {qua.} thursday {qui.} friday {sex.} saturday {sáb.}}",
   "weekdayNarrow": "{weekday, select, sunday {D} monday {S} tuesday {T} wednesday {Q} thursday {Q} friday {S} saturday {S}}",
   "monthYear": "{month} de {year}",
-  "fullDate": "{weekday}, {day} de {month} de {year}"
+  "fullDate": "{weekday}, {day} de {month} de {year}",
+  "paste": "Colar"
 }

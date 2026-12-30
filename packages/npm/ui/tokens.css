@@ -140,6 +140,25 @@
   --oito2-layout-min-pane-size: 180px;
   --oito2-layout-min-page-size: 320px;
   --oito2-layout-pane-resize-step: 16px;
+  --oito2-layout-column-resize-step: 8px;
+  --oito2-layout-compact-breakpoint: 600px;
+  --oito2-layout-drawer-breakpoint: 620px;
+  --oito2-layout-drawer-width: 280px;
+  --oito2-layout-pagination-compact-width: 420px;
+  --oito2-layout-property-list-stacked-width: 360px;
+  --oito2-layout-command-search-min-width: 160px;
+  --oito2-layout-command-search-max-width: 420px;
+  --oito2-layout-account-switcher-compact-width: 160px;
+  --oito2-layout-sheet-width: 360px;
+  --oito2-layout-sheet-max-width: 640px;
+  --oito2-layout-sheet-min-margin: 48px;
+  --oito2-layout-popover-max-width: 360px;
+  --oito2-layout-hover-card-max-width: 320px;
+  --oito2-layout-tour-card-max-width: 320px;
+  --oito2-layout-toast-max-width: 420px;
+  --oito2-layout-command-palette-max-width: 560px;
+  --oito2-layout-shortcuts-help-max-width: 760px;
+  --oito2-layout-status-page-max-width: 480px;
 
   --oito2-motion-duration-fast: 100ms;
   --oito2-motion-duration-normal: 160ms;
@@ -152,6 +171,7 @@
   --oito2-motion-delay-toast: 4000ms;
   --oito2-motion-delay-copied: 1500ms;
   --oito2-motion-delay-type-ahead: 600ms;
+  --oito2-motion-delay-long-press: 500ms;
 
   --oito2-opacity-disabled: 0.5;
   --oito2-opacity-disabled-content: 0.38;

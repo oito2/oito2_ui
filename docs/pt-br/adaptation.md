@@ -31,13 +31,34 @@ No [layout moldura e ilhas](layout.md#moldura-e-ilhas), janelas estreitas e o to
 
 | Peça | Janela estreita ou toque |
 |---|---|
-| Barra lateral | Uma gaveta sobre o conteúdo, aberta pelo botão da barra lateral |
-| Menu de texto | Um botão de menu (abaixo de 600 px e no toque) |
+| Barra lateral | Uma gaveta sobre o conteúdo, com 280 px (`layout.drawerWidth`), aberta pelo botão da barra lateral (abaixo de 620 px, `layout.drawerBreakpoint`, e no toque) |
+| Menu de texto | Um botão de menu (abaixo de 600 px, `layout.compactBreakpoint`, e no toque) |
 | Busca de comandos | Um botão de ícone de busca (no toque, ou quando há pouco espaço) |
 | Ilha de conteúdo | Ocupa toda a largura |
 | Painel de contexto | Uma sheet, ou oculto |
 | Barra de status | Oculta |
 | Mestre e detalhe | Empilhados abaixo de 620 px (`layout.masterDetailBreakpoint`): a lista, depois a página do item |
+
+Uma janela estreita, aqui, é a que tem menos de 620 px, a largura em que a barra lateral e a página mestre e detalhe mudam juntas.
+
+Os outros componentes mudam por conta própria:
+
+| Componente | Com pouco espaço |
+|---|---|
+| Barra de cabeçalho | No toque, abaixo de 600 px (`layout.compactBreakpoint`), as ações do final vão para uma barra inferior, ao alcance do polegar |
+| Paginação | Abaixo de 420 px (`layout.paginationCompactWidth`), ou quando os botões de página não cabem, "Página 3 de 10" entre os botões de anterior e próxima |
+| Lista de propriedades | Abaixo de 360 px (`layout.propertyListStackedWidth`), cada rótulo acima do seu valor |
+| Troca de conta | Abaixo de 160 px (`layout.accountSwitcherCompactWidth`), só o avatar |
+| Ajuda de atalhos | Abaixo de 600 px (`layout.compactBreakpoint`), uma coluna |
+| Paleta de comandos, ajuda de atalhos | Abaixo de 600 px, a largura da janela menos 12 px de cada lado |
+| Sheet lateral | 360 px (`layout.sheetWidth`), sempre com pelo menos 48 px da página à vista (`layout.sheetMinMargin`) |
+| Sheet inferior | A largura da janela, até 640 px (`layout.sheetMaxWidth`), e até 90% da altura dela |
+| Abas, chips, tabelas | Rolam para os lados; nada é espremido nem cortado |
+
+- Mudar de forma mantém o estado: a página, a seleção e os valores continuam, e o que uma forma deixa de fora continua ao alcance em um menu, uma tooltip ou uma gaveta.
+- Teste cada página com 360, 600, 620 e 1200 px, e na maior escala de texto.
+
+As regras exatas, com os outros componentes: [Adaptive components](../../spec/adaptation.md) (em inglês).
 
 ## Integração com o desktop
 

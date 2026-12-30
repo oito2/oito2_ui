@@ -76,7 +76,7 @@ Vectors: [conformance/search/highlight.json](../conformance/search/highlight.jso
 3. Every position where a term occurs is a match, matches that overlap included: "ana" matches "banana" twice.
 4. With `wholeWords`, a match counts only when the characters right before and right after it are not letters or numbers (Unicode general categories `L` and `N`) or `_`.
 5. Without `matchAll`, only the first match of each term that passes rule 4 counts.
-6. A range MUST cover whole characters of `text`: a match that takes only one of the letters a character folds into covers that character ("stras" covers "Straß" in "Straße"), and combining marks that follow a matched character belong to it.
+6. With `ignoreCase`, a range MUST cover whole characters of `text`: a match that takes only one of the letters a character folds into covers that character ("stras" covers "Straß" in "Straße"), and combining marks that follow a matched character belong to it. Without `ignoreCase`, a range covers exactly the code points that match, so a combining mark counts only when the search has it.
 7. Ranges that overlap or touch MUST be merged into one.
 
 Reference implementation: oito2_ui_flutter, `packages/oito2_ui/lib/src/widgets/highlighted_text.dart`, `Oito2HighlightedText.matches`

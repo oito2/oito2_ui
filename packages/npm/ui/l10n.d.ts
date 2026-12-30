@@ -647,6 +647,10 @@ export interface Strings {
    * [month], as [monthName] writes it, and the [year].
    */
   fullDate(weekday: string, day: number, month: string, year: number): string;
+  /**
+   * The command that pastes the clipboard in a field, in the menu of a field.
+   */
+  readonly paste: string;
 }
 
 /** The locales of the catalog; the first is the fallback. */
